@@ -1,3 +1,12 @@
+---
+title: "Commercialisation for Founding Engineers"
+path: startup
+topic_order: 1
+author: "Julia Hooper"
+status: draft # draft | review | final
+ai_use: "TODO: declare AI use" # declare any AI use here, or "none"
+---
+
 # Commercialisation for Founding Engineers
 
 > ### *Get out of the repo and into the room.*
@@ -199,6 +208,8 @@ One founder's lesson, in *Forbes*: "shipping fast, listening early and iterating
 Put this page into practice. You're the founding engineer at a gym-booking startup with one support ticket and 20 days until the founders' planning meeting. Research the problem, build and test a fix, then pitch it, and watch every choice move your runway, evidence and founder trust.
 
 > **Final edit:** a "Play" button linking to the interactive simulator (see `slotbook-simulator-design.md`).
+
+<!-- interactive: slotbook -->
 
 ---
 
