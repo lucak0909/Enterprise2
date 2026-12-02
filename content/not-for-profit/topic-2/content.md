@@ -1,49 +1,65 @@
 ---
-title: "GDPR"
+title: "GDPR for Not-for-Profits and Research Centres"
 path: not-for-profit
 topic_order: 2
 author: "Hugh Feehan"
 status: draft # draft | review | final
-ai_use: "Planning" # declare any AI use here, or "none"
+ai_use: "Planning and source research. All outputs reviewed by Author" # declare any AI use here, or "none"
 ---
 
 ## Introduction
 
 Not-for-profits are not exempt from GDPR, and they often hold the most sensitive data there is: health records, sexuality, details about children and people at risk. Yet they are usually small teams with no Data Protection Officer and no legal team.
 
-This means that for an engineer working in one, GDPR becomes a requirement for every part of the infrastructure: the schema, the forms, the email tool, the backups and the logs.
+Research centres face the same law from a different angle. A university lab or publicly funded research centre may hold interview recordings, health data or large datasets about thousands of people, and it shares that data with collaborators, funders and other institutions.
 
-The Ethics section covered *why* privacy matters. This topic covers *what the law makes you build*.
+This means that for an engineer working in either, GDPR becomes a requirement for every part of the infrastructure: the schema, the forms, the email tool, the backups, the logs and the research data pipeline.
+
+The Ethics section covered *why* privacy matters, including data minimisation and privacy by design. The Startup path's Data Protection topic covers the GDPR basics. This topic covers what is *different* about not-for-profits and research centres, and what the law makes you build.
+
+**By the end of this section, you should be able to** recognise the GDPR risks that are specific to charities and research centres, explain what each one means for a system's design, and judge whether a feature request can ship as written.
 
 ## Key Concepts
 
-### Special category data
+### 1. Special category data and vulnerable people
 
 - Processing health, sexuality, religion or ethnicity data is banned unless an exception applies, such as explicit consent ([Art. 9][gdpr]).
+- One exception is written for this sector. A not-for-profit with a political, philosophical, religious or trade union aim may process its members' special category data, as long as it is not shared outside without consent ([Art. 9(2)(d)][gdpr]).
 - In Ireland, under-16s need a parent's consent for online services ([DPA 2018, s.31][dpa-31]).
 - **In software:** separate, role-restricted storage and age checks on sign-up.
 
-### Consent
+### 2. Consent and donors
 
-- Consent must be provable, and withdrawing it must be as easy as giving it.
-- Email and SMS marketing generally need prior consent ([S.I. 336/2011][eprivacy]).
+- Consent must be provable, and withdrawing it must be as easy as giving it ([Art. 7][gdpr]).
+- Email and SMS marketing generally need prior consent ([S.I. 336/2011][eprivacy]). Postal fundraising to existing supporters can rely on *legitimate interests* instead, but people can always object to direct marketing ([Art. 21][gdpr]).
+- Donor data is a known risk area. In 2016, the UK regulator fined the RSPCA and the British Heart Foundation for secretly "wealth screening" supporters to estimate how much more they could be persuaded to give ([Civil Society][rspca]).
 - **In software:** a consent record (who, when, which wording, which channel), not an `opted_in` column.
 
-### People's rights
+### 3. People's rights
 
 - People can ask to see, correct or delete their data, or to stop marketing, and you usually have **one month** to respond.
 - **In software:** a full data export, deletion that reaches every tool, and a "do not contact" list.
 
-### Third-party tools
+### 4. Third-party tools and volunteers
 
 - Your email platform and CRM are processors. You stay responsible for them and need a contract with each.
-- **In software:** a list of every tool that touches personal data.
+- **In software:** a list of every tool that touches personal data, and approved tools that are easy enough that volunteers don't need workarounds.
 
-### Security and breaches
+### 5. Security and breaches
 
-- Security must match the risk.
+- Security must match the risk ([Art. 32][gdpr]). For special category data, that bar is high.
 - A breach must be reported to the Data Protection Commission (DPC) within **72 hours** where feasible ([DPC][dpc-breach]).
-- **In software:** encryption, access control and audit logs.
+- **In software:** encryption, access control and audit logs, so you can answer the regulator's first question: *whose data was affected?*
+
+### 6. Research centres
+
+Research has its own rules under GDPR. Some are more flexible, and some are stricter:
+
+- **More flexible.** Data collected for one purpose can be reused for research ([Art. 5(1)(b)][gdpr]), kept longer ([Art. 5(1)(e)][gdpr]), and in some cases exempted from the right to erasure where deletion would seriously impair the research ([Art. 17(3)(d)][gdpr]).
+- **The condition.** That flexibility only applies with "appropriate safeguards", such as pseudonymisation and data minimisation ([Art. 89][gdpr]).
+- **Stricter in Ireland.** Under the Health Research Regulations 2018, explicit consent is the default for using identifiable data in health research. The only alternative is a consent declaration from a national committee, granted only when getting consent is not possible and the public interest clearly outweighs it ([HRB][hrb]).
+- **Before you collect.** High-risk processing, such as large-scale health data, needs a Data Protection Impact Assessment before it starts ([Art. 35][gdpr]). Research centres usually also need approval from a research ethics committee.
+- **In software:** a pseudonymisation step with the re-identification key stored separately; consent records that track exactly which studies a participant agreed to; and synthetic or pseudonymised data for development and testing, never real participant records.
 
 ## Case Study
 
@@ -57,17 +73,47 @@ Mermaids, a UK charity supporting transgender children, set up an internal email
 
 **Closer to home:** the DPC fined MOVE Ireland, a domestic violence charity, €1,500 after it lost SD cards that may have held recordings of group sessions ([DPC][move-dpc]). Small charities are not off the regulator's radar.
 
+### In research: Royal Free and DeepMind
+
+In 2015, the Royal Free NHS Foundation Trust in London gave Google DeepMind 1.6 million partial patient records to test *Streams*, an app to detect acute kidney injury. In 2017 the UK regulator ruled that the trust had broken data protection law ([Inside Privacy][royal-free]):
+
+- It was not persuaded that 1.6 million records were **necessary and proportionate** just to test an app.
+- Patients were **not told** their data was being used this way.
+- There was no fine. The trust had to commit to changes, including a proper privacy impact assessment and an independent audit.
+
+The app had a genuine health purpose. The failure was in the engineering process: real patient data was used for testing, and the risk assessment came too late.
+
+### Which controls would have prevented these failures?
+
 | Failure | Control that would have helped |
 | --- | --- |
-| Public-by-default settings | Private by default, checked by a second person |
-| Unnoticed for three years | Regular review of what each tool exposes |
-| Sensitive data in group email | Kept in an encrypted, access-controlled system |
+| Public-by-default settings (Mermaids) | Private by default, checked by a second person |
+| Unnoticed for three years (Mermaids) | Regular review of what each tool exposes |
+| Sensitive data in group email (Mermaids) | Kept in an encrypted, access-controlled system |
+| Real patient records used for testing (Royal Free) | Synthetic or pseudonymised test data, and a DPIA before any real data is shared |
+| Patients not told (Royal Free) | A clear privacy notice before the data is used for a new purpose |
+
+**What these cases have in common:** none of the organisations set out to cause harm. Each failure came from a default, a shortcut or a step done too late. Those are exactly the decisions an engineer makes.
 
 ## Exercise
 
 ### Ship It or Block It
 
-You play the only engineer at a small Irish charity. Feature requests and pull requests arrive one at a time, and for each one you decide whether to **Ship** it, **Block** it or **Fix** it. Every request touches one of the five Key Concepts above. Once all the requests are done, a journalist reviews what you shipped and publishes a story about the charity. That story is your final rating.
+You play the only engineer at a small Irish charity. Feature requests and pull requests arrive one at a time, and for each one you decide whether to **Ship** it, **Block** it or **Fix** it. Every request touches one of the Key Concepts above. Once all the requests are done, a journalist reviews what you shipped and publishes a story about the charity. That story is your final rating.
+
+### After you play
+
+Imagine you move from the charity to a university research centre. Its team asks you to build a dashboard for a mental health study, and to speed things up by developing it against a copy of the live participant data.
+
+1. What would you say to the request to use live data?
+2. What would need to exist before any real participant data reaches your system?
+
+<details>
+<summary><strong>Click to reveal one reasoned approach</strong></summary>
+
+Develop against synthetic or pseudonymised data instead. The Royal Free case shows that a good purpose does not make it necessary or proportionate to use real records for testing. Before real data arrives, the study should have ethics approval, a DPIA, and explicit consent from participants that covers this use, as the Health Research Regulations require for health research in Ireland.
+
+</details>
 
 ## Interactive Element (optional)
 
@@ -75,7 +121,7 @@ You play the only engineer at a small Irish charity. Feature requests and pull r
 
 At the end, a news outlet "finds the code" and publishes a headline based on the reader's choices. The headline is the score, from *"Small charity praised for protecting young people's data"* to *"Charity exposes service users' health details online"*.
 
-**How it helps decision-making.** In a not-for-profit there is rarely a legal team checking your work, so GDPR decisions are made at code review. The game practises that moment. Instead of memorising articles, the reader learns to ask a few quick questions about any change:
+**How it helps decision-making.** In a not-for-profit or research centre there is rarely a legal team checking your work, so GDPR decisions are made at code review. The game practises that moment. Instead of memorising articles, the reader learns to ask a few quick questions about any change:
 
 - *Is this sensitive data, and who can see it?*
 - *Can we prove the person agreed to this?*
@@ -88,22 +134,32 @@ At the end, a news outlet "finds the code" and publishes a headline based on the
 - GDPR is part of the engineer's job, not just the lawyers'.
 - Most failures come from defaults and small decisions, like one wrong setting, not from deliberate wrongdoing.
 - "Fix" is often a better answer than "Block": features can usually be built in a way that complies.
-- The public judges a charity on how it treats people's data, and that trust is hard to win back.
+- The public judges a charity or research centre on how it treats people's data, and that trust is hard to win back.
 
 ## Additional Resources
+
+- [GDPR full text][gdpr]: the regulation itself. Articles 5, 9, 17, 28, 32 and 89 are the most relevant to this topic.
+- [Health Research Board: Health Research Regulations 2018][hrb]: the Irish rules on consent for health research, written for researchers.
+- [DPC: Breach notification][dpc-breach]: what to do, and by when, if personal data is exposed.
 
 **Sources:**
 
 - [EUR-Lex: General Data Protection Regulation][gdpr]
 - [Data Protection Act 2018, s.31][dpa-31]
 - [S.I. No. 336 of 2011 (ePrivacy Regulations)][eprivacy]
+- [Civil Society: ICO fines RSPCA and British Heart Foundation][rspca]
 - [DPC: Breach notification][dpc-breach]
+- [Health Research Board: Health Research Regulations 2018][hrb]
 - [Charity Times: ICO fines Mermaids £25,000][mermaids-ct]
 - [DPC: Inquiry into MOVE Ireland][move-dpc]
+- [Inside Privacy: UK hospital DeepMind trial failed to comply with UK data protection law][royal-free]
 
 [gdpr]: https://eur-lex.europa.eu/eli/reg/2016/679/oj
 [dpa-31]: https://www.irishstatutebook.ie/eli/2018/act/7/section/31/enacted/en/html
 [eprivacy]: https://www.irishstatutebook.ie/eli/2011/si/336/made/en/print
+[rspca]: https://civilsociety.co.uk/news/ico-fines-rspca-and-british-heart-foundation-after-daily-mail-expose.html
 [dpc-breach]: https://www.dataprotection.ie/organisations/know-your-obligations/breach-notification
+[hrb]: https://www.hrb.ie/funding/gdpr-guidance-for-researchers/health-research-regulations-2018/
 [mermaids-ct]: https://www.charitytimes.com/ct/ICO-fines-charity-25000-for-failing-to-keep-hundreds-of-users-data-safe.php
 [move-dpc]: https://dataprotection.ie/en/dpc-guidance/decisions/inquiry-move-men-overcoming-violence-ireland
+[royal-free]: https://www.insideprivacy.com/health-privacy/uk-hospital-deepmind-trial-failed-to-comply-with-uk-data-protection-law/
