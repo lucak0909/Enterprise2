@@ -9,15 +9,19 @@ ai_use: "OpenAI Codex was used to help structure and draft content; reviewed and
 
 ## Introduction
 
-A not-for-profit software organisation still has to pay developers, hosting bills, security costs and suppliers. The difference is not that it avoids money or never earns a surplus. Its finances are organised around a mission rather than distributing profit to owners.
+At twenty to five on Friday, Mae looks up the local advice desk on a library computer. It closes at six. She has twelve minutes to catch the bus. The address on her screen is already out of date. The desk moved on Monday.
+
+In this example, a small not-for-profit called CivicCode runs the directory. Anyone can use it for free. On Friday its figures will show that someone searched for the desk and found an address. The librarian is the one who can tell the team where that search nearly sent Mae.
+
+[Play Last Bus to the Advice Desk](/not-for-profit/economics-and-sustainability/last-bus)
 
 In Ireland, **not-for-profit** is a broad description, while **charity** is a regulated status. A registered charity must have an eligible charitable purpose and provide public benefit. A community technology group can be not-for-profit without automatically being a registered charity (Charities Regulator n.d.-b, p.7).
 
-For a software engineer, this changes how success is measured. A commercial product may optimise revenue, retention or shareholder return. A mission-led product must also ask whether the intended community can access it, whether the service creates the promised public benefit and whether it can still be maintained next year. Good intentions do not remove economic constraints: an unreliable or insolvent service cannot deliver its mission.
+CivicCode still has a hosting bill and developers to pay. It can earn a surplus and put that money back into the service. Deciding where to spend it means working out what went wrong for people like Mae.
 
-The central question for this topic is:
+**Central question**
 
-> How can a software organisation remain financially sustainable when maximising profit is not its primary purpose?
+> How can CivicCode keep the directory running and tell whether people actually reach the help they need?
 
 ---
 
@@ -33,9 +37,7 @@ Three ideas are often confused:
 
 A charity can build closed-source software, and a profit-seeking company can publish open-source software. The Open Source Initiative's definition concerns distribution rights, not whether the developer is a charity. Engineers should therefore avoid treating "open source", "free to use" and "not-for-profit" as synonyms (Open Source Initiative 2007).
 
-### 2. Income is usually a portfolio, not a single stream
-
-Mission-led organisations can combine several sources of income:
+### 2. Where does the money come from?
 
 | Income source | Benefit | Economic risk |
 |---|---|---|
@@ -52,7 +54,7 @@ Depending on one grant or one major donor creates **concentration risk**. If tha
 
 A funder may give €30,000 specifically for Irish-language localisation or an accessibility feature. That money cannot simply be moved to an unrelated server bill. The Charities Regulator distinguishes **restricted funds**, which must be used in the specified way, from **unrestricted funds**, which can support day-to-day operations and other activities within the organisation's purpose (Charities Regulator n.d.-a, p.5).
 
-This distinction matters to engineering teams. A project can have cash in the bank and still be unable to fund an urgent database migration. Before committing to a feature, a team should know both the amount of funding and the conditions attached to it.
+Suppose the database needs replacing the week the grant arrives. The bank balance looks healthy. The first question for the developer is how much of that balance can actually pay for the migration.
 
 ### 4. Surplus, reserves and runway protect the mission
 
@@ -69,15 +71,9 @@ Holding no reserve makes a service vulnerable. Holding an unnecessarily large re
 
 ### 5. Measure outcomes as well as output
 
-Counting releases, downloads or registered accounts shows activity, but not necessarily public benefit. A mission-led team might track:
+Mae could visit the directory three times in one afternoon because she keeps getting lost. A better question for CivicCode is how many people who use its directions reach the right desk while it is open. The advice workers could ask visitors how they found the building. The library could help the team hear from people who gave up along the way.
 
-* the cost per person who successfully completes a service;
-* accessibility and localisation coverage;
-* uptime for users who have no alternative service;
-* whether target communities return and achieve the intended outcome;
-* maintenance backlog, security response time and contributor retention.
-
-The cheapest technical option is not always the most economical. Deferring security, documentation or maintenance may improve this year's programme ratio but create much larger future costs. Engineers contribute to financial sustainability when they make total cost of ownership, operational risk and technical debt visible.
+The answers matter for the next release. If people reach the hall but cannot find the side entrance, adding the entrance to the listing might do more good than rebuilding the search page. The team could also test whether someone using a screen reader can find the opening hours, or whether the Irish directions give the same landmarks as the English ones.
 
 ### 6. Mission drift is an economic risk
 
@@ -97,19 +93,15 @@ A useful decision test is:
 
 ### Wikimedia Foundation: free access still has a cost
 
-Wikipedia can be read without a subscription, but the service behind it is not costless. The Wikimedia Foundation is a nonprofit organisation that supports Wikipedia and other Wikimedia projects. It reports that it is funded mostly by individual donors through small donations, while also publishing annual reports, financial reports and plans (Wikimedia Foundation n.d.).
+A student opens Wikipedia to check a claim, follows a citation and closes the tab. A short visit may be exactly what the reader wanted.
+
+The Wikimedia Foundation supports Wikipedia and other Wikimedia projects. Readers can use Wikipedia without a subscription. Much of the money that keeps it running comes from small donations by individual donors (Wikimedia Foundation n.d.).
 
 For its 2024–25 financial year, the Board approved a balanced plan with **US$188.75 million in revenue and US$188.75 million in expenditure**. Planned expenditure included **US$145.04 million for programme activity**, **US$21.43 million for fundraising**, and **US$22.28 million for general and administrative costs** (Wikimedia Foundation Board of Trustees 2024).
 
-This illustrates several not-for-profit economics lessons:
+Take the US$21.43 million for fundraising. Asking readers for donations and processing their payments both cost money. A cut to that line would make the budget look leaner, but how much income would the Foundation then have for the following year?
 
-* **Free at the point of use does not mean free to produce.** Infrastructure, product development, trust and safety, security, legal work and community support require continuing resources.
-* **Fundraising is part of the operating model.** It costs money to communicate with donors and process donations; removing that cost would also affect future income.
-* **Administration enables delivery.** Governance, finance, risk management and staff support are not the mission by themselves, but the mission cannot operate safely without them.
-* **Budgets express priorities.** A balanced annual plan links expected income to planned work, while public reporting allows donors and communities to scrutinise those choices.
-* **Open source and nonprofit status remain separate.** Wikimedia uses open technologies and community contribution, but it still needs an organisation, staff, infrastructure and a sustainable financial model.
-
-The lesson for engineers is that architecture is also a resource decision. A design that is expensive to host, difficult for volunteers to contribute to or dependent on one vendor can reduce the amount available for the organisation's public mission.
+Engineers face a smaller version of that decision when they choose how to host a service. A cheaper host might take more staff time to maintain. For a team with one developer, an afternoon spent keeping the server running is an afternoon someone waits for a fix.
 
 ---
 
@@ -134,7 +126,7 @@ It begins the year with €20,000 in unrestricted reserves. Allocate the **€10
 
 Answer these questions:
 
-1. Where will you put the final €5,000, and what evidence supports that choice?
+1. Mae wants directions she can trust before boarding the bus. The board wants enough in reserve to keep the directory online next winter. Where will you put the final €5,000, and whose experience would you check before deciding?
 2. What happens if unrestricted donations fall by 20%?
 3. Would you accept a €25,000 commercial contract that requires two months of developer time but does not directly serve CivicCode's users?
 4. Which three measures would show whether your budget created public benefit?
@@ -148,39 +140,19 @@ The €30,000 restricted grant is fully matched to accessibility and localisatio
 
 If donations fall by 20%, income falls by €10,000. The planned €5,000 surplus becomes a €5,000 deficit, reducing reserves to €15,000 unless the team changes its plan. The team should identify reductions before the loss occurs rather than assuming restricted grant money can fill the gap.
 
-The commercial contract should be assessed on its **full cost and opportunity cost**, not just its €25,000 price. CivicCode should estimate salary, support and maintenance costs; identify what mission work would be delayed; and agree how any net contribution supports the mission. It may be sensible income, but accepting every paid request risks mission drift.
+Before saying yes to the €25,000, ask the developer what would slip by two months. Then work out how much the contract leaves after wages and support. Is that enough to justify the wait for residents?
 
-Suitable impact measures might include successful referrals to support services, task completion by users of assistive technology, Irish-language task completion, uptime, or cost per successful referral. Page views alone would not prove that users received help.
+For three measures, try the share of referrals that reach an open desk, the share of screen-reader users who can find the opening hours in a task test, and the cost per completed referral.
 
 </details>
 
 ---
 
-## Interactive Element (optional)
+## Play Last Bus to the Advice Desk
 
-### Mission and Runway Simulator
+[Take the Friday shift at CivicCode](/not-for-profit/economics-and-sustainability/last-bus)
 
-**Objective:** Let learners experience the trade-off between immediate programme impact, restricted funding and long-term service survival.
-
-**Starting screen**
-
-The learner receives CivicCode's €100,000 income and €20,000 opening reserve. Four accessible sliders allocate money to development, infrastructure and security, accessibility and localisation, and fundraising and administration. Restricted grant money is visually labelled and cannot be dragged into another category.
-
-**Live feedback**
-
-* A stacked bar shows restricted funds, unrestricted spending and closing reserves without relying on colour alone.
-* A **mission delivery** indicator responds to accessibility, localisation and service investment.
-* A **service risk** indicator rises when hosting, security or maintenance is underfunded.
-* A **months of reserves** value explains how long unrestricted operations could continue.
-* Every warning states the reason in text and is announced through an `aria-live` region for screen-reader users.
-
-**Scenario cards**
-
-After the first allocation, the learner receives one random event: donations fall by 20%, hosting prices rise, a security incident occurs, or a commercial customer offers a contract. The learner must rebalance the budget and choose whether to use reserves, reduce activity or seek new income.
-
-**Outcome**
-
-There is no hidden perfect score. The result explains which mission outcomes were funded, whether restrictions were honoured, the remaining runway, and what trade-off the learner made. Keyboard controls, labelled numeric inputs and a reduced-motion mode should provide alternatives to dragging and animation.
+If you’re playing in a group, try different opening moves. One person rings the desk with Mae and someone else updates the directory. Compare notes at closing time. Who would you ring on Monday to find out how your decision worked out?
 
 ---
 
