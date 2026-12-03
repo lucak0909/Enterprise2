@@ -15,7 +15,7 @@ Research centres face the same law from a different angle. A university lab or p
 
 This means that for an engineer working in either, GDPR becomes a requirement for every part of the infrastructure: the schema, the forms, the email tool, the backups, the logs and the research data pipeline.
 
-The Ethics section covered *why* privacy matters, including data minimisation and privacy by design. The Startup path's Data Protection topic covers the GDPR basics. This topic covers what is *different* about not-for-profits and research centres, and what the law makes you build.
+The Ethics section covers *why* privacy matters, including data minimisation and privacy by design. The Startup path's Data Protection topic covers the GDPR basics. This topic covers what is *different* about not-for-profits and research centres, and what the law makes you build.
 
 **By the end of this section, you should be able to** recognise the GDPR risks that are specific to charities and research centres, explain what each one means for a system's design, and judge whether a feature request can ship as written.
 
@@ -37,7 +37,7 @@ The Ethics section covered *why* privacy matters, including data minimisation an
 
 ### 3. People's rights
 
-- People can ask to see, correct or delete their data, or to stop marketing, and you usually have **one month** to respond.
+- People can ask to see, correct or delete their data, or to stop marketing, and most of the time, you have **one month** to respond.
 - **In software:** a full data export, deletion that reaches every tool, and a "do not contact" list.
 
 ### 4. Third-party tools and volunteers
