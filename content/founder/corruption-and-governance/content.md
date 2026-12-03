@@ -1,38 +1,126 @@
 ---
-title: "Topic title here"
+title: "Corruption & Governance"
 path: founder # founder | startup | mnc | not-for-profit
-topic_order: 1 # 1-4, sets this topic's position within the path
-author: "Your name"
+topic_order: 4 # 1-4, sets this topic's position within the path (per founder home.md; confirm with Path Lead)
+author: "Rory Linnane"
 status: draft # draft | review | final
-ai_use: "none" # declare any AI use here, or "none"
+ai_use: "Claude (AI assistant) used to plan the section structure and produce a first draft; content to be reviewed and fact-checked by the author." # update once you've rewritten it
 ---
+
+<!--
+A4 PLAN (~600-700 words of body text total)
+  Introduction ............ ~80 words
+  Key Concepts ............ ~300 words (5 short concepts)
+  Case Study .............. ~130 words
+  Exercise ................ ~100 words
+  Interactive Element ..... note for devs (doesn't count toward the page)
+  Additional Resources .... 4-5 links
+-->
 
 ## Introduction
 
-<!-- Short framing: what this topic is and why it matters for this path. -->
+Governance sounds like something for big companies with boardrooms and compliance teams.
+It isn't. The habits you set as a three-person startup (who can move money, who checks
+the numbers, what you will and won't do to win a deal) become the culture of the company.
+Most corporate scandals don't start with a villain. They start with a founder under
+pressure, no one checking their work, and one small shortcut that goes unchallenged.
+This section covers what good governance looks like at startup scale and how to spot
+corruption before it becomes your problem.
 
 ## Key Concepts
 
-<!-- The core content. -->
+**1. Corporate governance.** The rules for who controls the company and who checks them.
+In Ireland, directors owe statutory duties under the **Companies Act 2014 (s.228)**:
+act in good faith in the company's interest, avoid conflicts, and exercise care, skill
+and diligence. Being a founder doesn't exempt you, and "I didn't know" is rarely a defence.
+
+**2. Bribery and corruption.** Offering, giving or accepting anything of value to
+improperly influence a decision: cash, gifts, "consulting fees" or a job for someone's
+relative. Under Ireland's **Criminal Justice (Corruption Offences) Act 2018**, a *company*
+can be liable for bribes paid by its employees or agents, unless it can show it took
+**all reasonable steps** to prevent them. Penalties include unlimited fines and up to
+10 years' imprisonment. The UK Bribery Act 2010 has a similar "failure to prevent" offence.
+
+**3. Conflicts of interest.** When a founder's personal interests clash with the
+company's: hiring a partner's firm, or trading with another company you own. These
+aren't automatically illegal, but they must be **disclosed and approved** by someone
+independent. Hidden conflicts are where fraud begins.
+
+**4. Internal controls.** Simple checks that stop one person acting alone. *Separation of
+duties* means the person who approves a payment isn't the person who makes it. *Example:*
+any payment over €1,000 needs two founders to sign off, and the bank account is reconciled
+monthly by someone who didn't spend the money.
+
+**5. Honest reporting and speaking up.** Inflating user numbers or revenue to investors
+isn't "fake it till you make it". It's fraud. Make it safe to raise concerns: Ireland's
+**Protected Disclosures Act 2014** protects workers who report wrongdoing. A startup
+where nobody can question the founder has no early-warning system.
 
 ## Case Study
 
-<!-- A real or realistic example that grounds the concepts above. -->
+**FTX (2019–2022).** FTX grew into one of the world's largest crypto exchanges, valued at
+$32 billion in early 2022. Its founder, Sam Bankman-Fried, also controlled a trading
+firm, Alameda Research. There was no independent board, and expenses were reportedly
+approved over chat messages. Customer deposits were quietly moved to Alameda and used for
+trading, loans and property. When customers rushed to withdraw in November 2022, roughly
+**$8 billion** was missing and FTX collapsed into bankruptcy within days. The new CEO,
+John J. Ray III, who had overseen the Enron clean-up, told the court he had *"never in my
+career seen such a complete failure of corporate controls."* Bankman-Fried was convicted
+of fraud in 2023 and sentenced to **25 years**.
+
+*Lesson:* an undisclosed related-party relationship, no separation of duties and no
+independent oversight let one person's decisions go unchecked until it was too late.
+
+<!-- Sources: FTX Chapter 11 first-day declaration of John J. Ray III (Nov 2022);
+     US DOJ press releases (Nov 2023 conviction, Mar 2024 sentencing);
+     Reuters / New York Times coverage, Nov 2022. Verify figures before final. -->
 
 ## Exercise
 
-<!-- An activity, quiz, or reflection prompt for the reader. -->
+You're the CTO of an ISE startup about to sign your first big public-sector contract.
+Decide whether each situation is **Fine**, **Disclose it** or **Red flag**, and explain why
+in one sentence:
+
+1. The client's procurement officer suggests you hire their cousin as a "local consultant".
+2. Your co-founder wants to rent office space from their parents at market rate.
+3. A supplier sends the team a €40 box of chocolates at Christmas.
+4. Your CEO wants to report "10,000 users" to investors. 10,000 have signed up; 900 are active.
+5. Your CEO is the only person with access to the company bank account.
+
+Then write a three-rule governance policy your team could adopt *today*. Compare it with a
+partner's. Which rule would have prevented the most damage at FTX?
 
 ## Interactive Element (optional)
 
-<!--
-Describe anything you'd like turned into an interactive component:
-quiz, game, video embed, interview clip, etc. The Creative Lead and
-devs will take it from here, but the more detail you give (what it
-asks, what "correct" looks like), the closer the build will match
-what you had in mind.
--->
+### Red Flag or Fine?
+
+A swipe-card quiz based on the Exercise. Each card shows a short startup scenario; the
+reader taps **Fine**, **Disclose it** or **Red flag**, then sees the answer and a one-line
+reason.
+
+**Suggested answers:**
+
+- Hire the procurement officer's cousin → **Red flag**: a classic disguised bribe; the
+  company is liable under the 2018 Act.
+- Rent from a co-founder's parents at market rate → **Disclose it**: a conflict of interest
+  that's fine if declared and approved.
+- €40 Christmas chocolates → **Fine**: modest, open and not tied to a decision. (Flip to
+  **Red flag** if it arrives mid-tender, or is a €400 hamper.)
+- Report 10,000 "users" → **Red flag**: misleading investors; report active users.
+- CEO is sole bank signatory → **Red flag**: no separation of duties.
+- Bonus cards: a founder pays a "speed-up fee" to get a permit faster (**Red flag**: a
+  facilitation payment, illegal in Ireland and the UK); a board adviser invests in your
+  round (**Disclose it**).
+
+**Result:** score out of 7, plus a "governance health" meter. Ending line: *"FTX lost $8
+billion with no one checking the founder."*
+
+**Accessibility:** keyboard-friendly cards; answers stated in text, not just colour.
 
 ## Additional Resources
 
-<!-- Links, readings, tools. -->
+- Transparency International Ireland — anti-corruption guidance and the Speak Up helpline: https://www.transparency.ie
+- Irish Statute Book — Criminal Justice (Corruption Offences) Act 2018: https://www.irishstatutebook.ie/eli/2018/act/9/enacted/en/html
+- Corporate Enforcement Authority (Ireland) — guidance on directors' duties: https://cea.gov.ie
+- UK Ministry of Justice — Bribery Act 2010 guidance on "adequate procedures": https://www.gov.uk/government/publications/bribery-act-2010-guidance
+- Institute of Directors Ireland — governance resources for small companies: https://www.iodireland.ie
