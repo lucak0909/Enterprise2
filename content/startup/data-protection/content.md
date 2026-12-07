@@ -7,6 +7,12 @@ status: draft
 ai_use: "First draft generated with AI (Claude) from my outline and sources; needs my review/editing pass before it's marked ready, and the final ai_use line should describe what actually changed."
 ---
 
+```figure
+kind: art
+art: haunted-office
+alt: "Pixel art: an empty open-plan office at night, with rain on the windows and the Poolbeg chimneys far off. Every monitor is dark except one, where a small ghost made of a browser window is climbing out of the glowing screen."
+```
+
 ## Introduction
 
 At a large company, data protection is somebody else's job — there's a Data Protection
@@ -36,12 +42,15 @@ analytics and crash-reporting SDKs.
 **Privacy by design.** The core engineering principle: privacy isn't a feature you bolt
 on before launch, it's a default you build in from the first schema. In practice this
 means:
-- **Data minimisation** — collect only the fields you actually need right now, not the
-  ones you might want for a feature you haven't built yet.
-- **Purpose limitation** — data collected for one reason (e.g. fraud detection) shouldn't
-  silently get reused for another (e.g. ad targeting) without telling users.
-- **Storage limits** — delete or anonymise data once it's no longer needed, rather than
-  keeping everything forever "just in case."
+
+```figure
+kind: cards
+columns: 3
+cards:
+  - { symbol: min-funnel, title: "Data minimisation", text: "collect only the fields you actually need right now, not the ones you might want for a feature you haven't built yet." }
+  - { symbol: target, title: "Purpose limitation", text: "data collected for one reason (e.g. fraud detection) shouldn't silently get reused for another (e.g. ad targeting) without telling users." }
+  - { symbol: calendar, title: "Storage limits", text: "delete or anonymise data once it's no longer needed, rather than keeping everything forever \"just in case.\"" }
+```
 
 **Legal basis and consent.** You need a lawful reason to process personal data — consent
 is one, but not the only one (others include "necessary to perform the contract" or
@@ -50,17 +59,17 @@ ticked boxes and buried checkboxes in a 40-page terms-of-service don't count, an
 one of the most common things regulators fine companies for.
 
 **Engineering responsibilities, concretely:**
-- Encrypt personal data in transit (TLS) and at rest.
-- Keep access controls tight — not every engineer needs production database access to
-  the full users table.
-- Scrub personal data from logs. A stack trace with a user's email and password reset
-  token in it is a breach waiting to happen.
-- Know what your third-party vendors do with the data you send them (analytics,
-  crash reporting, email providers) — you're still responsible for it once it leaves
-  your servers, under what GDPR calls "processor" obligations.
-- Build in a way to actually delete a user's data on request. "Right to erasure" isn't
-  optional, and retrofitting deletion into a system that assumes data is permanent is
-  expensive.
+
+```figure
+kind: cards
+columns: 3
+cards:
+  - { symbol: cipher-lock, title: "Encrypt personal data", text: "in transit (TLS) and at rest." }
+  - { symbol: access-key, title: "Keep access controls tight", text: "not every engineer needs production database access to the full users table." }
+  - { symbol: scrub-log, title: "Scrub personal data from logs.", text: "A stack trace with a user's email and password reset token in it is a breach waiting to happen." }
+  - { symbol: parcel, title: "Know what your third-party vendors do with the data you send them", text: "(analytics, crash reporting, email providers) — you're still responsible for it once it leaves your servers, under what GDPR calls \"processor\" obligations." }
+  - { symbol: erase-bin, title: "Build in a way to actually delete a user's data on request.", text: "\"Right to erasure\" isn't optional, and retrofitting deletion into a system that assumes data is permanent is expensive." }
+```
 
 **Do you need a DPO?** Formally, only if you process data at scale or data concerning
 sensitive categories (health, biometrics, etc.) as a core activity — most early-stage
