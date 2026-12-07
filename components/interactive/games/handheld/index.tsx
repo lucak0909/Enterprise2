@@ -130,7 +130,7 @@ function PictureScreen({ game, picture, who, text, stage }: { game: Game; pictur
  * but they only repeat what the screen's own buttons do, so they are hidden from screen readers
  * and the keyboard, which has Tab, the arrow keys and Enter.
  */
-export function HandheldGame({ game, onComplete }: { game: Game; onComplete?: (endingId: string) => void }) {
+export default function HandheldGame({ game, onComplete }: { game: Game; onComplete?: (endingId: string) => void }) {
   const [view, setView] = useState<View | null>(null);
   const [notes, setNotes] = useState(false);
   const [ticked, setTicked] = useState<string[]>([]);

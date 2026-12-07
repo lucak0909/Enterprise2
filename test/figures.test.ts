@@ -3,7 +3,7 @@ import { toString } from "hast-util-to-string";
 import { describe, expect, it } from "vitest";
 import YAML from "yaml";
 import { inline, renderFigure } from "../lib/figures/render";
-import { isComponentGame, parseInteractive } from "../lib/game/schema";
+import { parseInteractive } from "../lib/game/schema";
 import PEOPLE from "../lib/game/slotbook-people.json";
 import { renderMarkdown } from "../lib/markdown";
 
@@ -70,7 +70,7 @@ describe("the handheld game", () => {
   it("refuses scene kinds the handheld can't show", () => {
     const data = YAML.parse(source);
     const game = parseInteractive(data);
-    expect(!isComponentGame(game) && game.device).toBe("handheld");
+    expect("device" in game && game.device).toBe("handheld");
     data.scenes.push({ id: "x", kind: "multi", title: "x", choices: [{ id: "a", label: "a" }, { id: "b", label: "b" }] });
     expect(() => parseInteractive(data)).toThrow(/handheld can't show "multi"/);
   });

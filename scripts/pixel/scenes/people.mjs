@@ -5,7 +5,7 @@
 import { Canvas } from "./kit.mjs";
 
 const INK = "#140E30";
-const SKIN = {
+export const SKIN = {
   fair: ["#C9785E", "#F2B48E", "#FFDCC0"],
   tan: ["#9A5A44", "#D08E62", "#F0B888"],
   deep: ["#5A2E34", "#8E5240", "#B87852"],
@@ -28,13 +28,14 @@ export const CAST = {
 const W = 44, H = 60, CX = 22, FOOT = 54;
 
 /**
+ * `who` is a name in CAST, or your own character in the same shape (a game's cast stays in its own file).
  * Draws a character with their feet (or, seated, their waist) at (x, y).
  * arms: down | up | phone | point | pointL | hips | hold | type. face: ok | happy | flat | sad | angry | shock | sweat.
  * look: -1 left, 0 ahead, 1 right. seated leaves off the legs, for someone behind a desk.
  */
 export function person(canvas, who, x, y, { arms = "down", face = "ok", look = 0, seated = false, hat = null, step = false, f = 0 } = {}) {
-  const p = CAST[who];
-  (canvas.people ??= {})[who] = x; // where they stand, so a speech bubble can point at them
+  const p = typeof who === "string" ? CAST[who] : who;
+  if (typeof who === "string") (canvas.people ??= {})[who] = x; // where they stand, so a speech bubble can point at them
   const c = new Canvas(W, H);
   const [s0, s1, s2] = p.skin, [h0, h1, h2] = p.hair, [t0, t1, t2] = p.top, [l0, l1, l2] = p.legs;
   const bodyTop = FOOT - 23; // shoulders

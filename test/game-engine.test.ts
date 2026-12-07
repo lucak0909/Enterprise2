@@ -22,7 +22,7 @@ import { decisionGame, parseInteractive, type DecisionGame } from "../lib/game/s
 
 function load(file: string): DecisionGame {
   const g = parseInteractive(YAML.parse(fs.readFileSync(path.join(process.cwd(), file), "utf8")));
-  if ("component" in g) throw new Error("not a decision game");
+  if (!("scenes" in g)) throw new Error("not a decision game");
   return g;
 }
 
@@ -326,7 +326,7 @@ describe("every game file in content/", () => {
   for (const file of files) {
     it(`${file} is valid and every ending is reachable in principle`, () => {
       const g = parseInteractive(YAML.parse(fs.readFileSync(path.join(process.cwd(), "content", file), "utf8")));
-      if ("component" in g) return;
+      if (!("scenes" in g)) return;
       const s = newGame(g);
       expect(s.scene).toBe(g.start);
     });
