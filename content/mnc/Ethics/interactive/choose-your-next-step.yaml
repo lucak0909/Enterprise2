@@ -1,0 +1,101 @@
+# Raise a Bot: Sreejita's "Choose your next step", played on a keyring pet.
+# Every scenario, option and feedback line is hers. Claude drafted the start label and the three
+# ending titles (draft_by); `picture:` names the bot's mood in scripts/pixel/scenes/games/raise-a-bot.mjs.
+id: choose-your-next-step
+title: "Choose your next step"
+device: raise-a-bot
+draft_by: claude
+intro:
+  - "**Scenario: A risky chatbot launch**"
+  - "Your team is testing a customer support chatbot for an MNC. During testing, you find that it sometimes gives users harmful advice. The launch is tomorrow."
+startLabel: "Boot the bot"
+start: d1
+picture: idle
+
+meters:
+  - { id: recorded, label: "Recorded", start: 0, min: 0, max: 1 }
+  - { id: raised, label: "Raised", start: 0, min: 0, max: 1 }
+  - { id: monitored, label: "Monitored", start: 0, min: 0, max: 1 }
+
+scenes:
+  - id: d1
+    picture: alert
+    title: "Decision 1: What do you do first?"
+    choices:
+      - id: ignore
+        label: "Ignore the results because most answers are useful."
+        set: [glitch]
+        picture: glitch
+        feedback: "**B.** Share enough evidence for the team to understand the risk, while keeping private information safe. A good average result does not cancel out serious harm."
+      - id: record
+        label: "Record the examples and tell the team lead."
+        effects: { recorded: 1 }
+        picture: steady
+        feedback: "**B.** Share enough evidence for the team to understand the risk, while keeping private information safe. A good average result does not cancel out serious harm."
+      - id: post
+        label: "Post private customer conversations online to prove the problem."
+        set: [glitch]
+        picture: glitch
+        feedback: "**B.** Share enough evidence for the team to understand the risk, while keeping private information safe. A good average result does not cancel out serious harm."
+    next: d2
+
+  - id: d2
+    picture: calendar
+    title: "Decision 2: The team lead says the deadline is more important. What next?"
+    choices:
+      - id: quiet
+        label: "Stay quiet because the lead has made a decision."
+        set: [glitch]
+        picture: glitch
+        feedback: "**B.** Explain the risk and use the company's reporting process if it remains unresolved. Keep a record and suggest practical steps the team can take."
+      - id: raise
+        label: "Raise the concern through the appropriate company channel and suggest delaying or limiting the feature."
+        effects: { raised: 1 }
+        picture: steady
+        feedback: "**B.** Explain the risk and use the company's reporting process if it remains unresolved. Keep a record and suggest practical steps the team can take."
+      - id: delete
+        label: "Delete the test results."
+        set: [glitch]
+        picture: glitch
+        feedback: "**B.** Explain the risk and use the company's reporting process if it remains unresolved. Keep a record and suggest practical steps the team can take."
+    next: d3
+
+  - id: d3
+    picture: flicker
+    title: "Decision 3: The team fixes the examples you reported. Is the work finished?"
+    choices:
+      - id: done
+        label: "Yes, because those examples now pass."
+        set: [glitch]
+        picture: glitch
+        feedback: "**B.** Fixing known examples is a start. More testing and monitoring help the team find other problems, although they cannot guarantee that every risk has been removed."
+      - id: keep-checking
+        label: "No. Test more cases, agree who will monitor the chatbot and prepare a way to pause it if needed."
+        effects: { monitored: 1 }
+        picture: steady
+        feedback: "**B.** Fixing known examples is a start. More testing and monitoring help the team find other problems, although they cannot guarantee that every risk has been removed."
+    next: end
+
+# Launch day: the bot goes out in the state you raised it. All three right: steady. Two: shaky.
+# One or none: paused, because being able to pause it is one of the page's points.
+endings:
+  - id: steady
+    picture: steady
+    title: "Launch day: steady"
+    when: { all: [{ meter: recorded, gte: 1 }, { meter: raised, gte: 1 }, { meter: monitored, gte: 1 }] }
+    text: "**record the risk, speak up, and keep checking after launch**"
+  - id: shaky
+    picture: shaky
+    title: "Launch day: shaky"
+    when:
+      any:
+        - { all: [{ meter: recorded, gte: 1 }, { meter: raised, gte: 1 }] }
+        - { all: [{ meter: recorded, gte: 1 }, { meter: monitored, gte: 1 }] }
+        - { all: [{ meter: raised, gte: 1 }, { meter: monitored, gte: 1 }] }
+    text: "**record the risk, speak up, and keep checking after launch**"
+  - id: paused
+    picture: paused
+    title: "Launch day: paused"
+    text:
+      - "Before launching a public chatbot, engineers could test it with abusive messages, limit the first release to a small group and prepare a way to monitor or pause it."
+      - "**record the risk, speak up, and keep checking after launch**"

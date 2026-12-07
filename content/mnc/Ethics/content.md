@@ -7,6 +7,13 @@ status: draft
 ai_use: "ChatGPT was used to support drafting, structuring and refining the wording of this section through an iterative process."
 ---
 
+```figure
+kind: art
+title: "Who might this hurt?"
+art: bot-launch-calendar
+alt: "Pixel art: an engineer at a desk beside a monitor showing a small support chatbot. A speech bubble from the bot holds only a red warning sign. Behind them, a wall calendar has tomorrow ringed in red."
+```
+
 ## Introduction
 
 Imagine you are a software engineer working for a large company. Your team is about to launch a new feature, but during testing you notice that it works badly for some users. Your manager says there is no time to fix it before release. What do you do?
@@ -71,10 +78,15 @@ In an MNC, work may pass between several teams and offices. This can make it eas
 
 If you find a serious concern:
 
-1. Write down what you found, who could be affected and the evidence you have. Protect any sensitive information.
-2. Tell your team lead and suggest a safer option.
-3. If the concern is not addressed, use an appropriate company channel, such as the security, privacy or ethics team.
-4. Keep a record of the decision and follow up. If there is immediate danger or the internal process is unsuitable, seek appropriate independent advice.
+```figure
+kind: cards
+columns: 2
+cards:
+  - { symbol: notebook, title: "1. Write it down", text: "Write down what you found, who could be affected and the evidence you have. Protect any sensitive information." }
+  - { symbol: talk, title: "2. Tell your lead", text: "Tell your team lead and suggest a safer option." }
+  - { symbol: inbox, title: "3. Use a company channel", text: "If the concern is not addressed, use an appropriate company channel, such as the security, privacy or ethics team." }
+  - { symbol: clipboard, title: "4. Keep a record", text: "Keep a record of the decision and follow up. If there is immediate danger or the internal process is unsuitable, seek appropriate independent advice." }
+```
 
 Follow the company's reporting process. Do not access information you are not allowed to see while investigating.
 
@@ -86,13 +98,15 @@ In 2016, Microsoft launched Tay, an experimental chatbot that talked to people o
 
 In its [account of what happened](https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/), Microsoft said it had not fully prepared for a coordinated attack that took advantage of a weakness in Tay.
 
-**Who was affected?** People who saw the messages, especially those targeted by them, as well as the team behind the product and people who lost trust in it.
-
-**What was the ethical problem?** The chatbot could spread harmful content in public. The company wanted to try a new technology, but it also had a responsibility to consider how people could misuse it and how others might be hurt.
-
-**What could a team learn from this?** Before launching a public chatbot, engineers could test it with abusive messages, limit the first release to a small group and prepare a way to monitor or pause it. After release, they could investigate harmful outputs and improve the system. These steps could reduce risk, though none can guarantee that every harmful response will be prevented.
-
-**Think about it:** If you saw the chatbot repeat a hateful message during testing, what would you tell your team lead? Would you feel comfortable launching it? Why?
+```figure
+kind: cards
+columns: 2
+cards:
+  - { symbol: user, title: "Who was affected?", text: "People who saw the messages, especially those targeted by them, as well as the team behind the product and people who lost trust in it." }
+  - { symbol: warn, title: "What was the ethical problem?", text: "The chatbot could spread harmful content in public. The company wanted to try a new technology, but it also had a responsibility to consider how people could misuse it and how others might be hurt." }
+  - { symbol: books, title: "What could a team learn from this?", text: "Before launching a public chatbot, engineers could test it with abusive messages, limit the first release to a small group and prepare a way to monitor or pause it. After release, they could investigate harmful outputs and improve the system. These steps could reduce risk, though none can guarantee that every harmful response will be prevented." }
+  - { symbol: thought, title: "Think about it:", text: "If you saw the chatbot repeat a hateful message during testing, what would you tell your team lead? Would you feel comfortable launching it? Why?" }
+```
 
 ---
 
@@ -173,7 +187,7 @@ B. No. Test more cases, agree who will monitor the chatbot and prepare a way to 
 
 Turn the scenario into a short decision activity. Show one question at a time, let the reader select an answer and then show the feedback above. At the end, display a short reminder: **record the risk, speak up, and keep checking after launch**.
 
-### Before you ship: a quick checklist
+## Before you ship: a quick checklist
 
 Copy these questions into a project ticket or discuss them at a team meeting:
 
