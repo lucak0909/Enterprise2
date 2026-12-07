@@ -188,6 +188,97 @@ export function rehypeMermaid() {
   };
 }
 
+const QUIZ_HEADING = /^quick check$/i;
+const OPTION_PREFIX = /^\s*([a-z])\)\s*/i;
+const ANSWER_LINE = /^\s*answer:\s*([a-z])\)/i;
+
+function isElement(node: RootContent | ElementContent | undefined, tag?: string): node is Element {
+  return node?.type === "element" && (tag === undefined || node.tagName === tag);
+}
+
+/** `**1. Question?**`: a paragraph whose only content is bold text. */
+function isQuestion(node: RootContent | undefined): node is Element {
+  if (!isElement(node, "p")) return false;
+  const kids = node.children.filter((c) => !(c.type === "text" && !c.value.trim()));
+  return kids.length === 1 && isElement(kids[0], "strong");
+}
+
+function addClass(node: Element, name: string): void {
+  const current = node.properties.className;
+  node.properties.className = [...(Array.isArray(current) ? current : []), name] as string[];
+}
+
+/**
+ * A "### Quick check" section becomes a multiple-choice quiz. Written like this,
+ * it still reads as a normal list with a "Show answer" box when JavaScript is off:
+ *
+ *   **1. Question?**
+ *
+ *   - a) Option
+ *   - b) Option
+ *
+ *   <details><summary>Show answer</summary>
+ *
+ *   **Answer: b)** The right option.
+ *
+ *   Why it's right.
+ *
+ *   </details>
+ *
+ * The section is wrapped in `div.quiz[data-quiz]`, each question in
+ * `div.quiz-q[data-answer]`, and each option gets `data-option`. The client
+ * (components/QuickCheck.tsx) turns that into answer buttons. If any question
+ * doesn't follow the pattern, the section is left as plain content.
+ */
+export function rehypeQuickCheck() {
+  return (tree: Root) => {
+    const kids = tree.children;
+    for (let i = 0; i < kids.length; i++) {
+      const heading = kids[i];
+      if (!isHeading(heading) || !QUIZ_HEADING.test(toString(heading).trim())) continue;
+      let end = i + 1;
+      while (end < kids.length && !(isHeading(kids[end]) && headingLevel(kids[end] as Element) <= headingLevel(heading))) end++;
+      const body = kids.slice(i + 1, end).filter((n) => !isBlank(n));
+
+      const intro: RootContent[] = [];
+      const questions: Element[] = [];
+      let ok = true;
+      let j = 0;
+      while (j < body.length && !isQuestion(body[j])) intro.push(body[j++] as RootContent);
+      while (j < body.length) {
+        const [q, list, details] = [body[j], body[j + 1], body[j + 2]];
+        if (!isQuestion(q) || !isElement(list, "ul") || !isElement(details, "details")) {
+          ok = false;
+          break;
+        }
+        const items = list.children.filter((c): c is Element => isElement(c, "li"));
+        const letters = items.map((li) => OPTION_PREFIX.exec(toString(li))?.[1]?.toLowerCase());
+        const answerPara = details.children.find((c): c is Element => isElement(c, "p"));
+        const answer = answerPara ? ANSWER_LINE.exec(toString(answerPara))?.[1]?.toLowerCase() : undefined;
+        if (letters.some((l) => !l) || !answer || !letters.includes(answer)) {
+          ok = false;
+          break;
+        }
+        items.forEach((li, k) => {
+          li.properties.dataOption = letters[k];
+        });
+        addClass(q, "quiz-question");
+        addClass(list, "quiz-options");
+        addClass(details, "quiz-answer");
+        questions.push(el("div", { className: ["quiz-q"], dataAnswer: answer }, [q, list, details]));
+        j += 3;
+      }
+      if (!ok || questions.length === 0) continue;
+
+      const wrapper = el("div", { className: ["quiz"], dataQuiz: "" }, [
+        ...(intro as ElementContent[]),
+        ...questions,
+      ]);
+      kids.splice(i + 1, end - (i + 1), wrapper);
+    }
+  };
+}
+
 /** External links open in a new tab and say so. Wide tables get a scroll wrapper. */
 export function rehypeLinksAndTables() {
   return (tree: Root) => {

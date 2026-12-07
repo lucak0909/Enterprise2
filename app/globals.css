@@ -1675,6 +1675,121 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
 .quest-text > p:first-child { display: inline; }
 .quest-log > li.is-done .quest-text { color: var(--muted); }
 
+/* Quick check quiz. Without JS: the static list + "Show answer" box.
+   With JS (.is-live): the static questions hide and answer buttons take over. */
+.prose ul.quiz-options { list-style: none; padding-left: 0.4em; }
+.quiz.is-live > .quiz-q { display: none; }
+
+.quiz-score {
+  font-family: var(--font-pixel-stack);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--gold);
+}
+
+.quiz-score strong { font-weight: 400; color: var(--gold); font-size: 16px; }
+.quiz-score-sub { font-family: var(--font-body-stack); font-size: 15px; color: var(--muted); }
+
+.quiz-item { margin: 0 0 28px; }
+.quiz-prompt { font-weight: 600; color: var(--text-strong); }
+
+.prose .quiz-buttons {
+  list-style: none;
+  padding: 0 2px;
+  margin: 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prose .quiz-buttons li { margin: 0; }
+
+.quiz-buttons button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+  border: 0;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+  text-align: left;
+  font-size: 17px;
+  line-height: 1.45;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.quiz-buttons button:not([aria-disabled="true"]):active { background: var(--track); }
+.quiz-buttons button[aria-disabled="true"] { cursor: default; }
+
+@media (hover: hover) and (pointer: fine) {
+  .quiz-buttons button:not([aria-disabled="true"]):hover { box-shadow: inset 0 0 0 2px var(--ok); }
+}
+
+.quiz-letter {
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  color: var(--gold);
+}
+
+.quiz-text { flex: 1 1 12em; }
+
+/* Black on green 13:1, black on red 6.6:1. */
+.quiz-buttons button.is-right { background: var(--ok); color: #000; box-shadow: none; }
+.quiz-buttons button.is-wrong { background: var(--bad); color: #000; box-shadow: none; }
+.quiz-buttons button:is(.is-right, .is-wrong) .quiz-letter { color: #000; }
+.quiz-buttons button.is-other { box-shadow: inset 0 0 0 2px var(--line); }
+
+.quiz-tag {
+  flex: none;
+  margin-left: auto;
+  padding: 2px 8px;
+  background: #000;
+  color: #fff;
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.quiz-feedback:not(:empty) {
+  padding: 12px 14px;
+  background: var(--panel-deep);
+  box-shadow: inset 4px 0 0 var(--line-strong);
+}
+
+.quiz-feedback:has(.quiz-verdict.is-right) { box-shadow: inset 4px 0 0 var(--ok); }
+.quiz-feedback:has(.quiz-verdict.is-wrong) { box-shadow: inset 4px 0 0 var(--bad); }
+.quiz-feedback p:last-child { margin-bottom: 0; }
+.quiz-verdict.is-right strong { color: var(--ok); }
+.quiz-verdict.is-wrong strong { color: var(--bad); }
+
+.quiz-final {
+  font-family: var(--font-pixel-stack);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--gold);
+}
+
+.quiz-again {
+  min-height: 44px;
+  padding: 12px 16px;
+  border: 0;
+  background: var(--pink);
+  color: #000;
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.quiz-again:active { background: #ff7cc6; }
+
 .mermaid-diagram {
   margin: 0 4px 20px;
   padding: 16px;
@@ -1972,6 +2087,53 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
 .game-notebook li.is-weak { box-shadow: inset 0 0 0 2px #6b5a2a; }
 
 .game-weak { color: #a9c7b3; }
+
+/* Protect the charity: control checklist with costs and a points counter */
+.ptc-points {
+  font-family: var(--font-pixel-stack);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--gold);
+}
+
+.ptc-points strong { font-weight: 400; font-size: 18px; }
+
+.ptc .game-options label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ptc .game-options label:active { background: #241a55; }
+
+.ptc-control {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ptc-cost {
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--gold);
+}
+
+/* Can't afford it: dashed edge plus the reason in words, never colour alone. */
+.ptc .game-options label.is-blocked {
+  cursor: not-allowed;
+  box-shadow: inset 0 0 0 2px #3a2e80;
+  outline: 2px dashed #3a2e80;
+  outline-offset: -2px;
+  color: var(--muted);
+}
+
+.ptc .game-options label.is-blocked:active { background: #1a1440; }
+.ptc .game-options label.is-blocked .ptc-cost { color: var(--muted); }
+.ptc-reason { font-size: 15px; color: var(--text); }
+
+.ptc-line { display: block; margin-top: 4px; color: #a9c7b3; font-size: 15px; }
+
+.ptc-chosen { margin: 0 0 12px; padding-left: 20px; }
 
 .game-outcomes {
   list-style: none;

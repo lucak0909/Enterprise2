@@ -13,6 +13,7 @@ type SimProps = { onComplete?: () => void };
 const SIMULATORS: Record<string, ComponentType<SimProps>> = {
   "runway-dilution": dynamic(() => import("./RunwayDilutionSim"), { ssr: false }),
   "mission-runway": dynamic(() => import("./MissionRunwaySim"), { ssr: false }),
+  "protect-the-charity": dynamic(() => import("./ProtectTheCharityGame"), { ssr: false }),
 };
 
 /** The marquee keeps it short: "Activity 1: Who Should Have Access?" -> "Who Should Have Access?" */

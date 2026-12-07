@@ -108,91 +108,79 @@ Console went into liquidation in July 2016, a few weeks after RTÉ broadcast the
 
 ## Exercise
 
-### Protect the charity
+### Quick check
 
-You are the only software engineer at Harbour Light, a fictional Dublin charity with 30 staff. The board gives you **10 points** of time and money to spend on controls for the coming year. You can't afford everything, so choose carefully.
+Four questions, about two minutes. Pick an answer to see if you're right.
 
-1. Pick your controls. Their costs add up to 18 points, so you can only afford some of them.
-2. Read what happens during the year, and check which incidents your controls would have caught.
+**1. A software vendor bidding for a charity's new donor database offers the charity's IT lead a free trip to a conference abroad if she recommends their product. Under the Criminal Justice (Corruption Offences) Act 2018, which is true?**
 
-| Control | Cost |
-| --- | --- |
-| Two-person approval for payments over €2,000 | 3 |
-| Monthly card statements checked by someone other than the cardholder | 2 |
-| A conflicts-of-interest register, checked when a new supplier is added | 2 |
-| A gifts and hospitality log | 1 |
-| A confidential reporting channel for staff (required by law at 50 or more employees) | 2 |
-| An automatic check that supplier bank details don't match staff records | 2 |
-| Role-based access to donor data, reviewed every quarter | 3 |
-| An annual external audit | 3 |
-
-**The year's incidents**
-
-1. The CEO's family uses charity credit cards for personal shopping.
-2. The finance officer sets up a fake supplier, paid into their own bank account, and pays it invoices of €2,500.
-3. Someone offers a fundraising assistant cash for a copy of the donor list.
-4. A trustee's company wins the IT contract without declaring the trustee's interest.
-5. A database vendor offers the staff member choosing a new system a free trip to a conference abroad.
+- a) The Act doesn't apply, because it only covers bribes to public officials
+- b) Both people commit an offence, and the vendor's company can be liable too
+- c) It's allowed if the IT lead declares the trip once the contract is signed
+- d) Only the vendor's rep commits an offence, because he made the offer
 
 <details>
-<summary>Check your year</summary>
+<summary>Show answer</summary>
 
-| Incident | Caught by |
-| --- | --- |
-| 1. Family card spending | Monthly card statement check, or a colleague using the reporting channel |
-| 2. Fake supplier | Supplier bank-detail check, or two-person approval |
-| 3. Bribe for the donor list | Role-based access to donor data, or a colleague using the reporting channel |
-| 4. Trustee's undeclared interest | Conflicts-of-interest register |
-| 5. Vendor's free trip | Gifts and hospitality log, or a colleague using the reporting channel |
+**Answer: b)** Both people commit an offence, and the vendor's company can be liable too.
 
-The annual audit catches none of these in time: it reviews the accounts after the year has ended, so it can't stop a problem while it's happening. The cheapest strong combination is the reporting channel, the bank-detail check and the conflicts register: 6 points, and all five incidents are caught. This is why tips matter so much, and why controls that look small often do the most work.
+The Act covers the private sector and charities, not just public officials. Offering a bribe and accepting one are both offences, and under section 18 a company can be liable for what someone does on its behalf.
 
 </details>
 
-<!--
-MINI-GAME PLACEHOLDER: "Protect the charity" (not built yet)
+**2. A charity's board wants to reduce fraud risk. Which measure reduces opportunity rather than pressure or rationalisation?**
 
-The text above is the reading version and stays on the page. The game is built
-on the UI branch (it needs a custom component; it doesn't fit the decision-game
-engine). Prompt for Claude Code, to use once on the UI branch:
+- a) A financial wellbeing programme for staff
+- b) Ethics training on the charity's code of conduct
+- c) A pay rise for the finance team
+- d) Requiring two people to approve payments over €2,000
 
-  Build the "Protect the charity" mini-game for content/not-for-profit/corruption-and-governance,
-  as a custom component game like components/interactive/MissionRunwaySim.tsx.
-  - Register it in components/interactive/InteractiveView.tsx, add
-    content/not-for-profit/corruption-and-governance/interactive/protect-the-charity.yaml
-    (id, title, component), and replace this whole comment with an
-    "interactive: protect-the-charity" marker comment (the format is in
-    content/README.md) so the game appears here.
-    Prompt to actually make the game work:
-  - Use only the controls, costs, incidents and catch rules in this Exercise
-    section's tables. Don't add new ones. Component games keep their data in
-    the component (the YAML only names it), so copy the tables into a small
-    typed data file next to the component, and keep it word-for-word.
-  - Call the onComplete prop when the results screen appears, so finishing
-    the game clears this topic's checkpoint (see MissionRunwaySim).
-  Two screens only:
-  1. Pick: all eight controls as a checklist that stays visible, each with its
-     cost. A "Points left: X / 10" counter updates as you tick. A control you
-     can't afford is disabled and says why. Ticking never goes over 10.
-     Button: "Start the year".
-  2. Results, on one screen: "X of 5 caught" at the top, then each incident with
-     CAUGHT or MISSED and one line naming the control of yours that caught it,
-     or the control that would have. Then the controls you picked and the points
-     you spent, and a short message that depends on the score. Anyone who didn't
-     catch all five for 6 points is told the cheapest full combination (reporting
-     channel + bank-detail check + conflicts register = 6 points). If they bought
-     the audit, say in one line why it caught nothing in time. "Try again" goes
-     back to the pick screen with their picks still ticked.
-  No "You: ..." lines, no per-pick feedback, no references to the case study.
-  Accessibility: native checkboxes in a fieldset with a legend; the points-left
-  counter in an aria-live="polite" region; disabled controls explain why in
-  text, not colour alone; focus moves to the results heading when the year
-  starts, and back to the pick heading on "Try again"; CAUGHT/MISSED are words,
-  not just colours. Use the accessibility and mobile-native skills, and keep to
-  the Arcade CRT look in docs/ui-design.md.
-  Add tests for the catch rules (every affordable combination) next to the
-  existing ones in test/.
--->
+<details>
+<summary>Show answer</summary>
+
+**Answer: d)** Requiring two people to approve payments over €2,000.
+
+A second approver removes the chance to act alone, which is the opportunity. The wellbeing programme and the pay rise address pressure; ethics training addresses rationalisation.
+
+</details>
+
+**3. At a small charity, the finance officer can add new suppliers, approve invoices and release payments. She has worked there for 15 years and nothing has gone wrong. What is the main problem?**
+
+- a) There is no problem, because she is trusted and the books balance
+- b) It is a conflict of interest
+- c) There is no segregation of duties: one person controls a payment from start to finish
+- d) It only becomes a problem once a fraud is found
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: c)** There is no segregation of duties: one person controls a payment from start to finish.
+
+The risk exists before anything goes wrong. In the Charity Commission's study, missing controls were the main enabler in 19 of 20 insider fraud cases, and too much trust in one person was the most common factor in its survey.
+
+</details>
+
+**4. A Twitter manager took bribes from Saudi officials, and AT&T call-centre staff took more than $1 million in bribes from a fraudster. What were they being paid for?**
+
+- a) Their access to systems and data
+- b) Their seniority in the company
+- c) Their control over the company's budget
+- d) Their influence over which suppliers got contracts
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: a)** Their access to systems and data.
+
+The bribes paid for what their logins let them do: look up private user details, unlock phones and install malware on the network. In a not-for-profit, the same goes for anyone with access to donor or service-user records, including engineers.
+
+</details>
+
+## Play it: Protect the charity
+
+You are the only software engineer at a small charity, with 10 points to spend on controls for the year. Pick your controls, then watch the year play out and see which incidents they catch.
+
+<!-- interactive: protect-the-charity -->
 
 ## Additional Resources
 
