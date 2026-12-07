@@ -7,16 +7,27 @@ status: draft
 ai_use: "Claude (Anthropic) used to help structure and draft; reviewed and edited by the author"
 ---
 
+```figure
+kind: art
+title: "Who can alter or delete the audit log?"
+art: audit-log-erased
+alt: "Pixel art: a monitor at night showing an audit log, line after line of timestamps and entries. A pink eraser lies across one line, which is half rubbed out, with crumbs below it."
+```
+
 ## Introduction
 
 **Corruption** is "the abuse of public power for private gain" (World Bank, 1997). It shows up as:
 
-| Form | What it looks like |
-|---|---|
-| Bribery or extortion | A permit officer asks for an unofficial payment |
-| Embezzlement | An official moves public money into their own account |
-| Favouritism | A contract goes to a friend's company that put in a weaker bid |
-| State capture | Powerful interests shape the rules for their own benefit |
+```figure
+kind: cards
+title: "Form, and what it looks like"
+columns: 2
+cards:
+  - { symbol: coins, title: "Bribery or extortion", text: "A permit officer asks for an unofficial payment" }
+  - { symbol: briefcase, title: "Embezzlement", text: "An official moves public money into their own account" }
+  - { symbol: founders, title: "Favouritism", text: "A contract goes to a friend's company that put in a weaker bid" }
+  - { symbol: scales, title: "State capture", text: "Powerful interests shape the rules for their own benefit" }
+```
 
 **Governance** is the rules and checks that make these hard to do and easy to catch.
 
@@ -61,12 +72,16 @@ The company must **prove it had working controls**, and most of those are softwa
 
 ### 5. What actually reduces corruption
 
-| Approach | What it changes | The engineering version |
-|---|---|---|
-| **Reduce opportunities** | Less hidden discretion | Fewer manual overrides; readable rules |
-| **Detect and respond** | Records, audits, consequences | Append-only logs, anomaly alerts |
-| **Change expectations** | Professional norms | Code review culture |
-| **Protect people** | Safe reporting | Fallbacks, appeals, anonymous channels |
+```figure
+kind: cards
+title: "Approach, and what it changes"
+columns: 2
+cards:
+  - { symbol: door, title: "**Reduce opportunities**", text: "Less hidden discretion", label: "The engineering version", more: "Fewer manual overrides; readable rules" }
+  - { symbol: eye, title: "**Detect and respond**", text: "Records, audits, consequences", label: "The engineering version", more: "Append-only logs, anomaly alerts" }
+  - { symbol: talk, title: "**Change expectations**", text: "Professional norms", label: "The engineering version", more: "Code review culture" }
+  - { symbol: shield, title: "**Protect people**", text: "Safe reporting", label: "The engineering version", more: "Fallbacks, appeals, anonymous channels" }
+```
 
 *(Adapted from Gillanders, 2026.)*
 
@@ -92,9 +107,14 @@ In December 2008, Siemens AG settled bribery charges for about **US$1.6 billion*
 
 The bribes were **built into everyday business processes**:
 
-* off-books "slush funds";
-* sham "consultants" paid on invented invoices;
-* approvals signed on removable Post-it notes, so no record showed who approved them.
+```figure
+kind: cards
+columns: 3
+cards:
+  - { symbol: coins, title: "Slush funds", text: 'off-books "slush funds";' }
+  - { symbol: clipboard, title: "Sham consultants", text: 'sham "consultants" paid on invented invoices;' }
+  - { symbol: postit-approval, title: "Post-it approvals", text: "approvals signed on removable Post-it notes, so no record showed who approved them." }
+```
 
 Each is a **failed governance control**: vendor onboarding, invoice matching, audit trails.
 

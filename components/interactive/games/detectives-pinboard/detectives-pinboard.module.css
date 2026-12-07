@@ -1,0 +1,498 @@
+/*
+ * The Detective's Pinboard: a corkboard of paper case cards, brass pins and one red string.
+ * Phone first: the cards stack in one column and the string runs down the left edge. Wider than
+ * 560px the cards sit three to a row and the string runs between their pins.
+ */
+.game {
+  --paper: #fffdf7;
+  --paper-shade: #e4e0f2;
+  --ink: #1c1440;
+  --ink-soft: #4e4a7a;
+  --string: #ff5a4a;
+  --string-dark: #a02838;
+  --right: #0e6a48;
+  --wrong: #a02838;
+  --missed: #8a4a00;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  max-width: 920px;
+  padding: 14px;
+  color: var(--text);
+  background: var(--panel);
+  box-shadow: inset 4px 4px 0 var(--line-strong), inset -4px -4px 0 var(--panel-deep);
+  font-size: 17px;
+  line-height: 1.45;
+  scroll-margin-top: 100px;
+}
+
+/* The page's .prose styles reach in here: reset them (two classes beat .prose + an element). */
+.game.game :is(h3, h4, p, ul, ol, li, dl, dt, dd, fieldset, legend, pre, code) {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  list-style: none;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.game.game li::marker { content: none; }
+.game.game strong { font-weight: 700; color: inherit; }
+.game.game img { max-width: none; margin: 0; border: 0; box-shadow: none; }
+
+/* ---------- header ---------- */
+
+.head { display: grid; gap: 8px; }
+
+.game.game .title {
+  font-family: var(--font-pixel-stack);
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--text-strong);
+}
+
+.game.game .parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--font-pixel-stack);
+  font-size: 12px;
+  line-height: 1.2;
+}
+.game.game .parts li {
+  padding: 6px 8px;
+  color: var(--muted);
+  background: var(--panel-deep);
+}
+.game.game .parts li[data-done] { color: var(--text); }
+.game.game .parts li[aria-current="step"] { color: #0b0820; background: var(--accent); }
+
+/* ---------- the desk ---------- */
+
+.desk {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  background: #0b0820;
+}
+/* Always a whole-number scale: on the narrowest phones the edges of the scene are cropped instead. */
+.desk img { flex: none; width: 320px; height: 112px; }
+
+.game.game .intro { display: grid; gap: 6px; }
+.game.game .sample { color: var(--muted); font-size: 16px; }
+
+/* ---------- the corkboard ---------- */
+
+.board {
+  position: relative;
+  padding: 20px 12px 20px 28px;
+  background: #7a5038 url("/pixel/games/detectives-pinboard/cork.png") repeat;
+  background-size: 64px 64px;
+  image-rendering: pixelated;
+  box-shadow: inset 0 0 0 6px #5a3428, inset 6px 6px 0 6px #a06a3c, inset -6px -6px 0 6px #3e2430;
+}
+
+.game.game .cards,
+.game.game .decided {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px 16px;
+}
+.game.game .decided { margin-top: 26px; }
+
+.slot {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: 8px;
+  image-rendering: auto;
+}
+
+.cardPin {
+  position: absolute;
+  z-index: 3;
+  top: -6px;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.flipper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  transform-style: preserve-3d;
+  transition: transform 400ms var(--ease-in-out);
+}
+.slot:nth-child(2) .flipper { transition-delay: 60ms; }
+.slot:nth-child(3) .flipper { transition-delay: 110ms; }
+.slot:nth-child(4) .flipper { transition-delay: 150ms; }
+.slot:nth-child(5) .flipper { transition-delay: 180ms; }
+.slot[data-turned] .flipper { transform: rotateY(180deg); }
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 14px 12px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: inset -3px -3px 0 var(--paper-shade), 4px 4px 0 rgba(30, 12, 20, 0.45);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.front,
+.back {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+.back {
+  transform: rotateY(180deg);
+  background: #fff6d0;
+  box-shadow: inset -3px -3px 0 #f2d48a, 4px 4px 0 rgba(30, 12, 20, 0.45);
+}
+
+/* Cards in Kestrel's chain get a red thread round the paper too, so the link reads without the string. */
+.slot[data-string] .card { outline: 3px solid var(--string); outline-offset: -3px; }
+
+.game.game .cardTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-pixel-stack);
+  line-height: 1.2;
+}
+.letter { font-size: 22px; color: var(--ink); }
+.cardKind { font-size: 12px; color: var(--ink-soft); overflow-wrap: anywhere; }
+
+.game.game .facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+.game.game .facts dt { font-size: 13px; line-height: 1.25; color: var(--ink-soft); }
+.game.game .facts dd { font-size: 16px; font-weight: 600; line-height: 1.3; overflow-wrap: break-word; }
+
+/* ---------- pinning ---------- */
+
+.game.game .flags { display: grid; gap: 4px; min-width: 0; }
+.flagsLegend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.flag {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 0 8px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 2px dashed #b8b2d8;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.flag:active { transform: scale(0.97); }
+.flag[data-on] { border-style: solid; border-color: var(--string-dark); background: #ffe4dc; }
+.flags:disabled .flag { cursor: default; }
+.flags:disabled .flag:active { transform: none; }
+
+/* The real checkbox covers the row, so a tap anywhere pins, and focus shows on the row. */
+.flagBox {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.flag:has(.flagBox:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.flagPin { display: grid; place-items: center; width: 24px; height: 26px; }
+.flagPin img { transition: opacity 120ms var(--ease-out), transform 120ms var(--ease-out); }
+@starting-style {
+  .flagPin img { opacity: 0; transform: translateY(-4px); }
+}
+
+.flagLabel { font-size: 15px; line-height: 1.25; }
+
+.mark {
+  grid-column: 2;
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.flag[data-mark="pinned-right"] { border-color: var(--right); background: #dcf6ea; }
+.flag[data-mark="pinned-right"] .mark { color: var(--right); }
+.flag[data-mark="pinned-wrong"] { border-color: var(--wrong); background: #ffe4dc; }
+.flag[data-mark="pinned-wrong"] .mark { color: var(--wrong); }
+.flag[data-mark="missed"] { border-style: solid; border-color: var(--missed); background: #ffefc8; }
+.flag[data-mark="missed"] .mark { color: var(--missed); }
+.flag[data-mark="clear"] { opacity: 0.6; }
+
+/* ---------- the back of a card ---------- */
+
+.game.game .found { font-size: 16px; }
+.game.game .innocent { font-size: 16px; }
+.game.game .innocent em { font-style: italic; font-weight: 700; }
+.game.game .decisionAsk { font-size: 16px; }
+
+/* ---------- the red string ---------- */
+
+.string {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.stringLine,
+.stringShadow {
+  fill: none;
+  stroke-linecap: square;
+  stroke-dasharray: 1;
+  animation: draw 700ms var(--ease-in-out) both;
+}
+.stringLine { stroke: var(--string); stroke-width: 3; }
+.stringShadow { stroke: rgba(30, 8, 16, 0.5); stroke-width: 3; transform: translate(2px, 3px); }
+.knot { fill: var(--string-dark); }
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* ---------- the panel under the board ---------- */
+
+.panel {
+  display: grid;
+  gap: 12px;
+  min-height: 220px;
+  align-content: start;
+  padding: 14px;
+  background: var(--panel-deep);
+}
+
+.game.game .panelHeading {
+  font-family: var(--font-body-stack);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-strong);
+  scroll-margin-top: 100px;
+}
+.panelHeading:focus { outline: none; }
+.panelHeading:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+.game.game .hint { color: var(--muted); font-size: 16px; }
+.game.game .score { font-family: var(--font-pixel-stack); font-size: 14px; color: var(--accent); }
+.game.game .pattern { display: flex; gap: 10px; align-items: baseline; }
+.stringKey { flex: none; display: inline-block; width: 22px; height: 3px; background: var(--string); translate: 0 -4px; }
+.game.game .ruleAsk { color: var(--muted); font-size: 16px; }
+
+.game.game .code {
+  overflow-x: auto;
+  padding: 10px 12px;
+  background: #0b0820;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre;
+  color: #b0ffd8;
+}
+.game.game .code code { font-family: inherit; white-space: inherit; }
+
+.game.game .verdict { font-size: 18px; color: var(--text-strong); }
+.game.game .scenario { color: var(--text); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  color: #0b0820;
+  background: var(--accent);
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.25), inset 3px 3px 0 rgba(255, 255, 255, 0.35);
+  font-family: var(--font-pixel-stack);
+  font-size: 13px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), filter 160ms ease;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.button:active { transform: scale(0.97); }
+.button:disabled { cursor: not-allowed; opacity: 0.5; transform: none; }
+.button:focus-visible { outline: 3px solid var(--text-strong); outline-offset: 3px; }
+.quiet { color: var(--text-strong); background: var(--track); }
+@media (hover: hover) and (pointer: fine) {
+  .button:not(:disabled):hover { filter: brightness(1.1); }
+}
+
+/* ---------- decisions ---------- */
+
+.decisionCard {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding: 20px 14px 14px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: inset -3px -3px 0 var(--paper-shade), 4px 4px 0 rgba(0, 0, 0, 0.4);
+}
+.game.game .options { display: grid; gap: 8px; }
+
+.option {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 4px 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 2px solid #b8b2d8;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), border-color 160ms ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.option:active { transform: scale(0.97); }
+.option:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.option:disabled { cursor: default; transform: none; }
+.option[aria-pressed="true"] { border-color: var(--ink); background: #e4e0f2; }
+.option[data-answer] { border-color: var(--right); background: #dcf6ea; }
+@media (hover: hover) and (pointer: fine) {
+  .option:not(:disabled):hover { border-color: var(--ink); }
+}
+.optionId { font-family: var(--font-pixel-stack); font-size: 14px; line-height: 1.6; }
+.optionTag {
+  grid-column: 2;
+  justify-self: start;
+  padding: 3px 6px;
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.2;
+  color: #fff;
+  background: var(--ink);
+}
+.option[data-answer] .optionTag:last-child { background: var(--right); }
+
+.result { display: grid; gap: 8px; padding-top: 4px; border-top: 2px dashed #b8b2d8; }
+.game.game .youChose { font-weight: 600; }
+
+/* ---------- the end ---------- */
+
+.game.game .checklist { display: grid; gap: 6px; }
+.check {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px;
+  background: var(--panel);
+  cursor: pointer;
+}
+.check input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.check:has(input:checked) span { color: var(--text-strong); }
+
+.file { display: grid; gap: 14px; justify-items: start; }
+.fileText { display: grid; gap: 10px; }
+
+.folder { position: relative; width: 216px; height: 144px; }
+.folder img { width: 216px; height: 144px; }
+.stamp {
+  position: absolute;
+  left: 42px;
+  top: 54px;
+  width: 132px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-pixel-stack);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--string-dark);
+  rotate: -4deg;
+  transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out);
+}
+@starting-style {
+  .stamp { opacity: 0; transform: scale(1.12); }
+}
+
+/* ---------- wider screens ---------- */
+
+@container (min-width: 520px) {
+  .desk img { width: 480px; height: 168px; }
+  .file { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+}
+
+@container (min-width: 600px) {
+  .board { padding: 28px 22px 26px; }
+  .game.game .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .game.game .decided { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- reduced motion: no turning or drawing, just a quick fade ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .flipper { transition: none; }
+  .slot[data-turned] .flipper { transform: none; }
+  .front,
+  .back { transition: opacity 200ms ease; backface-visibility: visible; }
+  .back { transform: none; opacity: 0; visibility: hidden; }
+  .slot[data-turned] .front { opacity: 0; visibility: hidden; }
+  .slot[data-turned] .back { opacity: 1; visibility: visible; }
+  .stringLine,
+  .stringShadow { animation: fade 200ms ease both; stroke-dasharray: none; }
+  .flag,
+  .button,
+  .option { transition: none; }
+  .flag:active,
+  .button:active,
+  .option:active { transform: none; }
+  .flagPin img { transition: none; }
+  .stamp { transition: opacity 200ms ease; }
+  @starting-style {
+    .stamp { transform: none; }
+  }
+}
+@keyframes fade {
+  from { opacity: 0; }
+}
+.code:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Controls, not content: no long-press selection or tap flash, and no double-tap wait. */
+.flag,
+.option,
+.check {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Long supplier names get the whole width of the card instead of breaking mid-word. */
+.game.game .facts > div:nth-child(3) { grid-column: 1 / -1; }
+.optionTag { line-height: 1.4; }
+.option { grid-template-columns: 20px minmax(0, 1fr); }
