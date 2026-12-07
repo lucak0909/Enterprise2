@@ -34,13 +34,13 @@ checkpoint_icons:
   title: Project management
   topic: topic-1
   colour: "#FFD98A" # lit Old Town windows
-- icon: tbc
-  title: Topic 2 (TBC)
-  topic: topic-2
+- icon: shield
+  title: Data protection and compliance
+  topic: data-protection-and-compliance
   colour: "#4A8AEA" # the tram stripe
-- icon: tbc
-  title: Topic 3 (TBC)
-  topic: topic-3
+- icon: scales
+  title: Corruption and governance
+  topic: corruption-and-governance
   colour: "#5FA59C" # the copper spire
 - icon: heart
   title: Ethics

@@ -55,7 +55,7 @@ export function LapBar({ items }: { items: LapItem[] }) {
         aria-controls="lapbar-list"
         onClick={() => setOpen((o) => !o)}
       >
-        {t.sections} {shown}/{items.length} <span aria-hidden="true">▾</span>
+        {t.sections} {shown}/{items.length} <span className="tri tri-down" aria-hidden="true" />
       </button>
       <ol id="lapbar-list" className={`lapbar-list${open ? " is-open" : ""}`}>
         {items.map((it, i) => (

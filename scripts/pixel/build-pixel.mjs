@@ -9,6 +9,11 @@
 //                   accent tint (a, A, l, D) and a weather overlay drawn only on empty pixels.
 // - ui/*.txt        small interface symbols (quiz cursor, flag, trophy, start lights), each with
 //                   its own palette, written at one unit per pixel for CSS to size.
+// - symbols/*.txt   up to 14x14 symbols for topic pages and games (they also replace emojis), on
+//                   ICON_PALETTE plus a green and a red ramp. The dark outline is added here.
+// - scenes/figures.mjs   pictures for the figures on topic pages.
+// - scenes/slotbook.mjs  the SlotBook Simulator's pictures, two idle frames side by side.
+//                   The people in both are drawn by scenes/people.mjs.
 // - scenes/banners.mjs  the four 160x48 city banners, drawn in code (see that file for the layout
 //                   every banner shares, so the kart stays on the road).
 // - scenes/landing.mjs  the 320x256 landing scene, drawn in code from lib/landing-scene.json and
@@ -23,6 +28,8 @@ import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { drawLanding } from "./scenes/landing.mjs";
 import { BANNER_CITIES, drawBanner } from "./scenes/banners.mjs";
+import { FIGURES } from "./scenes/figures.mjs";
+import { PICTURES, drawPicture } from "./scenes/slotbook.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MAPS = path.join(HERE, "maps");
@@ -245,6 +252,50 @@ function buildUi() {
   return bytes;
 }
 
+// ---------- symbols ----------
+const SYMBOL_PALETTE = {
+  ...ICON_PALETTE,
+  a: "#3DF5A0", A: "#1FA070", l: "#B0FFD8", D: "#0E4A40", // green
+  p: "#FF5A4A", P: "#A02838", q: "#FFB09A", Q: "#4E1230", // red
+};
+
+/** Centres the map on a 16x16 canvas and draws a 1px dark outline round it. */
+function outlined(map) {
+  const g = centre(map, 16);
+  return g.map((row, y) =>
+    row.map((v, x) => v ?? (g[y - 1]?.[x] || g[y + 1]?.[x] || row[x - 1] || row[x + 1] ? "#140E30" : null)),
+  );
+}
+
+function buildSymbols() {
+  let bytes = 0;
+  const dir = path.join(MAPS, "symbols");
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".txt"))) {
+    const map = readMap(path.join(dir, file), SYMBOL_PALETTE);
+    if (map.length > 14 || map[0].length > 14) throw new Error(`${file}: symbols are at most 14x14`);
+    const name = file.replace(".txt", "");
+    bytes += write(`symbols/${name}.svg`, svg(outlined(map), { width: 16, height: 16, label: name }));
+  }
+  return bytes;
+}
+
+// ---------- topic-page figures and game pictures ----------
+const buildFigures = () =>
+  Object.entries(FIGURES).reduce((n, [name, draw]) => n + write(`figures/${name}.png`, png(draw(), { alpha: true })), 0);
+
+/** Also writes lib/game/slotbook-people.json: where everyone stands, for the speech bubbles. */
+function buildPictures() {
+  let bytes = 0;
+  const where = {};
+  for (const name of Object.keys(PICTURES)) {
+    const { strip, people } = drawPicture(name);
+    bytes += write(`slotbook/${name}.png`, png(strip));
+    where[name] = people;
+  }
+  fs.writeFileSync(path.join(HERE, "..", "..", "lib", "game", "slotbook-people.json"), JSON.stringify(where, null, 1) + "\n");
+  return bytes;
+}
+
 // ---------- banners ----------
 function buildBanners() {
   let bytes = 0;
@@ -319,5 +370,8 @@ function buildLanding() {
 const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
 console.log(`icons    ${kb(buildIcons())}`);
 console.log(`ui       ${kb(buildUi())}`);
+console.log(`symbols  ${kb(buildSymbols())}`);
+console.log(`figures  ${kb(buildFigures())}`);
+console.log(`slotbook ${kb(buildPictures())}`);
 console.log(`banners  ${kb(buildBanners())}`);
 console.log(`landing  ${kb(buildLanding())}`);

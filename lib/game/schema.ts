@@ -54,6 +54,8 @@ const outcome = z.object({
   /** A character's reply, shown as a quote (e.g. the interviewee's answer). */
   say: z.string().optional(),
   feedback: z.string().optional(),
+  /** Handheld games: the picture shown with this outcome (public/pixel/<game id>/<picture>.png). */
+  picture: z.string().optional(),
 });
 
 const conditional = outcome.extend({ when: condition });
@@ -77,8 +79,12 @@ const sceneBase = z.object({
   stage: z.string().optional(),
   title: z.string(),
   body: text.default([]),
-  /** Speech shown as a quote, e.g. the support ticket. */
-  quote: z.object({ who: z.string(), text: z.string() }).optional(),
+  /** Speech shown as a quote, e.g. the support ticket. `again` replaces it after the first pick of several (handheld). */
+  quote: z.object({ who: z.string(), text: z.string(), again: z.string().optional() }).optional(),
+  /** Handheld games: the scene's picture, who says the body text, and who says the choices' `say`. */
+  picture: z.string().optional(),
+  speaker: z.string().optional(),
+  replyBy: z.string().optional(),
   /** A code snippet or screen mock-up, shown in monospace. */
   code: z.string().optional(),
   next: next.optional(),
@@ -150,6 +156,8 @@ export const meter = z.object({
   min: z.number().optional(),
   max: z.number().optional(),
   hidden: z.boolean().default(false),
+  /** Handheld games: the symbol beside the meter (public/pixel/symbols). */
+  symbol: z.string().optional(),
   prefix: z.string().optional(),
   suffix: z.string().optional(),
   /** The game ends (endings are evaluated) when this meter drops to this value or below. */
@@ -166,6 +174,7 @@ export const ending = z.object({
   title: z.string(),
   when: condition.optional(),
   text: text,
+  picture: z.string().optional(),
 });
 
 export const score = z.object({
@@ -181,6 +190,10 @@ export const decisionGame = z.object({
   /** Set when Claude drafted the text and the section author hasn't reviewed it yet. Not shown on the site. */
   draft_by: z.string().optional(),
   startLabel: z.string().default("Start"),
+  /** "handheld" plays on a two-screen console with pictures; the default is the arcade cabinet. */
+  device: z.enum(["cabinet", "handheld"]).default("cabinet"),
+  /** Handheld games: the title picture. */
+  picture: z.string().optional(),
   start: z.string(),
   meters: z.array(meter).default([]),
   scenes: z.array(scene).min(1),
@@ -233,6 +246,9 @@ export function parseInteractive(data: unknown): Interactive {
   if (sceneIds.size !== game.scenes.length) problems.push("duplicate scene ids");
   for (const s of game.scenes) {
     checkNext(s.next, `scene ${s.id}`);
+    if (game.device === "handheld" && (s.kind === "multi" || s.kind === "outcomes")) {
+      problems.push(`scene ${s.id}: the handheld can't show "${s.kind}" scenes`);
+    }
     if (s.kind === "choice" || s.kind === "multi") {
       for (const c of s.choices) {
         checkNext(c.next, `choice ${s.id}/${c.id}`);

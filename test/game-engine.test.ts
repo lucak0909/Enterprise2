@@ -61,6 +61,14 @@ describe("SlotBook", () => {
     "c3-honest",
   ];
 
+  it("only rewards a pitch that has evidence", () => {
+    const toPitch: Array<string | [string, ...unknown[]]> = ["ship-sms", ["number", 7000], "p-free", "o-customer"];
+    const before = play(slotbook, toPitch);
+    const after = pickCards(slotbook, before, []);
+    expect(after.last?.lines.join()).toMatch(/nothing to show/);
+    expect(after.meters.trust).toBe(before.meters.trust);
+  });
+
   it("rewards research, cheap tests and a customer-first pitch", () => {
     const s = play(slotbook, goodRun);
     expect(s.ending).toBe("approved");

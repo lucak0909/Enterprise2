@@ -6,6 +6,7 @@ import { isComponentGame, type Interactive } from "@/lib/game/schema";
 import { clearTopic, updateProgress } from "@/lib/progress";
 import { ArcadeCabinet } from "../ArcadeCabinet";
 import { DecisionGame } from "./DecisionGame";
+import { HandheldGame } from "./HandheldGame";
 
 type SimProps = { onComplete?: () => void };
 
@@ -13,6 +14,7 @@ type SimProps = { onComplete?: () => void };
 const SIMULATORS: Record<string, ComponentType<SimProps>> = {
   "runway-dilution": dynamic(() => import("./RunwayDilutionSim"), { ssr: false }),
   "mission-runway": dynamic(() => import("./MissionRunwaySim"), { ssr: false }),
+  "protect-the-charity": dynamic(() => import("./ProtectTheCharityGame"), { ssr: false }),
 };
 
 /** The marquee keeps it short: "Activity 1: Who Should Have Access?" -> "Who Should Have Access?" */
@@ -46,6 +48,7 @@ export function InteractiveView({
       </ArcadeCabinet>
     );
   }
+  if (game.device === "handheld") return <HandheldGame game={game} onComplete={complete} />;
   return (
     <ArcadeCabinet title={marqueeTitle(game.title)}>
       <DecisionGame game={game} onComplete={complete} />

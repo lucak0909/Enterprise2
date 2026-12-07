@@ -113,7 +113,7 @@ const sharedSchema = z.object({
   description: s,
   skip_link: s,
   header: z.object({ home: s, build_kart: s }),
-  footer: z.object({ text: s, about_link: s }),
+  footer: z.object({ text: s, credits_link: s, about_link: s }),
   not_found: z.object({ page_title: s, title: s, back: s }),
   garage: z.object({
     title: s,
@@ -154,6 +154,7 @@ const sharedSchema = z.object({
     not_written: s,
     none_declared: s,
   }),
+  credits: z.object({ title: s, description: s, intro: s, writers: s, linkedin: s }),
 });
 
 const FILES = {

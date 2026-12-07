@@ -42,10 +42,9 @@ describe("content loader", () => {
   });
 
   it("orders written topics by topic_order and puts unstarted templates last", () => {
-    const [first] = getNavTree().filter((p) => p.slug === "founder");
-    const titles = first?.topics ?? [];
-    expect(titles[0]?.slug).toBe("contract-negotiations");
-    expect(titles.at(-1)?.isPlaceholder).toBe(true);
+    const topics = (path: string) => getNavTree().find((p) => p.slug === path)?.topics ?? [];
+    expect(topics("founder")[0]?.slug).toBe("contract-negotiations");
+    expect(topics("startup").at(-1)?.isPlaceholder).toBe(true);
   });
 
   it("loads a path home page with frontmatter and rendered html", async () => {

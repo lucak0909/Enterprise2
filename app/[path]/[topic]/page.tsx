@@ -52,8 +52,10 @@ export default async function TopicPage({ params }: Params) {
   const showAuthor = !!authorName && !/^your name$/i.test(authorName);
   const minutes = readMinutes(topic.contentHtml);
   const hasGame = topic.interactives.length > 0;
-  const style = { "--accent": meta.accent } as CSSProperties;
+  // The topic's own colour (its card and tab on the path page) carries on to its headings.
+  const style = { "--topic": here?.colour ?? meta.accent } as CSSProperties;
   const t = getSiteText().topicPage;
+  const [byStart, byEnd] = t.by.split("{name}");
   const eyebrow = fill(i >= 0 ? t.eyebrow : t.eyebrow_extra, {
     city: meta.city,
     n: here?.n ?? "?",
@@ -73,7 +75,13 @@ export default async function TopicPage({ params }: Params) {
         >
           {!topic.isEmpty && (
             <p className="banner-meta">
-              {showAuthor && <>{fill(t.by, { name: authorName })} · </>}
+              {showAuthor && (
+                <>
+                  {byStart}
+                  <AuthorTag author={topic.author} raw={topic.frontmatter.author} />
+                  {byEnd} ·{" "}
+                </>
+              )}
               {fill(t.read_time, { minutes })}
               {hasGame ? t.activity_time : ""}
             </p>
@@ -98,16 +106,16 @@ export default async function TopicPage({ params }: Params) {
 
           <nav className="checkpoint-nav" aria-label={t.nav_label}>
             <Link href={`/${pathSlug}`} className="back-link">
-              <span aria-hidden="true">◀ </span>
+              <span className="tri tri-left" aria-hidden="true" />{" "}
               {fill(t.back, { path: meta.label, city: meta.city })}
             </Link>
             {next ? (
               <Link href={next.href} className="pbtn pbtn-primary">
-                {fill(t.next, { n: next.n, title: next.title })} <span aria-hidden="true">▶</span>
+                {fill(t.next, { n: next.n, title: next.title })} <span className="tri" aria-hidden="true" />
               </Link>
             ) : isLast ? (
               <Link href={`/${pathSlug}#finish`} className="pbtn pbtn-primary">
-                {t.to_finish} <span aria-hidden="true">▶</span>
+                {t.to_finish} <span className="tri" aria-hidden="true" />
               </Link>
             ) : null}
           </nav>

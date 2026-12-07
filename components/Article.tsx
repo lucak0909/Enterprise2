@@ -5,12 +5,14 @@ import { createPortal } from "react-dom";
 import type { Interactive } from "@/lib/game/schema";
 import { getProgress, setQuest, updateProgress } from "@/lib/progress";
 import { InteractiveView } from "./interactive/InteractiveView";
+import { QuickCheck, readQuiz, type QuizQuestion } from "./QuickCheck";
 
 /**
  * Renders a section's HTML and brings its interactive bits to life:
  * - GFM checklists become tickable, remembered per page in localStorage
  * - the first numbered list in the Exercise section becomes a tickable quest log
- * - ```mermaid blocks are drawn as diagrams (dark theme, to sit on the arcade palette)
+ * - ```mermaid blocks are drawn as diagrams in the arcade palette
+ * - "Quick check" quizzes get answer buttons (the static list and "Show answer" box stay for no-JS)
  * The HTML comes from our own markdown at build time.
  */
 export function Article({
@@ -60,10 +62,30 @@ export function Article({
     setSlots(found);
   }, [root, html, interactives]);
 
+  // Quizzes: read the static HTML, hide it, and mount the button version beside it.
+  const [quizzes, setQuizzes] = useState<Array<{ el: HTMLElement; questions: QuizQuestion[] }>>([]);
+  useEffect(() => {
+    if (!root) return;
+    const found = Array.from(root.querySelectorAll<HTMLElement>(".quiz[data-quiz]")).flatMap((quiz) => {
+      const questions = readQuiz(quiz);
+      if (questions.length === 0) return [];
+      let mount = quiz.querySelector<HTMLElement>(":scope > .quiz-mount");
+      if (!mount) {
+        mount = document.createElement("div");
+        mount.className = "quiz-mount";
+        quiz.appendChild(mount);
+      }
+      quiz.classList.add("is-live");
+      return [{ el: mount, questions }];
+    });
+    setQuizzes(found);
+  }, [root, html]);
+
   return (
     <>
       <div ref={setRef} className="prose" dangerouslySetInnerHTML={{ __html: html }} />
-            {slots.map(({ el, game }) => createPortal(<InteractiveView game={game} checkpoint={checkpoint} />, el, game.id))}
+      {slots.map(({ el, game }) => createPortal(<InteractiveView game={game} checkpoint={checkpoint} />, el, game.id))}
+      {quizzes.map(({ el, questions }, i) => createPortal(<QuickCheck questions={questions} />, el, `quiz-${i}`))}
     </>
   );
 }
@@ -109,7 +131,7 @@ function enableQuestLog(root: HTMLElement, pageKey: string): () => void {
   if (!exercise) return () => {};
   let list: HTMLOListElement | null = null;
   for (let el = exercise.nextElementSibling; el && el.tagName !== "H2"; el = el.nextElementSibling) {
-    if (el.classList.contains("interactive-slot")) continue;
+    if (el.classList.contains("interactive-slot") || el.classList.contains("quiz")) continue;
     list = el.tagName === "OL" ? (el as HTMLOListElement) : el.querySelector("ol");
     if (list) break;
   }
@@ -151,16 +173,59 @@ function enableQuestLog(root: HTMLElement, pageKey: string): () => void {
 
 let mermaidReady: Promise<typeof import("mermaid").default> | undefined;
 
+const MERMAID_COLOURS = {
+  darkMode: true,
+  fontFamily: "Lexend, system-ui, sans-serif",
+  fontSize: "16px",
+  background: "#1a1440",
+  primaryColor: "#2b1f55",
+  primaryTextColor: "#fffdf7",
+  primaryBorderColor: "#7a6bd0",
+  lineColor: "#b9aee6",
+  textColor: "#e9e3ff",
+  clusterBkg: "#120c2e",
+  clusterBorder: "#7a6bd0",
+  edgeLabelBackground: "#1a1440",
+  quadrant1Fill: "#17493f",
+  quadrant2Fill: "#241c55",
+  quadrant3Fill: "#241c55",
+  quadrant4Fill: "#5a1c38",
+  quadrant1TextFill: "#fffdf7",
+  quadrant2TextFill: "#fffdf7",
+  quadrant3TextFill: "#fffdf7",
+  quadrant4TextFill: "#fffdf7",
+  quadrantPointFill: "#f6c46a",
+  quadrantPointTextFill: "#fffdf7",
+  quadrantXAxisTextFill: "#e9e3ff",
+  quadrantYAxisTextFill: "#e9e3ff",
+  quadrantTitleFill: "#fffdf7",
+  quadrantInternalBorderStrokeFill: "#7a6bd0",
+  quadrantExternalBorderStrokeFill: "#7a6bd0",
+};
+
+/** Writers pick a highlight for GitHub's white page (`classDef focus fill:...`); swap in the site's. */
+function siteHighlight(source: string): string {
+  return source.replace(/^(\s*classDef\s+focus)\s.*$/gm, "$1 fill:#f6c46a,stroke:#fff6d0,color:#0b0820,stroke-width:3px;");
+}
+
 async function renderMermaid(root: HTMLElement) {
   const blocks = Array.from(root.querySelectorAll<HTMLElement>(".mermaid-diagram:not([data-rendered])"));
   if (blocks.length === 0) return;
   mermaidReady ??= import("mermaid").then(({ default: mermaid }) => {
-    mermaid.initialize({ startOnLoad: false, theme: "dark", securityLevel: "strict" });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: "strict",
+      look: "classic",
+      theme: "base",
+      themeVariables: MERMAID_COLOURS,
+      // Wide enough for a label under each point
+      quadrantChart: { chartWidth: 760, chartHeight: 560, pointLabelFontSize: 15, quadrantLabelFontSize: 17 },
+    });
     return mermaid;
   });
   const mermaid = await mermaidReady;
   for (const [i, block] of blocks.entries()) {
-    const source = block.querySelector(".mermaid-src")?.textContent ?? "";
+    const source = siteHighlight(block.querySelector(".mermaid-src")?.textContent ?? "");
     try {
       const { svg } = await mermaid.render(`mermaid-${Date.now()}-${i}`, source);
       block.innerHTML = svg;

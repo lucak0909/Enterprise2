@@ -222,18 +222,19 @@ has 18 person-weeks to spend. The founders give you this list:
 
 ### The Six-Week Bet
 
-A five-minute planning game based on the exercise. The player drags the FarmLink cards into an
-18 person-week capacity bar, with each card showing its RICE score. A "Shape it" button spends
-1 person-week to raise a card's confidence. In week 3 an event pops up: *"Your biggest customer will
-leave unless herd-health alerts ship this cycle."* At week 6, any unfinished project triggers the
-circuit breaker, and the player has to choose between cutting scope and shipping, or extending,
-which costs runway. The scorecard shows value shipped, runway left and a tech-debt meter.
+A five-minute planning game built on the FarmLink exercise, in
+`interactive/six-week-bet.yaml`. The six-week cycle is a six-lap race and the team's 18
+person-weeks are the fuel:
 
-A good run fixes the sync bug, skips the rewrite, shapes the co-op upload before betting on it, and
-cuts scope instead of extending.
+- **Cool-down:** scout one pitch with a cheap test (call two co-ops, visit three farms, or let the
+  CTO run a one-day spike). Each one changes that pitch's RICE score.
+- **Betting table:** load projects onto the plan until the 18 person-weeks run out.
+- **Six laps:** how the team starts (work in progress), the CTO's Rust pitch, the biggest customer's
+  ultimatum, the sync bug, an overrun, and the circuit breaker in week 6.
+- **Podium:** gold, silver or bronze, with a scorecard graded against each Key Concept.
 
-> **Final edit:** reuse the card and dashboard style from the SlotBook Simulator in the
-> Commercialisation topic so the Startup path feels like one product.
+A good run fixes the sync bug, keeps the rewrite out, only bets big on shaped work, limits work in
+progress and cuts scope instead of extending.
 
 ## Additional Resources
 
