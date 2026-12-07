@@ -155,3 +155,52 @@ describe("placing games", () => {
     expect(html.trim().endsWith('<div class="interactive-slot" data-interactive="sim"></div>')).toBe(true);
   });
 });
+
+describe("quick check quizzes", () => {
+  const question = (n: number, answer: string) =>
+    `**${n}. Question ${n}?**\n\n- a) First\n- b) Second\n- c) Third\n\n<details>\n<summary>Show answer</summary>\n\n**Answer: ${answer})** The option.\n\nWhy it's right.\n\n</details>\n`;
+  const quiz = `## Exercise\n\n### Quick check\n\nTwo questions.\n\n${question(1, "b")}\n${question(2, "c")}\n## Next\n\nMore.\n`;
+
+  it("wraps the section and marks each question's answer and options", async () => {
+    const { html, toc } = await renderMarkdown(quiz);
+    expect(html).toContain('<div class="quiz" data-quiz="">');
+    expect(html.match(/class="quiz-q"/g)).toHaveLength(2);
+    expect(html).toContain('data-answer="b"');
+    expect(html).toContain('data-answer="c"');
+    expect(html).toContain('<li data-option="a">a) First</li>');
+    expect(html).toContain('class="quiz-options"');
+    expect(html).toContain('class="quiz-answer"');
+    // The intro stays inside, and the next section stays outside.
+    expect(html.indexOf("Two questions.")).toBeGreaterThan(html.indexOf('data-quiz=""'));
+    expect(html.indexOf("More.")).toBeGreaterThan(html.lastIndexOf("</details>"));
+    expect(toc.map((t) => t.text)).toEqual(["Exercise", "Quick check", "Next"]);
+  });
+
+  it("keeps the no-JS version: a plain list and a Show answer box", async () => {
+    const { html } = await renderMarkdown(quiz);
+    expect(html).toContain("<summary>Show answer</summary>");
+    expect(html).not.toContain('type="checkbox"');
+  });
+
+  it("leaves the section alone if a question doesn't follow the pattern", async () => {
+    const broken = quiz.replace("**Answer: c)**", "**c)**");
+    const { html } = await renderMarkdown(broken);
+    expect(html).not.toContain("data-quiz");
+    expect(html).toContain("Question 2?");
+  });
+
+  it("rejects an answer that isn't one of the options", async () => {
+    const { html } = await renderMarkdown(quiz.replace("**Answer: c)**", "**Answer: e)**"));
+    expect(html).not.toContain("data-quiz");
+  });
+
+  it("finds the real page's four questions", async () => {
+    const { readFileSync } = await import("node:fs");
+    const matter = (await import("gray-matter")).default;
+    const { content } = matter(readFileSync("content/not-for-profit/corruption-and-governance/content.md", "utf8"));
+    const { html } = await renderMarkdown(content);
+    const answers = [...html.matchAll(/data-answer="([a-z])"/g)].map((m) => m[1]);
+    expect(answers).toEqual(["b", "d", "c", "a"]);
+    expect(html).toContain('data-interactive="protect-the-charity"');
+  });
+});

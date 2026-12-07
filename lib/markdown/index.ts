@@ -18,6 +18,7 @@ import {
   rehypeInteractives,
   rehypeLinksAndTables,
   rehypeMermaid,
+  rehypeQuickCheck,
   rehypeRestoreCurrency,
   rehypeStripNotes,
   type TocItem,
@@ -71,6 +72,7 @@ export async function renderMarkdown(source: string, options: RenderOptions = {}
     .use(rehypeInteractives, { games: options.interactives ?? [] })
     .use(rehypeDropEmptySections)
     .use(rehypeSanitize, schema)
+    .use(rehypeQuickCheck)
     .use(rehypeKatex)
     .use(rehypeMermaid)
     .use(rehypeFigures)

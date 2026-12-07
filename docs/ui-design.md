@@ -332,7 +332,7 @@ a road (`.banner-home .banner-kart`, `.lost-kart`) allows for them.
 | `content/mnc/world.yaml` | `checkpoint_icons` 2 and 3 | "Topic 2 (TBC)", "Topic 3 (TBC)" |
 | `content/*/world.yaml` (all four) | `draft_by` | Path lead to review, then delete the line |
 | `content/startup/home.md`, `content/mnc/home.md`, `content/not-for-profit/home.md` | whole file | Still the template: no before-you-read questions, stories or finish-line questions yet. Author is "Your name (Path Lead)" |
-| `founder/corruption-and-governance`, `startup/topic-4`, `mnc/topic-2`, `mnc/topic-3` | `author` | "Your name" (template topics) |
+| `startup/topic-4` | `author` | "Your name" (template topic) |
 | `content/startup/commercialisation/content.md` | `ai_use` | "TODO: declare AI use" |
 
 ### Content issues for writers

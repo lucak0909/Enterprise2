@@ -5,12 +5,14 @@ import { createPortal } from "react-dom";
 import type { Interactive } from "@/lib/game/schema";
 import { getProgress, setQuest, updateProgress } from "@/lib/progress";
 import { InteractiveView } from "./interactive/InteractiveView";
+import { QuickCheck, readQuiz, type QuizQuestion } from "./QuickCheck";
 
 /**
  * Renders a section's HTML and brings its interactive bits to life:
  * - GFM checklists become tickable, remembered per page in localStorage
  * - the first numbered list in the Exercise section becomes a tickable quest log
  * - ```mermaid blocks are drawn as diagrams in the arcade palette
+ * - "Quick check" quizzes get answer buttons (the static list and "Show answer" box stay for no-JS)
  * The HTML comes from our own markdown at build time.
  */
 export function Article({
@@ -60,10 +62,30 @@ export function Article({
     setSlots(found);
   }, [root, html, interactives]);
 
+  // Quizzes: read the static HTML, hide it, and mount the button version beside it.
+  const [quizzes, setQuizzes] = useState<Array<{ el: HTMLElement; questions: QuizQuestion[] }>>([]);
+  useEffect(() => {
+    if (!root) return;
+    const found = Array.from(root.querySelectorAll<HTMLElement>(".quiz[data-quiz]")).flatMap((quiz) => {
+      const questions = readQuiz(quiz);
+      if (questions.length === 0) return [];
+      let mount = quiz.querySelector<HTMLElement>(":scope > .quiz-mount");
+      if (!mount) {
+        mount = document.createElement("div");
+        mount.className = "quiz-mount";
+        quiz.appendChild(mount);
+      }
+      quiz.classList.add("is-live");
+      return [{ el: mount, questions }];
+    });
+    setQuizzes(found);
+  }, [root, html]);
+
   return (
     <>
       <div ref={setRef} className="prose" dangerouslySetInnerHTML={{ __html: html }} />
-            {slots.map(({ el, game }) => createPortal(<InteractiveView game={game} checkpoint={checkpoint} />, el, game.id))}
+      {slots.map(({ el, game }) => createPortal(<InteractiveView game={game} checkpoint={checkpoint} />, el, game.id))}
+      {quizzes.map(({ el, questions }, i) => createPortal(<QuickCheck questions={questions} />, el, `quiz-${i}`))}
     </>
   );
 }
@@ -109,7 +131,7 @@ function enableQuestLog(root: HTMLElement, pageKey: string): () => void {
   if (!exercise) return () => {};
   let list: HTMLOListElement | null = null;
   for (let el = exercise.nextElementSibling; el && el.tagName !== "H2"; el = el.nextElementSibling) {
-    if (el.classList.contains("interactive-slot")) continue;
+    if (el.classList.contains("interactive-slot") || el.classList.contains("quiz")) continue;
     list = el.tagName === "OL" ? (el as HTMLOListElement) : el.querySelector("ol");
     if (list) break;
   }

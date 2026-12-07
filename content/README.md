@@ -75,6 +75,12 @@ with the real names and owners.
     - { symbol: phone, title: "Call", text: "*Why* they behave that way" }
   ```
   ````
+- **Quick check quizzes:** a heading `### Quick check` turns the questions under it into
+  answer buttons. Write each question as a bold line (`**1. Question?**`), its options as
+  a bullet list (`- a) ...`), then a `<details><summary>Show answer</summary>` box whose
+  first line is `**Answer: b)** ...` followed by the explanation. Readers without
+  JavaScript see the list and the "Show answer" box. See
+  `not-for-profit/corruption-and-governance/content.md` for an example.
 - **Notes for editors or the web team** go in HTML comments (`<!-- ... -->`) or a blockquote
   starting `> **Final edit:**`. Readers never see these.
 - Headings with nothing under them (like an unfilled template section) are hidden from
