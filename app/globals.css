@@ -1,107 +1,3064 @@
+/* =====================================================================
+   ISE Grand Prix: "Arcade CRT" look
+   Pixel-art worlds through an old arcade screen. Hard pixel edges, stepped
+   borders, scanlines only over art (never over reading text).
+   Tokens first, then base, primitives, chrome, pages, games.
+   ===================================================================== */
+
 :root {
-  color-scheme: light dark;
-  --max-width: 760px;
-  --fg: #1a1a1a;
-  --bg: #ffffff;
-  --muted: #666666;
-  --accent: #2b5fff;
+  --bg: #0b0820;
+  --panel: #1a1440;
+  --panel-deep: #120c2e;
+  --line: #3a2e80;
+  --line-strong: #7a6bd0; /* 3:1+ against every background, for input edges */
+  --track: #2b1f55;
+  --text: #e9e3ff;
+  --text-strong: #fffdf7;
+  --muted: #b9aee6;
+  --pink: #ff4fb0;
+  --gold: #ffd23f;
+  --ok: #3df5a0;
+  --bad: #ff4f6a;
+  --accent: #ff4fb0;
+  --sky-1: #1e2a6e;
+  --sky-2: #7b4fb8;
+  --sky-3: #f59ab8;
+
+  --font-pixel-stack: var(--font-pixel), "Courier New", monospace;
+  --font-body-stack: var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display-stack: var(--font-display), var(--font-pixel), "Courier New", monospace;
+
+  --pad: 40px;
+  --max: 1280px;
+  --measure: 72ch;
+
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fg: #ededed;
-    --bg: #0f0f10;
-    --muted: #a0a0a0;
-    --accent: #6d8dff;
-  }
+[data-world="founder"] { --accent: #ff8a5c; }
+[data-world="startup"] { --accent: #3df5a0; }
+[data-world="mnc"] { --accent: #5fb6ff; }
+[data-world="not-for-profit"] { --accent: #c08bff; }
+
+@media (max-width: 640px) {
+  :root { --pad: 20px; }
 }
 
-* {
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 96px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 body {
   margin: 0;
-  color: var(--fg);
   background: var(--bg);
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
-  line-height: 1.6;
+  color: var(--text);
+  font-family: var(--font-body-stack);
+  font-size: 18px;
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-main {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 2rem 1.25rem 4rem;
-}
+body > main { flex: 1 0 auto; }
+
+img,
+svg { max-width: 100%; }
 
 a {
-  color: var(--accent);
+  color: var(--gold);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
 }
 
-header {
-  border-bottom: 1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+a:hover { color: var(--pink); }
+
+strong, b { font-weight: 600; color: var(--text-strong); }
+
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
 }
 
-header nav {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 1rem 1.25rem;
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-header nav a {
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.path-grid {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  margin-top: 1.5rem;
-}
-
-.path-card {
-  display: block;
-  padding: 1.25rem;
-  border: 1px solid color-mix(in srgb, var(--fg) 15%, transparent);
-  border-radius: 10px;
-  text-decoration: none;
+button,
+input,
+textarea,
+select {
+  font: inherit;
   color: inherit;
 }
 
-.path-card:hover {
-  border-color: var(--accent);
-}
+button { cursor: pointer; }
 
-.topic-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   padding: 0;
-  list-style: none;
-  margin: 1.5rem 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-.topic-list a {
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 100;
+  background: var(--gold);
+  color: #000;
+  padding: 12px 16px;
+  font-family: var(--font-pixel-stack);
+  font-size: 12px;
   text-decoration: none;
 }
 
-.status-badge {
+.skip-link:focus { top: 12px; }
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.measure { max-width: var(--measure); }
+.muted { color: var(--muted); }
+.note { color: var(--muted); font-size: 15px; }
+.accent { color: var(--accent); }
+
+.placeholder {
+  color: var(--muted);
+  font-style: italic;
+}
+
+a.placeholder { color: var(--muted); }
+
+.eyebrow {
+  font-family: var(--font-pixel-stack);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--gold);
+  margin: 0;
+}
+
+.eyebrow.accent { color: var(--accent); }
+
+/* Pixel font: only for short labels (badges, counters, "Start"), never below 11px. */
+.page-title {
+  font-family: var(--font-pixel-stack);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.page-title {
+  font-size: 46px;
+  line-height: 1.05;
+  color: var(--text-strong);
+  margin: 24px 0 12px;
+}
+
+/*
+ * Section headings share the page title's display face, in sentence case and without its stroke,
+ * so they read at a glance; the pixel face was hard to read at heading length.
+ */
+.section-title {
+  font-family: var(--font-display-stack);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--accent); /* the world's colour on world pages; pink elsewhere */
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+
+.small-title {
+  font-family: var(--font-body-stack);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.3;
+  color: var(--gold);
+  margin: 24px 0 12px;
+}
+
+@media (max-width: 768px) {
+  .page-title { font-size: 28px; }
+  .section-title { font-size: 21px; }
+}
+
+/*
+ * Page titles take the landing title's lettering: wide, squared, all capitals. The web font is
+ * lighter than the art, so a stroke in the text's own colour (drawn under the fill) thickens it.
+ */
+.page-title,
+.world-title,
+.banner-title,
+.garage-title {
+  font-family: var(--font-display-stack);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  -webkit-text-stroke: 0.07em currentColor;
+  paint-order: stroke fill;
+}
+
+/* ---------- Pixel primitives ---------- */
+
+.pbx {
+  --ring: var(--line);
+  background: var(--panel);
+  box-shadow:
+    0 -4px 0 0 var(--ring),
+    0 4px 0 0 var(--ring),
+    -4px 0 0 0 var(--ring),
+    4px 0 0 0 var(--ring);
+}
+
+.pbx-deep { background: var(--panel-deep); }
+
+.pbtn {
+  --ring: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--font-pixel-stack);
+  font-size: 13px;
+  line-height: 1.3;
+  text-decoration: none;
+  text-align: center;
+  box-shadow:
+    0 -4px 0 0 var(--ring),
+    0 4px 0 0 var(--ring),
+    -4px 0 0 0 var(--ring),
+    4px 0 0 0 var(--ring);
+}
+
+.pbtn:hover { color: inherit; }
+.pbtn-primary { background: var(--pink); color: #000; }
+.pbtn-primary:hover { color: #000; }
+.pbtn-world { background: var(--accent); color: #000; }
+.pbtn-world:hover { color: #000; }
+.pbtn-gold { background: var(--gold); color: #000; }
+.pbtn-gold:hover { color: #000; }
+.pbtn-kart { background: #e5322d; color: #000; --ring: #0b0820; }
+.pbtn-secondary {
+  background: var(--panel);
+  color: var(--text-strong);
+  --ring: var(--line-strong);
+}
+.pbtn-secondary:hover { color: var(--text-strong); --ring: var(--accent); }
+.pbtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.pbtn-kart-icon { width: 34px; height: 20px; flex: none; }
+
+.link-button {
+  background: none;
+  border: 0;
+  padding: 8px 0;
+  color: var(--gold);
+  font-family: var(--font-body-stack);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: 44px;
+}
+
+.link-button:hover { color: var(--pink); }
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.25) 0 2px, transparent 2px 4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pbtn,
+  .checkpoint,
+  .chip,
+  .mchip {
+    transition: transform 0.12s steps(3);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pbtn:hover { transform: translateY(-3px); }
+  }
+  .pbtn:active { transform: translateY(2px); transition-duration: 0s; }
+}
+
+/* ---------- Site header and footer ---------- */
+
+.site-header {
+  background: var(--bg);
+  border-bottom: 4px solid var(--panel-deep);
+}
+
+.site-header.is-back-only { border-bottom: 0; }
+
+.site-header-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 18px var(--pad);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.site-title {
+  font-family: var(--font-pixel-stack);
+  font-size: 14px;
+  color: var(--text-strong);
+  text-decoration: none;
+  padding: 10px 0;
+}
+
+.site-title:hover { color: var(--pink); }
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 22px;
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+}
+
+.site-nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 14px 0;
+}
+
+.site-nav a:hover { color: var(--pink); }
+
+.site-footer {
+  margin-top: 64px;
+  background: var(--panel-deep);
+  border-top: 4px solid var(--line);
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.site-footer-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 20px var(--pad);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.site-footer p { margin: 0; }
+
+/* ---------- Banners ---------- */
+
+.banner {
+  position: relative;
+  overflow: hidden;
+  background: var(--panel-deep);
+}
+
+.banner-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.banner-home .banner-art {
+  aspect-ratio: 160 / 48;
+  max-height: 320px;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.banner-topic { height: 288px; }
+
+.banner-topic .banner-art {
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+/* Keeps the title readable over busy art without hiding it. */
+.banner-topic::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0 0;
+  background: linear-gradient(180deg, rgba(11, 8, 32, 0) 0%, rgba(11, 8, 32, 0.82) 70%);
+  pointer-events: none;
+}
+
+.banner-topic .banner-text { z-index: 1; }
+
+.banner-kart {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.banner-home .banner-kart {
+  left: 42.5%;
+  /* The tyres stand 2.6% of the art's full height (30% of its width) above its bottom, in width
+     units: the art may be cropped from the top (see the path-page banner cap), and the road must
+     stay under the wheels. The sprite's bottom 3 rows (each 1/48 of its width) are shadow. */
+  bottom: calc(30cqw * 0.026 - 9.4cqw * 3 / 48);
+  width: 9.4%;
+}
+
+.banner-home .banner-kart svg { width: 100%; height: auto; }
+
+.banner-topic .banner-kart {
+  right: var(--pad);
+  bottom: 4px;
+}
+
+.banner-text {
+  position: absolute;
+  color: var(--text-strong);
+  text-shadow: 2px 2px 0 #000;
+}
+
+.banner-topic .banner-text {
+  left: var(--pad);
+  right: calc(var(--pad) + 120px);
+  bottom: 24px;
+}
+
+.banner-eyebrow { font-size: 12px; }
+
+.banner-title {
+  margin: 8px 0 0;
+  font-weight: 400;
+  font-size: 46px;
+  line-height: 1.05;
+  text-shadow: 4px 4px 0 #000;
+  max-width: 900px;
+}
+
+.banner-topic .banner-title { font-size: 40px; }
+
+.banner-meta {
+  margin: 10px 0 0;
+  font-size: 18px;
+}
+
+.banner-meta { font-size: 16px; }
+
+@media (max-width: 1000px) {
+  .banner-title { font-size: 34px; }
+  .banner-topic .banner-title { font-size: 30px; }
+}
+
+@media (max-width: 768px) {
+  .banner-title,
+  .banner-topic .banner-title { font-size: 28px; }
+  .banner-topic { height: 260px; }
+  .banner-topic .banner-text { right: var(--pad); bottom: 18px; }
+  .banner-topic .banner-title { font-size: 24px; }
+  .banner-topic .banner-kart { display: none; }
+}
+
+/* ---------- World home page ---------- */
+
+/*
+ * The path page's title: as on the landing page and in the garage, it sits on plain page colour
+ * (never over art), in white pixel letters with a neon glow, here in the path's own accent.
+ * It flickers on once. The city banner follows as art alone.
+ */
+.world-head {
+  padding-top: 32px;
+  padding-bottom: 28px;
+}
+
+.world-eyebrow { color: var(--accent); }
+
+.world-title {
+  margin: 12px 0 0;
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1.15;
+  color: var(--text-strong);
+  max-width: 900px;
+  text-shadow:
+    0 0 1px #fff,
+    0 0 10px var(--accent),
+    0 0 26px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .world-title { animation: marquee-on 700ms steps(1, end) 200ms both; }
+}
+
+.world-tagline {
+  margin: 14px 0 0;
+  max-width: var(--measure);
+  font-size: 19px;
+  color: var(--text);
+}
+
+/*
+ * The banner rises out of the page colour and sinks back into it, as the landing scene does. The
+ * bottom fade is shorter than the top one, so it takes the edge of the tarmac but not the kart.
+ * On wide screens it is capped and cropped from the top of the sky, so the road and kart stay in
+ * view without pushing the page's content far down.
+ */
+.banner-home {
+  container-type: inline-size;
+  max-height: 320px;
+  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 90%, transparent);
+}
+
+@media (max-width: 768px) {
+  .world-head { padding-top: 20px; padding-bottom: 20px; }
+  .world-title { font-size: 26px; line-height: 1.25; }
+  .world-tagline { font-size: 17px; }
+}
+
+/*
+ * Boxes on the path page follow the garage panel: a flat panel on the page colour, no purple
+ * outline, and one panel shade (the deep shade barely shows against the page).
+ */
+.world .pbx {
+  background: var(--panel);
+  box-shadow:
+    0 -4px 0 0 #0b0820,
+    0 4px 0 0 #0b0820,
+    -4px 0 0 0 #0b0820,
+    4px 0 0 0 #0b0820,
+    4px 4px 0 4px rgba(0, 0, 0, 0.25);
+}
+
+.world-section {
+  --section-top: 36px;
+  padding-top: var(--section-top);
+  padding-bottom: 12px;
+  scroll-margin-top: 24px;
+}
+
+.section-lead {
+  margin: -8px 0 24px;
+  color: var(--muted);
+}
+
+/*
+ * The race line. The page is a course: the sections from the overview to the finish line are
+ * legs, and a kerb (the banner's own accent-and-white kerb, stood on end) runs down their left
+ * edge from the first heading to the finish. Each leg's heading is a gate on it; the last gate
+ * is chequered. Additional resources and sources come after the finish, off the line.
+ * Where the browser supports scroll-driven animation, the kerb beside the leg you are reading is
+ * lit and the rest dims; otherwise (and under reduced motion) it is simply lit.
+ */
+.world {
+  --gutter: 64px;
+  --kerb: 8px;
+  --gate: 22px;
+  /* Centre of a heading's first line, from the top of its leg. */
+  --gate-y: calc(36px + 26px * 0.625);
+}
+
+.leg {
+  position: relative;
+  padding-left: var(--gutter);
+  padding-bottom: 28px;
+}
+
+.leg::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--kerb);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--accent) 0 16px,
+    color-mix(in srgb, #fffdf7 70%, var(--accent)) 16px 32px
+  );
+}
+
+.leg.is-start::before { top: var(--gate-y); }
+.leg.is-finish::before { bottom: auto; height: var(--gate-y); }
+.leg.is-start.is-finish::before { display: none; }
+
+/* The gate: a square of the accent on the kerb, cut out of it by a ring of page colour. */
+.leg > .world-section > .section-title,
+.leg > .pair > .world-section:first-child > .section-title {
+  position: relative;
+}
+
+.leg > .world-section > .section-title::before,
+.leg > .pair > .world-section:first-child > .section-title::before {
+  content: "";
+  position: absolute;
+  top: calc(0.625em - var(--gate) / 2);
+  left: calc(var(--gutter) * -1 + var(--kerb) / 2 - var(--gate) / 2);
+  width: var(--gate);
+  height: var(--gate);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+.leg.is-finish > .world-section > .section-title::before {
+  background: repeating-conic-gradient(#fffdf7 0 25%, #0b0820 0 50%) 0 0 / 11px 11px;
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 7px var(--accent);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .leg { view-timeline: --leg block; }
+    .leg::before {
+      animation: leg-lit linear both;
+      animation-timeline: --leg;
+      animation-range: cover;
+    }
+  }
+}
+
+@keyframes leg-lit {
+  0%, 100% { opacity: 0.3; }
+  20%, 80% { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .world { --gutter: 34px; --kerb: 6px; --gate: 16px; --gate-y: calc(36px + 21px * 0.625); }
+  .leg { padding-bottom: 16px; }
+}
+
+.draft-tag {
+  margin: 16px 0 0;
   display: inline-block;
-  font-size: 0.75rem;
-  padding: 0.15rem 0.5rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  padding: 6px 10px;
+  border: 2px dashed var(--line-strong);
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Checkpoint grid (layout B3): icon left, details right, 2 x 2. */
+.checkpoints {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 40px;
+}
+
+.checkpoints > li { display: flex; }
+
+/*
+ * A topic's card and its tab in the menu under the banner are both filled with the topic's colour
+ * (--card, set per topic in CheckpointGrid), in dark text. test/world.test.ts checks every topic
+ * colour against that text. Topics still to be written get a see-through version of the colour,
+ * in light text.
+ */
+.checkpoint,
+.topic-tab {
+  --card: var(--accent);
+  --fill: var(--card);
+  --ink: #0b0820;
+  flex: 1;
+  display: flex;
+  color: var(--ink);
+  background: var(--fill);
+  text-decoration: none;
+}
+
+.checkpoint.is-placeholder,
+.topic-tab.is-placeholder {
+  --fill: color-mix(in srgb, var(--card) 35%, var(--panel));
+  --ink: var(--text-strong);
+}
+
+.checkpoint:is(:hover, :focus-visible),
+.topic-tab:is(:hover, :focus-visible) {
+  --fill: color-mix(in srgb, var(--card) 80%, #fff);
+  color: var(--ink);
+}
+
+.checkpoint.is-placeholder:is(:hover, :focus-visible),
+.topic-tab.is-placeholder:is(:hover, :focus-visible) {
+  --fill: color-mix(in srgb, var(--card) 45%, var(--panel));
+}
+
+/* Pixel corners: the fill steps out 4px on each side. */
+.checkpoint {
+  gap: 22px;
+  align-items: center;
+  padding: 18px 20px;
+  box-shadow:
+    0 -4px 0 0 var(--fill),
+    0 4px 0 0 var(--fill),
+    -4px 0 0 0 var(--fill),
+    4px 0 0 0 var(--fill),
+    8px 8px 0 0 rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .checkpoint:focus-visible { transform: translateY(-6px); }
+  @media (hover: hover) and (pointer: fine) {
+    .checkpoint:hover { transform: translateY(-6px); }
+  }
+}
+
+.checkpoint:focus-visible { outline-offset: 4px; }
+
+.checkpoint-icon {
+  width: 160px;
+  height: 160px;
+  flex: none;
+}
+
+.checkpoint-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.checkpoint-n,
+.topic-tab-n {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 16px; /* the flag's height, so titles line up with and without it */
+  font-family: var(--font-pixel-stack);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.checkpoint-title {
+  font-family: var(--font-body-stack);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.checkpoint-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+}
+
+.checkpoint-race,
+.checkpoint-status {
+  font-family: var(--font-pixel-stack);
+  font-size: 12px;
+}
+
+.checkpoint-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.more-checkpoints ul { margin: 0; padding-left: 1.2em; }
+
+@media (max-width: 768px) {
+  .checkpoints { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .checkpoint-icon { width: 120px; height: 120px; }
+}
+
+@media (max-width: 400px) {
+  .checkpoint { gap: 14px; padding: 14px; }
+  .checkpoint-icon { width: 80px; height: 80px; }
+  .checkpoint-title { font-size: 19px; }
+}
+
+/* Topic tab menu under the banner: folder tabs on a rule, each filled with its topic's colour. */
+.topic-tabs {
+  margin-top: 28px;
+  border-bottom: 4px solid var(--line);
+}
+
+.topic-tabs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+}
+
+.topic-tabs-list > li { display: flex; }
+
+.topic-tab {
+  flex-direction: column;
+  gap: 6px;
+  min-height: 44px;
+  padding: 14px;
+}
+
+/* Outside the tab, on the dark page: a white ring would vanish on the paler fills. */
+.topic-tab:focus-visible { outline-offset: 2px; }
+
+.topic-tab-title {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 640px) {
+  .topic-tabs-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+sup.cite { line-height: 0; margin-left: 2px; }
+
+sup.cite a {
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 0.8em;
+  padding: 0 1px;
+}
+
+sup.cite a:hover { color: var(--pink); text-decoration: underline; }
+
+/* Imagine yourself + Racer profile */
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 0 40px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+}
+
+.dialogue {
+  position: relative;
+  margin: 4px;
+  padding: 22px 24px 30px;
+}
+
+.dialogue p { margin: 0 0 12px; }
+.dialogue .dialogue-last { color: var(--gold); margin-bottom: 0; }
+
+.dialogue-caret {
+  position: absolute;
+  right: 16px;
+  bottom: 8px;
   color: var(--accent);
-  margin-left: 0.5rem;
-  vertical-align: middle;
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialogue-caret { animation: caret-blink 1.2s steps(2, jump-none) infinite; }
+}
+
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+
+.racer {
+  margin: 4px;
+  padding: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+}
+
+.racer-photo {
+  width: 120px;
+  height: 120px;
+  flex: none;
+  object-fit: cover;
+  outline: 4px solid var(--accent);
+}
+
+.racer-photo.is-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(45deg, var(--track) 0 8px, #221848 8px 16px);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.racer-body { flex: 1 1 220px; min-width: 0; }
+
+.racer-quote { margin: 0 0 8px; font-size: 19px; }
+.racer-quote p { margin: 0; }
+
+.racer-name {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--accent);
+}
+
+.racer-name .placeholder { font-style: normal; }
+.racer .note { margin: 6px 0 0; }
+
+/* Questions (before you race / finish line) */
+.questions {
+  margin: 0;
+  padding-left: 1.6em;
+  max-width: var(--measure);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.question::marker {
+  font-family: var(--font-pixel-stack);
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.question-text p { margin: 0; }
+
+.garage-name input {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--panel-deep);
+  color: var(--text-strong);
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 0 0 3px var(--line-strong);
+  font-size: 17px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.garage-name input:focus-visible { box-shadow: 0 0 0 3px var(--accent); }
+
+/*
+ * Fit check. The pixel font stays on the short labels (the counter, the key caps, the score); the
+ * question and the answers are in the body face, large, so a full sentence reads easily. Progress
+ * is a strip of race track: the player's kart moves one gate per answer towards the flag.
+ */
+.fit {
+  max-width: 860px;
+  margin: 4px;
+  padding: 28px 30px 30px;
+}
+
+.fit > p { max-width: var(--measure); }
+
+.fit-title {
+  font-family: var(--font-body-stack);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--text-strong);
+  margin: 10px 0 14px;
+  text-wrap: balance;
+}
+
+.fit-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.fit-lights { width: 76px; height: auto; flex: none; }
+
+/* Track: kerb on top, grey tarmac with a dashed line, a gate per question, the flag at the end. */
+.fit-track {
+  --kart-w: 68px;
+  position: relative;
+  height: 58px;
+  margin: 14px 0 26px;
+}
+
+.fit-track-road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 253, 247, 0.85) 0 14px, transparent 14px 28px) 0 9px / 100% 3px no-repeat,
+    #3a3846;
+}
+
+/* The kerb is drawn as alternating blocks in the path's colour and white. */
+.fit-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--accent) 0 16px, #fffdf7 16px 32px);
+}
+
+.fit-gate {
+  position: absolute;
+  bottom: 22px;
+  left: calc(var(--k) * (100% - var(--kart-w)) + var(--kart-w) / 2 - 2px);
+  width: 4px;
+  height: 18px;
+  background: var(--track);
+  box-shadow: 0 0 0 2px #0b0820;
+}
+
+.fit-gate.is-done { background: var(--accent); }
+.fit-gate.is-current { background: var(--gold); }
+
+.fit-flag {
+  position: absolute;
+  right: 4px;
+  bottom: 22px;
+  width: 39px;
+  height: auto;
+}
+
+.fit-kart-lane {
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: calc(100% - var(--kart-w));
+  height: 40px;
+}
+
+.fit-kart {
+  display: block;
+  width: 100%;
+  line-height: 0;
+  transform: translateX(calc(var(--p) * 100%));
+}
+
+.fit-kart svg { display: block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fit-kart { transition: transform 420ms cubic-bezier(0.23, 1, 0.32, 1); }
+}
+
+.fit-question {
+  font-family: var(--font-body-stack);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+  color: var(--text-strong);
+  margin: 0 0 22px;
+  max-width: 34ch;
+}
+
+.fit-options {
+  list-style: none;
+  margin: 0;
+  padding: 0 3px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.fit-option,
+.game-choice {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  width: 100%;
+  min-height: 48px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 0 0 3px var(--line-strong); /* 3:1 against the panel, like the garage's buttons */
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+/*
+ * An answer is an arcade button: a key cap, the answer, and a hard shadow under it that the
+ * button sinks into when pressed. The cursor points at whichever answer is under the pointer
+ * or has keyboard focus, as in a game menu.
+ */
+.fit-option {
+  position: relative;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 18px 12px 34px;
+  min-height: 64px;
+  color: var(--text-strong);
+  font-size: 19px;
+  box-shadow:
+    0 0 0 3px var(--line-strong),
+    0 6px 0 3px #0b0820;
+}
+
+.fit-cursor {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  width: 14px;
+  height: auto;
+  margin-top: -13px;
+  visibility: hidden;
+}
+
+.fit-key {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  font-family: var(--font-pixel-stack);
+  font-size: 15px;
+  line-height: 1;
+  color: #0b0820;
+  background: var(--gold);
+  box-shadow:
+    inset 3px 3px 0 #fff6d0,
+    inset -3px -3px 0 #c47a22,
+    0 0 0 3px #0b0820;
+}
+
+.fit-label { min-width: 0; }
+
+.fit-option:focus-visible,
+.fit-option.is-picked,
+.fit-option[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 14%, var(--panel));
+  box-shadow:
+    0 0 0 3px var(--accent),
+    0 6px 0 3px #0b0820;
+  outline: none;
+}
+
+.fit-option:focus-visible .fit-cursor,
+.fit-option.is-picked .fit-cursor,
+.fit-option[aria-pressed="true"] .fit-cursor { visibility: visible; }
+
+@media (hover: hover) and (pointer: fine) {
+  .fit-option:hover {
+    background: color-mix(in srgb, var(--accent) 14%, var(--panel));
+    box-shadow:
+      0 0 0 3px var(--accent),
+      0 6px 0 3px #0b0820;
+  }
+  .fit-option:hover .fit-cursor { visibility: visible; }
+}
+
+/* Picked: the cap lights up in the path's colour and the button sinks into its shadow. */
+.fit-option.is-picked .fit-key {
+  background: var(--accent);
+  box-shadow:
+    inset 3px 3px 0 color-mix(in srgb, var(--accent) 45%, #fff),
+    inset -3px -3px 0 color-mix(in srgb, var(--accent) 60%, #000),
+    0 0 0 3px #0b0820;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fit-option { transition: transform 80ms steps(2); }
+  .fit-option:active,
+  .fit-option.is-picked {
+    transform: translateY(4px);
+    box-shadow:
+      0 0 0 3px var(--accent),
+      0 2px 0 3px #0b0820;
+  }
+  .fit-option:hover .fit-cursor,
+  .fit-option:focus-visible .fit-cursor { animation: fit-cursor-blink 900ms steps(1, end) infinite; }
+  .fit-option.is-picked { animation: fit-pick 260ms steps(1, end); }
+}
+
+@keyframes fit-cursor-blink {
+  0%, 60% { transform: translateX(0); }
+  60.01%, 100% { transform: translateX(-3px); }
+}
+
+@keyframes fit-pick {
+  0%, 33% { background: color-mix(in srgb, var(--accent) 40%, var(--panel)); }
+  34%, 66% { background: color-mix(in srgb, var(--accent) 14%, var(--panel)); }
+  67%, 100% { background: color-mix(in srgb, var(--accent) 40%, var(--panel)); }
+}
+
+.game-key {
+  font-family: var(--font-pixel-stack);
+  font-size: 13px;
+  color: var(--gold);
+  flex: none;
+}
+
+.fit-back { margin-top: 18px; color: var(--text); }
+
+.fit-result-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.fit-trophy { width: 64px; height: auto; flex: none; }
+
+.fit-result-name { flex: 1 1 260px; min-width: 0; }
+.fit-result-name .fit-title { margin-bottom: 0; }
+
+.fit-score {
+  font-family: var(--font-pixel-stack);
+  font-size: 32px;
+  color: var(--gold);
+  margin: 0;
+}
+
+.fit-bar {
+  display: block;
+  height: 18px;
+  background: var(--track);
+  margin: 14px 0;
+}
+
+.fit-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+/* On the result, the bar is ten cells, like a fuel gauge. */
+.fit-bar-cells {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  height: 22px;
+  margin: 18px 0;
+  background: none;
+}
+
+.fit-bar-cells > span {
+  height: 100%;
+  background: var(--track);
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.fit-bar-cells > span.is-on {
+  background: var(--accent);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.35), inset 0 -4px 0 rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 640px) {
+  .fit { padding: 22px 18px 24px; }
+  .fit-title { font-size: 22px; }
+  .fit-head { gap: 14px; }
+  .fit-lights { width: 57px; }
+  .fit-question { font-size: 21px; }
+  .fit-option { font-size: 17px; gap: 14px; padding-right: 14px; }
+  .fit-key { width: 34px; height: 34px; font-size: 13px; }
+  .fit-trophy { width: 48px; }
+  .fit-score { font-size: 24px; }
+}
+
+/* Ghost laps */
+.ghosts {
+  list-style: none;
+  padding: 0;
+  margin: 4px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ghost { padding: 16px; }
+
+.ghost-title {
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.3;
+  color: var(--gold);
+  margin: 0 0 10px;
+  text-wrap: balance;
+}
+
+.ghost-body { font-size: 16px; line-height: 1.5; }
+.ghost-body p { margin: 0 0 10px; }
+.ghost-body p:last-child { margin-bottom: 0; }
+
+@media (max-width: 1000px) {
+  .ghosts { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Finish line */
+.locked {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  margin: 4px 4px 20px;
+  padding: 18px 20px;
+  max-width: 860px;
+}
+
+.locked p { margin: 0 0 8px; }
+.locked-icon { flex: none; margin-top: 4px; }
+.locked-progress { color: var(--muted); font-size: 15px; }
+
+.finish {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Sources */
+.sources {
+  margin: 0;
+  padding-left: 1.8em;
+  max-width: 90ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.sources li { margin-bottom: 6px; scroll-margin-top: 24px; }
+.sources li:target { color: var(--text-strong); outline: 2px solid var(--gold); outline-offset: 4px; }
+.sources a { overflow-wrap: anywhere; }
+
+.page-credit {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 4px solid var(--panel);
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.page-credit p { margin: 0 0 6px; max-width: var(--measure); }
+
+.author-tag { color: var(--text-strong); font-weight: 600; }
+
+.empty-section { color: var(--muted); font-style: italic; }
+
+/* ---------- Topic page ---------- */
+
+.topic-lap {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  padding: 16px var(--pad) 12px;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.lapbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  margin: 4px;
+}
+
+.lapbar-label {
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  color: var(--gold);
+  flex: none;
+}
+
+.lapbar-toggle { display: none; }
+
+.lapbar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.lapbar-list li { flex: 1 1 0; min-width: 0; }
+
+.lapbar-seg {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.3;
+  padding: 0 0 2px;
+}
+
+.lapbar-seg:hover { color: var(--pink); }
+
+.lapbar-fill {
+  display: block;
+  height: 10px;
+  margin-bottom: 6px;
+  background: var(--track);
+}
+
+.lapbar-seg.is-passed .lapbar-fill { background: var(--accent); }
+.lapbar-seg.is-current { color: var(--text-strong); font-weight: 600; }
+
+.lapbar-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .topic-lap { padding: 8px var(--pad); }
+  .lapbar { flex-wrap: wrap; }
+  .lapbar-label { display: none; }
+  .lapbar-toggle {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+    background: none;
+    border: 0;
+    color: var(--gold);
+    font-family: var(--font-pixel-stack);
+    font-size: 12px;
+  }
+  .lapbar-list { display: none; flex-basis: 100%; flex-direction: column; gap: 4px; }
+  .lapbar-list.is-open { display: flex; }
+  .lapbar-seg { padding: 8px 0; }
+  .lapbar-fill { height: 6px; }
+}
+
+.topic-body { padding-top: 12px; }
+
+.checkpoint-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 40px 0 8px;
+  max-width: 860px;
+}
+
+.back-link {
+  font-family: var(--font-pixel-stack);
+  font-size: 12px;
+  color: var(--text);
+  text-decoration: none;
+  padding: 12px 0;
+}
+
+.back-link:hover { color: var(--pink); }
+
+@media (max-width: 640px) {
+  .checkpoint-nav .pbtn { width: 100%; }
+}
+
+/* ---------- Prose: writers' markdown ---------- */
+
+.prose > * { max-width: var(--measure); }
+.prose > .interactive-slot,
+.prose > .table-wrap,
+.prose > .mermaid-diagram,
+.prose > .katex-display { max-width: 860px; }
+
+.prose h2 {
+  font-family: var(--font-pixel-stack);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--pink);
+  margin: 52px 0 16px;
+  scroll-margin-top: 110px;
+}
+
+.prose > h2:first-child { margin-top: 24px; }
+
+.prose h3 {
+  font-family: var(--font-pixel-stack);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--gold);
+  margin: 32px 0 12px;
+  scroll-margin-top: 110px;
+}
+
+.prose h4 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-strong);
+  margin: 24px 0 8px;
+}
+
+.prose p,
+.prose li { overflow-wrap: break-word; }
+.prose p { margin: 0 0 16px; }
+.prose ul,
+.prose ol { padding-left: 1.5em; margin: 0 0 16px; }
+.prose li { margin-bottom: 6px; }
+.prose li::marker { color: var(--accent); }
+
+.prose a { color: var(--gold); }
+.prose a:hover { color: var(--pink); }
+.prose .ext { font-size: 0.85em; }
+
+.prose blockquote {
+  margin: 20px 4px;
+  padding: 16px 20px;
+  background: var(--panel-deep);
+  box-shadow:
+    0 -4px 0 0 var(--line),
+    0 4px 0 0 var(--line),
+    -4px 0 0 0 var(--line),
+    4px 0 0 0 var(--line);
+}
+
+.prose blockquote p:last-child { margin-bottom: 0; }
+
+.prose hr {
+  border: 0;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 12px, transparent 12px 20px);
+  margin: 32px 0;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border: 4px solid var(--line);
+}
+
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--panel);
+  padding: 0.1em 0.35em;
+}
+
+.prose pre {
+  background: var(--panel-deep);
+  padding: 14px 16px;
+  overflow-x: auto;
+  box-shadow: 0 0 0 3px var(--line);
+  margin: 0 3px 16px;
+}
+
+.prose pre code { background: none; padding: 0; }
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 0 4px 20px;
+  padding: 0;
+  box-shadow:
+    0 -4px 0 0 var(--line),
+    0 4px 0 0 var(--line),
+    -4px 0 0 0 var(--line),
+    4px 0 0 0 var(--line);
+  background: var(--panel);
+}
+
+.prose table,
+.table-wrap table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.prose th,
+.prose td {
+  border: 2px solid var(--line);
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose thead th {
+  background: var(--panel-deep);
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.prose details {
+  margin: 0 4px 20px;
+  padding: 12px 16px;
+  background: var(--panel);
+  box-shadow:
+    0 -4px 0 0 var(--line),
+    0 4px 0 0 var(--line),
+    -4px 0 0 0 var(--line),
+    4px 0 0 0 var(--line);
+}
+
+.prose summary {
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  color: var(--text-strong);
+  min-height: 28px;
+}
+
+.prose summary::-webkit-details-marker { display: none; }
+
+.prose summary::before {
+  content: "▶";
+  display: inline-block;
+  color: var(--gold);
+  margin-right: 10px;
+  font-size: 0.8em;
+}
+
+.prose details[open] > summary::before { content: "▼"; }
+.prose details[open] > summary { margin-bottom: 10px; }
+
+.prose .contains-task-list { list-style: none; padding-left: 0.4em; }
+
+.prose .task-list-item input,
+.quest-box {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--accent);
+  margin: 0 10px 0 0;
+  vertical-align: -5px;
+  flex: none;
+}
+
+/* Quest log: the Exercise section's first numbered list. */
+.prose ol.quest-log {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: quest;
+}
+
+.quest-log > li {
+  counter-increment: quest;
+  margin-bottom: 12px;
+}
+
+.quest-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.quest-item .quest-box { margin: 3px 0 0; }
+
+.quest-text::before {
+  content: counter(quest) ". ";
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.quest-text > p:first-child { display: inline; }
+.quest-log > li.is-done .quest-text { color: var(--muted); }
+
+.mermaid-diagram {
+  margin: 0 4px 20px;
+  padding: 16px;
+  background: var(--panel);
+  overflow-x: auto;
+  box-shadow: 0 0 0 4px var(--line);
+}
+
+.mermaid-diagram svg { max-width: 100%; height: auto; }
+.mermaid-src { white-space: pre-wrap; color: var(--muted); font-size: 14px; }
+
+.katex { color: var(--text-strong); }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+/* ---------- Arcade cabinet (every mini-game) ---------- */
+
+.interactive-slot { margin: 28px 0 36px; }
+
+.cabinet {
+  max-width: 860px;
+  margin: 0 auto 0 6px;
+  background: #2a1d5c;
+  padding: 0 26px 22px;
+  box-shadow:
+    0 0 0 6px #120c2e,
+    0 0 40px rgba(255, 79, 176, 0.35);
+}
+
+.cabinet-marquee {
+  text-align: center;
+  font-family: var(--font-pixel-stack);
+  font-size: 16px;
+  line-height: 1.5;
+  color: #fff;
+  padding: 18px 10px;
+  margin: 0 -26px;
+  background: #120c2e;
+  text-shadow: 0 0 10px #ff4fb0, 0 0 2px #ff4fb0;
+}
+
+.cabinet-screen {
+  background: #06041a;
+  color: #d8ffe0;
+  padding: 22px;
+  margin-top: 20px;
+  box-shadow:
+    inset 0 0 0 4px #000,
+    inset 0 0 60px rgba(61, 245, 160, 0.15);
+  font-size: 18px;
+  line-height: 1.5;
+  position: relative;
+}
+
+.cabinet-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  padding: 0 20px;
+}
+
+.cabinet-buttons { display: flex; gap: 16px; }
+
+.cabinet-button {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.cabinet-button.is-pink { background: #ff4fb0; box-shadow: 0 4px 0 #8e1f5e; }
+.cabinet-button.is-gold { background: #ffd23f; box-shadow: 0 4px 0 #8e6a0a; }
+
+@media (max-width: 640px) {
+  .cabinet { margin: 0 -14px; padding: 0 8px 8px; }
+  .cabinet-marquee { margin: 0 -8px; font-size: 13px; }
+  .cabinet-screen { padding: 16px 14px; margin-top: 8px; font-size: 17px; }
+  .cabinet-panel { display: none; }
+}
+
+/* Game content on the screen */
+.game p { margin: 0 0 12px; }
+
+.game-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed #1f3a2c;
+}
+
+.game-hud .game-title,
+.game-hud-stage {
+  font-family: var(--font-pixel-stack);
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--gold);
+  margin: 0;
+}
+
+.game-hud-stage { text-align: right; }
+
+.game-stage {
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--pink);
+  margin: 0 0 4px;
+}
+
+.game-scene h4,
+.game-ending h4 {
+  font-family: var(--font-pixel-stack);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.45;
+  color: #fff;
+  margin: 4px 0 12px;
+}
+
+.game-scene h4:focus,
+.game-ending h4:focus { outline: none; }
+.game-scene h4:focus-visible,
+.game-ending h4:focus-visible { outline: 3px solid #fff; }
+
+.game button { text-align: left; }
+
+.game-primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 6px 0;
+  padding: 14px 16px;
+  border: 0;
+  background: var(--pink);
+  color: #000;
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.game-primary:hover { background: #ff7cc6; }
+.game-primary:disabled { background: #6b4060; cursor: not-allowed; }
+
+.game-secondary {
+  min-height: 44px;
+  margin: 6px 0;
+  padding: 12px 14px;
+  background: transparent;
+  color: #d8ffe0;
+  border: 0;
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+}
+
+.game-secondary:hover { box-shadow: inset 0 0 0 2px var(--gold); }
+
+.game-choices {
+  list-style: none;
+  padding: 0;
+  margin: 12px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.game-choice {
+  background: #1a1440;
+  color: #d8ffe0;
+  box-shadow: inset 0 0 0 2px #3a2e80;
+  font-size: 17px;
+}
+
+.game-choice:hover { box-shadow: inset 0 0 0 2px var(--ok); }
+
+.game-choice[aria-pressed="true"],
+.game-choices button[aria-pressed="true"] {
+  background: var(--ok);
+  color: #000;
+}
+
+.game-choices button:not(.game-choice) {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+  border: 0;
+  background: #1a1440;
+  color: #d8ffe0;
+  box-shadow: inset 0 0 0 2px #3a2e80;
+}
+
+.game-choices button:not(.game-choice):hover { box-shadow: inset 0 0 0 2px var(--ok); }
+
+.game-hint { color: #a9c7b3; font-size: 15px; }
+
+.game-feedback:not(:empty) {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  background: #0e0b2a;
+  box-shadow: inset 4px 0 0 var(--gold);
+}
+
+.game-feedback p { margin: 0 0 6px; }
+.game-feedback,
+.game-feedback-line { color: var(--gold); }
+.game-feedback-title { color: #d8ffe0; }
+
+.game-deltas {
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.game-say,
+.game-quote {
+  margin: 8px 0 12px;
+  padding: 4px 0 4px 14px;
+  border-left: 4px solid #3a2e80;
+  font-style: italic;
+  color: #d8ffe0;
+}
+
+.game-quote footer { font-style: normal; font-size: 15px; color: #a9c7b3; }
+
+.game-meters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.meter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  background: #0e0b2a;
+  box-shadow: inset 0 0 0 2px #3a2e80;
+  font-size: 15px;
+}
+
+.meter-label { color: #a9c7b3; }
+
+.meter-value {
+  font-family: var(--font-pixel-stack);
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--gold);
+}
+
+.meter-max { color: #a9c7b3; font-size: 11px; }
+
+.meter-track {
+  display: block;
+  height: 8px;
+  background: var(--track);
+}
+
+.meter-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .meter-fill { transition: width 0.4s steps(6); }
+}
+
+.game-options {
+  border: 0;
+  padding: 0 2px;
+  margin: 10px 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.game-options label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  background: #1a1440;
+  box-shadow: inset 0 0 0 2px #3a2e80;
+  cursor: pointer;
+}
+
+.game-options label:has(input:checked) { box-shadow: inset 0 0 0 2px var(--ok); }
+.game-options input { width: 20px; height: 20px; accent-color: var(--ok); margin-top: 3px; flex: none; }
+
+.game-options label.is-weak,
+.game-notebook li.is-weak { box-shadow: inset 0 0 0 2px #6b5a2a; }
+
+.game-weak { color: #a9c7b3; }
+
+.game-outcomes {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.game-outcomes li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.game-verdict {
+  flex: none;
+  min-width: 96px;
+  padding: 6px 8px;
+  font-family: var(--font-pixel-stack);
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: center;
+  color: #000;
+  background: #9a98a8;
+}
+
+.game-verdict.is-pass { background: var(--ok); }
+.game-verdict.is-fail { background: var(--bad); }
+.game-outcomes strong:not(.game-verdict) { color: #fff; }
+
+.game-number { display: block; margin: 10px 0; }
+
+.game-number input,
+.sim-number input {
+  width: 9rem;
+  margin: 0 6px;
+  padding: 8px 10px;
+  background: #0e0b2a;
+  color: #fff;
+  border: 0;
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.game-big {
+  font-family: var(--font-pixel-stack);
+  font-size: 40px;
+  line-height: 1.2;
+  color: var(--gold);
+  margin: 8px 0 12px;
+}
+
+.game-big-label {
+  display: block;
+  font-size: 11px;
+  color: #a9c7b3;
+  margin-bottom: 6px;
+}
+
+.game-scorecard {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 16px;
+}
+
+.game-scorecard caption {
+  text-align: left;
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.game-scorecard th,
+.game-scorecard td {
+  border: 2px solid #3a2e80;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.game-grade {
+  font-family: var(--font-pixel-stack);
+  font-size: 16px;
+  color: var(--gold);
+  text-align: center !important;
+}
+
+.game details { margin: 12px 0; }
+.game summary { cursor: pointer; color: var(--gold); min-height: 28px; }
+
+.game-notebook {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 2px dashed #1f3a2c;
+}
+
+.game-notebook h4 {
+  font-family: var(--font-pixel-stack);
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--gold);
+  margin: 0 0 10px;
+}
+
+.game-notebook ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.game-notebook li {
+  padding: 6px 10px;
+  background: #1a1440;
+  box-shadow: inset 0 0 0 2px #3a2e80;
+  font-size: 15px;
+}
+
+.game-code {
+  background: #0e0b2a;
+  box-shadow: inset 0 0 0 2px #3a2e80;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 15px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+/* Simulators */
+.sim h4 {
+  font-family: var(--font-pixel-stack);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #fff;
+  margin: 28px 0 12px;
+}
+
+.sim h5,
+.sim-event h5,
+.game-ending h5 {
+  font-family: var(--font-pixel-stack);
+  font-weight: 400;
+  font-size: 13px;
+  color: #fff;
+  margin: 4px 0 10px;
+}
+
+.sim-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px 22px;
+  margin: 8px 0 16px;
+}
+
+.sim-field label { display: block; font-size: 15px; font-weight: 600; color: #fff; }
+
+.sim-field-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sim-field input[type="range"] {
+  flex: 1 1 120px;
+  min-width: 0;
+  accent-color: var(--accent);
+  height: 32px;
+}
+
+.sim-number { white-space: nowrap; }
+.sim-number input { width: 8rem; }
+
+.sim-note { font-size: 14px; color: #a9c7b3; margin: 4px 0 0; }
+
+.sim-chart { margin: 16px 0 20px; }
+
+.sim-chart figcaption {
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.sim-legend {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 14px;
+}
+
+.sim-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  vertical-align: -1px;
+}
+
+.sim-stack-row {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  font-size: 15px;
+}
+
+.sim-stack { display: flex; gap: 2px; height: 28px; }
+
+.sim-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  min-width: 2px;
+}
+
+.sim-seg.is-hover { outline: 2px solid #fff; outline-offset: 1px; }
+.sim-seg.is-hatched { background-image: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.28) 0 3px, transparent 3px 8px); }
+
+.sim-svg { width: 100%; height: auto; display: block; }
+.sim-axis { font-size: 11px; fill: #a9c7b3; }
+.sim-end-label,
+.sim-marker-label { fill: #fff; font-weight: 600; font-size: 12px; }
+
+.sim-readout {
+  font-size: 15px;
+  min-height: 1.4em;
+  margin: 4px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-table summary { font-size: 15px; cursor: pointer; color: var(--gold); min-height: 28px; }
+
+.sim-table table {
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.sim-table th,
+.sim-table td {
+  border: 1px solid #3a2e80;
+  padding: 4px 8px;
+  text-align: right;
+}
+
+.sim-result,
+.sim-verdict {
+  padding: 10px 14px;
+  background: #0e0b2a;
+  box-shadow: inset 4px 0 0 var(--gold);
+}
+
+.sim-indicators {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.sim-indicators > div { padding: 8px 10px; background: #0e0b2a; box-shadow: inset 0 0 0 2px #3a2e80; }
+.sim-indicators dt { font-size: 14px; color: #a9c7b3; }
+.sim-indicators dd { margin: 0; font-family: var(--font-pixel-stack); font-size: 14px; color: var(--gold); }
+.sim-warnings ul { padding-left: 1.2em; color: var(--gold); }
+
+.sim-event {
+  padding: 14px 16px;
+  margin: 16px 0;
+  box-shadow: inset 0 0 0 2px var(--pink);
+}
+
+.sim-actions { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 16px; }
+
+@media (max-width: 560px) {
+  .sim-stack-row { grid-template-columns: 1fr; }
+}
+
+/* ---------- Landing ---------- */
+
+.landing { padding-bottom: 24px; overflow-x: clip; }
+
+/*
+ * The scene spans the whole window; it is the whole landing page. The band above it, in the page
+ * colour (the same as the sky's top rows), is room for the heading, clear of the islands.
+ */
+.landing-stage {
+  position: relative;
+  padding-top: 9vw;
+}
+
+/*
+ * The landing scene: three pixel layers, 320 scene pixels wide and --scene-h tall (set by the
+ * page from lib/landing-scene.json), stretched to the full window width. The sky's top rows are
+ * --bg, so the heading sits on the page colour; at the bottom the page fades the scene out with
+ * a mask.
+ */
+.scene {
+  position: relative;
+  aspect-ratio: 320 / var(--scene-h, 300);
+}
+
+.scene-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A 320-pixel strip of cumulus, repeated twice and moved one scene pixel at a time. */
+.scene-clouds {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(52 / var(--scene-h, 300) * 100%);
+  height: calc(40 / var(--scene-h, 300) * 100%);
+  overflow: hidden;
+}
+
+.scene-clouds-strip {
+  width: 200%;
+  height: 100%;
+  /* The image itself is set inline by the page, with a content hash in its URL. */
+  background-repeat: repeat-x;
+  background-position: 0 0;
+  background-size: 50% 100%;
+}
+
+.scene .scanlines {
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 2px, transparent 2px 4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene-clouds-strip { animation: cloud-drift 240s steps(320) infinite; }
+}
+
+@keyframes cloud-drift {
+  to { transform: translateX(-50%); }
+}
+
+/*
+ * A window onto part of an image (app/page.tsx, CroppedImg): the page sets the box's aspect
+ * ratio and the image's size and offset, so only the artwork shows, not its empty canvas.
+ */
+.crop {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.crop img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+
+/* The garage link: the pixel tyre in the top right corner of the scene. */
+.kart-corner {
+  position: absolute;
+  z-index: 4;
+  top: 20px;
+  right: 24px;
+  display: block;
+  padding: 10px;
+  line-height: 0;
+  /* A pale rim so the dark tyre reads against the night sky. */
+  filter: drop-shadow(0 0 1px rgba(255, 253, 247, 0.6)) drop-shadow(3px 3px 0 #000);
+}
+
+.kart-corner .crop { width: 64px; }
+
+.kart-corner:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 2px;
+}
+
+/* On hover the tyre lifts and rolls a little. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .kart-corner { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .kart-corner:hover { transform: translateY(-3px) rotate(-12deg); }
+}
+
+/*
+ * The heading is the title artwork (public/pixel/E2_LandingPageTitle.svg), its text in the alt.
+ * It flickers on once, like a neon sign warming up.
+ */
+.landing-h1 {
+  position: absolute;
+  z-index: 3;
+  top: 5vw;
+  left: 0;
+  right: 0;
+  width: min(66vw, 1300px);
+  margin: 0 auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-h1 { animation: marquee-on 700ms steps(1, end) 200ms both; }
+}
+
+/* Two flickers, then on: a sign warming up (well under three flashes a second). */
+@keyframes marquee-on {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  50% { opacity: 0.35; }
+  70%,
+  100% { opacity: 1; }
+}
+
+
+.world-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.world-chips li {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -100%);
+}
+
+.chip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  max-width: 15em;
+  background: var(--panel);
+  color: var(--text-strong);
+  text-align: center;
+  text-decoration: none;
+  box-shadow:
+    0 -4px 0 0 #0b0820,
+    0 4px 0 0 #0b0820,
+    -4px 0 0 0 #0b0820,
+    4px 0 0 0 #0b0820,
+    4px 4px 0 4px rgba(0, 0, 0, 0.25);
+}
+
+.chip-city {
+  font-family: var(--font-pixel-stack);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.chip-label {
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--chip-accent, var(--gold));
+}
+
+.chip:hover,
+.chip:focus-visible {
+  background: var(--pink);
+  color: #000;
+}
+
+.chip:hover .chip-label,
+.chip:focus-visible .chip-label { color: #000; }
+
+/* A stepped pixel pointer under each chip, aimed at its island. */
+.chip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 4px);
+  width: 12px;
+  height: 8px;
+  translate: -50% 0;
+  background: #0b0820;
+  clip-path: polygon(0 0, 100% 0, 100% 50%, 66.7% 50%, 66.7% 100%, 33.3% 100%, 33.3% 50%, 0 50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chip:hover,
+  .chip:focus-visible { transform: translateY(-3px); }
+}
+
+.cliff-kart {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -100%);
+  /* The drive shrinks the kart with distance: about its wheels, so they stay on the track. */
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  line-height: 0;
+}
+
+.cliff-kart svg { width: 100%; height: auto; }
+
+.mobile-chips { display: none; }
+
+.which { padding-top: 48px; }
+
+.fit-scores {
+  list-style: none;
+  padding: 0;
+  margin: 24px 4px 16px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.fit-score-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fit-score-card .fit-bar { margin: 4px 0; height: 12px; }
+
+.fit-score-city {
+  font-family: var(--font-pixel-stack);
+  font-size: 12px;
+  color: var(--text-strong);
+}
+
+.fit-score-label { color: var(--accent); font-size: 15px; }
+
+.fit-score-n {
+  font-family: var(--font-pixel-stack);
+  font-size: 22px;
+  color: var(--gold);
+}
+
+.podium {
+  list-style: none;
+  margin: 28px 0 8px;
+  padding: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+}
+
+.podium-step {
+  width: min(200px, 30%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 8px;
+  background: var(--panel);
+  border-top: 8px solid var(--accent);
+  text-align: center;
+}
+
+.podium-1 { order: 2; min-height: 170px; }
+.podium-2 { order: 1; min-height: 130px; }
+.podium-3 { order: 3; min-height: 100px; }
+
+.podium-place { font-family: var(--font-pixel-stack); font-size: 16px; color: var(--gold); }
+.podium-city { font-family: var(--font-pixel-stack); font-size: 11px; color: var(--text-strong); line-height: 1.5; }
+.podium-score { font-size: 15px; color: var(--muted); }
+
+@media (max-width: 1000px) {
+  .fit-scores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1100px) {
+  .chip { padding: 6px 8px; }
+  .chip-city { font-size: 11px; }
+  .chip-label { font-size: 13px; }
+}
+
+@media (max-width: 768px) {
+  .landing-h1 {
+    position: static;
+    width: auto;
+    /* Room above for the corner kart button. */
+    padding: 64px var(--pad) 12px;
+  }
+  .landing-stage { padding-top: 0; }
+  .kart-corner { top: 8px; right: 8px; }
+  .kart-corner .crop { width: 48px; }
+  .world-chips { display: none; }
+  .mobile-chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0 var(--pad);
+  }
+  .mchip {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 14px;
+    background: var(--panel);
+    color: var(--text-strong);
+    text-decoration: none;
+    border-top: 6px solid var(--chip-accent);
+    box-shadow: 0 0 0 3px var(--line);
+  }
+  .mchip:hover { color: var(--text-strong); box-shadow: 0 0 0 3px var(--chip-accent); }
+  .mchip img { width: 40px; height: 40px; }
+  .fit-scores { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Garage ---------- */
+
+.page-head { padding: 12px 0 28px; }
+.page-head p { margin: 0; }
+
+/*
+ * The garage (app/garage/page.tsx): your kart alone on the page colour, an underglow in its body
+ * colour under it (--glow, set by KartBuilder), and the controls beside it.
+ * Wide screens: heading and kart on the left (the kart stays in view while the panel scrolls),
+ * panel on the right. Narrower: heading, then the kart as a sticky strip, then the controls.
+ */
+@property --glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff4fb0;
+}
+
+.garage {
+  --stage-h: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Echoes the landing title: white pixel letters with a violet neon glow, flickering on once. */
+.garage-title {
+  margin: 0;
+  padding: 28px var(--pad) 0;
+  text-align: center;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--text-strong);
+  text-shadow:
+    0 0 1px #fff,
+    0 0 10px #9b5cff,
+    0 0 24px rgba(155, 92, 255, 0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .garage-title { animation: marquee-on 700ms steps(1, end) 200ms both; }
+}
+
+.garage-stage {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: var(--stage-h);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 24px;
+  background: var(--bg);
+  box-shadow: 0 4px 0 0 var(--panel-deep);
+}
+
+/* Widths are multiples of the sprite's 32 columns, so every pixel stays whole. */
+.garage-kart {
+  position: relative;
+  isolation: isolate;
+  width: 128px;
+  line-height: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .garage-kart { transition: --glow 240ms ease; }
+}
+
+/* Underglow: a soft pool of the body colour on the ground, wider than the kart. */
+.garage-kart::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -12%;
+  width: 180%;
+  height: 50%;
+  translate: -50% 0;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--glow) 72%, transparent),
+    color-mix(in srgb, var(--glow) 20%, transparent) 62%,
+    transparent
+  );
+}
+
+.garage-kart-body svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The number plate: a landing map chip, its stepped pointer aimed at the kart. */
+.garage-plate {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 14px);
+  translate: -50% 0;
+  margin: 0;
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--text-strong);
+  font-family: var(--font-pixel-stack);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+  box-shadow:
+    0 -4px 0 0 #0b0820,
+    0 4px 0 0 #0b0820,
+    -4px 0 0 0 #0b0820,
+    4px 0 0 0 #0b0820,
+    4px 4px 0 4px rgba(0, 0, 0, 0.25);
+}
+
+.garage-plate::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 4px);
+  width: 12px;
+  height: 8px;
+  translate: -50% 0;
+  background: #0b0820;
+  clip-path: polygon(0 0, 100% 0, 100% 50%, 66.7% 50%, 66.7% 100%, 33.3% 100%, 33.3% 50%, 0 50%);
+}
+
+/* The controls column: the panel, then Randomise on its own under it. Padding clears the 4px rings. */
+.garage-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 28px calc(var(--pad) - 4px) 0;
+  padding: 4px;
+}
+
+.garage-randomise { width: 100%; }
+
+.garage-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 24px 20px;
+  background: var(--panel);
+  box-shadow:
+    0 -4px 0 0 #0b0820,
+    0 4px 0 0 #0b0820,
+    -4px 0 0 0 #0b0820,
+    4px 0 0 0 #0b0820,
+    4px 4px 0 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Keyboard focus never lands hidden under the sticky kart strip. */
+.garage-controls :is(button, input) { scroll-margin-top: calc(var(--stage-h) + 24px); }
+
+/*
+ * The panel's tabs: text over a 4px bar, gold under the open one (like the lap bar's segments).
+ * Not a gold fill, which already means "picked" on the option buttons below.
+ */
+.garage-tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.garage-tab {
+  flex: 1 1 0;
+  min-height: 44px;
+  padding: 10px 6px 12px;
+  border: 0;
+  border-bottom: 4px solid var(--line);
+  background: none;
+  color: var(--muted);
+  font-family: var(--font-pixel-stack);
+  font-size: 12px;
+  line-height: 1.5;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.garage-tab[aria-selected="true"] { color: var(--text-strong); border-bottom-color: var(--gold); }
+
+@media (hover: hover) and (pointer: fine) {
+  .garage-tab[aria-selected="false"]:hover { color: var(--pink); border-bottom-color: var(--pink); }
+}
+
+/* Only the open tab shows (the others are [hidden]), so the panel fits that tab's controls. */
+.garage-tabpanel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.garage-tabpanel[hidden] { display: none; }
+
+/* "Next: Paint" sits straight under the tab's controls. */
+.garage-next { align-self: flex-start; }
+
+.garage-label {
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--gold);
+  margin: 0 0 10px;
+}
+
+.garage-row { display: flex; flex-wrap: wrap; gap: 20px; }
+.garage-name { flex: 1 1 200px; }
+.garage-name label { display: block; }
+
+.number-picker { display: flex; align-items: center; gap: 10px; padding: 3px; }
+
+.number-value {
+  font-family: var(--font-pixel-stack);
+  font-size: 16px;
+  min-width: 44px;
+  text-align: center;
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.swatches,
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 12px;
+  padding: 4px;
+}
+
+/* One row per list, however narrow: the tiles shrink (to 32px on a small phone) rather than wrap. */
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 8), minmax(0, 40px));
+  column-gap: 10px;
+  padding-bottom: 20px; /* room for the picked tile's pointer */
+}
+
+.swatches .swatch { width: auto; height: auto; aspect-ratio: 1; }
+
+.swatch,
+.pill {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.swatch {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: 0 0 0 3px var(--line-strong);
+}
+
+/* Picked: a gold ring and, like a map chip, a stepped pointer (a shape, not just a colour). */
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px #0b0820, 0 0 0 6px var(--gold); }
+
+.swatch[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);
+  width: 12px;
+  height: 8px;
+  translate: -50% 0;
+  background: var(--gold);
+  clip-path: polygon(0 0, 100% 0, 100% 50%, 66.7% 50%, 66.7% 100%, 33.3% 100%, 33.3% 50%, 0 50%);
+}
+
+.pill {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 0;
+  background: var(--panel-deep);
+  color: var(--text-strong);
+  box-shadow: 0 0 0 3px var(--line-strong);
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.pill[aria-pressed="true"] { background: var(--gold); color: #000; box-shadow: 0 0 0 3px var(--gold); }
+
+/* Hover is the map chips' hover: pink, lifted. Mouse and trackpad only, so it never sticks on touch. */
+@media (hover: hover) and (pointer: fine) {
+  .swatch:hover { box-shadow: 0 0 0 3px var(--pink); }
+  .swatch[aria-pressed="true"]:hover { box-shadow: 0 0 0 3px #0b0820, 0 0 0 6px var(--gold); }
+  .pill:hover { background: var(--pink); color: #000; box-shadow: 0 0 0 3px var(--pink); }
+  .pill[aria-pressed="true"]:hover { background: var(--gold); box-shadow: 0 0 0 3px var(--gold); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .swatch,
+  .pill { transition: transform 0.12s steps(3); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .swatch:hover,
+    .pill:hover { transform: translateY(-3px); }
+    .swatch[aria-pressed="true"]:hover,
+    .pill[aria-pressed="true"]:hover { transform: none; }
+  }
+
+  /* Press: down a pixel step, at once (on touch too). */
+  .swatch:active,
+  .pill:active { transform: translateY(2px); transition-duration: 0s; }
+}
+
+/* The side view, as it drives along the path-page banners. */
+.garage-side {
+  padding: 10px 0 0;
+  background-color: var(--panel-deep);
+  background-image: repeating-linear-gradient(90deg, var(--line) 0 16px, transparent 16px 40px);
+  background-size: 100% 4px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 3px var(--line);
+  margin: 3px;
+  line-height: 0;
+}
+
+.garage-side-sprite {
+  display: block;
+  margin: 0 auto 6px;
+  max-width: 100%;
+  height: auto;
+}
+
+.garage-actions { display: flex; flex-wrap: wrap; gap: 16px; padding: 4px; }
+.garage-panel .note { margin: 0; }
+
+@media (max-width: 640px) {
+  .garage-panel { padding: 20px 16px; }
+  .garage-actions .pbtn { width: 100%; }
+}
+
+@media (min-width: 641px) {
+  .garage { --stage-h: 280px; }
+  .garage-kart { width: 192px; }
+  .garage-title { font-size: 32px; }
+}
+
+/*
+ * Wide: heading and kart on the left, panel on the right. The kart's stage starts under the
+ * heading's row and is as tall as the tallest tab's panel, so the kart sits level with the middle
+ * of the controls and stays put as the panel's height changes from tab to tab.
+ */
+@media (min-width: 1100px) {
+  .garage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 460px;
+    grid-template-rows: auto 1fr;
+    column-gap: 48px;
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 36px var(--pad) 0;
+  }
+  .garage-title { grid-column: 1; grid-row: 1; position: relative; z-index: 1; padding: 0; }
+  .garage-stage {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    position: relative;
+    z-index: 0;
+    /*
+     * A fixed height (about the tallest tab's panel), not the panel's own: the panel shrinks to
+     * fit each tab, and the kart must not jump up and down when you switch tabs.
+     */
+    align-self: start;
+    height: 700px;
+    align-items: center;
+    padding-bottom: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .garage-kart { width: 320px; }
+  .garage-controls { grid-column: 2; grid-row: 1 / span 2; align-self: start; margin: 0; }
+  .garage-controls :is(button, input) { scroll-margin-top: 24px; }
+}
+
+/* ---------- About ---------- */
+
+.about-world { border-top: 4px solid var(--panel); }
+
+.ai-use { margin: 0; max-width: 90ch; font-size: 16px; }
+.ai-use > div { padding: 10px 0; border-bottom: 2px solid var(--panel); }
+.ai-use dt { font-weight: 600; }
+.ai-use dd { margin: 4px 0 0; color: var(--muted); }
+
+/* ---------- 404 ---------- */
+
+.lost { text-align: center; padding-top: 32px; }
+
+.lost-scene {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.broken-bridge {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 0 0 4px var(--line);
+}
+
+.lost-kart {
+  position: absolute;
+  left: 18%;
+  top: 62.5%;
+  /* The tyres stand on row 25 of the side sprite's 28; the rows under them are shadow. */
+  transform: translate(-50%, calc(-100% * 25 / 28));
+  width: 15%;
+  line-height: 0;
+}
+
+.lost-kart svg { width: 100%; height: auto; }
+.lost .page-title { font-size: 28px; line-height: 1.4; margin: 32px auto 24px; max-width: 900px; }
+
+/* ---------- Reduced motion: switch off every movement ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .pbtn:hover,
+  .checkpoint:hover,
+  .checkpoint:focus-visible,
+  .chip:hover,
+  .chip:focus-visible { transform: none !important; }
+}
+
+/* ---------- Print: just the words ---------- */
+
+@media print {
+  :root { --bg: #fff; --text: #000; --muted: #333; --panel: #fff; --panel-deep: #fff; }
+  body { background: #fff; color: #000; }
+  .site-header,
+  .site-footer,
+  .topic-lap,
+  .scanlines,
+  .banner-kart,
+  .cabinet-panel,
+  .checkpoint-nav { display: none !important; }
+  .banner-text { position: static; color: #000; text-shadow: none; }
+  .prose h2,
+  .section-title { color: #000; }
+  a { color: #000; }
+  .leg { padding-left: 0; }
+  .leg::before,
+  .leg .section-title::before { display: none !important; }
 }

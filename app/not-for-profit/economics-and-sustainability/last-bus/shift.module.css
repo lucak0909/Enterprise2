@@ -1,3 +1,6 @@
+.game { padding-block: 1.5rem 3rem; }
+/* The site makes bold text white, which disappears on this light board. */
+.board strong { color: inherit; }
 .game h1 { line-height: 1.1; font-size: clamp(2.2rem, 7vw, 3.8rem); margin-bottom: 1rem; }
 .board { background: #fff9e9; color: #173c35; border: 2px solid #173c35; border-radius: 12px; overflow: hidden; margin-top: 2rem; box-shadow: 4px 5px 0 #b5964a; }
 .strip { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; background: #173c35; color: #fff9e9; padding: .8rem 1.25rem; }
