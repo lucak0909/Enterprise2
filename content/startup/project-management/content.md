@@ -1,0 +1,260 @@
+---
+title: "Project Management in a Startup"
+path: startup # founder | startup | mnc | not-for-profit
+topic_order: 3 # 1-4, sets this topic's position within the path
+author: "Patrick O'Shea"
+status: draft # draft | review | final
+ai_use: "Claude (Anthropic) used for research, structure and drafting, including a rewrite into plainer language. To be reviewed and edited by the author before review." # update once you've edited it
+---
+
+## Introduction
+
+In a big company there's usually a project manager who owns the plan, and a roadmap that sets the
+dates. In a startup with five people, that person doesn't exist. The founders decide what the
+company needs, and the engineers end up deciding how much of it gets built and in what order.
+You'll be scoping features, turning down ideas that are good but not urgent, and telling the
+founders when something won't fit in the time available. That is project management, even if it
+never appears in your job title.
+
+The other big difference is the deadline. At a startup, the date that matters most is the day the
+money runs out, and every week the team spends on something brings that date closer.
+
+The MNC path's Project Management topic already covers the iron triangle, agile and why estimates
+go wrong, so this page doesn't repeat them. It looks at what changes when the team is small and
+every week of work comes out of the runway.
+
+## Key Concepts
+
+### 1. Runway is the real deadline
+
+Runway is explained in the Founder path's Finance and Valuation topic: cash in the bank divided by
+monthly net burn. For an engineer, it's more useful to think about what one week of the team's time
+costs.
+
+Say your startup has 5 people and spends €100,000 a month. One week of the whole team costs roughly
+€23,000. If a feature takes everyone two weeks, it has used about €46,000 of runway, whether
+customers end up using it or not. So when a new feature comes up, "how long will this take?" is only
+half the question. The other half is whether it's worth that much of the company's remaining money.
+
+### 2. Fix the time, flex the scope
+
+Basecamp's Shape Up method (Singer, 2019) turns the usual planning question around. Normally you
+design a feature and then estimate how long it will take. In Shape Up you first decide how much time
+the feature is worth, which Singer calls the **appetite**, and then design a version that fits
+inside it. In his words, "An appetite is completely different from an estimate."
+
+```mermaid
+flowchart LR
+    S["<b>Shape</b><br/>Rough solution +<br/>appetite: 2 or 6 weeks"] --> B{"<b>Betting table</b><br/>Which pitches<br/>get this cycle?"}
+    B -- "bet" --> C["<b>Build cycle</b><br/>6 weeks, no interruptions<br/><i>scope flexes, date doesn't</i>"]
+    B -- "not this time" --> X["Pitch is dropped<br/><i>no backlog to rot in</i>"]
+    C --> D{"Shipped by<br/>week 6?"}
+    D -- "yes" --> CD["<b>Cool-down</b><br/>2 weeks: bugs, debt,<br/>shape next pitches"]
+    D -- "no: circuit breaker" --> CD
+    CD --> B
+
+    classDef focus fill:#e7f1fb,stroke:#2f6fd0,stroke-width:2px;
+    class C focus;
+```
+
+> **Final edit:** a loop titled *"Bets, not backlogs"*. "Build cycle" is highlighted. The
+> circuit-breaker arrow is red and labelled "not finished = not extended".
+
+The main parts of the method are:
+
+- Work happens in six-week cycles. After each one there are two weeks of cool-down for fixing bugs,
+  paying off small bits of debt and preparing the next pitches.
+- At the betting table, the founders pick which pitches get the next cycle. Pitches that aren't
+  picked are dropped rather than left sitting in a backlog.
+- The circuit breaker: if a project isn't finished by the end of its cycle, it doesn't automatically
+  get more time. When time is running out, the team cuts scope rather than quality.
+
+You don't need to run Shape Up exactly the way Basecamp does. The useful part for a startup is the
+attitude behind it: keep the date and the quality fixed, and treat scope as the thing you can change.
+
+### 3. Prioritise with numbers, then question the numbers
+
+A startup always has more good ideas than people to build them. Intercom, the customer messaging
+company founded in Dublin, came up with a scoring model called **RICE** so that very different
+projects could be compared on one scale (McBride, 2018):
+
+`RICE score = (Reach × Impact × Confidence) ÷ Effort`
+
+| Factor | Question it answers | Intercom's scale |
+| --- | --- | --- |
+| **Reach** | How many people will this affect in a set period? | Real numbers, e.g. customers per quarter |
+| **Impact** | How much will it help each of them? | 3 massive, 2 high, 1 medium, 0.5 low, 0.25 minimal |
+| **Confidence** | How sure are we about the other numbers? | 100% high, 80% medium, 50% low |
+| **Effort** | How much work will it take? | Person-months across design and engineering |
+
+The score works out as impact per unit of work, which ties back to the runway question in concept 1.
+It has two weak spots to watch for:
+
+- Confidence is easy to inflate. A project that only scores well because someone guessed a big
+  impact should get a low confidence value. Usually the way to raise confidence is a small, cheap
+  test rather than building the whole thing (see the validation ladder in the Commercialisation
+  topic).
+- RICE scores enabling work badly. Paying off technical debt or speeding up deployments doesn't
+  directly reach any customers, so it always ends up near the bottom of the list. That work needs
+  its own protected time, like the cool-down in Shape Up.
+
+### 4. Finish things: limit work in progress
+
+A small team can feel very busy when it has lots of tasks on the go, but it only delivers value when
+things get finished. Little's Law from queueing theory (Little, 1961) shows why:
+
+`Average cycle time = Work in progress ÷ Throughput`
+
+Take a team of 3 with 9 tickets in progress, finishing 3 tickets a week. On average each ticket
+takes 3 weeks from start to finish. If the team limits itself to 3 tickets in progress, one each,
+and finishes at the same rate, the average drops to 1 week. Nobody is working any harder; they've
+just stopped switching between tasks.
+
+Finishing small pieces of work also means releasing small changes often. Google's DORA research has
+found that speed and stability go together: teams that deploy more often also tend to have fewer
+failures, not more (DORA, n.d.). For a startup, shipping quickly and shipping safely aren't
+competing goals.
+
+### 5. Technical debt is a loan, so take it on purpose
+
+Ward Cunningham (1992) compared shortcuts in code to borrowing money. You get speed now, and you pay
+interest later every time the messy code slows you down. Startups often should borrow, because
+launching a month earlier can be the difference between finding customers and running out of money.
+What matters is the kind of debt you take on. Martin Fowler (2009) splits it along two axes:
+reckless or prudent, and deliberate or inadvertent.
+
+```mermaid
+quadrantChart
+    title Which kind of tech debt are you taking on?
+    x-axis Inadvertent --> Deliberate
+    y-axis Reckless --> Prudent
+    quadrant-1 Prudent + deliberate
+    quadrant-2 Prudent + inadvertent
+    quadrant-3 Reckless + inadvertent
+    quadrant-4 Reckless + deliberate
+    Hard-coded config for first customer: [0.8, 0.8]
+    Skipping tests on payments code: [0.75, 0.2]
+    Copy-pasted the auth logic everywhere: [0.25, 0.25]
+    Learned a better data model later: [0.25, 0.75]
+```
+
+> **Final edit:** a 2×2 titled *"Borrow on purpose"*. Top-right (prudent + deliberate) is green,
+> bottom-right (reckless + deliberate) red, the other two grey. Each example is a sticky note.
+
+Prudent, deliberate debt is the kind worth taking. You know you're cutting a corner, you've decided
+that launching sooner is worth fixing it later, and you've noted how you'll fix it. Reckless,
+deliberate debt, like rushing something in because there's "no time for design", usually costs more
+than it saved, and sooner than you'd expect.
+
+One simple habit helps: keep a short debt register. For each shortcut you take on purpose, write
+down what it is and what should trigger fixing it, for example "replace the hard-coded pricing table
+when we sign a second customer". That way the shortcut stays a decision the team made, instead of
+something that catches you out six months later.
+
+## Case Study
+
+### Instagram: eight weeks, three features, one server
+
+In 2010 Kevin Systrom and Mike Krieger were working on Burbn, a location check-in app with a lot of
+features. They decided to focus on just one of them, photo sharing, and the way they went about it
+lines up closely with the ideas on this page.
+
+- **They fixed the time and cut the scope.** Over about eight weeks they stripped Burbn back to
+  photos, comments and likes (Markowitz, 2012), and launched it as Instagram on 6 October 2010.
+- **They did the simple thing first.** With two engineers and nobody working on operations full
+  time, they picked the most important problem each time and went with the simplest fix, instead of
+  trying to plan for every future need (Krieger, 2015).
+- **They took on debt knowingly and paid it back.** On launch day 25,000 people signed up, ten times
+  what Systrom had guessed, and everything ran on a single rented server in Los Angeles. When their
+  hosting company said it would take four days to add a second server, they moved to Amazon Web
+  Services instead. For months afterwards, server alerts at 3 a.m. were normal (Krieger, 2015).
+
+When Facebook bought Instagram for $1 billion in April 2012, the company had 13 employees
+(TechCrunch, 2012; Business Insider, 2020).
+
+The lesson isn't that Instagram had a better plan than everyone else. They chose a very small
+scope, shipped it on a fixed timeline, accepted shortcuts they knew about, and fixed them as they
+grew.
+
+**Discuss:** at what point would running everything on one server have stopped being a sensible
+shortcut and become a reckless one?
+
+## Exercise
+
+### Plan the next six-week bet
+
+You're one of 3 engineers at FarmLink, an Irish agritech startup with an app that lets dairy farmers
+log milk yields on their phones. About 900 farms use it. The next cycle is 6 weeks long, so the team
+has 18 person-weeks to spend. The founders give you this list:
+
+| | Project | Reach (farms/quarter) | Impact | Confidence | Effort (person-weeks) |
+| --- | --- | --- | --- | --- | --- |
+| A | Offline mode for milking parlours with no signal | 400 | 2 | 80% | 8 |
+| B | Automatic yield upload to the farmer's co-op | 600 | 3 | 50% | 12 |
+| C | Dark mode | 900 | 0.25 | 100% | 2 |
+| D | Fix the sync bug that loses about 1 in 50 entries | 900 | 1 | 100% | 3 |
+| E | Rewrite the backend in Rust (the CTO's idea) | 900 | 0.25 | 50% | 15 |
+| F | Herd-health alerts (your biggest customer is asking) | 150 | 3 | 80% | 5 |
+
+1. Work out the RICE score for each project.
+2. Fill the 18 person-weeks in RICE order. What gets built, and what doesn't?
+3. Dark mode scores higher than offline mode. Do you trust that result?
+4. The co-op upload (B) could have the biggest impact, but confidence is only 50%. What could you do
+   during the cool-down to raise that confidence before committing 12 person-weeks to it?
+
+### Answers
+
+1. A = 400 × 2 × 0.8 ÷ 8 = **80**; B = 600 × 3 × 0.5 ÷ 12 = **75**; C = 900 × 0.25 × 1.0 ÷ 2 =
+   **112.5**; D = 900 × 1 × 1.0 ÷ 3 = **300**; E = 900 × 0.25 × 0.5 ÷ 15 = **7.5**;
+   F = 150 × 3 × 0.8 ÷ 5 = **72**.
+2. Going in order: D (3) + C (2) + A (8) = 13 person-weeks. B (12) doesn't fit in the 5 that are
+   left, so skip it; F (5) fits exactly. You build **D, C, A and F**, and B and E wait.
+3. Not without questioning it. Dark mode only scores well because everyone gets it and you're sure
+   it will work, but it barely helps anyone. RICE is a starting point for the discussion, not the
+   final answer. Dropping C and keeping that time spare would be a reasonable call.
+4. Shape it before you bet on it. You could ask two co-ops what format they accept, send a CSV by
+   hand for five farms, or spend three days on a technical spike. Any of these raises your
+   confidence for a small fraction of the 12 person-weeks.
+
+> **Final edit:** hide the answers behind a "Show answers" toggle so readers try the exercise first.
+
+## Interactive Element (optional)
+
+### The Six-Week Bet
+
+A five-minute planning game based on the exercise. The player drags the FarmLink cards into an
+18 person-week capacity bar, with each card showing its RICE score. A "Shape it" button spends
+1 person-week to raise a card's confidence. In week 3 an event pops up: *"Your biggest customer will
+leave unless herd-health alerts ship this cycle."* At week 6, any unfinished project triggers the
+circuit breaker, and the player has to choose between cutting scope and shipping, or extending,
+which costs runway. The scorecard shows value shipped, runway left and a tech-debt meter.
+
+A good run fixes the sync bug, skips the rewrite, shapes the co-op upload before betting on it, and
+cuts scope instead of extending.
+
+> **Final edit:** reuse the card and dashboard style from the SlotBook Simulator in the
+> Commercialisation topic so the Startup path feels like one product.
+
+## Additional Resources
+
+- [Shape Up](https://basecamp.com/shapeup), Ryan Singer: the whole book, free online. Start with
+  "Set Boundaries" (appetite) and "The Betting Table".
+- [RICE: Simple prioritization for product managers](https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/),
+  Intercom: the original RICE post, with worked examples.
+- [Technical Debt Quadrant](https://martinfowler.com/bliki/TechnicalDebtQuadrant.html), Martin
+  Fowler: a short read on the idea behind concept 5.
+- [Five Years of Building Instagram](https://medium.com/backchannel/war-stories-3696d00207ff), Mike
+  Krieger: the case study in the co-founder's own words.
+
+## References
+
+- Business Insider (2020) 'Instagram only had 13 employees when it was bought by Facebook for $1 billion'. https://www.businessinsider.nl/instagram-first-13-employees-full-list-2020-4
+- Cunningham, W. (1992) 'The WyCash Portfolio Management System', *OOPSLA '92 Experience Report*.
+- DORA (n.d.) *DORA's software delivery performance metrics*. https://dora.dev/guides/dora-metrics-four-keys/
+- Fowler, M. (2009) *Technical Debt Quadrant*. https://martinfowler.com/bliki/TechnicalDebtQuadrant.html
+- Krieger, M. (2015) 'Five Years of Building Instagram', *Backchannel*. https://medium.com/backchannel/war-stories-3696d00207ff
+- Little, J. D. C. (1961) 'A Proof for the Queuing Formula: L = λW', *Operations Research*, 9(3), pp. 383–387.
+- Markowitz, E. (2012) 'Life and Times of Instagram: The Complete Original Story', *Inc.* https://inc.com/eric-markowitz/life-and-times-of-instagram-the-complete-original-story.html
+- McBride, S. (2018) 'RICE: Simple prioritization for product managers', *Intercom*. https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/
+- Singer, R. (2019) *Shape Up: Stop Running in Circles and Ship Work that Matters*. Basecamp. https://basecamp.com/shapeup
+- TechCrunch (2012) 'From 0 To $1 Billion In Two Years: Instagram's Rose-Tinted Ride To Glory'. https://techcrunch.com/2012/04/09/instagram-story-facebook-acquisition/
