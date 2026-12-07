@@ -9,6 +9,12 @@ ai_use: claude-sonnet-5.5 (Anthropic) used for content structure and information
 
 ## Introduction
 
+```figure
+kind: art
+art: finance-hero
+alt: "Pixel art: a snowboarder at the top of a long Sierra run at sunrise, looking down the fall line towards a lodge, pines and a chairlift."
+```
+
 Most software engineers treat finance as something to hand off to a CFO once the product works. As a founder, that mindset will kill your company. Finance is the operating system of your business. If you do not understand how cash flows, how equity dilutes, and how markets price future growth, you can build great software and still run out of money or lose control of what you built.
 
 Peter Thiel argues in *Zero to One* that startups exist to create something genuinely new rather than copy what already works. Yet creating value for users does nothing for you unless your company captures a piece of it as durable profit. Paul Graham looks at the same problem from the trenches with one brutal question: are you **Default Alive or Default Dead**? On your current spending and real revenue growth, will you reach profitability before your bank account hits zero?
@@ -28,9 +34,21 @@ For a founder, this explains why early-stage valuations look disconnected from c
 
 ### 3. Default Alive, Burn Rate, and Real Margins
 Ignore vanity metrics like waitlists and press. Track three numbers every month:
-* **Gross Burn:** Total cash leaving your bank account (salaries, servers, GPUs, software).
-* **Net Burn:** Monthly expenses minus monthly gross profit.
-* **Runway:** Cash in the bank divided by monthly net burn.
+
+```figure
+kind: cards
+columns: 3
+cards:
+  - symbol: coin
+    title: "Gross Burn"
+    text: "Total cash leaving your bank account (salaries, servers, GPUs, software)."
+  - symbol: coins
+    title: "Net Burn"
+    text: "Monthly expenses minus monthly gross profit."
+  - symbol: gauge
+    title: "Runway"
+    text: "Cash in the bank divided by monthly net burn."
+```
 
 A classic founder trap is confusing top-line revenue with gross profit. If your compute or API costs are higher than what you charge, every new user accelerates your death. If your current growth rate lets gross profit overtake expenses before cash runs out, you are **Default Alive**. If not, you are **Default Dead**, and you need to cut burn, raise prices, or pivot before you hit what Graham calls the **Fatal Pinch** (low runway, slow growth, and no time left to fix the product).
 
@@ -41,9 +59,25 @@ If you do raise VC, understand the **Power Law**. Most startups in a VC fund fai
 
 ### 5. Cap Tables, SAFEs, and Dilution
 When you raise equity, keep the math simple:
-* **Pre-Money + Investment = Post-Money.** If you raise $2M at an $8M pre-money valuation, your post-money valuation is $10M, and the investor owns 20% ($2M / $10M).
-* **Post-Money SAFE:** The standard early-stage contract. Instead of setting a share price today, the investor buys the right to a fixed percentage of your company at your next priced round, protected by a maximum price called a **Valuation Cap**.
-* **Dilution:** Every funding round and every employee option pool (usually 10% to 15% set aside for hires) shrinks your ownership percentage. Do not obsess over keeping 100% of a tiny pie, and do not chase a vanity valuation with bad terms. Only take dilution when the money helps you grow the pie much faster than your slice shrinks.
+
+```figure
+kind: road
+title: "How a round dilutes you"
+phases:
+  - title: "Equity maths"
+    text: "Keep the math simple"
+    tone: amber
+    steps:
+      - symbol: coin
+        title: "Pre-Money + Investment = Post-Money"
+        text: "If you raise $2M at an $8M pre-money valuation, your post-money valuation is $10M, and the investor owns 20% ($2M / $10M)."
+      - symbol: shield
+        title: "Post-Money SAFE"
+        text: "The standard early-stage contract. Instead of setting a share price today, the investor buys the right to a fixed percentage of your company at your next priced round, protected by a maximum price called a **Valuation Cap**."
+      - symbol: founders
+        title: "Dilution"
+        text: "Every funding round and every employee option pool (usually 10% to 15% set aside for hires) shrinks your ownership percentage. Do not obsess over keeping 100% of a tiny pie, and do not chase a vanity valuation with bad terms. Only take dilution when the money helps you grow the pie much faster than your slice shrinks."
+```
 
 ---
 
@@ -69,11 +103,17 @@ The exact same split is playing out in AI today:
 
 You and your co-founder incorporate **NexusAI**, splitting **8,000,000** common shares 50/50 (4,000,000 shares each).
 
-**Stage 1: Pre-Seed (Post-Money SAFE)**
-You raise **$1,000,000** from an angel syndicate on a Y Combinator Post-Money SAFE with a **$10,000,000 Valuation Cap**.
-
-**Stage 2: Series A (Priced Round)**
-18 months later, your product hits $100k MRR. A Tier-1 VC offers a **$5,000,000** investment at a **$20,000,000 Pre-Money Valuation**. As a condition of the term sheet, the VC requires creating an unallocated **10% Post-Money Employee Option Pool** *prior* to the Series A conversion (meaning the pool dilutes founders and SAFE holders, not the Series A VC).
+```figure
+kind: cards
+columns: 2
+cards:
+  - symbol: coins
+    title: "Stage 1: Pre-Seed (Post-Money SAFE)"
+    text: "You raise **$1,000,000** from an angel syndicate on a Y Combinator Post-Money SAFE with a **$10,000,000 Valuation Cap**."
+  - symbol: briefcase
+    title: "Stage 2: Series A (Priced Round)"
+    text: "18 months later, your product hits $100k MRR. A Tier-1 VC offers a **$5,000,000** investment at a **$20,000,000 Pre-Money Valuation**. As a condition of the term sheet, the VC requires creating an unallocated **10% Post-Money Employee Option Pool** *prior* to the Series A conversion (meaning the pool dilutes founders and SAFE holders, not the Series A VC)."
+```
 
 **Calculate the following:**
 1. What percentage of the company do the Pre-Seed SAFE investors own immediately upon conversion?

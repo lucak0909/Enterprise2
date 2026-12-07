@@ -1,6 +1,8 @@
-# Runway & Dilution Simulator: a hand-built component
-# (components/interactive/RunwayDilutionSim.tsx) built from the spec in this
-# section's "Interactive Element" notes.
+# Snowboard Run: a hand-built game (components/interactive/games/snowboard-run).
+# The maths is the topic's own, in lib/sim/finance.ts. The words and numbers the
+# old simulator showed are kept in the game; a few new labels are marked draft_by.
 id: runway-dilution
 title: "Runway & Dilution Simulator"
-component: runway-dilution
+device: snowboard-run
+data: {}
+draft_by: "claude (new game labels and verdict lines; author to review)"
