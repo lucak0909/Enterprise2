@@ -7,6 +7,9 @@ import { getProgress, setQuest, updateProgress } from "@/lib/progress";
 import { InteractiveView } from "./interactive/InteractiveView";
 import { QuickCheck, readQuiz, type QuizQuestion } from "./QuickCheck";
 
+/** One shared list: a new [] on every render would re-run the slots effect forever, and links would stop working. */
+const NO_GAMES: Interactive[] = [];
+
 /**
  * Renders a section's HTML and brings its interactive bits to life:
  * - GFM checklists become tickable, remembered per page in localStorage
@@ -18,7 +21,7 @@ import { QuickCheck, readQuiz, type QuizQuestion } from "./QuickCheck";
 export function Article({
   html,
   pageKey,
-  interactives = [],
+  interactives = NO_GAMES,
   checkpoint,
 }: {
   html: string;
