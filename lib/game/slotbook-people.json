@@ -1,0 +1,160 @@
+{
+ "title": {
+  "you": 34
+ },
+ "gym-ticket": {
+  "aoife": 48
+ },
+ "gym-aoife": {
+  "aoife": 50
+ },
+ "gym-yes": {
+  "aoife": 50
+ },
+ "gym-pay": {
+  "aoife": 50
+ },
+ "gym-awkward": {
+  "aoife": 50
+ },
+ "gym-bikes": {
+  "m4": 94,
+  "m3": 85,
+  "m2": 77,
+  "m1": 68
+ },
+ "gym-phone": {
+  "aoife": 48
+ },
+ "gym-queue": {
+  "aoife": 29,
+  "m1": 49,
+  "m2": 63,
+  "m3": 77,
+  "m4": 91
+ },
+ "desk-ship": {
+  "you": 34
+ },
+ "desk-backlog": {
+  "you": 34
+ },
+ "desk-data": {
+  "you": 34,
+  "cto": 9
+ },
+ "data-noshow": {
+  "you": 34
+ },
+ "data-waitlist": {
+  "you": 34
+ },
+ "data-cancel": {
+  "you": 34
+ },
+ "data-compete": {
+  "you": 34
+ },
+ "desk-inbox": {
+  "you": 34,
+  "cto": 9
+ },
+ "desk-sums": {
+  "you": 34,
+  "cto": 9
+ },
+ "board": {
+  "cto": 14,
+  "you": 88
+ },
+ "build-sms": {
+  "cto": 14,
+  "you": 88
+ },
+ "build-deposit": {
+  "cto": 14,
+  "you": 88
+ },
+ "build-waitlist": {
+  "cto": 14,
+  "you": 88
+ },
+ "build-both": {
+  "cto": 14,
+  "you": 88
+ },
+ "price": {
+  "cto": 14,
+  "you": 88
+ },
+ "priced": {
+  "cto": 14,
+  "you": 88
+ },
+ "test-choose": {
+  "cto": 14,
+  "you": 88
+ },
+ "test-door": {
+  "you": 34
+ },
+ "test-wizard": {
+  "you": 52
+ },
+ "test-flag": {},
+ "test-launch": {},
+ "burned": {
+  "m1": 11,
+  "m2": 31,
+  "aoife": 50,
+  "m3": 69,
+  "m4": 89
+ },
+ "pitch": {
+  "you": 48,
+  "ceo": 69,
+  "cto": 88
+ },
+ "pitch-code": {
+  "you": 48,
+  "ceo": 69,
+  "cto": 88
+ },
+ "pitch-good": {
+  "you": 48,
+  "ceo": 69,
+  "cto": 88
+ },
+ "pitch-queue": {
+  "you": 48,
+  "ceo": 69,
+  "cto": 88
+ },
+ "pitch-meh": {
+  "you": 48,
+  "ceo": 69,
+  "cto": 88
+ },
+ "pitch-bad": {
+  "you": 48,
+  "ceo": 69,
+  "cto": 88
+ },
+ "ceo-asks": {
+  "you": 48,
+  "ceo": 69,
+  "cto": 88
+ },
+ "end-approved": {
+  "you": 48,
+  "ceo": 69,
+  "cto": 88
+ },
+ "end-removed": {
+  "you": 50
+ },
+ "end-paralysis": {},
+ "end-wrong": {
+  "you": 34
+ }
+}

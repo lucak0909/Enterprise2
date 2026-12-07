@@ -7,7 +7,8 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="site-footer-inner">
         <p>{footer.text}</p>
-        <p>
+        <p className="site-footer-links">
+          <Link href="/credits">{footer.credits_link}</Link>
           <Link href="/about">{footer.about_link}</Link>
         </p>
       </div>

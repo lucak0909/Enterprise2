@@ -13,6 +13,8 @@ import {
   rehypeCollectToc,
   rehypeDropEmptySections,
   rehypeDropLeadingTitle,
+  rehypeEmojis,
+  rehypeFigures,
   rehypeInteractives,
   rehypeLinksAndTables,
   rehypeMermaid,
@@ -71,6 +73,8 @@ export async function renderMarkdown(source: string, options: RenderOptions = {}
     .use(rehypeSanitize, schema)
     .use(rehypeKatex)
     .use(rehypeMermaid)
+    .use(rehypeFigures)
+    .use(rehypeEmojis)
     .use(rehypeSlug)
     .use(rehypeLinksAndTables)
     .use(rehypeCollectToc)

@@ -61,6 +61,20 @@ with the real names and owners.
   `<details><summary>` reveal boxes, ```` ```mermaid ```` diagrams, and LaTeX maths in
   `$...$` / `$$...$$`. Money like `$20M` is fine next to maths. A `$...$` pair only counts
   as maths if it contains LaTeX (`\frac`, `^`, `_`, `{}`).
+- ```` ```figure ```` blocks draw pixel-art diagrams and cards from a few lines of YAML. The kinds
+  are `art`, `road`, `stairs`, `checks`, `signals`, `cards` and `swap`; `lib/figures/schema.ts` lists
+  the fields, and `startup/commercialisation/content.md` uses every one. Symbol names are the files in
+  `public/pixel/symbols/`. A mistake stops the build with a message naming the figure. Example:
+
+  ````
+  ```figure
+  kind: cards
+  title: "Two ways to find out"
+  cards:
+    - { symbol: ear, title: "Listen", text: "What users complain about" }
+    - { symbol: phone, title: "Call", text: "*Why* they behave that way" }
+  ```
+  ````
 - **Notes for editors or the web team** go in HTML comments (`<!-- ... -->`) or a blockquote
   starting `> **Final edit:**`. Readers never see these.
 - Headings with nothing under them (like an unfilled template section) are hidden from
@@ -83,6 +97,9 @@ message telling you which file and line.
   top of `lib/game/schema.ts`. `startup/commercialisation/interactive/slotbook.yaml` uses
   every feature, and `founder/contract-negotiations/interactive/founders-agreement.yaml`
   is a short example.
+- `device: handheld` plays a game on the two-screen console instead of the arcade cabinet. Each scene
+  and choice can then name a `picture:`, which has to be drawn first
+  (`scripts/pixel/scenes/slotbook.mjs`). It can't show `multi` or `outcomes` scenes.
 - The two money simulators (`runway-dilution`, `mission-runway`) are React components. Their
   YAML file only names the component.
 

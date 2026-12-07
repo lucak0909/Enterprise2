@@ -84,7 +84,8 @@ Rules that keep the site honest:
 - **Quotes from real people need written consent** before you replace a placeholder.
 - **No Nintendo-style motifs** in any art. **Company logos appear only on the landing islands**
   (the Y Combinator sign, a DPL sign, the Google G and a CERN sign), a team decision for this
-  unpublished college project. Everywhere else, companies appear as text only.
+  unpublished college project, and as the LinkedIn mark beside names on the Credits page.
+  Everywhere else, companies appear as text only.
 
 ### Checkpoints and topics
 
@@ -112,10 +113,12 @@ to the file, or the `world.yaml` field, its words come from.
 
 ### Topic pages
 
-Topic pages render `content.md` as written. Two things are picked up automatically:
+Topic pages render `content.md` as written, including ` ```figure ` blocks (pixel diagrams and cards; see
+`content/README.md`). Three things are picked up automatically:
 
 - **Exercise quest log:** the first numbered list (`1.`, `2.` ...) under the `## Exercise` heading
   becomes a checklist. Ticks are saved in the browser.
+- **Symbols:** emojis such as ✅, ❌ and ⚠️ become the site's own pixel symbols.
 - **Lap bar:** the `##` headings become the sticky progress bar. Long headings are shortened
   (Introduction becomes Intro, "Case Study: ..." becomes Case study, and so on).
 
@@ -134,15 +137,15 @@ Topic pages render `content.md` as written. Two things are picked up automatical
 | `--pink` | `#FF4FB0` | links on hover; section headings off the world pages (`--accent`'s default) |
 | `--gold` | `#FFD23F` | links, H3, the picked option (a gold fill) |
 | `--ok` / `--bad` | `#3DF5A0` / `#FF4F6A` | game verdicts |
-| `--accent` | per world | set by `[data-world="<path>"]` on the page wrapper |
+| `--accent` | per world | set by `[data-world="<path>"]` on the page wrapper. On a topic page it is the topic's own colour (`--topic`, from `world.yaml`), lifted if it is too dark for small text, and `--pink` follows it |
 
 World accents: founder `#FF8A5C`, startup `#3DF5A0`, mnc `#5FB6FF`, not-for-profit `#C08BFF`.
 Text on an accent fill is black.
 
 Fonts are self-hosted from `app/fonts` with `next/font/local` (Latin subsets only): **Bruno Ace** (`--font-display`) for page titles only
-(`.page-title`, `.world-title`, `.banner-title`, `.garage-title`), in capitals and thickened with a
+(`.page-title`, `.world-title`, `.garage-title`), in capitals and thickened with a
 text stroke, as the closest web font to the lettering in the landing title art, and for section
-headings (`.section-title`) in sentence case without the stroke; **Press Start 2P**
+headings (`.section-title`, `.prose h2`) in sentence case without the stroke; **Press Start 2P**
 (`--font-pixel`) for short labels only (topic badges, "Start", counters, eyebrows), never below
 11px; **Lexend** (`--font-body`) for reading text, at 18px with a 72ch measure, and in semibold for
 any title longer than a few words (topic cards and tabs, story cards, the quiz heading).
@@ -155,7 +158,7 @@ kart drive and smooth scrolling.
 
 | Area | Components |
 |---|---|
-| Chrome | `SiteHeader` (`backOnly` on the garage and path pages), `SiteFooter` |
+| Chrome | `SiteHeader` (`backOnly` on the garage, path and credits pages), `SiteFooter` |
 | Landing | `WorldChips` (desktop map chips and the kart drive), `MobileChips` |
 | World page | `CityBanner`, `CheckpointGrid`, `WorldParts` (what, imagine, racer, ghost laps, sources), `RaceQuestions` (pre-race, finish line), `FitCheck` |
 
@@ -167,7 +170,8 @@ points at the answer under the pointer or with keyboard focus. A picked answer f
 for 260 ms before the next question (instant with reduced motion). The result shows a trophy, the
 score and a ten-cell gauge.
 | Topic page | `CityBanner` (topic variant), `LapBar`, `Article` (prose, quest log, game portals) |
-| Games | `ArcadeCabinet` wraps every game. `interactive/InteractiveView` passes `onComplete`, which clears the checkpoint |
+| Games | `ArcadeCabinet` wraps every game except those with `device: handheld`, which play on `interactive/HandheldGame`. `interactive/InteractiveView` passes `onComplete`, which clears the checkpoint |
+| Credits | `KartAvatar` (a team member in their kart, or just their helmet) |
 | Kart | `KartSprite` (rear and side views), `KartBuilder` (the garage) |
 
 Data helpers in `lib/` are pure and unit-tested: `world.ts` (schema, checkpoints, citations),
@@ -198,6 +202,9 @@ npm run pixel
 |---|---|
 | `scripts/pixel/maps/icons/*.txt` (16x16, shared palette in `build-pixel.mjs`) | `public/pixel/icons/<city>/*.svg`, tinted per city with weather drawn only on empty pixels |
 | `scripts/pixel/maps/ui/*.txt` (own palette at the top of each map) | `public/pixel/ui/*.svg` at one unit per pixel, sized in CSS: the quiz's menu cursor, chequered flag, trophy and start lights |
+| `scripts/pixel/maps/symbols/*.txt` (up to 14x14; the build adds the outline) | `public/pixel/symbols/*.svg` (16x16), for figures, emojis and the handheld's meters |
+| `scripts/pixel/scenes/figures.mjs` (drawn in code) | `public/pixel/figures/*.png`, the pictures in ` ```figure ` blocks, shown 3x |
+| `scripts/pixel/scenes/slotbook.mjs` + `people.mjs` (192x128, two idle frames side by side) | `public/pixel/slotbook/*.png` and `lib/game/slotbook-people.json` (where each person stands, so speech bubbles point at them) |
 | `scripts/pixel/scenes/banners.mjs` (160x48, drawn in code) | `public/pixel/banners/*.svg` |
 | `scripts/pixel/scenes/landing.mjs` + `lib/landing-scene.json` (320x256, drawn in code) | `public/pixel/landing-sky.png`, `landing-clouds.png`, `landing-scene.png` (layers, shown 4x with `image-rendering: pixelated`) and `landing-edge.json` (bottom-row colours) |
 
@@ -232,6 +239,20 @@ a gate on it, and the last one is chequered. Additional resources and sources co
 finish, off the line. Where the browser supports scroll-driven animation, the kerb beside the
 section you are reading is lit and the rest dims; under reduced motion it is simply lit.
 
+**Topic pages** follow the path page: a neon title on page colour above a shorter strip of the banner
+(230px), then a kerb down the left edge with a gate at each `##` heading, all in the topic's own
+colour. Text keeps its 72ch measure; figures, tables and games use the full width. Tables have a
+filled heading row and banded rows; on phones each row becomes a card. Mermaid diagrams are
+recoloured in `Article.tsx`.
+
+**The handheld** (`HandheldGame.tsx`) is an original two-screen console in amber, with no console
+maker's shapes or branding. The story plays in pixels on one screen, with speech in a bubble, and the
+choices are on the other. From 1240px it opens like a book; below that the screens stack. Each turn
+has two beats: choose, then see what happened. The pad, A and B work, but only repeat what the
+screen's own buttons do, so they are hidden from screen readers and the Tab order; the keyboard
+has Tab, the arrow keys and Enter. People move for about five seconds after each new picture, and not
+at all under reduced motion.
+
 **Topic colours** come from the city's banner: each `checkpoint_icons` entry in `world.yaml` has a
 `colour` picked from a landmark in the art (San Francisco's Golden Gate orange, Geneva's Jet d'Eau
 blue, and so on). The colour fills the topic's card and its tab, in dark text; a topic still to be
@@ -252,7 +273,8 @@ sky, a strip of clouds that drifts one scene pixel at a time (`steps(320)` over 
 the islands, track and hill. The track is plain dark grey: the straight has a dashed white centre
 line, and its four branches curve out of it (one smooth distance field) with no markings. From
 `fadeFrom` down, a CSS mask fades the scene into the page. On top sit the heading, the chips, the
-player's kart and a pixel tyre in the top right corner that links to the garage.
+player's kart, a pixel tyre in the top right corner that links to the garage, and a pixel
+trophy in the top left corner that links to the credits.
 
 The heading and the tyre are artwork made outside the pixel build:
 `public/pixel/E2_LandingPageTitle.svg` and `public/pixel/tyre_icon.svg`. They were exported on
@@ -276,6 +298,13 @@ its controls. On wide screens the kart's column has a fixed height (700px, about
 panel), so the kart stays put when the panel's height changes. If a tab gains controls, check that
 height in `app/globals.css`.
 The tab names are in `content/_site/shared.yaml` (`tab_racer`, `tab_paint`, `tab_parts`, `next_tab`).
+
+**The credits** (`/credits`) show the team as a race, driving left, with one lane per team: leads in
+front, and bigger teams in two rows behind them. Everything about people is in `lib/team.ts`: names, jobs, LinkedIn links, looks (hair, skin,
+kart and helmet colours) and `RACE`, the running order. `KartAvatar` draws each person from their
+`look`; without one they get a grey kart and a closed visor. Everyone has one kart, for their team
+job; each section's writers show behind its lead as small helmets, linked to their karts. Author names on
+the path and topic pages show the same helmet and link to that person's kart.
 
 The kart (`KartSprite`) has two views, both drawn 1:1 with the scene's pixels: the rear view is
 32×28, and the side view (facing right) is 48×28, with the tyres on the same row (24). Both are

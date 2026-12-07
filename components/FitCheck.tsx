@@ -176,7 +176,7 @@ export function FitCheck({
             </ul>
             {stage.i > 0 && (
               <button type="button" className="link-button fit-back" onClick={() => go({ kind: "q", i: stage.i - 1 })}>
-                <span aria-hidden="true">◀ </span>
+                <span className="tri tri-left" aria-hidden="true" />{" "}
                 {t.back}
               </button>
             )}

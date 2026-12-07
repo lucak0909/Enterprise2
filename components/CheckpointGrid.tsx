@@ -53,7 +53,7 @@ export function CheckpointGrid({ path, checkpoints }: { path: string; checkpoint
                 <span className="checkpoint-title">{c.title}</span>{" "}
                 <span className="checkpoint-foot">
                   <span className="checkpoint-race">
-                    {t.open} <span aria-hidden="true">▶</span>
+                    {t.open} <span className="tri" aria-hidden="true" />
                   </span>{" "}
                   {cleared && (
                     <span className="checkpoint-status is-cleared">

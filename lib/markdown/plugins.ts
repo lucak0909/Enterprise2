@@ -2,6 +2,7 @@ import type { Element, ElementContent, Root, RootContent } from "hast";
 import { toString } from "hast-util-to-string";
 import { SKIP, visit } from "unist-util-visit";
 import type { VFile } from "vfile";
+import { renderFigure, symbol } from "../figures/render";
 import { restoreCurrency } from "./currency";
 
 export interface TocItem {
@@ -188,6 +189,69 @@ export function rehypeMermaid() {
   };
 }
 
+/** ```figure blocks (YAML, see lib/figures) become pixel-styled figures. Runs after sanitising. */
+export function rehypeFigures() {
+  return (tree: Root) => {
+    visit(tree, "element", (node, index, parent) => {
+      if (!parent || index === undefined || node.tagName !== "pre") return;
+      const code = node.children.find((c): c is Element => c.type === "element");
+      const classes = code?.properties?.className;
+      if (!code || !Array.isArray(classes) || !classes.includes("language-figure")) return;
+      parent.children[index] = renderFigure(toString(code));
+      return SKIP;
+    });
+  };
+}
+
+/** Emojis and the site's own pixel symbol for each: [symbol, what a screen reader says]. */
+const EMOJI: Record<string, [string, string]> = {
+  "✅": ["tick", "Yes"], "✔": ["tick", "Yes"], "☑": ["tick", "Yes"],
+  "❌": ["cross", "No"], "✖": ["cross", "No"],
+  "⚠": ["warn", "Warning"], "⚡": ["bolt", ""], "❤": ["heart", ""],
+  "🎯": ["target", ""], "💰": ["coin", ""], "📈": ["bars", ""], "📊": ["bars", ""],
+  "📞": ["phone", ""], "📦": ["parcel", ""], "🛡": ["shield", ""], "🔧": ["spanner", ""],
+  "💎": ["gem", ""], "🏁": ["flag", ""], "🐛": ["bug", ""], "📅": ["calendar", ""], "📚": ["books", ""], "💬": ["talk", ""],
+};
+const EMOJI_RE = new RegExp(`(${Object.keys(EMOJI).join("|")})\\uFE0F?`, "u");
+
+/** Emojis look different on every device, so the ones writers use become the site's symbols. */
+export function rehypeEmojis() {
+  return (tree: Root) => {
+    visit(tree, "text", (node, index, parent) => {
+      if (!parent || index === undefined || !EMOJI_RE.test(node.value)) return;
+      if (parent.type === "element" && (parent.tagName === "code" || parent.tagName === "pre")) return;
+      // split() with a capture group: text, emoji, text, emoji, ...
+      const parts = node.value.split(EMOJI_RE).flatMap((part, i): ElementContent[] => {
+        if (i % 2 === 0) return part ? [{ type: "text", value: part }] : [];
+        const [name, alt] = EMOJI[part] as [string, string];
+        return [symbol(name, alt, "sym-inline")];
+      });
+      parent.children.splice(index, 1, ...parts);
+      return [SKIP, index + parts.length];
+    });
+  };
+}
+
+/**
+ * On a phone each table row becomes a card, so every cell carries its column's heading. The roles
+ * keep it a table for screen readers, which browsers otherwise drop once the CSS changes `display`.
+ */
+function labelCells(table: Element) {
+  const headings: string[] = [];
+  visit(table, "element", (node) => {
+    if (node.tagName === "th") headings.push(toString(node).trim());
+    if (node.tagName === "thead" || node.tagName === "tbody") node.properties.role = "rowgroup";
+    if (node.tagName !== "tr") return;
+    node.properties.role = "row";
+    const cells = node.children.filter((c): c is Element => c.type === "element");
+    cells.forEach((cell, i) => {
+      cell.properties.role = cell.tagName === "th" ? "columnheader" : "cell";
+      if (cell.tagName === "td" && headings[i]) cell.properties.dataLabel = headings[i];
+    });
+  });
+  table.properties.role = "table";
+}
+
 /** External links open in a new tab and say so. Wide tables get a scroll wrapper. */
 export function rehypeLinksAndTables() {
   return (tree: Root) => {
@@ -197,13 +261,14 @@ export function rehypeLinksAndTables() {
       node.properties.target = "_blank";
       node.properties.rel = ["noopener", "noreferrer"];
       node.children.push(
-        el("span", { className: ["ext"], ariaHidden: "true" }, [{ type: "text", value: " ↗" }]),
+        el("span", { className: ["ext"], ariaHidden: "true" }, []),
         el("span", { className: ["sr-only"] }, [{ type: "text", value: " (opens in a new tab)" }]),
       );
       return SKIP;
     });
     visit(tree, "element", (node, index, parent) => {
       if (node.tagName !== "table" || !parent || index === undefined) return;
+      labelCells(node);
       parent.children[index] = el("div", { className: ["table-wrap"] }, [node]);
       return SKIP;
     });

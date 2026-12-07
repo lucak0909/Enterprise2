@@ -10,7 +10,7 @@ import { InteractiveView } from "./interactive/InteractiveView";
  * Renders a section's HTML and brings its interactive bits to life:
  * - GFM checklists become tickable, remembered per page in localStorage
  * - the first numbered list in the Exercise section becomes a tickable quest log
- * - ```mermaid blocks are drawn as diagrams (dark theme, to sit on the arcade palette)
+ * - ```mermaid blocks are drawn as diagrams in the arcade palette
  * The HTML comes from our own markdown at build time.
  */
 export function Article({
@@ -151,16 +151,59 @@ function enableQuestLog(root: HTMLElement, pageKey: string): () => void {
 
 let mermaidReady: Promise<typeof import("mermaid").default> | undefined;
 
+const MERMAID_COLOURS = {
+  darkMode: true,
+  fontFamily: "Lexend, system-ui, sans-serif",
+  fontSize: "16px",
+  background: "#1a1440",
+  primaryColor: "#2b1f55",
+  primaryTextColor: "#fffdf7",
+  primaryBorderColor: "#7a6bd0",
+  lineColor: "#b9aee6",
+  textColor: "#e9e3ff",
+  clusterBkg: "#120c2e",
+  clusterBorder: "#7a6bd0",
+  edgeLabelBackground: "#1a1440",
+  quadrant1Fill: "#17493f",
+  quadrant2Fill: "#241c55",
+  quadrant3Fill: "#241c55",
+  quadrant4Fill: "#5a1c38",
+  quadrant1TextFill: "#fffdf7",
+  quadrant2TextFill: "#fffdf7",
+  quadrant3TextFill: "#fffdf7",
+  quadrant4TextFill: "#fffdf7",
+  quadrantPointFill: "#f6c46a",
+  quadrantPointTextFill: "#fffdf7",
+  quadrantXAxisTextFill: "#e9e3ff",
+  quadrantYAxisTextFill: "#e9e3ff",
+  quadrantTitleFill: "#fffdf7",
+  quadrantInternalBorderStrokeFill: "#7a6bd0",
+  quadrantExternalBorderStrokeFill: "#7a6bd0",
+};
+
+/** Writers pick a highlight for GitHub's white page (`classDef focus fill:...`); swap in the site's. */
+function siteHighlight(source: string): string {
+  return source.replace(/^(\s*classDef\s+focus)\s.*$/gm, "$1 fill:#f6c46a,stroke:#fff6d0,color:#0b0820,stroke-width:3px;");
+}
+
 async function renderMermaid(root: HTMLElement) {
   const blocks = Array.from(root.querySelectorAll<HTMLElement>(".mermaid-diagram:not([data-rendered])"));
   if (blocks.length === 0) return;
   mermaidReady ??= import("mermaid").then(({ default: mermaid }) => {
-    mermaid.initialize({ startOnLoad: false, theme: "dark", securityLevel: "strict" });
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: "strict",
+      look: "classic",
+      theme: "base",
+      themeVariables: MERMAID_COLOURS,
+      // Wide enough for a label under each point
+      quadrantChart: { chartWidth: 760, chartHeight: 560, pointLabelFontSize: 15, quadrantLabelFontSize: 17 },
+    });
     return mermaid;
   });
   const mermaid = await mermaidReady;
   for (const [i, block] of blocks.entries()) {
-    const source = block.querySelector(".mermaid-src")?.textContent ?? "";
+    const source = siteHighlight(block.querySelector(".mermaid-src")?.textContent ?? "");
     try {
       const { svg } = await mermaid.render(`mermaid-${Date.now()}-${i}`, source);
       block.innerHTML = svg;

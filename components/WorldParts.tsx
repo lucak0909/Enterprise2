@@ -46,7 +46,7 @@ export function ImagineBox({ lines }: { lines: string[] }) {
         <Rich key={i} as="p" className={i === lines.length - 1 && lines.length > 1 ? "dialogue-last" : undefined} html={citeHtml(p)} />
       ))}
       <span className="dialogue-caret" aria-hidden="true">
-        ▼
+        <span className="tri tri-down" />
       </span>
     </div>
   );

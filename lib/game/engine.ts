@@ -10,6 +10,8 @@ export interface Feedback {
   title: string;
   lines: string[];
   say?: string;
+  /** Handheld games: the picture that goes with what happened. */
+  picture?: string;
   deltas: Record<string, number>;
 }
 
@@ -97,6 +99,7 @@ function applyOutcome(game: DecisionGame, state: GameState, o: Outcome, fb: Feed
   for (const c of o.cards) if (!cards.some((x) => x.id === c.id)) cards.push(c);
   if (o.say) fb.say = o.say;
   if (o.feedback) fb.lines.push(o.feedback);
+  if (o.picture) fb.picture = o.picture;
   return { ...state, meters, flags, cards };
 }
 
@@ -237,7 +240,7 @@ export function submitNumber(game: DecisionGame, state: GameState, value: number
   return goTo(game, next, resolveNext(s.next, next));
 }
 
-/** Pick evidence cards from the notebook (e.g. for a pitch). Sets `pitched:<cardId>` flags. */
+/** Pick evidence cards from the notebook (e.g. for a pitch). Sets `pitched` and `pitched:<cardId>` flags. */
 export function pickCards(game: DecisionGame, state: GameState, cardIds: string[]): GameState {
   const s = currentScene(game, state);
   if (!s || s.kind !== "cards") throw new Error("Not a card scene");
@@ -245,6 +248,7 @@ export function pickCards(game: DecisionGame, state: GameState, cardIds: string[
   if (chosen.length !== Math.min(s.pick, state.cards.length)) throw new Error(`Pick ${s.pick} cards`);
   const fb: Feedback = { title: `Evidence: ${chosen.map((c) => c.text).join("; ") || "none"}`, lines: [], deltas: {} };
   const flags = [...state.flags, ...chosen.map((c) => `pitched:${c.id}`)];
+  if (chosen.length) flags.push("pitched");
   if (s.weakFlag && chosen.some((c) => c.weak)) flags.push(s.weakFlag);
   let next: GameState = { ...state, flags };
   for (const extra of s.also) if (check(extra.when, next)) next = applyOutcome(game, next, extra, fb);

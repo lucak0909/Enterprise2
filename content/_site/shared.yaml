@@ -18,6 +18,7 @@ header:
 
 footer:
   text: Enterprise II project, ISE
+  credits_link: Credits
   about_link: Sources and AI use
 
 not_found:
@@ -51,6 +52,16 @@ garage:
   tab_paint: Paint
   tab_parts: Parts
   next_tab: "Next: {tab}"
+
+# The people themselves (names, jobs, karts, race order) are in lib/team.ts.
+credits:
+  title: Credits
+  description: The people who made this site, and what each of them did.
+  intro: Meet the team who made this site.
+  # Read aloud before each section's list of writers.
+  writers: Writers
+  # Read aloud after each name that links to LinkedIn.
+  linkedin: on LinkedIn (opens in a new tab)
 
 about:
   title: Sources and AI use

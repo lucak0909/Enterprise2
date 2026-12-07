@@ -6,6 +6,7 @@ import { isComponentGame, type Interactive } from "@/lib/game/schema";
 import { clearTopic, updateProgress } from "@/lib/progress";
 import { ArcadeCabinet } from "../ArcadeCabinet";
 import { DecisionGame } from "./DecisionGame";
+import { HandheldGame } from "./HandheldGame";
 
 type SimProps = { onComplete?: () => void };
 
@@ -46,6 +47,7 @@ export function InteractiveView({
       </ArcadeCabinet>
     );
   }
+  if (game.device === "handheld") return <HandheldGame game={game} onComplete={complete} />;
   return (
     <ArcadeCabinet title={marqueeTitle(game.title)}>
       <DecisionGame game={game} onComplete={complete} />

@@ -10,7 +10,7 @@ export function SiteHeader({ back, backOnly = false }: { back?: { href: string; 
   const backLink = back ?? { href: "/", label: shared.header.home };
   const backAnchor = (
     <Link href={backLink.href}>
-      <span aria-hidden="true">◀ </span>
+      <span className="tri tri-left" aria-hidden="true" />{" "}
       {backLink.label}
     </Link>
   );

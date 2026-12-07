@@ -214,7 +214,6 @@ a.placeholder { color: var(--muted); }
  */
 .page-title,
 .world-title,
-.banner-title,
 .garage-title {
   font-family: var(--font-display-stack);
   text-transform: uppercase;
@@ -292,6 +291,24 @@ a.placeholder { color: var(--muted); }
 }
 
 .link-button:hover { color: var(--pink); }
+
+/* Pixel triangles, instead of characters that some phones draw as emojis. */
+:root {
+  --tri: polygon(0 0, 30% 0, 30% 14%, 50% 14%, 50% 28%, 75% 28%, 75% 42%, 100% 42%, 100% 58%, 75% 58%, 75% 72%, 50% 72%, 50% 86%, 30% 86%, 30% 100%, 0 100%);
+}
+
+.tri {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 12px;
+  background: currentColor;
+  clip-path: var(--tri);
+}
+
+.tri-left { rotate: 180deg; }
+.tri-down { rotate: 90deg; }
+.tri-up { rotate: -90deg; }
 
 .scanlines {
   position: absolute;
@@ -379,6 +396,7 @@ a.placeholder { color: var(--muted); }
 }
 
 .site-footer p { margin: 0; }
+.site-footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 
 /* ---------- Banners ---------- */
 
@@ -401,25 +419,6 @@ a.placeholder { color: var(--muted); }
   object-position: center bottom;
 }
 
-.banner-topic { height: 288px; }
-
-.banner-topic .banner-art {
-  height: 100%;
-  object-fit: cover;
-  object-position: center bottom;
-}
-
-/* Keeps the title readable over busy art without hiding it. */
-.banner-topic::after {
-  content: "";
-  position: absolute;
-  inset: 35% 0 0 0;
-  background: linear-gradient(180deg, rgba(11, 8, 32, 0) 0%, rgba(11, 8, 32, 0.82) 70%);
-  pointer-events: none;
-}
-
-.banner-topic .banner-text { z-index: 1; }
-
 .banner-kart {
   position: absolute;
   z-index: 1;
@@ -438,56 +437,7 @@ a.placeholder { color: var(--muted); }
 
 .banner-home .banner-kart svg { width: 100%; height: auto; }
 
-.banner-topic .banner-kart {
-  right: var(--pad);
-  bottom: 4px;
-}
-
-.banner-text {
-  position: absolute;
-  color: var(--text-strong);
-  text-shadow: 2px 2px 0 #000;
-}
-
-.banner-topic .banner-text {
-  left: var(--pad);
-  right: calc(var(--pad) + 120px);
-  bottom: 24px;
-}
-
-.banner-eyebrow { font-size: 12px; }
-
-.banner-title {
-  margin: 8px 0 0;
-  font-weight: 400;
-  font-size: 46px;
-  line-height: 1.05;
-  text-shadow: 4px 4px 0 #000;
-  max-width: 900px;
-}
-
-.banner-topic .banner-title { font-size: 40px; }
-
-.banner-meta {
-  margin: 10px 0 0;
-  font-size: 18px;
-}
-
-.banner-meta { font-size: 16px; }
-
-@media (max-width: 1000px) {
-  .banner-title { font-size: 34px; }
-  .banner-topic .banner-title { font-size: 30px; }
-}
-
-@media (max-width: 768px) {
-  .banner-title,
-  .banner-topic .banner-title { font-size: 28px; }
-  .banner-topic { height: 260px; }
-  .banner-topic .banner-text { right: var(--pad); bottom: 18px; }
-  .banner-topic .banner-title { font-size: 24px; }
-  .banner-topic .banner-kart { display: none; }
-}
+.banner-meta { margin: 14px 0 0; font-size: 17px; color: var(--text); }
 
 /* ---------- World home page ---------- */
 
@@ -654,6 +604,25 @@ a.placeholder { color: var(--muted); }
 @media (max-width: 768px) {
   .world { --gutter: 34px; --kerb: 6px; --gate: 16px; --gate-y: calc(36px + 21px * 0.625); }
   .leg { padding-bottom: 16px; }
+}
+
+/* Topic pages: the same head and banner, in the topic's own colour, with a shorter strip of art. */
+.topic[data-world] {
+  --accent: var(--topic);
+  --pink: var(--accent); /* no pink here: buttons and hovers follow the topic */
+}
+
+/* The darker topic colours (bricks, flags) are lifted until small text in them is readable. */
+@supports (color: oklch(from red max(l, 0.5) c h)) {
+  .topic[data-world] { --accent: oklch(from var(--topic) max(l, 0.7) c h); }
+}
+
+.topic .world-title { font-size: 40px; max-width: 1000px; text-wrap: balance; }
+.topic .banner-home,
+.topic .banner-home .banner-art { max-height: 230px; }
+
+@media (max-width: 768px) {
+  .topic .world-title { font-size: clamp(17px, 5.8vw, 34px); overflow-wrap: break-word; } /* fits "Commercialisation" on one line */
 }
 
 .draft-tag {
@@ -1355,6 +1324,18 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
 
 .author-tag { color: var(--text-strong); font-weight: 600; }
 
+/* Someone on the team: their helmet, then their name, linked to the Credits page. */
+a.author-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  vertical-align: middle;
+}
+
+a.author-tag:hover { color: var(--gold); }
+a.author-tag svg { flex: none; }
+
 .empty-section { color: var(--muted); font-style: italic; }
 
 /* ---------- Topic page ---------- */
@@ -1476,32 +1457,81 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
 
 /* ---------- Prose: writers' markdown ---------- */
 
+/*
+ * A topic page is a lap of the same course as its path page: the kerb runs down the left edge, in
+ * the topic's colour, and every section heading is a gate on it. Text keeps a reading measure;
+ * figures, tables and games use the full width.
+ */
+.prose {
+  --gutter: 64px;
+  --kerb: 8px;
+  --gate: 22px;
+  position: relative;
+  padding-left: var(--gutter);
+}
+
+.prose::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--kerb);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--accent) 0 16px,
+    color-mix(in srgb, #fffdf7 70%, var(--accent)) 16px 32px
+  );
+}
+
 .prose > * { max-width: var(--measure); }
-.prose > .interactive-slot,
+.prose > .fig,
 .prose > .table-wrap,
 .prose > .mermaid-diagram,
+.prose > .interactive-slot { max-width: 1136px; }
 .prose > .katex-display { max-width: 860px; }
 
 .prose h2 {
-  font-family: var(--font-pixel-stack);
+  position: relative;
+  font-family: var(--font-display-stack);
   font-weight: 400;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--pink);
-  margin: 52px 0 16px;
+  font-size: 30px;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+  margin: 72px 0 20px;
   scroll-margin-top: 110px;
+  text-wrap: balance;
+}
+
+.prose > h2::before {
+  content: "";
+  position: absolute;
+  top: calc(0.625em - var(--gate) / 2);
+  left: calc(var(--gutter) * -1 + var(--kerb) / 2 - var(--gate) / 2);
+  width: var(--gate);
+  height: var(--gate);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg);
 }
 
 .prose > h2:first-child { margin-top: 24px; }
 
 .prose h3 {
-  font-family: var(--font-pixel-stack);
-  font-weight: 400;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--gold);
-  margin: 32px 0 12px;
+  font-family: var(--font-body-stack);
+  font-weight: 600;
+  font-size: 23px;
+  line-height: 1.3;
+  color: color-mix(in srgb, var(--accent) 45%, #fff);
+  margin: 44px 0 12px;
   scroll-margin-top: 110px;
+  text-wrap: balance;
+}
+
+@media (max-width: 768px) {
+  .prose { --gutter: 24px; --kerb: 6px; --gate: 16px; }
+  .prose h2 { font-size: 23px; margin-top: 52px; }
+  .prose h3 { font-size: 20px; margin-top: 32px; }
 }
 
 .prose h4 {
@@ -1521,20 +1551,25 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
 
 .prose a { color: var(--gold); }
 .prose a:hover { color: var(--pink); }
-.prose .ext { font-size: 0.85em; }
+/* "Opens in a new tab": a pixel arrow pointing up and out. */
+.prose .ext {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-left: 5px;
+  background: currentColor;
+  clip-path: polygon(22% 0, 100% 0, 100% 78%, 78% 78%, 78% 44%, 56% 44%, 56% 67%, 33% 67%, 33% 89%, 11% 89%, 11% 67%, 33% 67%, 33% 44%, 56% 44%, 56% 22%, 22% 22%);
+}
 
+/* Asides: a flat panel with a kerb in the topic's colour down its side. */
 .prose blockquote {
-  margin: 20px 4px;
-  padding: 16px 20px;
-  background: var(--panel-deep);
-  box-shadow:
-    0 -4px 0 0 var(--line),
-    0 4px 0 0 var(--line),
-    -4px 0 0 0 var(--line),
-    4px 0 0 0 var(--line);
+  margin: 24px 0;
+  padding: 18px 22px 18px 34px;
+  background: repeating-linear-gradient(to bottom, var(--accent) 0 12px, #fffdf7 12px 24px) 0 0 / 8px 100% no-repeat, var(--panel);
 }
 
 .prose blockquote p:last-child { margin-bottom: 0; }
+.prose blockquote > p > strong:first-child { color: var(--accent); }
 
 .prose hr {
   border: 0;
@@ -1543,7 +1578,9 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
   margin: 32px 0;
 }
 
-.prose img {
+.prose hr:has(+ h2) { display: none; } /* the heading's gate already marks the break */
+
+.prose img:not(.pixelated) {
   max-width: 100%;
   height: auto;
   border: 4px solid var(--line);
@@ -1566,15 +1603,12 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
 
 .prose pre code { background: none; padding: 0; }
 
+/* Tables: a filled heading row and banded rows, no grid lines. */
 .table-wrap {
+  width: fit-content;
+  min-width: min(100%, 72ch);
   overflow-x: auto;
-  margin: 0 4px 20px;
-  padding: 0;
-  box-shadow:
-    0 -4px 0 0 var(--line),
-    0 4px 0 0 var(--line),
-    -4px 0 0 0 var(--line),
-    4px 0 0 0 var(--line);
+  margin: 8px 0 28px;
   background: var(--panel);
 }
 
@@ -1582,33 +1616,50 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
 .table-wrap table {
   border-collapse: collapse;
   width: 100%;
-  font-size: 16px;
-  line-height: 1.45;
+  font-size: 17px;
+  line-height: 1.5;
 }
 
 .prose th,
 .prose td {
-  border: 2px solid var(--line);
-  padding: 8px 12px;
+  padding: 14px 18px;
   text-align: left;
   vertical-align: top;
 }
 
+.prose td { max-width: 60ch; }
+.prose tbody tr:nth-child(even) { background: color-mix(in srgb, var(--track) 70%, var(--panel)); }
+.prose td:first-child { color: var(--text-strong); font-weight: 600; }
+
 .prose thead th {
-  background: var(--panel-deep);
-  color: var(--gold);
+  background: var(--accent);
+  color: #0b0820;
   font-weight: 600;
 }
 
+.prose thead th strong { color: inherit; }
+
+/* On a phone every row is a card, and each cell carries its column's heading. */
+@media (max-width: 640px) {
+  .prose .table-wrap { width: auto; min-width: 0; }
+  .prose :is(table, tbody, tr, td) { display: block; }
+  .prose thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .prose tr { padding: 12px 16px; }
+  .prose td { max-width: none; padding: 4px 0; }
+  .prose td:empty { display: none; }
+  .prose td[data-label]:not(:first-child)::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+}
+
 .prose details {
-  margin: 0 4px 20px;
-  padding: 12px 16px;
+  margin: 0 0 20px;
+  padding: 14px 18px;
   background: var(--panel);
-  box-shadow:
-    0 -4px 0 0 var(--line),
-    0 4px 0 0 var(--line),
-    -4px 0 0 0 var(--line),
-    4px 0 0 0 var(--line);
 }
 
 .prose summary {
@@ -1622,14 +1673,16 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
 .prose summary::-webkit-details-marker { display: none; }
 
 .prose summary::before {
-  content: "▶";
+  content: "";
   display: inline-block;
-  color: var(--gold);
+  width: 10px;
+  height: 14px;
   margin-right: 10px;
-  font-size: 0.8em;
+  background: var(--gold);
+  clip-path: var(--tri);
 }
 
-.prose details[open] > summary::before { content: "▼"; }
+.prose details[open] > summary::before { rotate: 90deg; }
 .prose details[open] > summary { margin-bottom: 10px; }
 
 .prose .contains-task-list { list-style: none; padding-left: 0.4em; }
@@ -1676,20 +1729,292 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
 .quest-log > li.is-done .quest-text { color: var(--muted); }
 
 .mermaid-diagram {
-  margin: 0 4px 20px;
-  padding: 16px;
+  margin: 0 0 24px;
+  padding: 22px;
   background: var(--panel);
   overflow-x: auto;
-  box-shadow: 0 0 0 4px var(--line);
 }
 
-.mermaid-diagram svg { max-width: 100%; height: auto; }
+.mermaid-diagram svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.prose .mermaid-diagram :is(strong, b) { color: inherit; }
+.mermaid-diagram .node :is(rect, polygon) { stroke-width: 3px; }
+.mermaid-diagram .edgePaths path { stroke-width: 3px; }
+.mermaid-diagram .cluster rect { stroke-dasharray: 8 6; }
 .mermaid-src { white-space: pre-wrap; color: var(--muted); font-size: 14px; }
 
 .katex { color: var(--text-strong); }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 
-/* ---------- Arcade cabinet (every mini-game) ---------- */
+/* ---------- Figures on topic pages (```figure blocks, lib/figures) ---------- */
+
+.tone-green { --tone: #3df5a0; }
+.tone-amber { --tone: #f6c46a; }
+.tone-blue { --tone: #5c92d8; }
+.tone-violet { --tone: #8a78d8; }
+.tone-grey { --tone: #8a84b4; }
+
+.fig { margin: 28px 0 36px; font-size: 17px; line-height: 1.45; }
+.fig ul,
+.fig ol { list-style: none; margin: 0; padding: 0; }
+.fig li { margin: 0; }
+.fig p { margin: 0; }
+
+.fig-title {
+  margin: 0 0 16px;
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--text-strong);
+  text-wrap: balance;
+}
+
+.fig-text { display: block; color: var(--text); }
+.fig .fig-caption { margin-top: 14px; max-width: var(--measure); }
+.fig-label { display: block; font-size: 14px; font-weight: 600; color: var(--accent); }
+
+.sym { width: 48px; height: 48px; flex: none; }
+.sym-inline { width: 1.25em; height: 1.25em; vertical-align: -0.25em; }
+
+/* A small flag on the step that matters most. */
+.fig-flag {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 3px 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0b0820;
+  background: #fffdf7;
+}
+
+/* Pictures. The opening one runs full width with its line as a headline. */
+.fig-art { display: block; max-width: 100%; height: auto; }
+.prose > .fig-art:first-child { margin-top: 8px; }
+.prose > .fig-art { display: block; }
+.fig-art > .fig-art { width: 100%; }
+.prose > .fig:first-child .fig-title { font-size: 28px; color: var(--accent); }
+.prose > .fig:first-child .fig-caption { font-size: 20px; color: var(--text-strong); }
+
+.fig-keyed { padding: 24px; background: var(--panel); }
+.fig-keyed.is-side { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; }
+.fig-keyed.is-side .fig-art { flex: 0 1 auto; min-width: 0; }
+.fig-keyed.is-side .fig-key { flex: 1 1 260px; display: grid; gap: 18px; }
+.fig-keyed.is-below .fig-art { width: 100%; max-width: 960px; margin: 0 auto 20px; }
+.fig-keyed.is-below .fig-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+.fig-key li { padding-left: 14px; border-left: 8px solid var(--tone); }
+.fig-value { font-family: var(--font-pixel-stack); font-size: 14px; color: var(--text-strong); white-space: nowrap; }
+.is-below .fig-value { display: block; margin: 4px 0; font-size: 18px; }
+.is-side .fig-value { display: block; margin: 6px 0; font-size: 32px; color: var(--tone); }
+
+/* The road: steps stand beside a strip of track; the way back loops under the first phase. */
+.road { display: grid; grid-template-columns: var(--cols); align-items: start; }
+.road-phase { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+.road .road-name { padding: 10px 16px; color: #0b0820; background: var(--tone); }
+.road-name strong { margin-right: 6px; font-size: 19px; color: inherit; }
+.road-phase + .road-phase .road-name { box-shadow: -4px 0 0 var(--bg); }
+.road-steps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding-top: 4px !important; }
+.road-phase + .road-phase .road-steps { padding-left: 0 !important; box-shadow: -4px 0 0 var(--bg); }
+
+.road-step {
+  display: flex;
+  flex-direction: column;
+  min-height: 176px;
+  padding: 18px 16px;
+  background: var(--panel);
+}
+
+.road-step .sym { margin-bottom: 10px; }
+.road-step strong { font-size: 19px; }
+.road-step.is-focus { background: color-mix(in srgb, var(--tone) 26%, var(--panel)); }
+
+.road-track {
+  height: 36px;
+  background:
+    repeating-linear-gradient(90deg, var(--tone) 0 16px, #fffdf7 16px 32px) 0 0 / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, rgba(255, 253, 247, 0.85) 0 14px, transparent 14px 28px) 0 20px / 100% 4px no-repeat,
+    #3a3846;
+}
+
+/* Back along the road from "Market fit?" (the last third) to "Problem" (the first). */
+.road .road-back {
+  position: relative;
+  margin: 0 calc(100% / 6 - 4px);
+  height: 44px;
+  border: 8px solid #ff8a7a;
+  border-top: 0;
+  text-align: center;
+}
+
+.road-back::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: -10px;
+  width: 28px;
+  height: 20px;
+  background: #ff8a7a;
+  clip-path: polygon(43% 0, 57% 0, 57% 20%, 71% 20%, 71% 40%, 86% 40%, 86% 70%, 100% 70%, 100% 100%, 0 100%, 0 70%, 14% 70%, 14% 40%, 29% 40%, 29% 20%, 43% 20%);
+}
+
+.road-back span { position: relative; top: 20px; padding: 2px 14px; font-weight: 600; color: var(--text-strong); background: var(--bg); }
+
+/* Checks on a pull request */
+.checks { background: var(--panel); }
+.check { display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 4px 20px; padding: 12px 20px; }
+.check:nth-child(even) { background: color-mix(in srgb, var(--track) 70%, var(--panel)); }
+.check .sym { width: 32px; height: 32px; justify-self: center; }
+.check.is-fail { background: #4a1636; }
+.check code { font-size: 17px; font-weight: 600; color: var(--text-strong); background: none; padding: 0; }
+.fig .checks-verdict { padding: 16px 20px 16px 88px; color: #0b0820; background: #ff8a7a; }
+.checks-verdict strong { color: inherit; }
+
+/* Signals: each group's row runs in from the left, behind you, and out to the right. */
+.signals { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 210px minmax(0, 1fr); }
+.signals-head { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding-bottom: 12px; font-weight: 600; color: var(--accent); }
+.signals-head span:last-child { grid-column: 3; padding-left: 32px; }
+
+.signals-you {
+  grid-column: 2;
+  grid-row: 2;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  color: #0b0820;
+  background: var(--accent);
+}
+
+.signals-you strong { margin-top: 12px; font-size: 22px; color: inherit; }
+.signals-you .fig-text { color: inherit; }
+.signals-rows { grid-column: 1 / -1; grid-row: 2; display: grid; gap: 4px; }
+.signals-rows li { display: grid; grid-template-columns: minmax(0, 1fr) 210px minmax(0, 1fr); background: var(--panel); }
+.signal-in { display: flex; align-items: center; gap: 16px; padding: 14px 32px 14px 16px; }
+.signal-out { grid-column: 3; align-self: center; padding: 14px 16px 14px 32px; }
+
+/* An arrow into you, and one out. */
+.signals-rows li { position: relative; }
+.signals-rows li::before,
+.signals-rows li::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: calc(50% - 11px);
+  width: 16px;
+  height: 22px;
+  background: var(--gold);
+  clip-path: var(--tri);
+}
+.signals-rows li::before { left: calc(50% - 105px - 24px); }
+.signals-rows li::after { left: calc(50% + 105px + 6px); }
+
+/* Symbol cards */
+.fig-deck { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0 12px; margin-bottom: -12px !important; }
+/* Subgrid lines up the titles, texts and "start with" lines across a row of cards. */
+.fig .fig-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; align-content: start; margin-bottom: 12px; padding: 20px; background: var(--panel); }
+.fig-card-title { margin: 12px 0 4px; font-size: 19px; line-height: 1.3; }
+.fig .fig-more { padding-top: 14px; font-size: 16px; }
+
+/* Say this, not that: two speech bubbles to a row. */
+.swap { display: grid; gap: 22px; }
+.swap li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+.swap li > div { position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 18px; }
+.swap .sym { width: 32px; height: 32px; }
+.swap-not { color: var(--text); background: #3a1638; }
+.swap-not .fig-label { color: #ff9a8a; }
+.swap-but { color: #140e30; background: #fffdf7; }
+.swap-but .fig-label { color: #0e5a40; }
+.swap li > div::after {
+  content: "";
+  position: absolute;
+  left: 28px;
+  top: 100%;
+  width: 18px;
+  height: 12px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 100% 33%, 67% 33%, 67% 67%, 33% 67%, 33% 100%, 0 100%);
+}
+
+/* The staircase */
+.fig .stairs-up,
+.fig .stairs-along { font-weight: 600; color: var(--accent); }
+.stairs-along { margin-top: 12px !important; text-align: right; }
+.stairs { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); align-items: end; }
+
+.stair {
+  display: flex;
+  flex-direction: column;
+}
+
+.stair::after {
+  content: "";
+  height: calc(16px + var(--i) * 44px);
+  background: color-mix(in srgb, var(--accent) calc(30% + var(--i) * 14%), var(--panel));
+  box-shadow: inset 0 6px 0 color-mix(in srgb, var(--accent) 60%, #fff), inset 4px 0 0 color-mix(in srgb, var(--accent) 60%, #fff);
+}
+
+.stair-top { display: flex; flex-direction: column; padding: 0 14px 14px 4px; }
+.stair-top strong { margin-top: 8px; font-size: 19px; }
+.stair-top .fig-text { font-size: 16px; }
+
+@media (max-width: 1000px) {
+  .fig-deck { grid-template-columns: repeat(min(var(--cols), 2), minmax(0, 1fr)); }
+}
+
+@media (max-width: 860px) {
+  .fig-keyed { padding: 16px; }
+  .fig-deck { grid-template-columns: minmax(0, 1fr); }
+  .fig .fig-card { grid-row: auto; grid-template: none / 48px minmax(0, 1fr); column-gap: 16px; padding: 16px; }
+  .fig-card .sym { grid-row: 1 / span 3; }
+  .fig-card-title { margin-top: 0; }
+  .fig-card > p { grid-column: 2; }
+
+  /* The road runs down the page */
+  .road { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .road-phase { display: flex; flex-direction: column; grid-row: auto; }
+  .road-steps { grid-auto-flow: row; grid-auto-columns: auto; }
+  .road-step { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; min-height: 0; padding: 14px 16px; }
+  .road-step .sym { grid-row: 1 / span 3; margin: 0; }
+  .road-step > :not(.sym) { grid-column: 2; }
+  .road-step .fig-flag { justify-self: start; }
+  .road-track { height: 24px; background-position: 0 0, 0 13px, 0 0; }
+  .road .road-back { order: -1; margin: 0; height: auto; padding: 10px 16px; border: 0; text-align: left; background: #4a1636; }
+  .road-phase .road-back { order: 1; }
+  .road-back::before { display: none; }
+  .road-back span { top: 0; padding: 0; background: none; }
+  .road-phase + .road-phase .road-name,
+  .road-phase + .road-phase .road-steps { box-shadow: none; }
+
+  .check { grid-template-columns: 32px minmax(0, 1fr); gap: 4px 14px; padding: 12px 14px; }
+  .check-build { grid-column: 2; }
+  .fig .checks-verdict { padding: 14px; }
+
+  .signals { display: block; }
+  .signals-head { display: none; }
+  .signals-you { margin-bottom: 4px; }
+  .signals-rows li { display: block; padding: 14px 16px; }
+  .signals-rows li::before,
+  .signals-rows li::after { display: none; }
+  .signal-in { padding: 0; }
+  .signal-out .sr-only { position: static; display: block; width: auto; height: auto; margin: 0; clip: auto; clip-path: none; white-space: normal; font-size: 14px; font-weight: 600; color: var(--accent); }
+  .signal-out { margin: 10px 0 0 64px; padding: 0 0 0 12px; border-left: 4px solid var(--accent); }
+
+  .swap li { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .swap { gap: 34px; }
+
+  /* Each step of the stairs starts further in */
+  .stairs { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .stair { flex-direction: row; margin-left: calc(var(--i) * 14px) !important; background: var(--panel); border-left: 8px solid var(--accent); }
+  .stair::after { display: none; }
+  .stair-top { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; padding: 12px 14px; }
+  .stair-top .sym { grid-row: 1 / span 3; }
+  .stair-top > :not(.sym) { grid-column: 2; }
+  .stair-top strong { margin-top: 0; }
+  .stair-top .fig-flag { justify-self: start; }
+}
+
+/* ---------- Arcade cabinet (every mini-game but the handheld ones) ---------- */
 
 .interactive-slot { margin: 28px 0 36px; }
 
@@ -1700,7 +2025,7 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
   padding: 0 26px 22px;
   box-shadow:
     0 0 0 6px #120c2e,
-    0 0 40px rgba(255, 79, 176, 0.35);
+    0 0 40px color-mix(in srgb, var(--pink) 35%, transparent);
 }
 
 .cabinet-marquee {
@@ -1712,7 +2037,7 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
   padding: 18px 10px;
   margin: 0 -26px;
   background: #120c2e;
-  text-shadow: 0 0 10px #ff4fb0, 0 0 2px #ff4fb0;
+  text-shadow: 0 0 10px var(--pink), 0 0 2px var(--pink);
 }
 
 .cabinet-screen {
@@ -1745,7 +2070,7 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
   border-radius: 50%;
 }
 
-.cabinet-button.is-pink { background: #ff4fb0; box-shadow: 0 4px 0 #8e1f5e; }
+.cabinet-button.is-pink { background: var(--pink); box-shadow: 0 4px 0 color-mix(in srgb, var(--pink) 55%, #000); }
 .cabinet-button.is-gold { background: #ffd23f; box-shadow: 0 4px 0 #8e6a0a; }
 
 @media (max-width: 640px) {
@@ -1820,7 +2145,7 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
   line-height: 1.5;
 }
 
-.game-primary:hover { background: #ff7cc6; }
+.game-primary:hover { background: color-mix(in srgb, var(--pink) 75%, #fff); }
 .game-primary:disabled { background: #6b4060; cursor: not-allowed; }
 
 .game-secondary {
@@ -2366,6 +2691,10 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
 
 .kart-corner .crop { width: 64px; }
 
+/* The Credits link: the pixel trophy, in the opposite corner. */
+.credits-corner { right: auto; left: 24px; }
+.credits-icon { display: block; width: 64px; height: 64px; }
+
 .kart-corner:focus-visible {
   outline: 3px solid var(--pink);
   outline-offset: 2px;
@@ -2575,6 +2904,8 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
   .landing-stage { padding-top: 0; }
   .kart-corner { top: 8px; right: 8px; }
   .kart-corner .crop { width: 48px; }
+  .credits-corner { right: auto; left: 8px; }
+  .credits-icon { width: 48px; height: 48px; }
   .world-chips { display: none; }
   .mobile-chips {
     display: grid;
@@ -2995,6 +3326,151 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
 .ai-use dt { font-weight: 600; }
 .ai-use dd { margin: 4px 0 0; color: var(--muted); }
 
+/* ---------- Credits ---------- */
+
+/*
+ * The team as a race, driving left (app/credits/page.tsx), one lane per team. A team of more than
+ * three drives in two rows. From 720px they are behind their lead; on phones, under them.
+ */
+.race-track {
+  --lane-line: repeating-linear-gradient(90deg, #fffdf7 0 48px, transparent 48px 84px);
+  --kerb: repeating-linear-gradient(90deg, var(--pink) 0 32px, #fffdf7 32px 64px);
+  padding: 16px 0;
+  background:
+    var(--kerb) top / 100% 16px no-repeat,
+    var(--kerb) bottom / 100% 16px no-repeat,
+    #4b4963;
+  color: #fffdf7;
+}
+
+.race-track ul { list-style: none; margin: 0; padding: 0; }
+
+/* The finish line runs down the left, just ahead of the leads. */
+.race-lanes {
+  padding-left: 24px;
+  background: conic-gradient(#14121f 25%, #fffdf7 0 50%, #14121f 0 75%, #fffdf7 0) left top / 24px 24px repeat-y;
+}
+
+.race-lane {
+  position: relative;
+  padding: 44px 16px 20px;
+  background: var(--lane-line) top / 100% 4px no-repeat;
+}
+
+.race-lane:first-child { background: none; } /* the kerb is this lane's edge */
+
+.race-lane-name {
+  position: absolute;
+  top: 18px;
+  left: 16px;
+  margin: 0;
+  font-family: var(--font-pixel-stack);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--gold);
+}
+
+.race-leads,
+.race-crews,
+.crew-writers { display: flex; flex-wrap: wrap; }
+
+/* At most three to a row: 30% leaves no room for a fourth. */
+.race-track .race-team {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(100px, 30%), 1fr));
+  gap: 12px 0;
+  margin-top: 12px;
+}
+.race-track .race-crews { gap: 16px 24px; }
+.crew { display: flex; flex-wrap: wrap; }
+.crew-writers { align-items: flex-start; }
+
+.driver {
+  width: 136px;
+  max-width: 100%;
+  padding: 4px 2px;
+  line-height: 1.3;
+  text-align: center;
+  scroll-margin: 96px 16px;
+}
+
+.driver p { margin: 0; }
+.driver .kart-avatar { display: block; width: 132px; height: auto; margin: 0 auto 4px; }
+.driver-name { font-weight: 600; font-size: 17px; }
+.driver-name a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  color: inherit;
+}
+.driver-name a:hover { color: var(--gold); }
+.driver-name img { flex: none; }
+.driver-title { font-size: 14px; }
+.driver.is-lead { width: min(202px, 50%); }
+.driver.is-lead .kart-avatar { width: 198px; }
+
+/* Arriving from an author's name on another page. */
+.driver:target { outline: 4px solid var(--gold); outline-offset: 2px; }
+
+/* A writer whose own kart is elsewhere on the track. */
+.crew-mini {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 64px;
+  padding: 24px 0 8px;
+  font-size: 14px;
+  line-height: 1.3;
+  color: #fffdf7;
+}
+
+.crew-mini:hover { color: var(--gold); }
+
+@media (max-width: 719px) {
+  .race-team .kart-avatar { width: 99px; }
+}
+
+@media (min-width: 720px) {
+  .race-lanes { max-width: 1520px; margin: 0 auto; }
+  .race-lane {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: center;
+    padding: 44px 12px 16px 16px;
+  }
+  .race-leads { flex-wrap: nowrap; gap: 12px; }
+  .driver.is-lead { width: 202px; }
+  .race-track .race-team { grid-template-columns: repeat(3, minmax(0, 320px)); margin: 0; }
+  .race-track .race-crews {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 600px));
+    gap: 12px 0;
+  }
+  .crew,
+  .crew-writers { flex-wrap: nowrap; }
+}
+
+/* Karts bob a pixel, hubs turn a quarter at a time, and the dust flickers. */
+.ka-spin { transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ka-bob { animation: ka-bob 700ms steps(1, end) var(--ka-delay, 0ms) infinite; }
+  .ka-spin { animation: ka-spin 480ms steps(4) infinite; }
+  .ka-trail { animation: ka-trail 560ms steps(1, end) var(--ka-delay, 0ms) infinite; }
+}
+
+@keyframes ka-bob { 50% { transform: translateY(1px); } }
+@keyframes ka-spin { to { transform: rotate(-360deg); } }
+@keyframes ka-trail {
+  33% { transform: translateX(1px); }
+  66% { transform: translateX(2px); }
+}
+
 /* ---------- 404 ---------- */
 
 .lost { text-align: center; padding-top: 32px; }
@@ -3054,7 +3530,7 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
   .banner-kart,
   .cabinet-panel,
   .checkpoint-nav { display: none !important; }
-  .banner-text { position: static; color: #000; text-shadow: none; }
+  .world-title { color: #000; text-shadow: none; }
   .prose h2,
   .section-title { color: #000; }
   a { color: #000; }

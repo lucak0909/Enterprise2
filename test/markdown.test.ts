@@ -61,7 +61,8 @@ describe("renderMarkdown", () => {
 
   it("renders GFM tables and task lists", async () => {
     const { html } = await renderMarkdown("| a | b |\n| - | - |\n| 1 | 2 |\n\n- [ ] todo", reader);
-    expect(html).toContain('<div class="table-wrap"><table>');
+    expect(html).toContain('<div class="table-wrap"><table role="table">');
+    expect(html).toContain('<td role="cell" data-label="b">2</td>');
     expect(html).toContain('type="checkbox"');
   });
 

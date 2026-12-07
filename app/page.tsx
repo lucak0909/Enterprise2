@@ -92,11 +92,14 @@ export default function LandingPage() {
   });
   const offMap = slugs.filter((s) => !ISLANDS[s]).map((s) => getWorldMeta(s, nav.find((p) => p.slug === s)?.label));
 
-  const { home } = getSiteText();
+  const { home, shared } = getSiteText();
 
   return (
     <main id="main" className="landing">
       <div className="landing-stage">
+        <Link href="/credits" className="kart-corner credits-corner" aria-label={shared.footer.credits_link} title={shared.footer.credits_link}>
+          <img className="credits-icon pixelated" src={pixelUrl("ui/trophy.svg")} width={16} height={16} alt="" />
+        </Link>
         <Link href="/garage" className="kart-corner" aria-label={home.buttons.build_kart} title={home.buttons.build_kart}>
           <CroppedImg src={pixelUrl("tyre_icon.svg")} art={TYRE_ART} alt="" />
         </Link>
