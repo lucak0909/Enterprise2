@@ -182,6 +182,8 @@ export const score = z.object({
   grades: z.array(z.object({ grade: z.string(), when: condition.optional(), text: z.string() })).min(1),
 });
 
+const deviceName = z.string().regex(/^[a-z0-9-]+$/, "use-a-kebab-case-name");
+
 /** A decision game (data-driven). */
 export const decisionGame = z.object({
   id: z.string(),
@@ -190,8 +192,8 @@ export const decisionGame = z.object({
   /** Set when Claude drafted the text and the section author hasn't reviewed it yet. Not shown on the site. */
   draft_by: z.string().optional(),
   startLabel: z.string().default("Start"),
-  /** "handheld" plays on a two-screen console with pictures; the default is the arcade cabinet. */
-  device: z.enum(["cabinet", "handheld"]).default("cabinet"),
+  /** What the game plays on: the arcade cabinet, or a folder in components/interactive/games (e.g. "handheld"). */
+  device: deviceName.default("cabinet"),
   /** Handheld games: the title picture. */
   picture: z.string().optional(),
   start: z.string(),
@@ -210,7 +212,20 @@ export const componentGame = z.object({
   draft_by: z.string().optional(),
 });
 
-export const interactive = z.union([componentGame, decisionGame]);
+/**
+ * A game with its own rules. `device` is its folder in components/interactive/games, and `data` holds
+ * its words and numbers, checked by that folder's data.ts (test/devices.test.ts).
+ */
+export const customGame = z
+  .object({
+    id: z.string(),
+    title: z.string(),
+    device: deviceName,
+    data: z.record(z.string(), z.unknown()),
+    draft_by: z.string().optional(),
+  })
+  .strict();
+
 
 export type Card = z.infer<typeof card>;
 export type Choice = z.infer<typeof choice>;
@@ -219,7 +234,8 @@ export type Meter = z.infer<typeof meter>;
 export type Ending = z.infer<typeof ending>;
 export type DecisionGame = z.infer<typeof decisionGame>;
 export type ComponentGame = z.infer<typeof componentGame>;
-export type Interactive = z.infer<typeof interactive>;
+export type CustomGame = z.infer<typeof customGame>;
+export type Interactive = ComponentGame | DecisionGame | CustomGame;
 export type Next = z.infer<typeof next>;
 export type Outcome = z.infer<typeof outcome>;
 
@@ -227,10 +243,17 @@ export function isComponentGame(g: Interactive): g is ComponentGame {
   return "component" in g;
 }
 
+export function isCustomGame(g: Interactive): g is CustomGame {
+  return "data" in g;
+}
+
 /** Parse and validate a game; also checks every scene/ending reference resolves. */
 export function parseInteractive(data: unknown): Interactive {
-  const game = interactive.parse(data);
-  if (isComponentGame(game)) return game;
+  // Picked by its telltale field, so a mistake is reported against the right format.
+  const keys = Object(data) as object;
+  if ("component" in keys) return componentGame.parse(data);
+  if ("data" in keys) return customGame.parse(data);
+  const game = decisionGame.parse(data);
 
   const sceneIds = new Set(game.scenes.map((s) => s.id));
   const endingIds = new Set(game.endings.map((e) => e.id));

@@ -14,6 +14,8 @@
 // - scenes/figures.mjs   pictures for the figures on topic pages.
 // - scenes/slotbook.mjs  the SlotBook Simulator's pictures, two idle frames side by side.
 //                   The people in both are drawn by scenes/people.mjs.
+// - scenes/games/<game>.mjs  one file per game, picked up by name. SPRITES go to games/<game>/*.png and
+//                   FIGURES (for that topic's page) to figures/*.png. Both map a name to () => canvas.px.
 // - scenes/banners.mjs  the four 160x48 city banners, drawn in code (see that file for the layout
 //                   every banner shares, so the kart stays on the road).
 // - scenes/landing.mjs  the 320x256 landing scene, drawn in code from lib/landing-scene.json and
@@ -25,7 +27,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { drawLanding } from "./scenes/landing.mjs";
 import { BANNER_CITIES, drawBanner } from "./scenes/banners.mjs";
 import { FIGURES } from "./scenes/figures.mjs";
@@ -296,6 +298,21 @@ function buildPictures() {
   return bytes;
 }
 
+// ---------- one file per game ----------
+async function buildGames() {
+  let bytes = 0;
+  const dir = path.join(HERE, "scenes", "games");
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".mjs"))) {
+    const { SPRITES = {}, FIGURES: figures = {} } = await import(pathToFileURL(path.join(dir, file)).href);
+    for (const [name, draw] of Object.entries(SPRITES)) bytes += write(`games/${file.replace(".mjs", "")}/${name}.png`, png(draw(), { alpha: true }));
+    for (const [name, draw] of Object.entries(figures)) {
+      if (name in FIGURES) throw new Error(`${file}: there is already a figure called "${name}"`);
+      bytes += write(`figures/${name}.png`, png(draw(), { alpha: true }));
+    }
+  }
+  return bytes;
+}
+
 // ---------- banners ----------
 function buildBanners() {
   let bytes = 0;
@@ -373,5 +390,6 @@ console.log(`ui       ${kb(buildUi())}`);
 console.log(`symbols  ${kb(buildSymbols())}`);
 console.log(`figures  ${kb(buildFigures())}`);
 console.log(`slotbook ${kb(buildPictures())}`);
+console.log(`games    ${kb(await buildGames())}`);
 console.log(`banners  ${kb(buildBanners())}`);
 console.log(`landing  ${kb(buildLanding())}`);

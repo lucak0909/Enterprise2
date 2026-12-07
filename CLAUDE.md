@@ -19,6 +19,11 @@ The site's pixel art is generated from text maps in `scripts/pixel/maps/` by `np
 Never edit `public/pixel/` by hand. Art made with codixel should end up as a map (or a source
 the build reads), not a hand-placed file in `public/pixel/`. See `docs/ui-design.md`, "Pixel art".
 
+### Topic pages
+
+Restyling a topic page or building its game: follow `docs/topic-page-guide.md` and the page's brief in
+`docs/rollout/`. Never change the author's words.
+
 ### UI design and polish
 
 - `frontend-design`: new pages or components, or reshaping an existing one. Keep to the

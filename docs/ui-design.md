@@ -170,7 +170,7 @@ points at the answer under the pointer or with keyboard focus. A picked answer f
 for 260 ms before the next question (instant with reduced motion). The result shows a trophy, the
 score and a ten-cell gauge.
 | Topic page | `CityBanner` (topic variant), `LapBar`, `Article` (prose, quest log, game portals) |
-| Games | `ArcadeCabinet` wraps every game except those with `device: handheld`, which play on `interactive/HandheldGame`. `interactive/InteractiveView` passes `onComplete`, which clears the checkpoint |
+| Games | `ArcadeCabinet` wraps every game except those with a `device:`, which bring their own frame from `interactive/games/<device>/` (see `docs/topic-page-guide.md`). `interactive/InteractiveView` passes `onComplete`, which clears the checkpoint |
 | Credits | `KartAvatar` (a team member in their kart, or just their helmet) |
 | Kart | `KartSprite` (rear and side views), `KartBuilder` (the garage) |
 
@@ -205,6 +205,7 @@ npm run pixel
 | `scripts/pixel/maps/symbols/*.txt` (up to 14x14; the build adds the outline) | `public/pixel/symbols/*.svg` (16x16), for figures, emojis and the handheld's meters |
 | `scripts/pixel/scenes/figures.mjs` (drawn in code) | `public/pixel/figures/*.png`, the pictures in ` ```figure ` blocks, shown 3x |
 | `scripts/pixel/scenes/slotbook.mjs` + `people.mjs` (192x128, two idle frames side by side) | `public/pixel/slotbook/*.png` and `lib/game/slotbook-people.json` (where each person stands, so speech bubbles point at them) |
+| `scripts/pixel/scenes/games/<game>.mjs` (one per game, picked up by name) | `public/pixel/games/<game>/*.png` for the game and `public/pixel/figures/*.png` for its page |
 | `scripts/pixel/scenes/banners.mjs` (160x48, drawn in code) | `public/pixel/banners/*.svg` |
 | `scripts/pixel/scenes/landing.mjs` + `lib/landing-scene.json` (320x256, drawn in code) | `public/pixel/landing-sky.png`, `landing-clouds.png`, `landing-scene.png` (layers, shown 4x with `image-rendering: pixelated`) and `landing-edge.json` (bottom-row colours) |
 
@@ -245,7 +246,7 @@ colour. Text keeps its 72ch measure; figures, tables and games use the full widt
 filled heading row and banded rows; on phones each row becomes a card. Mermaid diagrams are
 recoloured in `Article.tsx`.
 
-**The handheld** (`HandheldGame.tsx`) is an original two-screen console in amber, with no console
+**The handheld** (`interactive/games/handheld/`) is an original two-screen console in amber, with no console
 maker's shapes or branding. The story plays in pixels on one screen, with speech in a bubble, and the
 choices are on the other. From 1240px it opens like a book; below that the screens stack. Each turn
 has two beats: choose, then see what happened. The pad, A and B work, but only repeat what the

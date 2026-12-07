@@ -106,6 +106,8 @@ message telling you which file and line.
 - `device: handheld` plays a game on the two-screen console instead of the arcade cabinet. Each scene
   and choice can then name a `picture:`, which has to be drawn first
   (`scripts/pixel/scenes/slotbook.mjs`). It can't show `multi` or `outcomes` scenes.
+- Other `device:` names are games with their own look, each in `components/interactive/games/<device>/`.
+  `docs/topic-page-guide.md` explains how to build one.
 - The two money simulators (`runway-dilution`, `mission-runway`) are React components. Their
   YAML file only names the component.
 

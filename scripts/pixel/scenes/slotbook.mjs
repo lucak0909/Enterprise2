@@ -22,23 +22,23 @@ const WALL = {
   dawn: ["#120C2E", "#2A1C5A", "#5A3A86", "#B0608E", "#F2A07A"],
 };
 
-function backdrop(c, ramp, y1 = FLOOR) {
+export function backdrop(c, ramp, y1 = FLOOR) {
   for (let y = 0; y < y1; y++)
     for (let x = 0; x < c.w; x++) c.set(x, y, y < 8 ? ramp[0] : band(ramp, (y - 6) / (y1 - 6), x, y, 0.35));
 }
-function floor(c, [a, b, d], y0 = FLOOR) {
+export function floor(c, [a, b, d], y0 = FLOOR) {
   c.rect(0, y0, c.w, c.h - y0, b);
   c.rect(0, y0, c.w, 2, a);
   c.rect(0, y0 + 11, c.w, 1, d);
   for (let i = -6; i < 14; i++) c.line(96 + (i - 4) * 18, y0 + 2, 96 + (i - 4) * 34, c.h, d);
 }
-const shadow = (c, x, y, w, col) => {
+export const shadow = (c, x, y, w, col) => {
   c.rect(x - w / 2, y, w, 2, col);
   c.rect(x - w / 2 + 2, y + 2, w - 4, 1, col);
 };
 
 /** A lit box: light on the top and left, shade on the right and bottom, dark edge. */
-function box(c, x, y, w, h, [dark, shade, mid, light]) {
+export function box(c, x, y, w, h, [dark, shade, mid, light]) {
   c.rect(x - 1, y - 1, w + 2, h + 2, dark);
   c.rect(x, y, w, h, mid);
   c.rect(x, y, w, 1, light);
@@ -46,15 +46,15 @@ function box(c, x, y, w, h, [dark, shade, mid, light]) {
   c.rect(x + w - 1, y + 1, 1, h - 1, shade);
   c.rect(x + 1, y + h - 1, w - 1, 1, shade);
 }
-const WOOD = ["#2A1430", "#6A3440", "#A85E48", "#E09A62"];
-const STEEL = ["#140E30", "#5E5A86", "#9A96BC", "#D4D2EA"];
-const DARK = ["#0B0820", "#1E1844", "#342C66", "#5A5090"];
-const PAPER = ["#4E4A7A", "#B8B2D8", "#FFFDF7", "#FFFFFF"];
-const GOLD = ["#6A2E2A", "#C47A22", "#F2B42E", "#FFDC6E"];
-const GREEN = ["#0E4A40", "#1FA070", "#3DF5A0", "#B0FFD8"];
-const RED = ["#4E1230", "#A02838", "#FF5A4A", "#FFB09A"];
-const BLUE = ["#1E2A5E", "#3D79C4", "#7CC0F0", "#D6F0FF"];
-const DULL = ["#140E30", "#342C5C", "#5E5A86", "#9A96BC"];
+export const WOOD = ["#2A1430", "#6A3440", "#A85E48", "#E09A62"];
+export const STEEL = ["#140E30", "#5E5A86", "#9A96BC", "#D4D2EA"];
+export const DARK = ["#0B0820", "#1E1844", "#342C66", "#5A5090"];
+export const PAPER = ["#4E4A7A", "#B8B2D8", "#FFFDF7", "#FFFFFF"];
+export const GOLD = ["#6A2E2A", "#C47A22", "#F2B42E", "#FFDC6E"];
+export const GREEN = ["#0E4A40", "#1FA070", "#3DF5A0", "#B0FFD8"];
+export const RED = ["#4E1230", "#A02838", "#FF5A4A", "#FFB09A"];
+export const BLUE = ["#1E2A5E", "#3D79C4", "#7CC0F0", "#D6F0FF"];
+export const DULL = ["#140E30", "#342C5C", "#5E5A86", "#9A96BC"];
 
 // ---------- props ----------
 /** Spin bike: flywheel, frame, saddle, bars. y is the floor. */
