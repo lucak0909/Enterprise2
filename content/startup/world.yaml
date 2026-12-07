@@ -39,9 +39,9 @@ checkpoint_icons:
   game: Spot the Mistake
   topic: data-protection
   colour: "#9AA6CC" # the Samuel Beckett Bridge
-- icon: tbc
-  title: Topic 3 (TBC)
-  topic: topic-3
+- icon: planner
+  title: Project management
+  topic: project-management
   colour: "#C56C4A" # Georgian brick
 - icon: tbc
   title: Topic 4 (TBC)

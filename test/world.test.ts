@@ -155,7 +155,9 @@ describe("checkpoints", () => {
   it("points every topic in world.yaml at a folder that exists", () => {
     for (const slug of WORLD_ORDER) {
       for (const { topic, title } of getWorld(slug)?.checkpoint_icons ?? []) {
-        if (topic) expect(getTopicSlugs(slug), `${slug} ${title}`).toContain(topic);
+        if (!topic) continue;
+        const fix = `"${title}" points at content/${slug}/${topic}, which isn't there. Renamed it? Update its topic: in content/${slug}/world.yaml`;
+        expect(getTopicSlugs(slug), fix).toContain(topic);
       }
     }
   });
