@@ -299,11 +299,11 @@ a road (`.banner-home .banner-kart`, `.lost-kart`) allows for them.
 | `content/startup/world.yaml` | `racer_profile.role` | `[Startup]` |
 | `content/mnc/world.yaml` | `racer_profile.role` | `[Company]` |
 | `content/not-for-profit/world.yaml` | `racer_profile.role` | `[Charity or research lab]` |
-| `content/startup/world.yaml` | `checkpoint_icons` 3 and 4 | "Topic 3 (TBC)", "Topic 4 (TBC)" |
+| `content/startup/world.yaml` | `checkpoint_icons` 4 | "Topic 4 (TBC)" |
 | `content/mnc/world.yaml` | `checkpoint_icons` 2 and 3 | "Topic 2 (TBC)", "Topic 3 (TBC)" |
 | `content/*/world.yaml` (all four) | `draft_by` | Path lead to review, then delete the line |
 | `content/startup/home.md`, `content/mnc/home.md`, `content/not-for-profit/home.md` | whole file | Still the template: no before-you-read questions, stories or finish-line questions yet. Author is "Your name (Path Lead)" |
-| `founder/corruption-and-governance`, `startup/topic-3`, `startup/topic-4`, `mnc/topic-2`, `mnc/topic-3` | `author` | "Your name" (template topics) |
+| `founder/corruption-and-governance`, `startup/topic-4`, `mnc/topic-2`, `mnc/topic-3` | `author` | "Your name" (template topics) |
 | `content/startup/commercialisation/content.md` | `ai_use` | "TODO: declare AI use" |
 
 ### Content issues for writers
