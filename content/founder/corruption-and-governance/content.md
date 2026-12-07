@@ -17,6 +17,13 @@ A4 PLAN (~600-700 words of body text total)
   Additional Resources .... 4-5 links
 -->
 
+```figure
+kind: art
+title: "A startup's cash box"
+art: cash-box
+alt: "Pixel art of a small startup desk with one locked cash box and two keys."
+```
+
 ## Introduction
 
 Governance sounds like something for big companies with boardrooms and compliance teams.
@@ -29,32 +36,26 @@ corruption before it becomes your problem.
 
 ## Key Concepts
 
-**1. Corporate governance.** The rules for who controls the company and who checks them.
-In Ireland, directors owe statutory duties under the **Companies Act 2014 (s.228)**:
-act in good faith in the company's interest, avoid conflicts, and exercise care, skill
-and diligence. Being a founder doesn't exempt you, and "I didn't know" is rarely a defence.
-
-**2. Bribery and corruption.** Offering, giving or accepting anything of value to
-improperly influence a decision: cash, gifts, "consulting fees" or a job for someone's
-relative. Under Ireland's **Criminal Justice (Corruption Offences) Act 2018**, a *company*
-can be liable for bribes paid by its employees or agents, unless it can show it took
-**all reasonable steps** to prevent them. Penalties include unlimited fines and up to
-10 years' imprisonment. The UK Bribery Act 2010 has a similar "failure to prevent" offence.
-
-**3. Conflicts of interest.** When a founder's personal interests clash with the
-company's: hiring a partner's firm, or trading with another company you own. These
-aren't automatically illegal, but they must be **disclosed and approved** by someone
-independent. Hidden conflicts are where fraud begins.
-
-**4. Internal controls.** Simple checks that stop one person acting alone. *Separation of
-duties* means the person who approves a payment isn't the person who makes it. *Example:*
-any payment over €1,000 needs two founders to sign off, and the bank account is reconciled
-monthly by someone who didn't spend the money.
-
-**5. Honest reporting and speaking up.** Inflating user numbers or revenue to investors
-isn't "fake it till you make it". It's fraud. Make it safe to raise concerns: Ireland's
-**Protected Disclosures Act 2014** protects workers who report wrongdoing. A startup
-where nobody can question the founder has no early-warning system.
+```figure
+kind: cards
+columns: 2
+cards:
+  - symbol: scales
+    title: "1. Corporate governance."
+    text: "The rules for who controls the company and who checks them. In Ireland, directors owe statutory duties under the **Companies Act 2014 (s.228)**: act in good faith in the company's interest, avoid conflicts, and exercise care, skill and diligence. Being a founder doesn't exempt you, and \"I didn't know\" is rarely a defence."
+  - symbol: warn
+    title: "2. Bribery and corruption."
+    text: "Offering, giving or accepting anything of value to improperly influence a decision: cash, gifts, \"consulting fees\" or a job for someone's relative. Under Ireland's **Criminal Justice (Corruption Offences) Act 2018**, a *company* can be liable for bribes paid by its employees or agents, unless it can show it took **all reasonable steps** to prevent them. Penalties include unlimited fines and up to 10 years' imprisonment. The UK Bribery Act 2010 has a similar \"failure to prevent\" offence."
+  - symbol: founders
+    title: "3. Conflicts of interest."
+    text: "When a founder's personal interests clash with the company's: hiring a partner's firm, or trading with another company you own. These aren't automatically illegal, but they must be **disclosed and approved** by someone independent. Hidden conflicts are where fraud begins."
+  - symbol: shield
+    title: "4. Internal controls."
+    text: "Simple checks that stop one person acting alone. *Separation of duties* means the person who approves a payment isn't the person who makes it. *Example:* any payment over €1,000 needs two founders to sign off, and the bank account is reconciled monthly by someone who didn't spend the money."
+  - symbol: talk
+    title: "5. Honest reporting and speaking up."
+    text: "Inflating user numbers or revenue to investors isn't \"fake it till you make it\". It's fraud. Make it safe to raise concerns: Ireland's **Protected Disclosures Act 2014** protects workers who report wrongdoing. A startup where nobody can question the founder has no early-warning system."
+```
 
 ## Case Study
 
@@ -67,6 +68,18 @@ trading, loans and property. When customers rushed to withdraw in November 2022,
 John J. Ray III, who had overseen the Enron clean-up, told the court he had *"never in my
 career seen such a complete failure of corporate controls."* Bankman-Fried was convicted
 of fraud in 2023 and sentenced to **25 years**.
+
+```figure
+kind: art
+title: "Customer deposits at FTX"
+art: ftx-flow
+alt: "Pixel art diagram showing customer deposits moved to Alameda Research, used for trading, loans and property, before roughly $8 billion was missing and FTX collapsed into bankruptcy."
+layout: side
+key:
+  - { tone: blue, title: "Customer deposits" }
+  - { tone: amber, title: "Alameda Research", text: "trading, loans and property" }
+  - { tone: grey, title: "roughly $8 billion", text: "was missing" }
+```
 
 *Lesson:* an undisclosed related-party relationship, no separation of duties and no
 independent oversight let one person's decisions go unchecked until it was too late.
