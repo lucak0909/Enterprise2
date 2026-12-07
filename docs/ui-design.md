@@ -303,8 +303,7 @@ a road (`.banner-home .banner-kart`, `.lost-kart`) allows for them.
 | `content/mnc/world.yaml` | `checkpoint_icons` 2 and 3 | "Topic 2 (TBC)", "Topic 3 (TBC)" |
 | `content/*/world.yaml` (all four) | `draft_by` | Path lead to review, then delete the line |
 | `content/startup/home.md`, `content/mnc/home.md`, `content/not-for-profit/home.md` | whole file | Still the template: no before-you-read questions, stories or finish-line questions yet. Author is "Your name (Path Lead)" |
-| `founder/corruption-and-governance`, `startup/topic-3`, `startup/topic-4`, `mnc/topic-2`, `mnc/topic-3`, `not-for-profit/topic-3` | `author` | "Your name" (template topics) |
-| `content/not-for-profit/topic-4/corruptiongovernancenfp.md` | `author` | "Your name" |
+| `founder/corruption-and-governance`, `startup/topic-3`, `startup/topic-4`, `mnc/topic-2`, `mnc/topic-3` | `author` | "Your name" (template topics) |
 | `content/startup/commercialisation/content.md` | `ai_use` | "TODO: declare AI use" |
 
 ### Content issues for writers
@@ -316,12 +315,15 @@ These come from the writers' files, which the UI deliberately leaves as they are
    commercialisation, finance, corruption). Give each topic its own number.
 2. **Startup commercialisation is non-standard.** It has no Introduction, Case Study or Exercise
    headings, so the lap bar and quest log have less to work with.
-3. **No numbered list in the Exercise** for `mnc/topic-1`, `not-for-profit/topic-2` and
-   `not-for-profit/topic-4`, so they get no quest-log checklist.
+3. **No numbered list in the Exercise** for `mnc/topic-1`, so it gets no quest-log
+   checklist.
 4. **Games named but not built.** mnc "Choose Your Next Step" and the not-for-profit governance quiz
-   have no game YAML yet.
+   have no game YAML yet. The prompt for building the second one ("Protect the charity") is in a
+   comment in `not-for-profit/corruption-and-governance/content.md`.
 5. **Two games on one topic.** not-for-profit Ethics has two game YAMLs. Either one clears the
-   checkpoint; the card shows the first one's name.
+   checkpoint; the card shows the first one's name. not-for-profit Economics has the Mission and
+   Runway Simulator on the page, plus Last Bus on its own page
+   (`app/not-for-profit/economics-and-sustainability/last-bus`). Last Bus doesn't clear the checkpoint.
 6. **Founder anecdotes have no visible sources.** Their sources sit in an HTML comment in
    `home.md`, which the site strips. Add `[n]` references or a sources list.
 

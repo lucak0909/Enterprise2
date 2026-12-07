@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import YAML from "yaml";
+import { getTopicSlugs } from "../lib/content.js";
 import {
   WORLD_ORDER,
   citeHtml,
@@ -151,6 +152,14 @@ describe("checkpoints", () => {
     expect(extra.map((x) => x.slug)).toEqual(["e"]);
   });
 
+  it("points every topic in world.yaml at a folder that exists", () => {
+    for (const slug of WORLD_ORDER) {
+      for (const { topic, title } of getWorld(slug)?.checkpoint_icons ?? []) {
+        if (topic) expect(getTopicSlugs(slug), `${slug} ${title}`).toContain(topic);
+      }
+    }
+  });
+
   it("builds the founder world in world.yaml order with real titles", () => {
     const { checkpoints } = getCheckpoints("founder");
     expect(checkpoints.map((c) => c.slug)).toEqual([
@@ -167,10 +176,12 @@ describe("checkpoints", () => {
     expect(last?.title).toBe("Corruption and governance");
   });
 
-  it("keeps unmapped topic folders reachable", () => {
-    const { checkpoints, extra } = getCheckpoints("not-for-profit");
-    expect(checkpoints.length).toBe(4);
-    expect(extra.map((c) => c.slug)).toContain("topic-3");
+  it("keeps every topic folder reachable", () => {
+    for (const slug of WORLD_ORDER) {
+      const { checkpoints, extra } = getCheckpoints(slug);
+      expect(checkpoints.length, slug).toBe(4);
+      expect([...checkpoints, ...extra].map((c) => c.slug).sort(), slug).toEqual(getTopicSlugs(slug).sort());
+    }
     expect(getCheckpoints("no-such-path").checkpoints).toEqual([]);
   });
 });

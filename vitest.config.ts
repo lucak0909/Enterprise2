@@ -7,9 +7,12 @@ export default defineConfig({
       // Page/layout components are composition, not logic: they're exercised
       // by `next build`'s static generation (see the CI `build` job), not by
       // unit tests. Only lib/** holds real logic worth a coverage gate.
+      // scripts/ draws the pixel art, and .claude/ holds third-party skills.
       exclude: [
         "app/**",
         "components/**",
+        "scripts/**",
+        ".claude/**",
         "*.config.js",
         "*.config.ts",
         "next-env.d.ts",

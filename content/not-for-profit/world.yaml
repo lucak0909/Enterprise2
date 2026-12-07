@@ -33,17 +33,17 @@ checkpoint_icons:
 - icon: heart
   title: Ethics
   game: Who Should Have Access?
-  topic: topic-1
+  topic: ethics
   colour: "#8FB2E0" # the Jet d’Eau
 - icon: shield
   title: GDPR
   game: Ship It or Block It
-  topic: topic-2
+  topic: gdpr
   colour: "#8E88C4" # the snowy Alps
 - icon: scales
   title: Corruption and governance
   game: Governance quiz
-  topic: topic-4
+  topic: corruption-and-governance
   colour: "#D09A5E" # the Broken Chair
 - icon: sprout
   title: Economics and sustainability

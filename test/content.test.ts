@@ -1,4 +1,7 @@
-import { describe, expect, it } from "vitest";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { describe, expect, it, vi } from "vitest";
 import {
   getNavTree,
   getPathHome,
@@ -20,9 +23,22 @@ describe("content loader", () => {
   });
 
   it("picks up a section that isn't named content.md", async () => {
-    expect(getTopicSlugs("not-for-profit")).toContain("topic-4");
-    const topic = await getTopic("not-for-profit", "topic-4");
-    expect(topic.file).toBe("content/not-for-profit/topic-4/corruptiongovernancenfp.md");
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "content-"));
+    const dir = path.join(root, "content", "founder", "ethics");
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "a-notes.md"), "Notes without frontmatter");
+    fs.writeFileSync(path.join(dir, "my-section.md"), ["---", "title: Ethics", "---", "Hello"].join(os.EOL));
+    const cwd = vi.spyOn(process, "cwd").mockReturnValue(root);
+    try {
+      vi.resetModules();
+      const content = await import("../lib/content.js");
+      expect(content.getTopicSlugs("founder")).toEqual(["ethics"]);
+      expect((await content.getTopic("founder", "ethics")).file).toBe("content/founder/ethics/my-section.md");
+    } finally {
+      cwd.mockRestore();
+      vi.resetModules();
+      fs.rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it("orders written topics by topic_order and puts unstarted templates last", () => {
