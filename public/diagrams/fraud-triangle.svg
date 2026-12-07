@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 464" width="680" height="464" role="img" aria-labelledby="title desc">
+  <title id="title">The fraud triangle</title>
+  <desc id="desc">Fraud needs three things at once: pressure (a financial need or target), opportunity (a weakness that makes fraud possible) and rationalisation (an excuse).</desc>
+
+  <!-- Colours from docs/ui-design.md: panel #1A1440, line #3A2E80, not-for-profit accent #C08BFF, gold #FFD23F. -->
+  <rect x="2" y="2" width="676" height="460" fill="#1A1440" stroke="#3A2E80" stroke-width="4"/>
+
+  <!-- The triangle runs between the centres of the three boxes; the boxes sit on top of its corners. -->
+  <polygon points="340,70 159,392 521,392" fill="none" stroke="#C08BFF" stroke-width="4" stroke-linejoin="round"/>
+
+  <text x="340" y="296" text-anchor="middle" fill="#FFD23F" font-family="'Courier New', monospace" font-size="22" font-weight="bold" letter-spacing="3">FRAUD</text>
+
+  <g font-family="Lexend, system-ui, 'Segoe UI', sans-serif" text-anchor="middle">
+    <rect x="200" y="26" width="280" height="88" fill="#120C2E" stroke="#C08BFF" stroke-width="3"/>
+    <text x="340" y="62" fill="#FFFDF7" font-size="19" font-weight="bold">Pressure</text>
+    <text x="340" y="91" fill="#E9E3FF" font-size="16">a financial need or target</text>
+
+    <rect x="24" y="344" width="270" height="96" fill="#120C2E" stroke="#C08BFF" stroke-width="3"/>
+    <text x="159" y="376" fill="#FFFDF7" font-size="19" font-weight="bold">Opportunity</text>
+    <text x="159" y="402" fill="#E9E3FF" font-size="16">a weakness that makes</text>
+    <text x="159" y="424" fill="#E9E3FF" font-size="16">fraud possible</text>
+
+    <rect x="386" y="344" width="270" height="96" fill="#120C2E" stroke="#C08BFF" stroke-width="3"/>
+    <text x="521" y="384" fill="#FFFDF7" font-size="19" font-weight="bold">Rationalisation</text>
+    <text x="521" y="412" fill="#E9E3FF" font-size="16">an excuse</text>
+  </g>
+</svg>
