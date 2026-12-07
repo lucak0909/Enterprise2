@@ -7,17 +7,11 @@ import { isCleared, useProgress } from "@/lib/progress";
 import type { Checkpoint } from "@/lib/world";
 import { useSiteText } from "./SiteText";
 
+/** A chequered flag in the text's own colour, its light squares left open, so it shows on any fill. */
 function Flag() {
   return (
-    <svg viewBox="0 0 8 8" width="16" height="16" shapeRendering="crispEdges" aria-hidden="true">
-      <rect x="1" y="0" width="1" height="8" fill="#FFFDF7" />
-      <rect x="2" y="0" width="5" height="4" fill="#FFD23F" />
-      <rect x="3" y="1" width="1" height="1" fill="#0B0820" />
-      <rect x="5" y="1" width="1" height="1" fill="#0B0820" />
-      <rect x="4" y="2" width="1" height="1" fill="#0B0820" />
-      <rect x="6" y="2" width="1" height="1" fill="#0B0820" />
-      <rect x="3" y="3" width="1" height="1" fill="#0B0820" />
-      <rect x="5" y="3" width="1" height="1" fill="#0B0820" />
+    <svg viewBox="0 0 8 8" width="16" height="16" shapeRendering="crispEdges" fill="currentColor" aria-hidden="true">
+      <path d="M1 0h6v1h-6zM1 1h2v1h-2zM4 1h1v1h-1zM6 1h1v1h-1zM1 2h3v1h-3zM5 2h1v1h-1zM1 3h2v1h-2zM4 3h1v1h-1zM6 3h1v1h-1zM1 4h1v4h-1z" />
     </svg>
   );
 }

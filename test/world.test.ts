@@ -199,12 +199,21 @@ describe("topic colours", () => {
     }
   });
 
-  it("keeps every topic colour readable: a 3:1 frame on the panel, 4.5:1 for dark badge text", () => {
+  it("keeps the text on every topic fill readable (4.5:1)", () => {
+    // The fills and text colours of .checkpoint and .topic-tab in app/globals.css.
+    const mix = (a: string, share: number, b: string) =>
+      `#${[1, 3, 5]
+        .map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * share + parseInt(b.slice(i, i + 2), 16) * (1 - share)))
+        .map((v) => v.toString(16).padStart(2, "0"))
+        .join("")}`;
+    const [panel, dark, light] = ["#1A1440", "#0B0820", "#FFFDF7"] as const;
     for (const slug of WORLD_ORDER) {
-      for (const entry of getWorld(slug)?.checkpoint_icons ?? []) {
-        if (!entry.colour) continue;
-        expect(contrast(entry.colour, "#1A1440"), `${slug} ${entry.title} frame`).toBeGreaterThanOrEqual(3);
-        expect(contrast(entry.colour, "#0B0820"), `${slug} ${entry.title} badge`).toBeGreaterThanOrEqual(4.5);
+      for (const { colour, title } of getWorld(slug)?.checkpoint_icons ?? []) {
+        if (!colour) continue;
+        expect(contrast(colour, dark), `${slug} ${title}`).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(mix(colour, 0.8, "#FFFFFF"), dark), `${slug} ${title} hover`).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(mix(colour, 0.35, panel), light), `${slug} ${title} placeholder`).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(mix(colour, 0.45, panel), light), `${slug} ${title} placeholder hover`).toBeGreaterThanOrEqual(4.5);
       }
     }
   });

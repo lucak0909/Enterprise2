@@ -678,41 +678,50 @@ a.placeholder { color: var(--muted); }
 .checkpoints > li { display: flex; }
 
 /*
- * Each topic card is tinted with its own colour (--card, set per topic in CheckpointGrid) and
- * framed in it with pixel corners; its tab in the menu under the banner uses the same colour.
+ * A topic's card and its tab in the menu under the banner are both filled with the topic's colour
+ * (--card, set per topic in CheckpointGrid), in dark text. test/world.test.ts checks every topic
+ * colour against that text. Topics still to be written get a see-through version of the colour,
+ * in light text.
  */
-.checkpoint {
+.checkpoint,
+.topic-tab {
   --card: var(--accent);
+  --fill: var(--card);
+  --ink: #0b0820;
   flex: 1;
   display: flex;
+  color: var(--ink);
+  background: var(--fill);
+  text-decoration: none;
+}
+
+.checkpoint.is-placeholder,
+.topic-tab.is-placeholder {
+  --fill: color-mix(in srgb, var(--card) 35%, var(--panel));
+  --ink: var(--text-strong);
+}
+
+.checkpoint:is(:hover, :focus-visible),
+.topic-tab:is(:hover, :focus-visible) {
+  --fill: color-mix(in srgb, var(--card) 80%, #fff);
+  color: var(--ink);
+}
+
+.checkpoint.is-placeholder:is(:hover, :focus-visible),
+.topic-tab.is-placeholder:is(:hover, :focus-visible) {
+  --fill: color-mix(in srgb, var(--card) 45%, var(--panel));
+}
+
+/* Pixel corners: the fill steps out 4px on each side. */
+.checkpoint {
   gap: 22px;
   align-items: center;
   padding: 18px 20px;
-  color: var(--text);
-  text-decoration: none;
-  background: color-mix(in srgb, var(--card) 14%, var(--panel));
   box-shadow:
-    0 -4px 0 0 var(--card),
-    0 4px 0 0 var(--card),
-    -4px 0 0 0 var(--card),
-    4px 0 0 0 var(--card),
-    8px 8px 0 0 rgba(0, 0, 0, 0.35);
-}
-
-.checkpoint:hover,
-.checkpoint:focus-visible {
-  color: var(--text);
-  background: color-mix(in srgb, var(--card) 24%, var(--panel));
-}
-
-/* Topics still to be written keep their colour, fainter, so the set still matches the tabs. */
-.checkpoint.is-placeholder {
-  background: color-mix(in srgb, var(--card) 6%, var(--panel));
-  box-shadow:
-    0 -4px 0 0 color-mix(in srgb, var(--card) 40%, var(--line)),
-    0 4px 0 0 color-mix(in srgb, var(--card) 40%, var(--line)),
-    -4px 0 0 0 color-mix(in srgb, var(--card) 40%, var(--line)),
-    4px 0 0 0 color-mix(in srgb, var(--card) 40%, var(--line)),
+    0 -4px 0 0 var(--fill),
+    0 4px 0 0 var(--fill),
+    -4px 0 0 0 var(--fill),
+    4px 0 0 0 var(--fill),
     8px 8px 0 0 rgba(0, 0, 0, 0.35);
 }
 
@@ -738,30 +747,15 @@ a.placeholder { color: var(--muted); }
   min-width: 0;
 }
 
-/*
- * The topic number is a badge filled with the topic's colour, in dark text: light banner colours
- * read well as fills, where as text on the tinted card some would not.
- * test/world.test.ts checks every topic colour against the dark text.
- */
 .checkpoint-n,
 .topic-tab-n {
-  align-self: flex-start;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 7px 4px;
+  gap: 8px;
+  min-height: 16px; /* the flag's height, so titles line up with and without it */
   font-family: var(--font-pixel-stack);
-  font-size: 11px;
-  line-height: 1.4;
-  color: #0b0820;
-  background: var(--card);
-}
-
-.checkpoint.is-placeholder .checkpoint-n,
-.topic-tab.is-placeholder .topic-tab-n {
-  color: var(--muted);
-  background: none;
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--card) 40%, var(--line));
+  font-size: 12px;
+  line-height: 1.3;
 }
 
 .checkpoint-title {
@@ -769,7 +763,6 @@ a.placeholder { color: var(--muted); }
   font-weight: 600;
   font-size: 22px;
   line-height: 1.25;
-  color: var(--text-strong);
   overflow-wrap: break-word;
   text-wrap: balance;
 }
@@ -784,25 +777,14 @@ a.placeholder { color: var(--muted); }
 .checkpoint-race,
 .checkpoint-status {
   font-family: var(--font-pixel-stack);
-  font-size: 11px;
-  color: var(--gold);
+  font-size: 12px;
 }
 
 .checkpoint-status {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--muted);
 }
-
-.checkpoint-status.is-cleared { color: var(--gold); }
-
-.checkpoint.is-placeholder .checkpoint-title { color: var(--muted); }
-
-.checkpoint.is-placeholder .checkpoint-title { font-style: normal; }
-
-.checkpoint:hover .checkpoint-race,
-.checkpoint:focus-visible .checkpoint-race { color: var(--text-strong); }
 
 .more-checkpoints ul { margin: 0; padding-left: 1.2em; }
 
@@ -817,7 +799,7 @@ a.placeholder { color: var(--muted); }
   .checkpoint-title { font-size: 19px; }
 }
 
-/* Topic tab menu under the banner: folder tabs on a rule, each topped with its topic's colour. */
+/* Topic tab menu under the banner: folder tabs on a rule, each filled with its topic's colour. */
 .topic-tabs {
   margin-top: 28px;
   border-bottom: 4px solid var(--line);
@@ -835,26 +817,14 @@ a.placeholder { color: var(--muted); }
 .topic-tabs-list > li { display: flex; }
 
 .topic-tab {
-  --card: var(--accent);
-  flex: 1;
-  display: flex;
   flex-direction: column;
   gap: 6px;
   min-height: 44px;
-  padding: 12px 14px;
-  border-top: 4px solid var(--card);
-  background: var(--panel);
-  color: var(--text-strong);
-  text-decoration: none;
+  padding: 14px;
 }
 
-.topic-tab:hover,
-.topic-tab:focus-visible {
-  color: var(--text-strong);
-  background: color-mix(in srgb, var(--card) 24%, var(--panel));
-}
-
-.topic-tab:focus-visible { outline-offset: -3px; }
+/* Outside the tab, on the dark page: a white ring would vanish on the paler fills. */
+.topic-tab:focus-visible { outline-offset: 2px; }
 
 .topic-tab-title {
   font-weight: 600;
@@ -862,9 +832,6 @@ a.placeholder { color: var(--muted); }
   line-height: 1.3;
   overflow-wrap: break-word;
 }
-
-.topic-tab.is-placeholder { border-top-color: color-mix(in srgb, var(--card) 40%, var(--line)); }
-.topic-tab.is-placeholder .topic-tab-title { color: var(--muted); }
 
 @media (max-width: 640px) {
   .topic-tabs-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }

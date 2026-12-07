@@ -139,7 +139,7 @@ Topic pages render `content.md` as written. Two things are picked up automatical
 World accents: founder `#FF8A5C`, startup `#3DF5A0`, mnc `#5FB6FF`, not-for-profit `#C08BFF`.
 Text on an accent fill is black.
 
-Fonts come from `next/font/google`: **Bruno Ace** (`--font-display`) for page titles only
+Fonts are self-hosted from `app/fonts` with `next/font/local` (Latin subsets only): **Bruno Ace** (`--font-display`) for page titles only
 (`.page-title`, `.world-title`, `.banner-title`, `.garage-title`), in capitals and thickened with a
 text stroke, as the closest web font to the lettering in the landing title art, and for section
 headings (`.section-title`) in sentence case without the stroke; **Press Start 2P**
@@ -234,9 +234,9 @@ section you are reading is lit and the rest dims; under reduced motion it is sim
 
 **Topic colours** come from the city's banner: each `checkpoint_icons` entry in `world.yaml` has a
 `colour` picked from a landmark in the art (San Francisco's Golden Gate orange, Geneva's Jet d'Eau
-blue, and so on). The colour frames the topic's card and its tab and fills its number badge, which
-has dark text. `test/world.test.ts` checks that each colour is in the banner SVG, that it shows
-against the panel (3:1) and that the badge text reads on it (4.5:1). If you redraw a banner, check
+blue, and so on). The colour fills the topic's card and its tab, in dark text; a topic still to be
+written gets a see-through version of it, in light text. `test/world.test.ts` checks that each
+colour is in the banner SVG and that the text reads on every fill, hover included (4.5:1). If you redraw a banner, check
 the colours still pass. Without a `colour`, the topic takes the world accent.
 
 **The landing scene** is drawn in code rather than as a map, so islands and bridges can move
