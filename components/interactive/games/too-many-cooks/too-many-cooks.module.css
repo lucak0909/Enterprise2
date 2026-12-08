@@ -1,0 +1,316 @@
+/*
+ * Too Many Cooks: the kitchen (160 x 128 art pixels, shown 2x, or 3x when there's room) with a line
+ * between every pair of cooks, the tickets and counts in words under it, and a panel for the day's
+ * move, what it cost, or the end of the week. Phone first: stage, status, panel. From 760px the panel
+ * sits beside the stage.
+ */
+.game {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --paper: #fffdf7;
+  --ink: #1c1440;
+  --email: #3df5a0;
+  --google: #7cc0f0;
+  --pair: #ffd98a;
+  --late: #ff8a7a;
+  container-type: inline-size;
+  padding: 12px;
+  color: var(--text);
+  background: var(--panel);
+  box-shadow: inset 4px 4px 0 var(--line-strong), inset -4px -4px 0 var(--panel-deep);
+  font-family: var(--font-body-stack);
+  font-size: 17px;
+  line-height: 1.45;
+  scroll-margin-top: 100px;
+}
+
+.inner {
+  --s: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+/* Below 336px the 2x stage is wider than the column: it crops evenly at both sides rather than scroll the page */
+.left { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; justify-items: center; min-width: 0; overflow-x: clip; }
+.left > .screen { justify-self: unsafe center; }
+
+/* The page's .prose styles reach in here: reset them (two classes beat .prose + an element). */
+.game.game :is(h3, h4, h5, p, ul, ol, li, dl, dt, dd, section, blockquote) {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  list-style: none;
+  text-transform: none;
+  letter-spacing: normal;
+  quotes: none;
+}
+.game.game li::marker { content: none; }
+.game.game li::before,
+.game.game blockquote::before,
+.game.game blockquote::after { content: none; }
+.game.game img { display: block; max-width: none; margin: 0; border: 0; box-shadow: none; border-radius: 0; }
+.game.game img.pixelated { image-rendering: pixelated; }
+
+/* ---------- the stage ---------- */
+
+.screen {
+  position: relative;
+  width: calc(160px * var(--s));
+  height: calc(128px * var(--s));
+  overflow: hidden;
+  box-shadow: 0 0 0 4px var(--panel-deep);
+}
+.game.game .layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+.game.game .sprite {
+  position: absolute;
+  left: calc(var(--x) * var(--s) * 1px);
+  top: calc(var(--y) * var(--s) * 1px);
+  width: calc(var(--w) * var(--s) * 1px);
+  height: calc(var(--h) * var(--s) * 1px);
+}
+
+/* Google sign-in slides from the rail to the next-release hook */
+.game.game .moving { transition: transform 320ms var(--ease-in-out); }
+
+/* New cooks come in from the door on the left */
+.game.game .arrive { animation: arrive 240ms var(--ease-out) both; }
+@keyframes arrive {
+  from { opacity: 0; transform: translateX(calc(-8px * var(--s))); }
+  to { opacity: 1; transform: none; }
+}
+
+/* A line between every pair of cooks */
+.pairs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.pairs line {
+  stroke: var(--pair);
+  stroke-opacity: 0.6;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  animation: draw 200ms ease both;
+}
+@keyframes draw { from { stroke-opacity: 0; } }
+
+/* The manager's answer, over the pass */
+.game.game .no {
+  position: absolute;
+  right: calc(6px * var(--s));
+  top: calc(16px * var(--s));
+  padding: 2px 8px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 0 0 2px var(--ink);
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game.game .moving { transition: none; }
+  .game.game .arrive { animation: fade 200ms ease both; }
+  .move, .go, .ghost { transition: none; }
+}
+@keyframes fade { from { opacity: 0; } }
+
+/* ---------- the status under the stage ---------- */
+
+.game.game .status {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  max-width: min(100%, calc(160px * var(--s)));
+  font-size: 15px;
+  line-height: 1.35;
+}
+.game.game .status > div { padding: 6px 8px; background: var(--panel-deep); }
+.game.game .status dt { font-weight: 700; color: var(--text-strong); }
+.game.game .dish { grid-column: 1 / -1; box-shadow: inset 4px 0 0 var(--dish); }
+.game.game .dish:first-child { --dish: var(--email); }
+.game.game .dish:nth-child(2) { --dish: var(--google); }
+.game.game .dish[data-cut] dd { color: var(--muted); font-style: italic; }
+.bar { display: block; height: 6px; margin-top: 4px; background: #0b0820; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--dish); transform-origin: left; transition: transform 240ms var(--ease-out); }
+.game.game .fact[data-bad] dd { color: var(--late); font-weight: 700; }
+
+/* ---------- the panel ---------- */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 540px;
+}
+
+.game.game .stage {
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--accent);
+}
+.game.game .heading {
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--text-strong);
+}
+.heading:focus { outline: none; }
+.heading:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.game.game .small { font-size: 15px; color: var(--muted); }
+
+/* The exercise, as the order ticket */
+.game.game .ticket {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: inset 0 6px 0 var(--email);
+  padding-top: 16px;
+  font-size: 16px;
+}
+.game.game .ask { font-weight: 700; }
+
+.game.game .moves { display: grid; gap: 8px; }
+.game.game .why { margin-top: 2px; padding-left: 14px; font-size: 15px; color: var(--muted); }
+.hint { font-weight: 400; color: var(--muted); }
+
+.move,
+.go,
+.ghost {
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 140ms var(--ease-out), background-color 160ms ease, box-shadow 160ms ease;
+}
+.move:active:not(:disabled),
+.go:active,
+.ghost:active { transform: scale(0.97); }
+.move:focus-visible,
+.go:focus-visible,
+.ghost:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.move {
+  width: 100%;
+  font-weight: 600;
+  color: var(--text-strong);
+  background: var(--panel-deep);
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+}
+.move:disabled { cursor: not-allowed; color: var(--muted); box-shadow: inset 0 0 0 2px var(--panel-deep); background: transparent; }
+.go {
+  align-self: flex-start;
+  font-weight: 700;
+  color: #000;
+  background: var(--accent);
+}
+.ghost {
+  align-self: flex-start;
+  font-weight: 700;
+  color: var(--text-strong);
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+}
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.panel > .go:last-child { margin-top: auto; }
+
+@media (hover: hover) and (pointer: fine) {
+  .move:hover:not(:disabled) { background: #241c58; box-shadow: inset 0 0 0 2px var(--accent); }
+  .ghost:hover { box-shadow: inset 0 0 0 2px var(--accent); }
+  .go:hover { filter: brightness(1.12); }
+}
+
+/* What a move costs, in the page's words */
+.game.game .cost,
+.game.game .answer,
+.game.game .brooks {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--panel-deep);
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+.game.game .brooks { box-shadow: inset 4px 0 0 var(--pair); font-size: 16px; }
+.game.game .brooks ul { display: grid; gap: 4px; }
+.game.game .brooks li { padding-left: 12px; box-shadow: inset 4px 0 0 #3a3270; }
+.game.game .costHead {
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--accent);
+}
+.game.game .option { font-weight: 700; color: var(--text-strong); }
+.game.game .numbers strong { color: var(--text-strong); }
+.game.game .bubble {
+  align-self: flex-start;
+  padding: 6px 10px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 0 0 2px var(--ink);
+  font-size: 16px;
+}
+
+/* Friday night: the result is words, with a shape: a filled block when on time and safe, an X otherwise */
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  color: #000;
+  background: var(--ok);
+}
+.verdict[data-ending="unsafe"] { background: #f6c46a; }
+.verdict[data-ending="late"] { background: var(--bad); }
+.mark { width: 10px; height: 10px; flex: none; background: currentColor; }
+.verdict:not([data-ending="smaller"]) .mark { clip-path: polygon(0 0, 20% 0, 50% 30%, 80% 0, 100% 0, 100% 20%, 70% 50%, 100% 80%, 100% 100%, 80% 100%, 50% 70%, 20% 100%, 0 100%, 0 80%, 30% 50%, 0 20%); }
+
+.game.game .served { display: grid; gap: 4px; font-size: 16px; }
+.game.game .served li { padding: 4px 10px; background: var(--panel-deep); }
+.game.game .served li[data-ok] { box-shadow: inset 4px 0 0 var(--ok); }
+.game.game .served li[data-bad] { box-shadow: inset 4px 0 0 var(--bad); }
+
+/* ---------- your weeks, side by side ---------- */
+
+.game.game .runs { display: grid; gap: 10px; margin-top: 16px; }
+.game.game .runsTitle { font-weight: 600; font-size: 18px; color: var(--text-strong); }
+.game.game .runList { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+.game.game .run { display: grid; gap: 8px; align-content: start; padding: 10px; background: var(--panel-deep); box-shadow: inset 0 4px 0 var(--ok); font-size: 15px; }
+.game.game .run[data-ending="unsafe"] { box-shadow: inset 0 4px 0 #f6c46a; }
+.game.game .run[data-ending="late"] { box-shadow: inset 0 4px 0 var(--bad); }
+.game.game .runHead { font-weight: 700; color: var(--text-strong); }
+.game.game .runDays { display: grid; gap: 2px; }
+.game.game .runDay { display: inline-block; min-width: 3.2em; font-family: var(--font-pixel-stack); font-size: 11px; color: var(--muted); }
+.game.game .runSum { color: var(--muted); }
+
+/* A phone's column is barely wider than the 2x stage: give the stage the width, keep the words inset */
+@container (max-width: 343px) {
+  .inner { margin-inline: -9px; }
+  .panel { padding-inline: 9px; }
+  .game.game .status { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .game.game .status > .fact:last-child { grid-column: 1 / -1; }
+}
+@container (min-width: 760px) {
+  .inner { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 24px; }
+  .panel { min-height: 640px; }
+}
+@container (min-width: 1040px) {
+  .inner { --s: 3; }
+}
