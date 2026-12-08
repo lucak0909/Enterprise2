@@ -7,6 +7,12 @@ status: draft
 ai_use: "Claude (Anthropic) used to help structure and draft content; reviewed and edited by the author"
 ---
  
+```figure
+kind: art
+art: open-bucket-spill
+alt: "Pixel art: a blue storage bucket with its lid off and leaning beside it. Sheets of data, each a small grid like a spreadsheet, spill out of its open top and scatter across the floor."
+```
+ 
 ## Introduction
  
 Data protection law sets the rules for what you can do with information about people: what you collect, why, where you store it, who can see it and when you delete it. In the EU that law is the **General Data Protection Regulation (GDPR)**. It applies to anyone handling EU residents' data, wherever they are based (Art. 3).
@@ -21,9 +27,14 @@ At an MNC you'll meet GDPR as privacy reviews, data classification, retention jo
  
 ### 1. Personal data: wider than you think
  
-**Personal data** is any information relating to an identifiable living person (Art. 4(1)). That includes names and emails, but also IP addresses, device IDs, cookie IDs, location and internal user IDs. **Special category data** (Art. 9), such as health, biometrics, religion and sexual orientation, is prohibited by default unless a specific exception applies.
- 
-**Pseudonymised** data, like a hashed email, can be linked back to a person, so it **is still personal data** (Recital 26). Only truly anonymised data falls outside GDPR.
+```figure
+kind: cards
+columns: 3
+cards:
+  - { symbol: user, title: "Personal data", text: "**Personal data** is any information relating to an identifiable living person (Art. 4(1)). That includes names and emails, but also IP addresses, device IDs, cookie IDs, location and internal user IDs." }
+  - { symbol: heart, title: "Special category data", text: "**Special category data** (Art. 9), such as health, biometrics, religion and sexual orientation, is prohibited by default unless a specific exception applies." }
+  - { symbol: cipher-lock, title: "Pseudonymised", text: "**Pseudonymised** data, like a hashed email, can be linked back to a person, so it **is still personal data** (Recital 26). Only truly anonymised data falls outside GDPR." }
+```
  
 ### 2. The principles as design constraints (Art. 5)
  
@@ -51,11 +62,13 @@ Every activity needs one of six bases: **consent, contract, legal obligation, vi
  
 ### Meta
  
-#### The architecture problem: €1.2 billion (2023)
-In May 2023 the DPC fined Meta Platforms Ireland **€1.2 billion**, the largest GDPR fine to date, and ordered it to suspend transfers of EU users' data to the US. Its contractual safeguards didn't protect EU users from US surveillance.
- 
-#### The logging problem: €91 million (2024)
-In 2019 Meta discovered that hundreds of millions of Facebook and Instagram passwords had been stored in **plaintext** on internal systems, largely through logging, searchable by thousands of staff. No outsider saw them, but in 2024 the DPC fined Meta **€91 million** for weak security and failing to report the breach (Arts. 32, 33).
+```figure
+kind: cards
+columns: 2
+cards:
+  - { symbol: servers, title: "The architecture problem: €1.2 billion (2023)", text: "In May 2023 the DPC fined Meta Platforms Ireland **€1.2 billion**, the largest GDPR fine to date, and ordered it to suspend transfers of EU users' data to the US. Its contractual safeguards didn't protect EU users from US surveillance." }
+  - { symbol: access-key, title: "The logging problem: €91 million (2024)", text: "In 2019 Meta discovered that hundreds of millions of Facebook and Instagram passwords had been stored in **plaintext** on internal systems, largely through logging, searchable by thousands of staff. No outsider saw them, but in 2024 the DPC fined Meta **€91 million** for weak security and failing to report the breach (Arts. 32, 33)." }
+```
  
 **Lesson:** a region setting or a single log line can cost millions, no attacker needed.
  
