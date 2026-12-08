@@ -3,6 +3,7 @@
 # review it, then delete the draft_by line.
 id: founders-agreement
 title: "Founders' Agreement Stress Test"
+device: tower-stacker
 draft_by: "claude (built from the spec in content.md)"
 intro:
   - "Draft an agreement for the trio from the Exercise: the Builder (wrote the prototype), the Connector (has the industry contacts) and the Part-Timer (part-time until graduation)."

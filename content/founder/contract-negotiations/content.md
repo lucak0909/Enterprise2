@@ -17,6 +17,12 @@ A4 PLAN (~600-700 words of body text total)
   Additional Resources .... 4-5 links
 -->
 
+```figure
+kind: art
+art: founders-signing
+alt: "Pixel art: three founders lean over one desk in a small room at dusk. One signs a single sheet of paper while the other two watch, each holding a pen."
+```
+
 ## Introduction
 
 Most startups don't fail because the code was bad — they fail because the founders fell
@@ -27,27 +33,16 @@ agree on, how to split ownership fairly, and what protects you if a co-founder w
 
 ## Key Concepts
 
-**1. Equity split.** Who owns what percentage of the company. An equal split is simple and
-signals trust, but it should reflect future contribution, not just who had the idea. Ideas
-are cheap; four years of execution is not. Discuss time commitment, skills, and who is
-going full-time first.
-
-**2. Vesting and the cliff.** Founders earn their shares over time — typically **4 years
-with a 1-year cliff**. Leave before 12 months and you keep nothing; after that, shares
-vest monthly. *Example:* a co-founder with 30% who leaves at month 18 keeps 18/48 of
-their shares (11.25% of the company), and the rest returns to the company.
-
-**3. Roles and decision-making.** Agree who is CEO, who owns the product/tech, and how
-deadlocks are broken. A 50/50 company with no tie-break rule can grind to a halt.
-
-**4. IP assignment.** All code, designs, and inventions created for the company must be
-legally owned by the company — not by individual founders. Investors check this first.
-As ISE students, also check whether anything was built during placements or university
-projects, since employers and the university may have IP policies that apply.
-
-**5. Leaver provisions.** What happens to shares when someone leaves. A *good leaver*
-(illness, mutual agreement) usually keeps vested shares; a *bad leaver* (misconduct,
-joining a competitor) may have to sell them back at a low price.
+```figure
+kind: cards
+columns: 3
+cards:
+  - { symbol: coins, title: "1. Equity split.", text: "Who owns what percentage of the company. An equal split is simple and signals trust, but it should reflect future contribution, not just who had the idea. Ideas are cheap; four years of execution is not. Discuss time commitment, skills, and who is going full-time first." }
+  - { symbol: calendar, title: "2. Vesting and the cliff.", text: "Founders earn their shares over time — typically **4 years with a 1-year cliff**. Leave before 12 months and you keep nothing; after that, shares vest monthly. *Example:* a co-founder with 30% who leaves at month 18 keeps 18/48 of their shares (11.25% of the company), and the rest returns to the company." }
+  - { symbol: scales, title: "3. Roles and decision-making.", text: "Agree who is CEO, who owns the product/tech, and how deadlocks are broken. A 50/50 company with no tie-break rule can grind to a halt." }
+  - { symbol: proto, title: "4. IP assignment.", text: "All code, designs, and inventions created for the company must be legally owned by the company — not by individual founders. Investors check this first. As ISE students, also check whether anything was built during placements or university projects, since employers and the university may have IP policies that apply." }
+  - { symbol: door, title: "5. Leaver provisions.", text: "What happens to shares when someone leaves. A *good leaver* (illness, mutual agreement) usually keeps vested shares; a *bad leaver* (misconduct, joining a competitor) may have to sell them back at a low price." }
+```
 
 <!-- Optional extra if space allows: founders' agreement vs. shareholders' agreement,
      and registering an Irish LTD with the CRO. -->
@@ -60,6 +55,20 @@ it. Nothing about ownership was ever signed. Brown says there was a verbal deal;
 denied it. Four months later Brown was locked out. He sued in 2013, claiming he was a
 co-founder owed equity, and in 2014 Snapchat settled, crediting him with the original
 idea. Snap's 2017 IPO filing later revealed the payout: **$157.5 million**.
+
+```figure
+kind: road
+phases:
+  - title: "Snapchat (2011–2014)"
+    text: "Nothing about ownership was ever signed."
+    tone: amber
+    steps:
+      - { symbol: talk, title: "April 2011", text: "Reggie Brown pitched Evan Spiegel the idea for a disappearing-photo app" }
+      - { symbol: door, title: "Four months later", text: "Brown was locked out." }
+      - { symbol: scales, title: "He sued in 2013", text: "claiming he was a co-founder owed equity" }
+      - { symbol: briefcase, title: "2014", text: "Snapchat settled, crediting him with the original idea" }
+      - { symbol: coins, title: "Snap's 2017 IPO filing", text: "$157.5 million", focus: "the payout" }
+```
 
 *Lesson:* a one-page agreement signed at the start — covering equity, vesting and IP —
 would have made ownership far clearer and likely avoided a long, costly lawsuit.
@@ -78,6 +87,15 @@ main safety net if a co-founder leaves.
 You and two ISE classmates are starting a company. One (the Builder) wrote the prototype,
 one (the Connector) has industry contacts, and one (the Part-Timer) can only work part-time
 until graduation.
+
+```figure
+kind: cards
+columns: 3
+cards:
+  - { symbol: spanner, title: "the Builder", text: "wrote the prototype" }
+  - { symbol: phone, title: "the Connector", text: "has industry contacts" }
+  - { symbol: books, title: "the Part-Timer", text: "can only work part-time until graduation" }
+```
 
 1. Propose an equity split and justify it in two sentences.
 2. Set a vesting schedule. What happens if the Part-Timer leaves at month 9? Month 24?

@@ -1,0 +1,325 @@
+/*
+ * Tower Stacker: a pixel stage (160 x 160 art pixels, shown 2x, or 3x when there is room) with the
+ * tower in words under it, and a panel for the clause, the event or the result.
+ * Phone first: stage, plan, then panel in one column. From 820px wide the panel sits beside them.
+ */
+.game {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --solid: var(--ok);
+  --hollow: var(--bad);
+  --part: var(--gold);
+  --room-0: #ff8a5c;
+  --room-1: #7cc0f0;
+  --room-2: #a8e48a;
+  container-type: inline-size;
+  padding: 12px;
+  color: var(--text);
+  background: var(--panel);
+  box-shadow: inset 4px 4px 0 var(--line-strong), inset -4px -4px 0 var(--panel-deep);
+  font-family: var(--font-body-stack);
+  font-size: 17px;
+  line-height: 1.45;
+  scroll-margin-top: 100px;
+}
+
+.inner {
+  --s: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "stage" "panel" "plan";
+  gap: 16px;
+}
+.stageCol { grid-area: stage; }
+.panel { grid-area: panel; }
+.game.game .plan { grid-area: plan; justify-self: center; }
+
+/* A phone's column is barely wider than the 2x stage: give the stage the width, keep the words inset */
+@container (max-width: 343px) {
+  .inner { margin-inline: -9px; }
+  .panel { padding-inline: 9px; }
+}
+
+/* The page's .prose styles reach in here: reset them (two classes beat .prose + an element). */
+.game.game :is(h3, h4, p, ul, ol, li, dl, dt, dd) {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  list-style: none;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.game.game li::marker { content: none; }
+.game.game li::before { content: none; }
+.game.game strong { font-weight: 700; color: inherit; }
+.game.game img { display: block; max-width: none; margin: 0; border: 0; box-shadow: none; border-radius: 0; }
+
+/* ---------- the stage ---------- */
+
+.stageCol { display: grid; gap: 12px; justify-items: center; align-content: start; }
+
+.screen {
+  position: relative;
+  width: calc(160px * var(--s));
+  height: calc(160px * var(--s));
+  overflow: hidden;
+  box-shadow: 0 0 0 4px var(--panel-deep);
+}
+.screen img.pixelated { image-rendering: pixelated; }
+
+/* Every sprite is drawn at its own size times --s; positions are art pixels times --s. */
+.backdrop,
+.screen .backdrop { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.tower { position: absolute; inset: 0; }
+
+.floor {
+  position: absolute;
+  left: calc(52px * var(--s));
+  top: calc(var(--y) * var(--s) * 1px);
+  width: calc(56px * var(--s));
+  height: calc(16px * var(--s));
+}
+.floor > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.floor[data-lit]::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1px * var(--s));
+  box-shadow: 0 0 0 calc(1px * var(--s)) var(--gold), 0 0 12px 2px var(--gold);
+}
+.crack { z-index: 1; }
+
+/* The ground floor's three rooms, in proportion to the split */
+.roomsArt {
+  position: absolute;
+  left: calc(3px * var(--s));
+  right: calc(3px * var(--s));
+  top: calc(3px * var(--s));
+  bottom: calc(1px * var(--s));
+  display: flex;
+}
+.roomsArt span { height: 100%; opacity: 0.45; box-shadow: inset calc(-1px * var(--s)) 0 0 #140e30; }
+.roomsArt span:last-child { box-shadow: none; }
+.game [data-room="0"] { --room: var(--room-0); }
+.game [data-room="1"] { --room: var(--room-1); }
+.game [data-room="2"] { --room: var(--room-2); }
+.roomsArt span { background: var(--room); }
+
+.roof,
+.founders {
+  position: absolute;
+  top: calc(var(--y) * var(--s) * 1px);
+}
+.roof { left: calc(50px * var(--s)); width: calc(60px * var(--s)); height: calc(4px * var(--s)); }
+.founders { left: calc(52px * var(--s)); width: calc(56px * var(--s)); height: calc(40px * var(--s)); }
+.foundersGround {
+  position: absolute;
+  left: calc(-4px * var(--s));
+  top: calc(108px * var(--s));
+  width: calc(56px * var(--s));
+  height: calc(40px * var(--s));
+}
+
+/* The crane's hook and cable, clipped at the trolley so the cable never shows above the jib */
+.rig { position: absolute; inset: calc(14px * var(--s)) 0 0 0; overflow: hidden; }
+.load {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc((var(--y) - 14) * var(--s) * 1px);
+}
+.load .floor { top: 0; }
+.hook {
+  position: absolute;
+  left: calc(75px * var(--s));
+  bottom: 100%;
+  width: calc(10px * var(--s));
+  height: calc(8px * var(--s));
+}
+.cable {
+  position: absolute;
+  left: calc(79px * var(--s));
+  bottom: calc(100% + 7px * var(--s));
+  width: calc(2px * var(--s));
+  height: calc(200px * var(--s));
+  background: #5e5a86;
+  box-shadow: inset calc(1px * var(--s)) 0 0 #9a96bc;
+}
+
+/* The crane lowers the new floor into place: moving on screen, so ease-in-out */
+.drop { animation: lower 640ms var(--ease-in-out) both; }
+@keyframes lower {
+  from { transform: translateY(calc(var(--from) * var(--s) * -1px)); }
+  to { transform: none; }
+}
+
+/* An event shakes the tower: a few small whole-pixel steps, then still */
+.shake { animation: shake 460ms steps(1, end) both; }
+@keyframes shake {
+  0% { transform: translateX(calc(1px * var(--s))); }
+  15% { transform: translateX(calc(-1px * var(--s))); }
+  30% { transform: translateX(calc(1px * var(--s))); }
+  45% { transform: translateX(calc(-1px * var(--s))); }
+  60% { transform: translateX(calc(1px * var(--s))); }
+  80%, 100% { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop,
+  .shake { animation: none; }
+  .choice,
+  .go { transition: none; }
+}
+
+/* ---------- the tower in words ---------- */
+
+.game.game .plan {
+  display: grid;
+  gap: 2px;
+  width: calc(160px * var(--s));
+  max-width: 100%;
+  font-size: 15px;
+}
+.game.game .plan li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  background: var(--panel-deep);
+  color: var(--muted);
+}
+.game.game .plan li[data-built] { color: var(--text); }
+.game.game .plan li[data-lit] { box-shadow: inset 0 0 0 2px var(--gold); }
+.planName { font-weight: 600; }
+.planState { text-align: right; }
+.game.game .plan li[data-cracked] .planState { color: var(--hollow); font-weight: 700; }
+
+/* ---------- the panel ---------- */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 420px;
+}
+
+.game.game .stage {
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--accent);
+}
+.game.game .heading {
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--text-strong);
+}
+.heading:focus { outline: none; }
+.heading:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.game.game .choices { display: grid; gap: 8px; }
+
+.choice,
+.go {
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 140ms var(--ease-out), background-color 160ms ease;
+}
+.choice:active,
+.go:active { transform: scale(0.97); }
+.choice:focus-visible,
+.go:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.choice {
+  width: 100%;
+  color: var(--text-strong);
+  background: var(--panel-deep);
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+}
+@media (hover: hover) and (pointer: fine) {
+  .choice:hover { background: #241c58; box-shadow: inset 0 0 0 2px var(--accent); }
+  .go:hover { background: #ffd8c4; }
+}
+
+.go {
+  align-self: flex-start;
+  margin-top: auto;
+  font-weight: 700;
+  color: #000;
+  background: var(--accent);
+}
+
+/* A verdict is always a word, with a shape beside it: a filled block when it holds, an X when not */
+.game.game .verdict,
+.game.game .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  justify-self: start;
+  padding: 4px 10px;
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.6;
+  color: #000;
+}
+.game.game .verdict[data-strength="solid"],
+.game.game .event[data-passed="true"] .badge { background: var(--solid); }
+.game.game .verdict[data-strength="part"] { background: var(--part); }
+.game.game .verdict[data-strength="hollow"],
+.game.game .event[data-passed="false"] .badge { background: var(--hollow); }
+.game.game .verdict[data-strength="ground"] { background: var(--muted); }
+.mark { width: 10px; height: 10px; flex: none; background: currentColor; }
+.verdict[data-strength="hollow"] .mark,
+.event[data-passed="false"] .mark { clip-path: polygon(0 0, 20% 0, 50% 30%, 80% 0, 100% 0, 100% 20%, 70% 50%, 100% 80%, 100% 100%, 80% 100%, 50% 70%, 20% 100%, 0 100%, 0 80%, 30% 50%, 0 20%); }
+.verdict[data-strength="part"] .mark { clip-path: polygon(0 100%, 100% 0, 100% 100%); }
+
+.game.game .rooms { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 15px; }
+.game.game .rooms li { display: flex; align-items: center; gap: 6px; }
+.game.game .rooms li::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  background: var(--room);
+}
+
+.game.game .events { display: grid; gap: 8px; }
+.game.game .event {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--panel-deep);
+}
+.game.game .event:not([data-now]) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; color: var(--muted); }
+.game.game .event[data-now] { box-shadow: inset 0 0 0 2px var(--gold); }
+.game.game .eventTitle { font-weight: 600; color: var(--text-strong); }
+.game.game .event:not([data-now]) .eventTitle { font-weight: 400; color: var(--text); font-size: 15px; }
+.game.game .tested { font-size: 15px; color: var(--muted); }
+
+.game.game .score { display: grid; gap: 6px; }
+.game.game .score div { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 6px 10px; background: var(--panel-deep); }
+.game.game .score dt { font-weight: 600; }
+.game.game .closing { font-style: italic; color: var(--text-strong); }
+
+/* ---------- wide: the panel beside the stage, and a bigger stage when there's room ---------- */
+
+@container (min-width: 760px) {
+  .inner { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "stage panel" "plan panel"; align-items: start; gap: 12px 24px; }
+  .panel { min-height: 0; align-self: stretch; }
+}
+@container (min-width: 900px) {
+  .inner { --s: 3; }
+}
