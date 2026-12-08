@@ -7,6 +7,12 @@ status: draft # draft | review | final
 ai_use: "Claude (Anthropic) used for research, structure and drafting, including a rewrite into plainer language. To be reviewed and edited by the author before review." # update once you've edited it
 ---
 
+```figure
+kind: art
+art: grid-trailer
+alt: "Pixel art: a red kart on the starting grid under five red start lights, towing a trailer of four wooden crates. Behind it, a milking parlour, dairy cows in the fields and the co-op's shed and silo."
+```
+
 ## Introduction
 
 In a big company there's usually a project manager who owns the plan, and a roadmap that sets the
@@ -43,18 +49,19 @@ design a feature and then estimate how long it will take. In Shape Up you first 
 the feature is worth, which Singer calls the **appetite**, and then design a version that fits
 inside it. In his words, "An appetite is completely different from an estimate."
 
-```mermaid
-flowchart LR
-    S["<b>Shape</b><br/>Rough solution +<br/>appetite: 2 or 6 weeks"] --> B{"<b>Betting table</b><br/>Which pitches<br/>get this cycle?"}
-    B -- "bet" --> C["<b>Build cycle</b><br/>6 weeks, no interruptions<br/><i>scope flexes, date doesn't</i>"]
-    B -- "not this time" --> X["Pitch is dropped<br/><i>no backlog to rot in</i>"]
-    C --> D{"Shipped by<br/>week 6?"}
-    D -- "yes" --> CD["<b>Cool-down</b><br/>2 weeks: bugs, debt,<br/>shape next pitches"]
-    D -- "no: circuit breaker" --> CD
-    CD --> B
-
-    classDef focus fill:#e7f1fb,stroke:#2f6fd0,stroke-width:2px;
-    class C focus;
+```figure
+kind: art
+title: "Bets, not backlogs"
+art: bets-loop
+alt: "A loop of track. Shape feeds into the betting table on the left. From there a side road drops into a bin, and the loop carries on over the top, the build cycle, lit green. On the right is a chequered flag for week 6. From the flag the loop runs down to the cool-down garage at the bottom, and a red arrow cuts straight there too. From the cool-down the loop goes back to the betting table."
+layout: below
+key:
+  - { tone: amber, title: "Shape", text: "Rough solution + appetite: 2 or 6 weeks" }
+  - { tone: violet, title: "Betting table", text: "Which pitches get this cycle? **bet**, or **not this time**" }
+  - { tone: grey, title: "Pitch is dropped", text: "*no backlog to rot in*" }
+  - { tone: green, title: "Build cycle", text: "6 weeks, no interruptions. *scope flexes, date doesn't*" }
+  - { tone: amber, title: "Shipped by week 6?", text: "**yes**, or **no: circuit breaker**: not finished = not extended" }
+  - { tone: blue, title: "Cool-down", text: "2 weeks: bugs, debt, shape next pitches" }
 ```
 
 > **Final edit:** a loop titled *"Bets, not backlogs"*. "Build cycle" is highlighted. The
@@ -62,12 +69,14 @@ flowchart LR
 
 The main parts of the method are:
 
-- Work happens in six-week cycles. After each one there are two weeks of cool-down for fixing bugs,
-  paying off small bits of debt and preparing the next pitches.
-- At the betting table, the founders pick which pitches get the next cycle. Pitches that aren't
-  picked are dropped rather than left sitting in a backlog.
-- The circuit breaker: if a project isn't finished by the end of its cycle, it doesn't automatically
-  get more time. When time is running out, the team cuts scope rather than quality.
+```figure
+kind: cards
+columns: 3
+cards:
+  - { symbol: calendar, title: "Work happens in six-week cycles.", text: "After each one there are two weeks of cool-down for fixing bugs, paying off small bits of debt and preparing the next pitches." }
+  - { symbol: coins, title: "At the betting table", text: "the founders pick which pitches get the next cycle. Pitches that aren't picked are dropped rather than left sitting in a backlog." }
+  - { symbol: trip-switch, title: "The circuit breaker", text: "if a project isn't finished by the end of its cycle, it doesn't automatically get more time. When time is running out, the team cuts scope rather than quality." }
+```
 
 You don't need to run Shape Up exactly the way Basecamp does. The useful part for a startup is the
 attitude behind it: keep the date and the quality fixed, and treat scope as the thing you can change.
@@ -123,19 +132,16 @@ launching a month earlier can be the difference between finding customers and ru
 What matters is the kind of debt you take on. Martin Fowler (2009) splits it along two axes:
 reckless or prudent, and deliberate or inadvertent.
 
-```mermaid
-quadrantChart
-    title Which kind of tech debt are you taking on?
-    x-axis Inadvertent --> Deliberate
-    y-axis Reckless --> Prudent
-    quadrant-1 Prudent + deliberate
-    quadrant-2 Prudent + inadvertent
-    quadrant-3 Reckless + inadvertent
-    quadrant-4 Reckless + deliberate
-    Hard-coded config for first customer: [0.8, 0.8]
-    Skipping tests on payments code: [0.75, 0.2]
-    Copy-pasted the auth logic everywhere: [0.25, 0.25]
-    Learned a better data model later: [0.25, 0.75]
+```figure
+kind: cards
+title: "Which kind of tech debt are you taking on?"
+columns: 2
+cards:
+  - { symbol: thought, title: "Prudent + inadvertent", text: "Learned a better data model later" }
+  - { symbol: notebook, title: "Prudent + deliberate", text: "Hard-coded config for first customer" }
+  - { symbol: bug, title: "Reckless + inadvertent", text: "Copy-pasted the auth logic everywhere" }
+  - { symbol: warn, title: "Reckless + deliberate", text: "Skipping tests on payments code" }
+caption: "Across: Inadvertent → Deliberate. Up: Reckless → Prudent."
 ```
 
 > **Final edit:** a 2×2 titled *"Borrow on purpose"*. Top-right (prudent + deliberate) is green,
@@ -159,15 +165,14 @@ In 2010 Kevin Systrom and Mike Krieger were working on Burbn, a location check-i
 features. They decided to focus on just one of them, photo sharing, and the way they went about it
 lines up closely with the ideas on this page.
 
-- **They fixed the time and cut the scope.** Over about eight weeks they stripped Burbn back to
-  photos, comments and likes (Markowitz, 2012), and launched it as Instagram on 6 October 2010.
-- **They did the simple thing first.** With two engineers and nobody working on operations full
-  time, they picked the most important problem each time and went with the simplest fix, instead of
-  trying to plan for every future need (Krieger, 2015).
-- **They took on debt knowingly and paid it back.** On launch day 25,000 people signed up, ten times
-  what Systrom had guessed, and everything ran on a single rented server in Los Angeles. When their
-  hosting company said it would take four days to add a second server, they moved to Amazon Web
-  Services instead. For months afterwards, server alerts at 3 a.m. were normal (Krieger, 2015).
+```figure
+kind: cards
+columns: 3
+cards:
+  - { symbol: snip-scope, title: "They fixed the time and cut the scope.", text: "Over about eight weeks they stripped Burbn back to photos, comments and likes (Markowitz, 2012), and launched it as Instagram on 6 October 2010." }
+  - { symbol: spanner, title: "They did the simple thing first.", text: "With two engineers and nobody working on operations full time, they picked the most important problem each time and went with the simplest fix, instead of trying to plan for every future need (Krieger, 2015)." }
+  - { symbol: servers, title: "They took on debt knowingly and paid it back.", text: "On launch day 25,000 people signed up, ten times what Systrom had guessed, and everything ran on a single rented server in Los Angeles. When their hosting company said it would take four days to add a second server, they moved to Amazon Web Services instead. For months afterwards, server alerts at 3 a.m. were normal (Krieger, 2015)." }
+```
 
 When Facebook bought Instagram for $1 billion in April 2012, the company had 13 employees
 (TechCrunch, 2012; Business Insider, 2020).
