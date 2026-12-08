@@ -7,6 +7,12 @@ status: draft
 ai_use: "OpenAI Codex was used to help structure and draft content; reviewed and edited by the author."
 ---
 
+```figure
+kind: art
+art: lakeside-town
+alt: "A small town on a lake at dusk, with mountains behind. Half its windows and street lights are on; the rest are dark. A water tower stands at the edge of town, and a coloured pipe with a padlock runs to one building."
+```
+
 ## Introduction
 
 At twenty to five on Friday, Mae looks up the local advice desk on a library computer. It closes at six. She has twelve minutes to catch the bus. The address on her screen is already out of date. The desk moved on Monday.
@@ -31,28 +37,46 @@ CivicCode still has a hosting bill and developers to pay. It can earn a surplus 
 
 Three ideas are often confused:
 
-* **Mission:** the social outcome the organisation exists to create.
-* **Legal and governance structure:** who controls the organisation and what may happen to its assets or surplus.
-* **Software licence:** the permissions users have to run, inspect, modify and redistribute code.
+```figure
+kind: cards
+columns: 3
+cards:
+  - { symbol: target, title: "Mission", text: "the social outcome the organisation exists to create." }
+  - { symbol: scales, title: "Legal and governance structure", text: "who controls the organisation and what may happen to its assets or surplus." }
+  - { symbol: notebook, title: "Software licence", text: "the permissions users have to run, inspect, modify and redistribute code." }
+```
 
 A charity can build closed-source software, and a profit-seeking company can publish open-source software. The Open Source Initiative's definition concerns distribution rights, not whether the developer is a charity. Engineers should therefore avoid treating "open source", "free to use" and "not-for-profit" as synonyms (Open Source Initiative 2007).
 
 ### 2. Where does the money come from?
 
-| Income source | Benefit | Economic risk |
-|---|---|---|
-| Individual donations | Builds a broad community of supporters | Can be seasonal and unpredictable |
-| Grants | Can fund a major feature or programme | Often restricted, competitive and time-limited |
-| Memberships | More predictable recurring income | Members expect continuing value and influence |
-| Service contracts | Connects income to useful work | Contract work can pull staff away from the core mission |
-| Training, support or enterprise services | Earned income can subsidise free public access | A paid tier can create tension with equal access |
-| Endowment or investment income | Supports long-term resilience | Takes time and capital to build and still carries risk |
+```figure
+kind: cards
+columns: 3
+caption: "Each card: the income source and its benefit, then its economic risk."
+cards:
+  - { symbol: heart, title: "Individual donations", text: "Builds a broad community of supporters", label: "Economic risk", more: "Can be seasonal and unpredictable" }
+  - { symbol: ring-fence, title: "Grants", text: "Can fund a major feature or programme", label: "Economic risk", more: "Often restricted, competitive and time-limited" }
+  - { symbol: founders, title: "Memberships", text: "More predictable recurring income", label: "Economic risk", more: "Members expect continuing value and influence" }
+  - { symbol: briefcase, title: "Service contracts", text: "Connects income to useful work", label: "Economic risk", more: "Contract work can pull staff away from the core mission" }
+  - { symbol: books, title: "Training, support or enterprise services", text: "Earned income can subsidise free public access", label: "Economic risk", more: "A paid tier can create tension with equal access" }
+  - { symbol: bars, title: "Endowment or investment income", text: "Supports long-term resilience", label: "Economic risk", more: "Takes time and capital to build and still carries risk" }
+```
 
 Depending on one grant or one major donor creates **concentration risk**. If that funder leaves, the software may lose maintenance, security updates or hosting even when users still depend on it. Diversification is not automatically safer, however: research indicates that its effect depends on the organisation's overall income and the particular mix of revenue sources (Guan et al. 2021). Teams should model the reliability, restrictions and full cost of each source rather than simply counting how many sources they have.
 
 ### 3. Restricted money is not the same as available cash
 
-A funder may give €30,000 specifically for Irish-language localisation or an accessibility feature. That money cannot simply be moved to an unrelated server bill. The Charities Regulator distinguishes **restricted funds**, which must be used in the specified way, from **unrestricted funds**, which can support day-to-day operations and other activities within the organisation's purpose (Charities Regulator n.d.-a, p.5).
+A funder may give €30,000 specifically for Irish-language localisation or an accessibility feature. That money cannot simply be moved to an unrelated server bill.
+
+```figure
+kind: cards
+columns: 2
+caption: "The Charities Regulator distinguishes **restricted funds**, which must be used in the specified way, from **unrestricted funds**, which can support day-to-day operations and other activities within the organisation's purpose (Charities Regulator n.d.-a, p.5)."
+cards:
+  - { symbol: ring-fence, title: "Restricted funds", text: "must be used in the specified way" }
+  - { symbol: coins, title: "Unrestricted funds", text: "can support day-to-day operations and other activities within the organisation's purpose" }
+```
 
 Suppose the database needs replacing the week the grant arrives. The bank balance looks healthy. The first question for the developer is how much of that balance can actually pay for the migration.
 
@@ -62,10 +86,15 @@ A surplus is the amount left when income exceeds expenditure over a period. In a
 
 Useful measures include:
 
-* **Annual surplus or deficit:** total income minus total expenditure.
-* **Monthly net burn:** monthly expenditure minus monthly income when expenditure is higher.
-* **Runway:** unrestricted cash available divided by monthly net burn.
-* **Months of reserves:** unrestricted reserves divided by average monthly unrestricted expenditure.
+```figure
+kind: cards
+columns: 2
+cards:
+  - { symbol: scales, title: "Annual surplus or deficit", text: "total income minus total expenditure." }
+  - { symbol: till, title: "Monthly net burn", text: "monthly expenditure minus monthly income when expenditure is higher." }
+  - { symbol: calendar, title: "Runway", text: "unrestricted cash available divided by monthly net burn." }
+  - { symbol: reserve-tank, title: "Months of reserves", text: "unrestricted reserves divided by average monthly unrestricted expenditure." }
+```
 
 Holding no reserve makes a service vulnerable. Holding an unnecessarily large reserve without explaining why can also be inconsistent with using resources for the mission. The board should agree a reserve policy based on risks such as grant gaps, security incidents, supplier price increases and essential maintenance (Charities Regulator n.d.-a, pp.7-10).
 
