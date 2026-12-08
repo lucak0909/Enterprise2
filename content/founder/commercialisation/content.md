@@ -21,6 +21,12 @@ Negotiations covers IP assignment. This topic stays on "will anyone pay for it, 
 do we reach them?" and points to those topics rather than repeating them.
 -->
 
+```figure
+kind: art
+art: cafe-founder-notebook
+alt: "Pixel art: a founder leans on a café counter with an open notebook and a pen while the manager, behind the counter, talks and works the coffee machine. Evening sun comes through the window."
+```
+
 ## Introduction
 
 As engineers we're trained to ask "can we build it?" but as a founder the question that
@@ -33,41 +39,60 @@ went through 101 startup post-mortems in 2014, the most common reason founders g
 covers how to test demand before you sink months into building, how to tell if you've
 actually found product-market fit, and how to get your first few customers in the door.
 
+```figure
+kind: road
+phases:
+  - title: "Test demand"
+    text: "before you sink months into building"
+    tone: amber
+    steps:
+      - { symbol: talk, title: "Problem before product", text: "customer discovery interviews" }
+      - { symbol: proto, title: "Minimum viable product (MVP)", text: "tests the assumption you're least sure about" }
+      - { symbol: gauge, title: "Product-market fit (PMF)", text: "people stick around, come back and tell their mates about it", focus: "the 40% check" }
+  - title: "Your first few customers"
+    text: "customers who keep paying you for it"
+    tone: green
+    steps:
+      - { symbol: till, title: "Business model and pricing", text: "who pays and how" }
+      - { symbol: flag, title: "Go-to-market (GTM)", text: "how you get the product in front of customers" }
+```
+
 ## Key Concepts
 
-**1. Problem before product.** Start with a problem that a specific group of people
-already has and is annoyed by, not a cool bit of tech you're trying to find a use for.
-The way you check this is with **customer discovery** interviews, and the best guide to
-them is *The Mom Test*. The idea is simple enough. Talk about their life rather than your
-idea, ask what they actually did the last time the problem came up rather than what they
-*would* do, and listen a lot more than you talk. If someone says "that sounds great!"
-they're just being nice to you, it isn't evidence.
+```figure
+kind: cards
+columns: 3
+cards:
+  - symbol: talk
+    title: "1. Problem before product."
+    text: >-
+      Start with a problem that a specific group of people already has and is annoyed by, not a cool bit of tech you're trying to find a use for. The way you check this is with **customer discovery** interviews, and the best guide to them is *The Mom Test*. The idea is simple enough. Talk about their life rather than your idea, ask what they actually did the last time the problem came up rather than what they *would* do, and listen a lot more than you talk. If someone says "that sounds great!" they're just being nice to you, it isn't evidence.
+  - symbol: proto
+    title: "2. Minimum viable product (MVP)."
+    text: >-
+      Your MVP is the smallest thing you can make that tests the assumption you're least sure about. It doesn't even need to be software. A landing page, a spreadsheet or just doing the job by hand for your first few customers (a "concierge" MVP) can prove people want something in a few days instead of a few months.
+  - symbol: gauge
+    title: "3. Product-market fit (PMF)."
+    text: >-
+      This is when the market starts pulling the product out of you, so people stick around, come back and tell their mates about it. A common way to check is the **Sean Ellis test**, where you ask users how they'd feel if they couldn't use your product anymore. If more than 40% say "very disappointed" that's a strong sign you're there. Sign-ups are nice to look at but whether people actually stay is what matters.
+  - symbol: till
+    title: "4. Business model and pricing."
+    text: >-
+      You need to work out *who* pays and *how*, whether that's a subscription, paying per use, a cut of each transaction or a licence. In B2B the person **using** your product (a nurse, a developer) usually isn't the person **buying** it (a manager with a budget), so you have to win over both. Price on the value you're giving people rather than what it costs you to run, and start charging early since someone actually handing over money is the one bit of validation you can't fake. (Whether each sale actually makes you money is covered in Finance & Valuation.)
+  - symbol: flag
+    title: "5. Go-to-market (GTM)."
+    text: >-
+      This is just how you get the product in front of customers. Pick a small **beachhead** market you can properly own first and expand out from there. You also need to decide how you sell. **Self-serve** means a low price and lots of users signing up online by themselves, while **sales-led** means a high price, a handful of big customers, long sales cycles and a pile of procurement paperwork. Ireland is a small market so it's worth planning to sell abroad from early on.
+```
 
-**2. Minimum viable product (MVP).** Your MVP is the smallest thing you can make that
-tests the assumption you're least sure about. It doesn't even need to be software. A
-landing page, a spreadsheet or just doing the job by hand for your first few customers (a
-"concierge" MVP) can prove people want something in a few days instead of a few months.
-
-**3. Product-market fit (PMF).** This is when the market starts pulling the product out
-of you, so people stick around, come back and tell their mates about it. A common way to
-check is the **Sean Ellis test**, where you ask users how they'd feel if they couldn't use
-your product anymore. If more than 40% say "very disappointed" that's a strong sign you're
-there. Sign-ups are nice to look at but whether people actually stay is what matters.
-
-**4. Business model and pricing.** You need to work out *who* pays and *how*, whether
-that's a subscription, paying per use, a cut of each transaction or a licence. In B2B
-the person **using** your product (a nurse, a developer) usually isn't the person
-**buying** it (a manager with a budget), so you have to win over both. Price on the value
-you're giving people rather than what it costs you to run, and start charging early since
-someone actually handing over money is the one bit of validation you can't fake. (Whether
-each sale actually makes you money is covered in Finance & Valuation.)
-
-**5. Go-to-market (GTM).** This is just how you get the product in front of customers.
-Pick a small **beachhead** market you can properly own first and expand out from there.
-You also need to decide how you sell. **Self-serve** means a low price and lots of users
-signing up online by themselves, while **sales-led** means a high price, a handful of big
-customers, long sales cycles and a pile of procurement paperwork. Ireland is a small
-market so it's worth planning to sell abroad from early on.
+```figure
+kind: swap
+left: "Instead of"
+right: "Ask about"
+rows:
+  - { not: "your idea", but: "their life" }
+  - { not: "what they *would* do", but: "what they actually did the last time the problem came up" }
+```
 
 <!-- Optional extra if space allows: Irish supports for this stage. New Frontiers
      (Enterprise Ireland, delivered in Limerick at TUS's Hartnett Centre) offers a

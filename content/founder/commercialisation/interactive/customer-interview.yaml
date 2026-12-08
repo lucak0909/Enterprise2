@@ -4,6 +4,7 @@
 # them, then delete the draft_by line.
 id: customer-interview
 title: "Customer Interview Simulator"
+device: cafe-rush
 draft_by: "claude (rounds 2–5 drafted from the spec in content.md)"
 intro:
   - "You're interviewing Gráinne, who manages a café in Limerick, about your idea: ShiftSwap, an app for staff to swap shifts."
