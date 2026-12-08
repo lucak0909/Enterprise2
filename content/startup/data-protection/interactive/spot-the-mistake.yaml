@@ -8,6 +8,7 @@ draft_by: "claude (screens 4–6 and explanations drafted from the spec in conte
 intro:
   - "Six screens and snippets from a startup's codebase. For each one, decide: is this a data protection problem, or is it fine?"
 startLabel: "Start"
+device: ghost-hunt
 start: s1
 
 meters:
