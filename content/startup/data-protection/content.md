@@ -16,7 +16,7 @@ alt: "Pixel art: an empty open-plan office at night, with rain on the windows an
 ## Introduction
 
 At a large company, data protection is somebody else's job. There's a Data Protection
-Officer (DPO), a legal team and a privacy review before anything ships. At a startup, there
+Officer, a legal team and a privacy review before anything ships. At a startup, there
 usually isn't. The first few engineers *are* the privacy team, whether they've been told
 that or not. Every signup form, analytics event and third-party SDK (software development
 kit: code from another company that you add to your app) you wire up is a decision about
@@ -72,7 +72,7 @@ cards:
   - { symbol: erase-bin, title: "Build a way to delete a user's data on request", text: "The \"right to erasure\" isn't optional. Adding deletion later to a system that assumes data is permanent is expensive." }
 ```
 
-**Do you need a DPO?** Formally, only if you process data at scale or process sensitive
+**Do you need a Data Protection Officer?** Formally, only if you process data at scale or process sensitive
 categories (such as health or biometrics) as a core activity. Most early-stage startups
 don't hit that threshold. But *someone* on the team should own privacy decisions, even
 informally, because "nobody owns it" is how mistakes happen.
@@ -161,3 +161,14 @@ cards:
   - { symbol: clipboard, title: "[OWASP Top 10 Privacy Risks](https://owasp.org/www-project-top-10-privacy-risks/)", text: "An engineering-focused checklist." }
   - { symbol: notebook, title: "[Article 25 GDPR](https://gdpr-info.eu/art-25-gdpr/)", text: "\"Data protection by design and by default\": the legal text behind privacy by design." }
 ```
+
+## References
+
+- California Attorney General (n.d.) *California Consumer Privacy Act (CCPA)*. https://oag.ca.gov/privacy/ccpa
+- CNIL (2022) 'Facial recognition: 20 million euros penalty against Clearview AI'. https://www.cnil.fr/en/facial-recognition-20-million-euros-penalty-against-clearview-ai
+- Court of Justice of the European Union (2016) *Breyer v Bundesrepublik Deutschland*, Case C-582/14 (an IP address can be personal data). https://curia.europa.eu/juris/liste.jsf?num=C-582/14
+- Court of Justice of the European Union (2019) *Planet49*, Case C-673/17 (a pre-ticked box is not valid consent). https://curia.europa.eu/juris/liste.jsf?num=C-673/17
+- European Data Protection Board (2022) 'Facial recognition: Italian SA fines Clearview AI EUR 20 million'. https://www.edpb.europa.eu/news/national-news/2022/facial-recognition-italian-sa-fines-clearview-ai-eur-20-million_en
+- European Data Protection Board (2022) 'Hellenic DPA fines Clearview AI 20 million euros'. https://www.edpb.europa.eu/news/national-news/2022/hellenic-dpa-fines-clearview-ai-20-million-euros_en
+- European Union (2016) *General Data Protection Regulation*, Regulation (EU) 2016/679. https://eur-lex.europa.eu/eli/reg/2016/679/oj. Articles used on this page: [Article 4](https://gdpr-info.eu/art-4-gdpr/) (personal data), [Article 5](https://gdpr-info.eu/art-5-gdpr/) (data minimisation, purpose and storage limits), [Article 6](https://gdpr-info.eu/art-6-gdpr/) (lawful basis), [Article 17](https://gdpr-info.eu/art-17-gdpr/) (right to erasure), [Article 25](https://gdpr-info.eu/art-25-gdpr/) (data protection by design and by default), [Article 28](https://gdpr-info.eu/art-28-gdpr/) (processors), [Article 32](https://gdpr-info.eu/art-32-gdpr/) (security), [Article 37](https://gdpr-info.eu/art-37-gdpr/) (when you need a Data Protection Officer) and [Recital 32](https://gdpr-info.eu/recitals/no-32/) (pre-ticked boxes are not consent).
+- Information Commissioner's Office (2022) *Monetary Penalty Notice: Clearview AI Inc.* (£7,552,800). https://ico.org.uk/media2/migrated/4020436/clearview-ai-inc-mpn-20220518.pdf
