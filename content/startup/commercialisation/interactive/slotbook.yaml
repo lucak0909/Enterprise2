@@ -6,8 +6,9 @@ id: slotbook
 title: "SlotBook Simulator"
 draft_by: "claude (transcribed from slotbook-simulator-design.md; gaps filled)"
 intro:
-  - "You're founding engineer #3 at SlotBook, a class-booking app for Irish gyms (fictional). 120 gyms pay €49 a month. The founders' planning meeting is in 20 engineering days."
-  - "One support ticket arrives. Decide how to investigate it, what to build, how to test it and how to pitch it. Every choice moves your meters. Bad choices don't end the game. They cost days, trust or money and the consequences show up later."
+  - "You're founding engineer #3 at SlotBook, a class-booking app for Irish gyms. 120 gyms pay €49 a month. The founders' planning meeting is in 20 working days."
+  - "A support ticket arrives. Decide how to investigate it, what to build, how to test it and how to pitch it. Every choice moves your meters."
+  - "Bad choices don't end the game. They cost days, trust or money and the consequences show up later."
 startLabel: "Open the support inbox"
 start: s1-ticket
 # Plays on the handheld. `picture:` names a drawing in scripts/pixel/scenes/slotbook.mjs.
@@ -18,7 +19,7 @@ meters:
   - { id: days, symbol: calendar, label: "Days left", start: 20, min: 0, max: 20, unit: "day", endAtOrBelow: 0 }
   - { id: evidence, symbol: notebook, label: "Evidence", start: 0, min: 0, max: 100, suffix: "" }
   - { id: trust, symbol: heart, label: "Founder trust", start: 50, min: 0, max: 100, failBelow: 20, failEnding: removed }
-  - { id: mrr, symbol: coin, label: "MRR", start: 5880, min: 0, prefix: "€" }
+  - { id: mrr, symbol: coin, label: "Monthly revenue", start: 5880, min: 0, prefix: "€" }
   - { id: estimate, label: "Your estimate", start: 0, hidden: true }
 
 scenes:
@@ -66,7 +67,7 @@ scenes:
     kind: choice
     stage: "Stage 2 · Research (Days 2–5)"
     title: "The interview with Aoife"
-    body: "You have time for three questions. Pick carefully: good questions are about her past, not your idea."
+    body: "You have time for three questions. Pick carefully. Good questions are about her past, not your idea."
     pick: 3
     next: s2-data
     choices:

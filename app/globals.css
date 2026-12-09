@@ -1995,6 +1995,47 @@ a.author-tag svg { flex: none; }
 .fig-keyed.is-below .fig-art { width: 100%; max-width: 960px; margin: 0 auto 20px; }
 .fig-keyed.is-below .fig-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
 .fig-key li { padding-left: 14px; border-left: 8px solid var(--tone); }
+
+/* A picture whose groups you click: hidden radios, hotspots over the picture, names below, one text shown. */
+.pick-radio { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.pick-art { position: relative; max-width: 960px; margin: 0 auto 20px; }
+.pick-art .fig-art { width: 100%; }
+.pick-spot { position: absolute; top: 0; bottom: 14%; cursor: pointer; border: 3px dashed transparent; }
+.pick-spot:hover { border-color: var(--tone); }
+.pick-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.pick-tab { display: block; min-height: 44px; padding: 4px 0 4px 14px; border-left: 8px solid var(--tone); cursor: pointer; }
+.pick-tab strong { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.pick-tab:hover strong { color: var(--pink); }
+.pick-tab .fig-value { display: block; margin-top: 4px; font-size: 18px; }
+.pick-prompt { margin: 18px 0 0; color: var(--muted); }
+.pick-panels { margin: 0; padding: 0 !important; list-style: none; }
+.pick-panels li { display: none; margin-top: 18px; padding: 14px 16px; border-left: 8px solid var(--tone); background: color-mix(in srgb, var(--tone) 14%, var(--panel)); }
+.pick-panels li strong { color: var(--tone); }
+.is-pick:has(> .pick-radio:checked) .pick-prompt { display: none; }
+.is-pick:has(> .pick-radio:nth-of-type(1):checked) .pick-panels li:nth-child(1) { display: block; }
+.is-pick:has(> .pick-radio:nth-of-type(1):checked) .pick-spot:nth-of-type(1) { border-style: solid; border-color: var(--tone); }
+.is-pick:has(> .pick-radio:nth-of-type(1):checked) .pick-tab:nth-child(1) strong { color: var(--tone); text-decoration: none; }
+.is-pick:has(> .pick-radio:nth-of-type(1):focus-visible) .pick-tab:nth-child(1) { outline: 3px solid var(--gold); outline-offset: 2px; }
+.is-pick:has(> .pick-radio:nth-of-type(2):checked) .pick-panels li:nth-child(2) { display: block; }
+.is-pick:has(> .pick-radio:nth-of-type(2):checked) .pick-spot:nth-of-type(2) { border-style: solid; border-color: var(--tone); }
+.is-pick:has(> .pick-radio:nth-of-type(2):checked) .pick-tab:nth-child(2) strong { color: var(--tone); text-decoration: none; }
+.is-pick:has(> .pick-radio:nth-of-type(2):focus-visible) .pick-tab:nth-child(2) { outline: 3px solid var(--gold); outline-offset: 2px; }
+.is-pick:has(> .pick-radio:nth-of-type(3):checked) .pick-panels li:nth-child(3) { display: block; }
+.is-pick:has(> .pick-radio:nth-of-type(3):checked) .pick-spot:nth-of-type(3) { border-style: solid; border-color: var(--tone); }
+.is-pick:has(> .pick-radio:nth-of-type(3):checked) .pick-tab:nth-child(3) strong { color: var(--tone); text-decoration: none; }
+.is-pick:has(> .pick-radio:nth-of-type(3):focus-visible) .pick-tab:nth-child(3) { outline: 3px solid var(--gold); outline-offset: 2px; }
+.is-pick:has(> .pick-radio:nth-of-type(4):checked) .pick-panels li:nth-child(4) { display: block; }
+.is-pick:has(> .pick-radio:nth-of-type(4):checked) .pick-spot:nth-of-type(4) { border-style: solid; border-color: var(--tone); }
+.is-pick:has(> .pick-radio:nth-of-type(4):checked) .pick-tab:nth-child(4) strong { color: var(--tone); text-decoration: none; }
+.is-pick:has(> .pick-radio:nth-of-type(4):focus-visible) .pick-tab:nth-child(4) { outline: 3px solid var(--gold); outline-offset: 2px; }
+.is-pick:has(> .pick-radio:nth-of-type(5):checked) .pick-panels li:nth-child(5) { display: block; }
+.is-pick:has(> .pick-radio:nth-of-type(5):checked) .pick-spot:nth-of-type(5) { border-style: solid; border-color: var(--tone); }
+.is-pick:has(> .pick-radio:nth-of-type(5):checked) .pick-tab:nth-child(5) strong { color: var(--tone); text-decoration: none; }
+.is-pick:has(> .pick-radio:nth-of-type(5):focus-visible) .pick-tab:nth-child(5) { outline: 3px solid var(--gold); outline-offset: 2px; }
+.is-pick:has(> .pick-radio:nth-of-type(6):checked) .pick-panels li:nth-child(6) { display: block; }
+.is-pick:has(> .pick-radio:nth-of-type(6):checked) .pick-spot:nth-of-type(6) { border-style: solid; border-color: var(--tone); }
+.is-pick:has(> .pick-radio:nth-of-type(6):checked) .pick-tab:nth-child(6) strong { color: var(--tone); text-decoration: none; }
+.is-pick:has(> .pick-radio:nth-of-type(6):focus-visible) .pick-tab:nth-child(6) { outline: 3px solid var(--gold); outline-offset: 2px; }
 .fig-value { font-family: var(--font-pixel-stack); font-size: 14px; color: var(--text-strong); white-space: nowrap; }
 .is-below .fig-value { display: block; margin: 4px 0; font-size: 18px; }
 .is-side .fig-value { display: block; margin: 6px 0; font-size: 32px; color: var(--tone); }
@@ -2004,6 +2045,7 @@ a.author-tag svg { flex: none; }
 .road-phase { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
 .road .road-name { padding: 10px 16px; color: #0b0820; background: var(--tone); }
 .road-name strong { margin-right: 6px; font-size: 19px; color: inherit; }
+.road-under { display: block; margin-top: 4px; }
 .road-phase + .road-phase .road-name { box-shadow: -4px 0 0 var(--bg); }
 .road-steps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding-top: 4px !important; }
 .road-phase + .road-phase .road-steps { padding-left: 0 !important; box-shadow: -4px 0 0 var(--bg); }
@@ -2060,6 +2102,7 @@ a.author-tag svg { flex: none; }
 .check code { font-size: 17px; font-weight: 600; color: var(--text-strong); background: none; padding: 0; }
 .fig .checks-verdict { padding: 16px 20px 16px 88px; color: #0b0820; background: #ff8a7a; }
 .checks-verdict strong { color: inherit; }
+.fig .checks-verdict.is-pass { background: #3df5a0; }
 
 /* Signals: each group's row runs in from the left, behind you, and out to the right. */
 .signals { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 210px minmax(0, 1fr); }
