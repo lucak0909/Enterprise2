@@ -10,6 +10,7 @@ import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { maskCurrency } from "./currency";
 import {
+  rehypeCitations,
   rehypeCollectToc,
   rehypeDropEmptySections,
   rehypeDropLeadingTitle,
@@ -81,6 +82,7 @@ export async function renderMarkdown(source: string, options: RenderOptions = {}
     .use(rehypeMermaid)
     .use(rehypeFigures)
     .use(rehypeEmojis)
+    .use(rehypeCitations)
     .use(rehypeSlug)
     .use(rehypeLinksAndTables)
     .use(rehypeCollectToc)

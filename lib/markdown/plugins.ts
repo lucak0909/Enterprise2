@@ -392,6 +392,57 @@ export function rehypeLinksAndTables() {
   };
 }
 
+/** `[3]` or `[3, Art. 4(11)]`: an IEEE citation, with an optional pinpoint (article, page). */
+const CITATION = /(?<![,;])\s?\[(\d+)(?:,\s*([^\]]+))?\]/g;
+const REFERENCES_HEADING = /^references$/i;
+
+/**
+ * IEEE-style references. In body text and figures, `[n]` and `[n, pinpoint]` become
+ * superscript links to entry n of the numbered list under the "References" heading,
+ * which gets ids `src-1`, `src-2`, ... (the same look as the path home pages' sources).
+ */
+export function rehypeCitations() {
+  return (tree: Root) => {
+    const kids = tree.children;
+    const at = kids.findIndex((n) => isHeading(n as RootContent) && REFERENCES_HEADING.test(toString(n as Element).trim()));
+    if (at !== -1) {
+      const level = headingLevel(kids[at] as Element);
+      for (const node of kids.slice(at + 1)) {
+        if (isHeading(node) && headingLevel(node) <= level) break;
+        if (!isElement(node, "ol")) continue;
+        addClass(node, "sources");
+        const start = Number(node.properties.start ?? 1);
+        node.children.filter((c): c is Element => isElement(c, "li")).forEach((li, i) => {
+          li.properties.id = `src-${start + i}`;
+        });
+        break;
+      }
+    }
+
+    visit(tree, "text", (node, index, parent) => {
+      if (!parent || index === undefined || parent.type !== "element") return;
+      if (["a", "code", "pre"].includes(parent.tagName)) return;
+      if (!node.value.includes("[")) return;
+      const matches = [...node.value.matchAll(CITATION)];
+      if (matches.length === 0) return;
+      const parts: ElementContent[] = [];
+      let last = 0;
+      for (const m of matches) {
+        if (m.index > last) parts.push({ type: "text", value: node.value.slice(last, m.index) });
+        const [n, pin] = [m[1] as string, m[2]?.trim()];
+        const label = pin ? `${n}, ${pin}` : n;
+        parts.push(el("sup", { className: ["cite"] }, [
+          el("a", { href: `#src-${n}`, ariaLabel: pin ? `Source ${n}, ${pin}` : `Source ${n}` }, [{ type: "text", value: `[${label}]` }]),
+        ]));
+        last = m.index + m[0].length;
+      }
+      if (last < node.value.length) parts.push({ type: "text", value: node.value.slice(last) });
+      parent.children.splice(index, 1, ...parts);
+      return [SKIP, index + parts.length];
+    });
+  };
+}
+
 /** Collect h2/h3 headings for the "On this page" list, and flag empty pages. */
 export function rehypeCollectToc() {
   return (tree: Root, file: VFile) => {
@@ -401,7 +452,7 @@ export function rehypeCollectToc() {
         toc.push({
           depth: node.tagName === "h2" ? 2 : 3,
           id: node.properties.id,
-          text: toString(node).trim(),
+          text: toString(node).replace(/\s?\[\d+(?:,[^\]]*)?\]/g, "").trim(),
         });
       }
     });

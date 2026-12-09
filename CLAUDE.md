@@ -131,6 +131,31 @@ One card per resource: the title is the resource's name, linked to it (a book wi
 the name in italics); the text is the author's one-line description. Pick a symbol that says what
 it is, for example `books` for a library or set of guides, `notebook` for a book, `play` for a
 video, `talk` for an advice service. Use `columns: 3`, or 2 when there are only two or four.
+
+### References
+
+Every topic page cites its sources in IEEE style, the same `[n]` the path home pages use.
+
+- **In the text:** `[3]`, numbered in the order sources are first cited. A source cited again
+  keeps its number. Several at once: `[2], [3]`. The renderer turns each one into a link to the
+  entry (`rehypeCitations` in `lib/markdown/plugins.ts`). It works in figure text too.
+- **Pinpoints go inside the bracket.** Legislation is one source with the article or section in
+  the citation: `[1, Art. 4(11)]`, `[1, Arts. 15–22]`, `[1, Recital 26]`, `[4, s. 23]`. A page in
+  a book or report is `[4, p. 5]`.
+- **A link that reads as part of the sentence stays**, with the number after it: "The
+  [IEEE/ACM Software Engineering Code of Ethics](...) [1] encourages...". A bare citation link
+  ("([Fortune](...))", "([Royce, 1970](...))") becomes just `[n]`, and the link moves to the entry.
+  Links to other pages on this site aren't references.
+- **The list:** a `## References` heading (last on the page) with a numbered list, one entry per
+  source: `A. Author, "[Title](link)," *Journal*, vol. 1, no. 2, pp. 3–4, 2026.` Books, Acts and
+  reports put the title in italics. Link the title (a DOI link for papers). No accessed dates.
+- **Only cited sources go in the list.** Further reading belongs in Additional Resources.
+- **Path home pages** (`sources:` in `world.yaml`) use the same entry format as plain text, ending
+  in `doi: 10.xxxx/...` or a domain so the site links it.
+- **Exceptions:** the founder path keeps its signed-off style unless Julia asks. Game text (the
+  interactive YAML) has no reference list, so it names a source in words if it needs one.
+- `test/citations.test.ts` fails if a page cites a number it doesn't list, or lists a source it
+  never cites.
 `content/founder/contract-negotiations/content.md` is the example.
 
 ### UI design and polish

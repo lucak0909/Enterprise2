@@ -46,21 +46,21 @@ cards:
 
 ### 2. Plan-driven vs. agile
 
-Plan-driven ("waterfall") work moves through fixed phases: requirements, design, build, test, release. Ironically, Royce's 1970 paper, usually cited as its origin, called the one-pass version "risky and invites failure" ([Royce, 1970](https://www.praxisframework.org/files/royce1970.pdf)).
+Plan-driven ("waterfall") work moves through fixed phases: requirements, design, build, test, release. Ironically, Royce's 1970 paper, usually cited as its origin, called the one-pass version "risky and invites failure" [1].
 
-Agile delivers in short cycles and adjusts the plan as you learn. It values working software and responding to change over heavy documentation and fixed plans (Beck et al., 2001). Scrum, the most common framework, uses fixed-length sprints, a prioritised backlog, daily stand-ups and retrospectives.
+Agile delivers in short cycles and adjusts the plan as you learn. It values working software and responding to change over heavy documentation and fixed plans [2]. Scrum, the most common framework, uses fixed-length sprints, a prioritised backlog, daily stand-ups and retrospectives.
 
 At an MNC you'll usually see a hybrid: agile teams running sprints inside annual budgets, quarterly roadmaps and release gates. Your "agile" team will probably still have a Gantt chart somewhere above it.
 
 ### 3. Agile at scale
 
-SAFe (the Scaled Agile Framework) groups teams into "release trains" that plan together every 8 to 12 weeks ([Scaled Agile](https://framework.scaledagile.com/planning-interval)). The "Spotify model" uses autonomous squads grouped into tribes (Kniberg and Ivarsson, 2012). A former Spotify engineer later wrote that the model was never fully implemented even at Spotify (Lee, 2020). Copying an org chart doesn't copy the culture.
+SAFe (the Scaled Agile Framework) groups teams into "release trains" that plan together every 8 to 12 weeks [3]. The "Spotify model" uses autonomous squads grouped into tribes [4]. A former Spotify engineer later wrote that the model was never fully implemented even at Spotify [5]. Copying an org chart doesn't copy the culture.
 
 ### 4. Estimation is hard and adding people makes it worse
 
-- **Planning fallacy:** people underestimate how long their own tasks will take, even when they know similar tasks overran before (Kahneman and Tversky, 1979).
-- **Cone of uncertainty:** early estimates are mostly guesses, because so much is still undecided. At the very start, a project you estimate at 6 months could really take anywhere from about 6 weeks to 2 years (up to 4 times shorter or longer). The range narrows as requirements, design and other decisions get settled, so estimates get more reliable as the project goes on (Boehm, 1981; McConnell, 2006).
-- **Brooks's law:** "adding manpower to a late software project makes it later" (Brooks, 1975). New people need onboarding. Every extra person also adds communication paths: n people have n(n−1)/2 possible pairs.
+- **Planning fallacy:** people underestimate how long their own tasks will take, even when they know similar tasks overran before [6].
+- **Cone of uncertainty:** early estimates are mostly guesses, because so much is still undecided. At the very start, a project you estimate at 6 months could really take anywhere from about 6 weeks to 2 years (up to 4 times shorter or longer). The range narrows as requirements, design and other decisions get settled, so estimates get more reliable as the project goes on [7], [8].
+- **Brooks's law:** "adding manpower to a late software project makes it later" [9]. New people need onboarding. Every extra person also adds communication paths: n people have n(n−1)/2 possible pairs.
 
 ```figure
 kind: art
@@ -79,7 +79,7 @@ caption: "Doubling the team more than quadruples the number of conversations tha
 
 ### HealthCare.gov: a fixed date, 33 contractors and no one in charge
 
-On 1 October 2013 the US government launched HealthCare.gov, its new health insurance marketplace. Users hit outages and technical failures at launch and for weeks after (HHS OIG, 2016). The roots were in project management:
+On 1 October 2013 the US government launched HealthCare.gov, its new health insurance marketplace. Users hit outages and technical failures at launch and for weeks after [10]. The roots were in project management:
 
 ```figure
 kind: cards
@@ -87,7 +87,7 @@ columns: 2
 cards:
   - { symbol: calendar, title: "A fixed, political deadline", text: "The scope and funding were uncertain, so the risk of failure was high from the start." }
   - { symbol: briefcase, title: "Fragmented delivery", text: "CMS (the Centers for Medicare & Medicaid Services), the agency in charge, managed 60 contracts awarded to 33 companies. They included the MNCs CGI Federal and Accenture." }
-  - { symbol: warn, title: "Unclear authority", text: "The GAO (Government Accountability Office, the US audit office) found confusion over who could make contracting decisions in the days before launch." }
+  - { symbol: warn, title: "Unclear authority", text: "The GAO (Government Accountability Office, the US audit office) found confusion over who could make contracting decisions in the days before launch [11]." }
   - { symbol: bug, title: "Weak requirements and testing", text: "Requirements were not managed well and testing was incomplete. A month before launch, CMS raised concerns about the main contractor's code quality, testing and missing features, but launched anyway." }
 ```
 
@@ -160,3 +160,17 @@ cards:
   - { symbol: thought, title: "[Spotify's Failed #SquadGoals](https://www.jeremiahlee.com/posts/failed-squad-goals/)", text: "Why copying another company's org chart doesn't work." }
   - { symbol: notebook, title: "*The Mythical Man-Month*", text: "Frederick Brooks (1975). Recommended by John Savage." }
 ```
+
+## References
+
+1. W. W. Royce, "[Managing the development of large software systems](https://www.praxisframework.org/files/royce1970.pdf)," in *Proc. IEEE WESCON*, 1970, pp. 1–9.
+2. K. Beck et al., "[Manifesto for Agile Software Development](https://agilemanifesto.org/)," 2001.
+3. Scaled Agile, "[Planning Interval](https://framework.scaledagile.com/planning-interval)," *SAFe Framework*.
+4. H. Kniberg and A. Ivarsson, "[Scaling Agile @ Spotify with tribes, squads, chapters & guilds](https://blog.crisp.se/wp-content/uploads/2012/11/SpotifyScaling.pdf)," Crisp, 2012.
+5. J. Lee, "[Spotify's failed #SquadGoals](https://www.jeremiahlee.com/posts/failed-squad-goals/)," 2020.
+6. D. Kahneman and A. Tversky, "Intuitive prediction: biases and corrective procedures," *TIMS Studies in Management Science*, vol. 12, pp. 313–327, 1979.
+7. B. W. Boehm, *Software Engineering Economics*. Englewood Cliffs, NJ, USA: Prentice-Hall, 1981.
+8. S. McConnell, *Software Estimation: Demystifying the Black Art*. Redmond, WA, USA: Microsoft Press, 2006.
+9. F. P. Brooks, *The Mythical Man-Month: Essays on Software Engineering*. Reading, MA, USA: Addison-Wesley, 1975.
+10. U.S. Department of Health and Human Services, Office of Inspector General, "[HealthCare.gov: CMS management of the federal marketplace: an OIG case study](https://oig.hhs.gov/oei/reports/oei-06-14-00350.pdf)," OEI-06-14-00350, Feb. 2016.
+11. U.S. Government Accountability Office, "[Healthcare.gov: ineffective planning and oversight practices underscore the need for improved contract management](https://www.gao.gov/products/gao-14-694)," GAO-14-694, Jul. 2014.

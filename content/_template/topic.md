@@ -36,3 +36,10 @@ what you had in mind.
 ## Additional Resources
 
 <!-- Links, readings, tools. -->
+
+## References
+
+<!-- IEEE style. Cite in the text as [1], or [1, Art. 4(11)] / [1, p. 12] for a pinpoint.
+Number sources in the order they are first cited and list them here as a numbered list:
+1. A. Author, "[Title](link)," *Journal or Site*, vol. 1, no. 2, pp. 3–4, 2026.
+No accessed dates. See CLAUDE.md, "References". -->

@@ -16,7 +16,7 @@ alt: "Pixel art: a monitor at night showing an audit log, line after line of tim
 
 ## Introduction
 
-**Corruption** is "the abuse of public power for private gain" (World Bank, 1997). It shows up in many different forms, some of which include:
+**Corruption** is "the abuse of public power for private gain" [1]. It shows up in many different forms, some of which include:
 
 ```figure
 kind: cards
@@ -40,21 +40,21 @@ You probably won't be offered a bribe. You're more likely to **build the system*
 
 ### 1. "Grease" or "sand" in the wheels?
 
-Some argue a bribe "greases the wheels" where regulation is slow. Others say corruption is **sand in the wheels**, adding cost and uncertainty and destroying trust (Gillanders, 2026). The evidence mostly supports **sand**. More corrupt countries grow more slowly because they attract less investment (Mauro, 1995). For Ugandan firms, **bribes slowed growth more than taxes did** (Fisman and Svensson, 2007).
+Some argue a bribe "greases the wheels" where regulation is slow. Others say corruption is **sand in the wheels**, adding cost and uncertainty and destroying trust [2]. The evidence mostly supports **sand**. More corrupt countries grow more slowly because they attract less investment [3]. For Ugandan firms, **bribes slowed growth more than taxes did** [4].
 
 **For you:** a "facilitation payment" to speed up a data-centre permit isn't a shortcut. It's a recurring cost with legal risk (see Concept 4).
 
 ### 2. Political connections have a price
 
-* When rumours spread that Indonesia's President Suharto was ill, connected firms' share prices fell further than others'. For the best-connected firms, roughly **a quarter** of their value came from their ties to the regime (Fisman, 2001).
-* After South Korea's 2007 election, state firms run by the president's network gave more contracts to firms in the same network. Those contracts **performed worse and were renegotiated upward more often** (Schoenherr, 2019).
+* When rumours spread that Indonesia's President Suharto was ill, connected firms' share prices fell further than others'. For the best-connected firms, roughly **a quarter** of their value came from their ties to the regime [5].
+* After South Korea's 2007 election, state firms run by the president's network gave more contracts to firms in the same network. Those contracts **performed worse and were renegotiated upward more often** [6].
 
 **For you:** contracts won through connections mean worse software at a higher price.
 
 ### 3. Corruption costs lives
 
-* Over a 30-year period, **83%** of deaths from building collapses in earthquakes happened in countries more corrupt than their income would predict (Ambraseys and Bilham, 2011).
-* Politically connected Chinese firms had **2 to 3 times** the worker death rate of firms without those ties (Fisman and Wang, 2015).
+* Over a 30-year period, **83%** of deaths from building collapses in earthquakes happened in countries more corrupt than their income would predict [7].
+* Politically connected Chinese firms had **2 to 3 times** the worker death rate of firms without those ties [8].
 
 **For you:** a safety check someone can quietly override is as dangerous in software as in a building inspection.
 
@@ -64,9 +64,9 @@ An MNC can be prosecuted at home for a bribe paid abroad:
 
 | Law | Why an MNC engineer should know it |
 |---|---|
-| **US Foreign Corrupt Practices Act (FCPA)** | Requires **accurate books and internal controls**, so a system that hides payments is itself a violation |
-| **UK Bribery Act 2010, s.7** | A company is guilty if it **fails to prevent** bribery, unless it had "adequate procedures" |
-| **Ireland: Criminal Justice (Corruption Offences) Act 2018, s.18** | A company is liable for staff or agents' corruption, unless it took **all reasonable steps and exercised all due diligence** |
+| **US Foreign Corrupt Practices Act (FCPA)** [9] | Requires **accurate books and internal controls**, so a system that hides payments is itself a violation |
+| **UK Bribery Act 2010** [10, s. 7] | A company is guilty if it **fails to prevent** bribery, unless it had "adequate procedures" |
+| **Ireland: Criminal Justice (Corruption Offences) Act 2018** [11, s. 18] | A company is liable for staff or agents' corruption, unless it took **all reasonable steps and exercised all due diligence** |
 
 The company must **prove it had working controls**. Most of those are software: approval flows, segregation of duties, audit logs and vendor checks.
 
@@ -83,15 +83,15 @@ cards:
   - { symbol: shield, title: "Protect people", text: "Safe reporting", label: "The engineering version", more: "Fallbacks, appeals, anonymous channels" }
 ```
 
-*(Adapted from Gillanders, 2026.)*
+*(Adapted from [2].)*
 
-**Audits work if they are credible.** In over 600 Indonesian village road projects, raising the audit probability from 4% to 100% cut missing spending by about **8 percentage points** (Olken, 2007).
+**Audits work if they are credible.** In over 600 Indonesian village road projects, raising the audit probability from 4% to 100% cut missing spending by about **8 percentage points** [12].
 
 ### 6. Technology helps, but only if you design it carefully
 
-Digital systems remove bargaining at the desk but create new risks, such as an administrator quietly changing the record. India's biometric smartcards made welfare payments **faster and less corrupt** (Muralidharan, Niehaus and Sukhtankar, 2016). But another biometric reform cut off **1.5 to 2 million legitimate beneficiaries** at some point (Muralidharan, Niehaus and Sukhtankar, 2025). **Fallbacks and appeals are part of the design.**
+Digital systems remove bargaining at the desk but create new risks, such as an administrator quietly changing the record. India's biometric smartcards made welfare payments **faster and less corrupt** [13]. But another biometric reform cut off **1.5 to 2 million legitimate beneficiaries** at some point [14]. **Fallbacks and appeals are part of the design.**
 
-Before shipping a system that handles money, permits or contracts, ask (Gillanders, 2026):
+Before shipping a system that handles money, permits or contracts, ask [2]:
 
 1. Who can edit the eligibility rules?
 2. Who can override a rejected application?
@@ -104,7 +104,7 @@ Before shipping a system that handles money, permits or contracts, ask (Gillande
 
 ### Siemens: bribery as a business process
 
-In December 2008, Siemens AG settled bribery charges for about **US$1.6 billion** across the US and Germany, then the largest penalty ever for foreign bribery. The SEC (the US Securities and Exchange Commission) found that between 2001 and 2007 Siemens made **4,283 payments totalling about US$1.4 billion** to government officials, winning work such as metro lines in Venezuela and national ID cards in Argentina (SEC, 2008).
+In December 2008, Siemens AG settled bribery charges for about **US$1.6 billion** across the US and Germany, then the largest penalty ever for foreign bribery. The SEC (the US Securities and Exchange Commission) found that between 2001 and 2007 Siemens made **4,283 payments totalling about US$1.4 billion** to government officials, winning work such as metro lines in Venezuela and national ID cards in Argentina [15].
 
 The bribes were **built into everyday business processes**:
 
@@ -235,19 +235,20 @@ cards:
 
 ## References
 
-* *Bribery Act 2010*, c. 23, s. 7. London: The Stationery Office.
-* *Criminal Justice (Corruption Offences) Act 2018*, No. 9 of 2018, s. 18. Dublin: Stationery Office.
-* *Foreign Corrupt Practices Act of 1977*, 15 U.S.C. §§ 78dd-1 et seq. and § 78m(b).
-* Ambraseys, N. and Bilham, R. (2011) 'Corruption kills', *Nature*, 469, 153–155.
-* Fisman, R. (2001) 'Estimating the value of political connections', *American Economic Review*, 91(4), 1095–1102.
-* Fisman, R. and Svensson, J. (2007) 'Are corruption and taxation really harmful to growth? Firm level evidence', *Journal of Development Economics*, 83(1), 63–75.
-* Fisman, R. and Wang, Y. (2015) 'The mortality cost of political connections', *Review of Economic Studies*, 82(4), 1346–1382.
-* Gillanders, R. (2026) *Corruption: why it matters, what we can do about it* [masterclass slides], Enterprise II, Immersive Software Engineering, University of Limerick.
-* Mauro, P. (1995) 'Corruption and growth', *Quarterly Journal of Economics*, 110(3), 681–712.
-* Muralidharan, K., Niehaus, P. and Sukhtankar, S. (2016) 'Building state capacity: evidence from biometric smartcards in India', *American Economic Review*, 106(10), 2895–2929.
-* Muralidharan, K., Niehaus, P. and Sukhtankar, S. (2025) 'Identity verification standards in welfare programs', *Review of Economics and Statistics*, 107(2), 372–392.
-* Olken, B.A. (2007) 'Monitoring corruption: evidence from a field experiment in Indonesia', *Journal of Political Economy*, 115(2), 200–249.
-* Open Contracting Partnership (2024) *Red flags in public procurement: a guide to using data to detect and mitigate risks*.
-* Schoenherr, D. (2019) 'Political connections and allocative distortions', *Journal of Finance*, 74(2), 543–586.
-* U.S. Securities and Exchange Commission (2008) *SEC charges Siemens AG for engaging in worldwide bribery* [press release 2008-294], 15 December. Available at: https://www.sec.gov/newsroom/press-releases/2008-294-sec-charges-siemens-ag-engaging-worldwide-bribery.
-* World Bank (1997) *Helping countries combat corruption: the role of the World Bank*. Washington, DC: World Bank.
+1. World Bank, *Helping Countries Combat Corruption: The Role of the World Bank*. Washington, DC, USA: World Bank, 1997.
+2. R. Gillanders, "Corruption: why it matters, what we can do about it," masterclass slides, Enterprise II, Immersive Software Engineering, University of Limerick, 2026.
+3. P. Mauro, "[Corruption and growth](https://doi.org/10.2307/2946696)," *Quarterly Journal of Economics*, vol. 110, no. 3, pp. 681–712, 1995.
+4. R. Fisman and J. Svensson, "[Are corruption and taxation really harmful to growth? Firm level evidence](https://doi.org/10.1016/j.jdeveco.2005.09.009)," *Journal of Development Economics*, vol. 83, no. 1, pp. 63–75, 2007.
+5. R. Fisman, "[Estimating the value of political connections](https://doi.org/10.1257/aer.91.4.1095)," *American Economic Review*, vol. 91, no. 4, pp. 1095–1102, 2001.
+6. D. Schoenherr, "[Political connections and allocative distortions](https://doi.org/10.1111/jofi.12751)," *Journal of Finance*, vol. 74, no. 2, pp. 543–586, 2019.
+7. N. Ambraseys and R. Bilham, "[Corruption kills](https://doi.org/10.1038/469153a)," *Nature*, vol. 469, pp. 153–155, 2011.
+8. R. Fisman and Y. Wang, "[The mortality cost of political connections](https://doi.org/10.1093/restud/rdv020)," *Review of Economic Studies*, vol. 82, no. 4, pp. 1346–1382, 2015.
+9. [*Foreign Corrupt Practices Act of 1977*](https://www.justice.gov/criminal/criminal-fraud/foreign-corrupt-practices-act), 15 U.S.C. §§ 78dd-1 et seq. and § 78m(b).
+10. [*Bribery Act 2010*](https://www.legislation.gov.uk/ukpga/2010/23), c. 23 (UK).
+11. [*Criminal Justice (Corruption Offences) Act 2018*](https://www.irishstatutebook.ie/eli/2018/act/9/enacted/en/html), No. 9 of 2018 (Ireland).
+12. B. A. Olken, "[Monitoring corruption: evidence from a field experiment in Indonesia](https://doi.org/10.1086/517935)," *Journal of Political Economy*, vol. 115, no. 2, pp. 200–249, 2007.
+13. K. Muralidharan, P. Niehaus and S. Sukhtankar, "[Building state capacity: evidence from biometric smartcards in India](https://doi.org/10.1257/aer.20141346)," *American Economic Review*, vol. 106, no. 10, pp. 2895–2929, 2016.
+14. K. Muralidharan, P. Niehaus and S. Sukhtankar, "[Identity verification standards in welfare programs: experimental evidence from India](https://doi.org/10.1162/rest_a_01296)," *Review of Economics and Statistics*, vol. 107, no. 2, pp. 372–392, 2025.
+15. U.S. Securities and Exchange Commission, "[SEC charges Siemens AG for engaging in worldwide bribery](https://www.sec.gov/newsroom/press-releases/2008-294-sec-charges-siemens-ag-engaging-worldwide-bribery)," press release 2008-294, Dec. 15, 2008.
+
+<!-- Cited only in the old exercise kept in the Practice comment, and linked in Additional Resources: Open Contracting Partnership (2024) Red flags in public procurement: a guide to using data to detect and mitigate risks. -->

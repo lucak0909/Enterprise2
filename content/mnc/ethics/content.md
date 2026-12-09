@@ -22,7 +22,7 @@ This is an ethical decision. **Ethics** is about thinking carefully about what i
 
 A multinational company, or **MNC**, operates in more than one country. Its products may be used by millions of people with different languages, backgrounds and needs. A mistake can affect many people. A feature that works well in one place may cause problems in another.
 
-As an engineer, you might not make the final decision. But you can test for problems, explain the risks, suggest changes and speak up when something does not feel right. The [IEEE/ACM Software Engineering Code of Ethics](https://www.computer.org/education/code-of-ethics) encourages engineers to consider the public interest and the quality of their work.
+As an engineer, you might not make the final decision. But you can test for problems, explain the risks, suggest changes and speak up when something does not feel right. The [IEEE/ACM Software Engineering Code of Ethics](https://www.computer.org/education/code-of-ethics) [1] encourages engineers to consider the public interest and the quality of their work.
 
 By the end of this section, you should be able to spot an ethical risk, explain who it could affect and suggest a practical response.
 
@@ -96,7 +96,7 @@ Follow the company's reporting process. Do not access information you are not al
 
 In 2016, Microsoft launched Tay, an experimental chatbot that talked to people online. Soon after launch, Tay posted offensive and hurtful messages. Microsoft took it offline and apologised.
 
-In its [account of what happened](https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/), Microsoft said it had not fully prepared for a coordinated attack that took advantage of a weakness in Tay.
+In its [account of what happened](https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/) [2], Microsoft said it had not fully prepared for a coordinated attack that took advantage of a weakness in Tay.
 
 ```figure
 kind: cards
@@ -234,6 +234,7 @@ cards:
 
 ## References
 
-- IEEE Computer Society and Association for Computing Machinery (n.d.) [*Software Engineering Code of Ethics and Professional Practice*](https://www.computer.org/education/code-of-ethics).
-- Lee, P. (2016) [*Learning from Tay's introduction*](https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/), Microsoft, 25 March.
-- National Institute of Standards and Technology (2023) [*AI Risk Management Framework: Core functions*](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/).
+1. IEEE Computer Society and Association for Computing Machinery, [*Software Engineering Code of Ethics and Professional Practice*](https://www.computer.org/education/code-of-ethics).
+2. P. Lee, "[Learning from Tay's introduction](https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/)," *Official Microsoft Blog*, Mar. 25, 2016.
+
+<!-- Further reading, not cited on the page, so it is in Additional Resources only: National Institute of Standards and Technology (2023) AI Risk Management Framework: Core functions, https://airc.nist.gov/airmf-resources/airmf/5-sec-core/ -->

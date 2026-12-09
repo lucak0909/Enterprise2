@@ -44,7 +44,7 @@ half the question. The other half is whether it's worth that much of the company
 
 ### 2. Fix the time, flex the scope
 
-Basecamp's Shape Up method (Singer, 2019) turns the usual planning question around. Normally you
+Basecamp's Shape Up method [1] turns the usual planning question around. Normally you
 design a feature and then estimate how long it will take. In Shape Up you first decide how much time
 the feature is worth, which Singer calls the **appetite**, then design a version that fits
 inside it. In his words, "An appetite is completely different from an estimate."
@@ -85,7 +85,7 @@ attitude behind it. Keep the date and the quality fixed. Treat scope as the thin
 
 A startup always has more good ideas than people to build them. Intercom, the customer messaging
 company founded in Dublin, came up with a scoring model called **RICE** so that very different
-projects could be compared on one scale (McBride, 2018):
+projects could be compared on one scale [2]:
 
 `RICE score = (Reach × Impact × Confidence) ÷ Effort`
 
@@ -110,7 +110,7 @@ It has two weak spots to watch for:
 ### 4. Finish things: limit work in progress
 
 A small team can feel very busy when it has lots of tasks on the go, but it only delivers value when
-things get finished. Little's Law from queueing theory (Little, 1961) shows why:
+things get finished. Little's Law from queueing theory [3] shows why:
 
 `Average cycle time = Work in progress ÷ Throughput`
 
@@ -121,15 +121,15 @@ stopped switching between tasks.
 
 Finishing small pieces of work also means releasing small changes often. Google's DORA research has
 found that speed and stability go together. Teams that deploy more often also tend to have fewer
-failures, not more (DORA, n.d.). For a startup, shipping quickly and shipping safely aren't
+failures, not more [4]. For a startup, shipping quickly and shipping safely aren't
 competing goals.
 
 ### 5. Technical debt is a loan, so take it on purpose
 
-Ward Cunningham (1992) compared shortcuts in code to borrowing money. You get speed now and you pay
+Ward Cunningham [5] compared shortcuts in code to borrowing money. You get speed now and you pay
 interest later every time the messy code slows you down. Startups often should borrow, because
 launching a month earlier can be the difference between finding customers and running out of money.
-What matters is the kind of debt you take on. Martin Fowler (2009) splits it along two axes:
+What matters is the kind of debt you take on. Martin Fowler [6] splits it along two axes:
 reckless or prudent, and deliberate or inadvertent.
 
 ```figure
@@ -169,13 +169,13 @@ closely with the ideas on this page.
 kind: cards
 columns: 3
 cards:
-  - { symbol: snip-scope, title: "They fixed the time and cut the scope.", text: "Over about eight weeks they stripped Burbn back to photos, comments and likes (Markowitz, 2012) and launched it as Instagram on 6 October 2010." }
-  - { symbol: spanner, title: "They did the simple thing first.", text: "With two engineers and nobody working on operations full time, they picked the most important problem each time and went with the simplest fix, instead of trying to plan for every future need (Krieger, 2015)." }
-  - { symbol: servers, title: "They took on debt knowingly and paid it back.", text: "On launch day 25,000 people signed up, ten times what Systrom had guessed. Everything ran on a single rented server in Los Angeles. When their hosting company said it would take four days to add a second server, they moved to Amazon Web Services instead. For months afterwards, server alerts at 3 a.m. were normal (Krieger, 2015)." }
+  - { symbol: snip-scope, title: "They fixed the time and cut the scope.", text: "Over about eight weeks they stripped Burbn back to photos, comments and likes [7] and launched it as Instagram on 6 October 2010." }
+  - { symbol: spanner, title: "They did the simple thing first.", text: "With two engineers and nobody working on operations full time, they picked the most important problem each time and went with the simplest fix, instead of trying to plan for every future need [8]." }
+  - { symbol: servers, title: "They took on debt knowingly and paid it back.", text: "On launch day 25,000 people signed up, ten times what Systrom had guessed. Everything ran on a single rented server in Los Angeles. When their hosting company said it would take four days to add a second server, they moved to Amazon Web Services instead. For months afterwards, server alerts at 3 a.m. were normal [8]." }
 ```
 
 When Facebook bought Instagram for $1 billion in April 2012, the company had 13 employees
-(TechCrunch, 2012; Business Insider, 2020).
+[9], [10].
 
 ```figure
 kind: cards
@@ -275,13 +275,13 @@ cards:
 
 ## References
 
-- Business Insider (2020) 'Instagram only had 13 employees when it was bought by Facebook for $1 billion'. https://www.businessinsider.nl/instagram-first-13-employees-full-list-2020-4
-- Cunningham, W. (1992) 'The WyCash Portfolio Management System', *OOPSLA '92 Experience Report*.
-- DORA (n.d.) *DORA's software delivery performance metrics*. https://dora.dev/guides/dora-metrics-four-keys/
-- Fowler, M. (2009) *Technical Debt Quadrant*. https://martinfowler.com/bliki/TechnicalDebtQuadrant.html
-- Krieger, M. (2015) 'Five Years of Building Instagram', *Backchannel*. https://medium.com/backchannel/war-stories-3696d00207ff
-- Little, J. D. C. (1961) 'A Proof for the Queuing Formula: L = λW', *Operations Research*, 9(3), pp. 383–387.
-- Markowitz, E. (2012) 'Life and Times of Instagram: The Complete Original Story', *Inc.* https://inc.com/eric-markowitz/life-and-times-of-instagram-the-complete-original-story.html
-- McBride, S. (2018) 'RICE: Simple prioritization for product managers', *Intercom*. https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/
-- Singer, R. (2019) *Shape Up: Stop Running in Circles and Ship Work that Matters*. Basecamp. https://basecamp.com/shapeup
-- TechCrunch (2012) 'From 0 To $1 Billion In Two Years: Instagram's Rose-Tinted Ride To Glory'. https://techcrunch.com/2012/04/09/instagram-story-facebook-acquisition/
+1. R. Singer, *[Shape Up: Stop Running in Circles and Ship Work that Matters](https://basecamp.com/shapeup)*. Basecamp, 2019.
+2. S. McBride, "[RICE: simple prioritization for product managers](https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/)," *Intercom*, 2018.
+3. J. D. C. Little, "[A proof for the queuing formula: L = λW](https://doi.org/10.1287/opre.9.3.383)," *Operations Research*, vol. 9, no. 3, pp. 383–387, 1961.
+4. DORA, "[DORA's software delivery performance metrics](https://dora.dev/guides/dora-metrics-four-keys/)."
+5. W. Cunningham, "[The WyCash portfolio management system](https://doi.org/10.1145/157709.157715)," in *OOPSLA '92 Experience Report*, 1992.
+6. M. Fowler, "[Technical debt quadrant](https://martinfowler.com/bliki/TechnicalDebtQuadrant.html)," 2009.
+7. E. Markowitz, "[Life and times of Instagram: the complete original story](https://inc.com/eric-markowitz/life-and-times-of-instagram-the-complete-original-story.html)," *Inc.*, 2012.
+8. M. Krieger, "[Five years of building Instagram](https://medium.com/backchannel/war-stories-3696d00207ff)," *Backchannel*, 2015.
+9. TechCrunch, "[From 0 to $1 billion in two years: Instagram's rose-tinted ride to glory](https://techcrunch.com/2012/04/09/instagram-story-facebook-acquisition/)," Apr. 9, 2012.
+10. Business Insider, "[Instagram only had 13 employees when it was bought by Facebook for $1 billion](https://www.businessinsider.nl/instagram-first-13-employees-full-list-2020-4)," 2020.

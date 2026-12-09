@@ -19,7 +19,7 @@ At twenty to five on Friday, Mae looks up the local advice desk on a library com
 
 In this example, a small not-for-profit called CivicCode runs the directory. Anyone can use it for free. On Friday its figures will show that someone searched for the desk and found an address. The librarian is the one who can tell the team where that search nearly sent Mae.
 
-In Ireland, **not-for-profit** is a broad description, while **charity** is a regulated status. A registered charity must have an eligible charitable purpose and provide public benefit. A community technology group can be not-for-profit without automatically being a registered charity (Charities Regulator n.d.-b, p.7).
+In Ireland, **not-for-profit** is a broad description, while **charity** is a regulated status. A registered charity must have an eligible charitable purpose and provide public benefit. A community technology group can be not-for-profit without automatically being a registered charity [1, p. 7].
 
 CivicCode still has a hosting bill and developers to pay. It can earn a surplus and put that money back into the service. Deciding where to spend it means working out what went wrong for people like Mae.
 
@@ -44,7 +44,7 @@ cards:
   - { symbol: notebook, title: "Software licence", text: "The permissions users have to run, inspect, modify and redistribute code." }
 ```
 
-A charity can build closed-source software. A profit-seeking company can publish open-source software. The Open Source Initiative's definition concerns distribution rights, not whether the developer is a charity. Engineers should therefore avoid treating "open source", "free to use" and "not-for-profit" as synonyms (Open Source Initiative 2007).
+A charity can build closed-source software. A profit-seeking company can publish open-source software. The Open Source Initiative's definition concerns distribution rights, not whether the developer is a charity. Engineers should therefore avoid treating "open source", "free to use" and "not-for-profit" as synonyms [2].
 
 ### 2. Where does the money come from?
 
@@ -61,7 +61,7 @@ cards:
   - { symbol: bars, title: "Endowment or investment income", text: "Supports long-term resilience", label: "Economic risk", more: "Takes time and capital to build and still carries risk" }
 ```
 
-Depending on one grant or one major donor creates **concentration risk**. If that funder leaves, the software may lose maintenance, security updates or hosting even when users still depend on it. Diversification is not automatically safer, however. Research indicates that its effect depends on the organisation's overall income and the particular mix of revenue sources (Guan et al. 2021). Teams should model the reliability, restrictions and full cost of each source rather than simply counting how many sources they have.
+Depending on one grant or one major donor creates **concentration risk**. If that funder leaves, the software may lose maintenance, security updates or hosting even when users still depend on it. Diversification is not automatically safer, however. Research indicates that its effect depends on the organisation's overall income and the particular mix of revenue sources [3]. Teams should model the reliability, restrictions and full cost of each source rather than simply counting how many sources they have.
 
 ### 3. Restricted money is not the same as available cash
 
@@ -70,7 +70,7 @@ A funder may give €30,000 specifically for Irish-language localisation or an a
 ```figure
 kind: cards
 columns: 2
-caption: "The two kinds of funds, as the Charities Regulator defines them (Charities Regulator n.d.-a, p.5)."
+caption: "The two kinds of funds, as the Charities Regulator defines them [4, p. 5]."
 cards:
   - { symbol: ring-fence, title: "Restricted funds", text: "Must be used in the specified way." }
   - { symbol: coins, title: "Unrestricted funds", text: "Can support day-to-day operations and other activities within the organisation's purpose." }
@@ -80,7 +80,7 @@ Suppose the database needs replacing the week the grant arrives. The bank balanc
 
 ### 4. Surplus, reserves and runway protect the mission
 
-A surplus is the amount left when income exceeds expenditure over a period. In a not-for-profit, it can be retained for the mission rather than paid to owners. The Charities Regulator explains that unrestricted surpluses can build reserves which help an organisation meet commitments and continue services when income falls or unexpected costs arise (Charities Regulator n.d.-a, pp.6-7).
+A surplus is the amount left when income exceeds expenditure over a period. In a not-for-profit, it can be retained for the mission rather than paid to owners. The Charities Regulator explains that unrestricted surpluses can build reserves which help an organisation meet commitments and continue services when income falls or unexpected costs arise [4, pp. 6–7].
 
 Useful measures include:
 
@@ -94,7 +94,7 @@ cards:
   - { symbol: reserve-tank, title: "Months of reserves", text: "Unrestricted reserves divided by average monthly unrestricted expenditure." }
 ```
 
-Holding no reserve makes a service vulnerable. Holding an unnecessarily large reserve without explaining why can also be inconsistent with using resources for the mission. The board should agree a reserve policy based on risks such as grant gaps, security incidents, supplier price increases and essential maintenance (Charities Regulator n.d.-a, pp.7-10).
+Holding no reserve makes a service vulnerable. Holding an unnecessarily large reserve without explaining why can also be inconsistent with using resources for the mission. The board should agree a reserve policy based on risks such as grant gaps, security incidents, supplier price increases and essential maintenance [4, pp. 7–10].
 
 ### 5. Measure outcomes as well as output
 
@@ -104,7 +104,7 @@ The answers matter for the next release. If people reach the hall but cannot fin
 
 ### 6. Mission drift is an economic risk
 
-Earned income can make an organisation more resilient, but it may also redirect effort toward customers who can pay. This is **mission drift**: activity gradually moves away from the organisation's stated purpose because funding incentives are stronger elsewhere (Klein et al. 2021).
+Earned income can make an organisation more resilient, but it may also redirect effort toward customers who can pay. This is **mission drift**: activity gradually moves away from the organisation's stated purpose because funding incentives are stronger elsewhere [5].
 
 A useful decision test is:
 
@@ -122,9 +122,9 @@ A useful decision test is:
 
 A student opens Wikipedia to check a claim, follows a citation and closes the tab. A short visit may be exactly what the reader wanted.
 
-The Wikimedia Foundation supports Wikipedia and other Wikimedia projects. Readers can use Wikipedia without a subscription. Much of the money that keeps it running comes from small donations by individual donors (Wikimedia Foundation n.d.).
+The Wikimedia Foundation supports Wikipedia and other Wikimedia projects. Readers can use Wikipedia without a subscription. Much of the money that keeps it running comes from small donations by individual donors [6].
 
-For its 2024–25 financial year, the Board approved a balanced plan with **US$188.75 million in revenue and US$188.75 million in expenditure**. Planned expenditure included **US$145.04 million for programme activity**, **US$21.43 million for fundraising** and **US$22.28 million for general and administrative costs** (Wikimedia Foundation Board of Trustees 2024).
+For its 2024–25 financial year, the Board approved a balanced plan with **US$188.75 million in revenue and US$188.75 million in expenditure**. Planned expenditure included **US$145.04 million for programme activity**, **US$21.43 million for fundraising** and **US$22.28 million for general and administrative costs** [7].
 
 Take the US$21.43 million for fundraising. Asking readers for donations and processing their payments both cost money. A cut to that line would make the budget look leaner, but how much income would the Foundation then have for the following year?
 
@@ -213,16 +213,10 @@ cards:
 
 ### References
 
-Charities Regulator (n.d.-a) *Guidance on Charity Reserves*, available: https://www.charitiesregulator.ie/media/1919/guidance-on-charity-reserves-final.pdf [accessed 20 Nov 2026].
-
-Charities Regulator (n.d.-b) *What is a charity?*, available: https://www.charitiesregulator.ie/media/eqvh32ky/what-is-a-charity-rev-001.pdf [accessed 20 Nov 2026].
-
-Guan, S., Tian, S. and Deng, G. (2021) ‘Revenue diversification or revenue concentration? Impact on financial health of social enterprises’, *Public Management Review*, 23(5), 754-774, available: https://doi.org/10.1080/14719037.2020.1865439.
-
-Klein, S., Schneider, S. and Spieth, P. (2021) ‘How to stay on the road? A business model perspective on mission drift in social purpose organizations’, *Journal of Business Research*, 125, 658-671, available: https://doi.org/10.1016/j.jbusres.2020.01.053.
-
-Open Source Initiative (2007) *The Open Source Definition*, version 1.9, available: https://opensource.org/osd [accessed 20 Nov 2026].
-
-Wikimedia Foundation (n.d.) *Key reports*, available: https://wikimediafoundation.org/who-we-are/reports/ [accessed 20 Nov 2026].
-
-Wikimedia Foundation Board of Trustees (2024) *Resolution: Approving the Wikimedia Foundation 2024–2025 Annual Plan and Budget*, 20 Jun, available: https://foundation.wikimedia.org/wiki/Resolution:Approving_the_Wikimedia_Foundation_2024-2025_Annual_Plan_and_Budget [accessed 20 Nov 2026].
+1. Charities Regulator, "[What is a charity?](https://www.charitiesregulator.ie/media/eqvh32ky/what-is-a-charity-rev-001.pdf)"
+2. Open Source Initiative, "[The Open Source Definition](https://opensource.org/osd)," version 1.9, 2007.
+3. S. Guan, S. Tian and G. Deng, "[Revenue diversification or revenue concentration? Impact on financial health of social enterprises](https://doi.org/10.1080/14719037.2020.1865439)," *Public Management Review*, vol. 23, no. 5, pp. 754–774, 2021.
+4. Charities Regulator, "[Guidance on charity reserves](https://www.charitiesregulator.ie/media/1919/guidance-on-charity-reserves-final.pdf)."
+5. S. Klein, S. Schneider and P. Spieth, "[How to stay on the road? A business model perspective on mission drift in social purpose organizations](https://doi.org/10.1016/j.jbusres.2020.01.053)," *Journal of Business Research*, vol. 125, pp. 658–671, 2021.
+6. Wikimedia Foundation, "[Key reports](https://wikimediafoundation.org/who-we-are/reports/)."
+7. Wikimedia Foundation Board of Trustees, "[Resolution: Approving the Wikimedia Foundation 2024–2025 Annual Plan and Budget](https://foundation.wikimedia.org/wiki/Resolution:Approving_the_Wikimedia_Foundation_2024-2025_Annual_Plan_and_Budget)," Jun. 20, 2024.

@@ -29,15 +29,15 @@ The Ethics section covers *why* privacy matters, including data minimisation and
 
 ### 1. Special category data and vulnerable people
 
-- Processing health, sexuality, religion or ethnicity data is banned unless an exception applies, such as explicit consent ([Art. 9][gdpr]).
-- One exception is written for this sector. A not-for-profit with a political, philosophical, religious or trade union aim may process its members' special category data, as long as it is not shared outside without consent ([Art. 9(2)(d)][gdpr]).
-- In Ireland, under-16s need a parent's consent for online services ([DPA 2018, s.31][dpa-31]).
+- Processing health, sexuality, religion or ethnicity data is banned unless an exception applies, such as explicit consent [1, Art. 9].
+- One exception is written for this sector. A not-for-profit with a political, philosophical, religious or trade union aim may process its members' special category data, as long as it is not shared outside without consent [1, Art. 9(2)(d)].
+- In Ireland, under-16s need a parent's consent for online services [2, s. 31].
 
 ### 2. Consent and donors
 
-- Consent must be provable. Withdrawing it must be as easy as giving it ([Art. 7][gdpr]).
-- Email and SMS marketing generally need prior consent ([S.I. 336/2011][eprivacy]). Postal fundraising to existing supporters can rely on *legitimate interests* instead, but people can always object to direct marketing ([Art. 21][gdpr]).
-- Donor data is a known risk area. In 2016, the UK regulator fined the RSPCA and the British Heart Foundation for secretly "wealth screening" supporters to estimate how much more they could be persuaded to give ([Civil Society][rspca]).
+- Consent must be provable. Withdrawing it must be as easy as giving it [1, Art. 7].
+- Email and SMS marketing generally need prior consent [3]. Postal fundraising to existing supporters can rely on *legitimate interests* instead, but people can always object to direct marketing [1, Art. 21].
+- Donor data is a known risk area. In 2016, the UK regulator fined the RSPCA and the British Heart Foundation for secretly "wealth screening" supporters to estimate how much more they could be persuaded to give [4].
 
 ### 3. People's rights
 
@@ -49,17 +49,17 @@ The Ethics section covers *why* privacy matters, including data minimisation and
 
 ### 5. Security and breaches
 
-- Security must match the risk ([Art. 32][gdpr]). For special category data, that bar is high.
-- A breach must be reported to the Data Protection Commission (DPC) within **72 hours** where feasible ([DPC][dpc-breach]).
+- Security must match the risk [1, Art. 32]. For special category data, that bar is high.
+- A breach must be reported to the Data Protection Commission (DPC) within **72 hours** where feasible [5].
 
 ### 6. Research centres
 
 Research has its own rules under GDPR. Some are more flexible and some are stricter:
 
-- **More flexible.** Data collected for one purpose can be reused for research ([Art. 5(1)(b)][gdpr]), kept longer ([Art. 5(1)(e)][gdpr]) and in some cases exempted from the right to erasure where deletion would seriously impair the research ([Art. 17(3)(d)][gdpr]).
-- **The condition.** That flexibility only applies with "appropriate safeguards", such as pseudonymisation and data minimisation ([Art. 89][gdpr]).
-- **Stricter in Ireland.** Under the Health Research Regulations 2018, explicit consent is the default for using identifiable data in health research. The only alternative is a consent declaration from a national committee, granted only when getting consent is not possible and the public interest clearly outweighs it ([HRB][hrb]).
-- **Before you collect.** High-risk processing, such as large-scale health data, needs a Data Protection Impact Assessment before it starts ([Art. 35][gdpr]). Research centres usually also need approval from a research ethics committee.
+- **More flexible.** Data collected for one purpose can be reused for research [1, Art. 5(1)(b)], kept longer [1, Art. 5(1)(e)] and in some cases exempted from the right to erasure where deletion would seriously impair the research [1, Art. 17(3)(d)].
+- **The condition.** That flexibility only applies with "appropriate safeguards", such as pseudonymisation and data minimisation [1, Art. 89].
+- **Stricter in Ireland.** Under the Health Research Regulations 2018, explicit consent is the default for using identifiable data in health research. The only alternative is a consent declaration from a national committee, granted only when getting consent is not possible and the public interest clearly outweighs it [6].
+- **Before you collect.** High-risk processing, such as large-scale health data, needs a Data Protection Impact Assessment before it starts [1, Art. 35]. Research centres usually also need approval from a research ethics committee.
 
 ```figure
 kind: cards
@@ -78,17 +78,17 @@ cards:
 
 ### Mermaids: one wrong setting
 
-Mermaids, a UK charity supporting transgender children, set up an internal email group in 2016. The CEO created it with the least secure settings by mistake, so it was listed publicly and indexed by Google ([Charity Times][mermaids-ct]).
+Mermaids, a UK charity supporting transgender children, set up an internal email group in 2016. The CEO created it with the least secure settings by mistake, so it was listed publicly and indexed by Google [7].
 
 - About 780 pages of emails, including 550 names and details of mental health and sexuality, stayed public for **almost three years**.
 - A journalist found it, not the charity.
 - In 2021 the UK regulator fined Mermaids £25,000, saying encryption or pseudonymisation could have protected the data.
 
-**Closer to home:** the DPC fined MOVE Ireland, a domestic violence charity, €1,500 after it lost SD cards that may have held recordings of group sessions ([DPC][move-dpc]). Small charities are not off the regulator's radar.
+**Closer to home:** the DPC fined MOVE Ireland, a domestic violence charity, €1,500 after it lost SD cards that may have held recordings of group sessions [8]. Small charities are not off the regulator's radar.
 
 ### In research: Royal Free and DeepMind
 
-In 2015, the Royal Free NHS Foundation Trust in London gave Google DeepMind 1.6 million partial patient records to test *Streams*, an app to detect acute kidney injury. In 2017 the UK regulator ruled that the trust had broken data protection law ([Inside Privacy][royal-free]):
+In 2015, the Royal Free NHS Foundation Trust in London gave Google DeepMind 1.6 million partial patient records to test *Streams*, an app to detect acute kidney injury. In 2017 the UK regulator ruled that the trust had broken data protection law [9]:
 
 - It was not persuaded that 1.6 million records were **necessary and proportionate** only to test an app.
 - Patients were **not told** their data was being used this way.
@@ -200,17 +200,17 @@ cards:
   - { symbol: warn, title: "[DPC: Breach notification](https://www.dataprotection.ie/organisations/know-your-obligations/breach-notification)", text: "What to do and by when if personal data is exposed." }
 ```
 
-**Sources:**
+## References
 
-- [EUR-Lex: General Data Protection Regulation][gdpr]
-- [Data Protection Act 2018, s.31][dpa-31]
-- [S.I. No. 336 of 2011 (ePrivacy Regulations)][eprivacy]
-- [Civil Society: ICO fines RSPCA and British Heart Foundation][rspca]
-- [DPC: Breach notification][dpc-breach]
-- [Health Research Board: Health Research Regulations 2018][hrb]
-- [Charity Times: ICO fines Mermaids £25,000][mermaids-ct]
-- [DPC: Inquiry into MOVE Ireland][move-dpc]
-- [Inside Privacy: UK hospital DeepMind trial failed to comply with UK data protection law][royal-free]
+1. European Parliament and Council of the European Union, "[Regulation (EU) 2016/679 (General Data Protection Regulation)][gdpr]," *Official Journal of the European Union*, vol. L119, pp. 1–88, May 2016.
+2. [*Data Protection Act 2018*][dpa-31], No. 7 of 2018 (Ireland).
+3. [*European Communities (Electronic Communications Networks and Services) (Privacy and Electronic Communications) Regulations 2011*][eprivacy], S.I. No. 336 of 2011 (Ireland).
+4. Civil Society, "[ICO fines RSPCA and British Heart Foundation after Daily Mail exposé][rspca]," 2016.
+5. Data Protection Commission, "[Breach notification][dpc-breach]."
+6. Health Research Board, "[Health Research Regulations 2018][hrb]."
+7. Charity Times, "[ICO fines charity £25,000 for failing to keep hundreds of users' data safe][mermaids-ct]," 2023.
+8. Data Protection Commission, "[Inquiry into MOVE (Men Overcoming Violence) Ireland][move-dpc]."
+9. Inside Privacy, "[ICO rules UK hospital-DeepMind trial failed to comply with UK data protection law][royal-free]," Jul. 4, 2017.
 
 [gdpr]: https://eur-lex.europa.eu/eli/reg/2016/679/oj
 [dpa-31]: https://www.irishstatutebook.ie/eli/2018/act/7/section/31/enacted/en/html
