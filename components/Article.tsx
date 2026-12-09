@@ -124,7 +124,8 @@ function enableChecklists(root: HTMLElement, pageKey: string): () => void {
 /**
  * Quest log: the items of the first numbered list in the Exercise section get a
  * checkbox each (kept inside the <ol>, so it's still a list). Ticks are saved with
- * the rest of the player's progress.
+ * the rest of the player's progress. A `<!-- no checklist -->` comment under the
+ * heading keeps it a plain list (it marks the list `data-checklist="off"`).
  */
 function enableQuestLog(root: HTMLElement, pageKey: string): () => void {
   const exercise = Array.from(root.querySelectorAll("h2")).find((h) => /^exercise/i.test(h.textContent?.trim() ?? ""));
@@ -135,7 +136,7 @@ function enableQuestLog(root: HTMLElement, pageKey: string): () => void {
     list = el.tagName === "OL" ? (el as HTMLOListElement) : el.querySelector("ol");
     if (list) break;
   }
-  if (!list) return () => {};
+  if (!list || list.dataset.checklist === "off") return () => {};
 
   const items = Array.from(list.children).filter((li): li is HTMLLIElement => li.tagName === "LI");
   if (!list.dataset.quest) {

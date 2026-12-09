@@ -4,6 +4,7 @@
 # intent, then delete the draft_by line.
 id: who-should-have-access
 title: "Activity 1: Who Should Have Access?"
+device: bedside-tablet
 draft_by: "claude (access rules and feedback drafted from the outline in content.md)"
 intro:
   - "The bedside tablet challenge. Choose who is looking at a patient's bedside tablet, then decide which categories of (fictional) patient information they should be able to see."
@@ -16,7 +17,7 @@ meters:
 
 scenes:
   - id: role
-    title: "Who is using the tablet?"
+    title: "Choose a role: Who is looking at the patient's tablet?"
     next: access
     choices:
       - { id: doctor, label: "Doctor", set: [doctor] }
