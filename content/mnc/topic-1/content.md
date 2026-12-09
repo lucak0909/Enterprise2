@@ -22,47 +22,46 @@ key:
 
 ## Introduction
 
-Project management is how a group of people gets a defined piece of work done: agreeing what will be built, by when, for how much, and who decides when those things collide.
+Project management is how a group of people gets a defined piece of work done. It means agreeing what will be built, by when and for how much. It also means deciding who settles it when those things collide.
 
 At a startup, project management can be a whiteboard and a group chat. At an MNC it is an entire system of its own.
-You probably won't be the project manager in your first role. But you will estimate work, flag risks, attend stand-ups and planning, and feel the consequences when a plan is wrong. Engineers who understand how the plan works get listened to when they say it won't.
+You probably won't be the project manager in your first role. But you will estimate work, flag risks and attend stand-ups and planning. You'll also feel the consequences when a plan is wrong. Engineers who understand how the plan works get listened to when they say it won't.
 
 ## Key Concepts
 
-<!-- The core content. -->
 ### 1. The iron triangle: you can't fix everything
 
-Every project trades off scope, time and cost, with quality caught in the middle . Fix all three corners and quality is what quietly gives way.
+Every project trades off scope, time and cost, with quality caught in the middle. Fix all three corners and quality is what quietly gives way.
 
-If the deadline is fixed and you're behind, you have four options, and each one costs something.
+If the deadline is fixed and you're behind, you have four options. Each one costs something.
 
 ```figure
 kind: cards
 columns: 2
 cards:
-  - { symbol: snip-scope, title: "You can cut scope,", text: "which moves features to a later release." }
-  - { symbol: user, title: "You can add people,", text: "which costs money now and often causes more delay ." }
-  - { symbol: calendar, title: "You can move the date,", text: "which costs trust with customers or other teams." }
-  - { symbol: hurt, title: 'Or the team can "just work harder",', text: "which costs quality, testing and weekends, and leaves you with tech debt and burnout." }
+  - { symbol: snip-scope, title: "Cut scope", text: "This moves features to a later release." }
+  - { symbol: user, title: "Add people", text: "This costs money now and often causes more delay." }
+  - { symbol: calendar, title: "Move the date", text: "This costs trust with customers or other teams." }
+  - { symbol: hurt, title: "Work harder", text: "This costs quality, testing and weekends. It leaves you with tech debt and burnout." }
 ```
 
 ### 2. Plan-driven vs. agile
 
 Plan-driven ("waterfall") work moves through fixed phases: requirements, design, build, test, release. Ironically, Royce's 1970 paper, usually cited as its origin, called the one-pass version "risky and invites failure".
 
-Agile delivers in short cycles and adjusts the plan as you learn, valuing working software and responding to change over heavy documentation and fixed plans (Beck et al., 2001). Scrum, the most common framework, uses fixed-length sprints, a prioritised backlog, daily stand-ups and retrospectives.
+Agile delivers in short cycles and adjusts the plan as you learn. It values working software and responding to change over heavy documentation and fixed plans (Beck et al., 2001). Scrum, the most common framework, uses fixed-length sprints, a prioritised backlog, daily stand-ups and retrospectives.
 
 At an MNC you'll usually see a hybrid: agile teams running sprints inside annual budgets, quarterly roadmaps and release gates. Your "agile" team will probably still have a Gantt chart somewhere above it.
 
 ### 3. Agile at scale
 
-SAFe groups teams into "release trains" that plan together every 8–12 weeks; the "Spotify model" uses autonomous squads grouped into tribes (Kniberg and Ivarsson, 2012). A former Spotify engineer later wrote that the model was never fully implemented even at Spotify (Lee, 2020). Copying an org chart doesn't copy the culture.
+SAFe (the Scaled Agile Framework) groups teams into "release trains" that plan together every 8 to 12 weeks. The "Spotify model" uses autonomous squads grouped into tribes (Kniberg and Ivarsson, 2012). A former Spotify engineer later wrote that the model was never fully implemented even at Spotify (Lee, 2020). Copying an org chart doesn't copy the culture.
 
-### 4. Estimation is hard, and adding people makes it worse
+### 4. Estimation is hard and adding people makes it worse
 
 - **Planning fallacy:** people underestimate how long their own tasks will take, even when they know similar tasks overran before (Kahneman and Tversky, 1979).
-- **Cone of uncertainty:** at the start of a project, estimates can be off by a factor of four in either direction; they narrow only as decisions get made (Boehm, 1981; McConnell, 2006).
-- **Brooks's law:** "adding manpower to a late software project makes it later" (Brooks, 1975). New people need onboarding, and every extra person adds communication paths: n people have n(n−1)/2 possible pairs.
+- **Cone of uncertainty:** at the start of a project, estimates can be off by a factor of four in either direction. They narrow only as decisions get made (Boehm, 1981; McConnell, 2006).
+- **Brooks's law:** "adding manpower to a late software project makes it later" (Brooks, 1975). New people need onboarding. Every extra person also adds communication paths: n people have n(n−1)/2 possible pairs.
 
 ```figure
 kind: art
@@ -74,7 +73,7 @@ key:
   - { tone: green, title: "4 people", value: "6 pairs" }
   - { tone: amber, title: "8 people", value: "28 pairs" }
   - { tone: violet, title: "16 people", value: "120 pairs" }
-caption: "A team of 4 has 6 possible pairs, a team of 8 has 28, and a team of 16 has 120. Doubling the team more than quadruples the number of conversations that can go wrong."
+caption: "Doubling the team more than quadruples the number of conversations that can go wrong."
 ```
 
 ## Case Study
@@ -87,13 +86,36 @@ On 1 October 2013 the US government launched HealthCare.gov, its new health insu
 kind: cards
 columns: 2
 cards:
-  - { symbol: calendar, title: "A fixed, political deadline with uncertain scope and funding:", text: "a high risk of failure from the start." }
-  - { symbol: briefcase, title: "Fragmented delivery:", text: "CMS, the agency in charge, managed 60 contracts awarded to 33 companies, including the MNCs CGI Federal and Accenture." }
-  - { symbol: warn, title: "Unclear authority:", text: "the GAO found confusion over who could make contracting decisions in the days before launch." }
-  - { symbol: bug, title: "Weak requirements and testing:", text: "requirements were not effectively managed and testing was incomplete. A month before launch, CMS raised concerns about the main contractor's code quality, testing and missing functionality, but launched anyway." }
+  - { symbol: calendar, title: "A fixed, political deadline", text: "The scope and funding were uncertain, so the risk of failure was high from the start." }
+  - { symbol: briefcase, title: "Fragmented delivery", text: "CMS (the Centers for Medicare & Medicaid Services), the agency in charge, managed 60 contracts awarded to 33 companies. They included the MNCs CGI Federal and Accenture." }
+  - { symbol: warn, title: "Unclear authority", text: "The GAO (Government Accountability Office, the US audit office) found confusion over who could make contracting decisions in the days before launch." }
+  - { symbol: bug, title: "Weak requirements and testing", text: "Requirements were not managed well and testing was incomplete. A month before launch, CMS raised concerns about the main contractor's code quality, testing and missing features, but launched anyway." }
 ```
 
-The take-away from this is that software projects rarely fail due to the likes of one line of bad code. More often than not it is because there is not one person with the authority, info and/or courage to say "this isn't ready, here is what we need to cut".
+```figure
+kind: cards
+columns: 2
+cards:
+  - { symbol: notebook, title: "Lesson", text: "Software projects rarely fail because of one line of bad code. More often, nobody has the authority, information or courage to say \"this isn't ready, here is what we need to cut\"." }
+```
+
+## Practice
+
+<!-- interactive: too-many-cooks -->
+
+```figure
+kind: cards
+title: "Talk it through"
+columns: 3
+cards:
+  - { symbol: calendar, title: "1. Your week", text: "Which move did you make on Monday? Would you make it again?" }
+  - { symbol: talk, title: "2. Your manager", text: "The date can't move. What would you say to your manager to get Google sign-in moved to the next release?" }
+  - { symbol: user, title: "3. With a partner", text: "Compare your weeks with a partner's. Whose login page was on time and safe to serve?" }
+```
+
+<!-- The Exercise and the game were merged into this Practice section (see CLAUDE.md). The
+     exercise's scenario, options and answers now live in the game
+     (interactive/too-many-cooks.yaml). The original Exercise, kept for the team:
 
 ## Exercise
 
@@ -124,12 +146,18 @@ quiz, game, video embed, interview clip, etc. The Creative Lead and
 devs will take it from here, but the more detail you give (what it
 asks, what "correct" looks like), the closer the build will match
 what you had in mind.
+->
 -->
 
 ## Additional Resources
 
-- The Scrum Guide: the official, 13-page definition of Scrum. (https://scrumguides.org/scrum-guide.html)
-- Manifesto for Agile Software Development: the four values and twelve principles. (https://agilemanifesto.org/)
-- GAO-14-694: HealthCare.gov: the full report behind the case study. (https://www.gao.gov/products/gao-14-694)
-- Spotify's Failed #SquadGoals: why copying another company's org chart doesn't work. (https://www.jeremiahlee.com/posts/failed-squad-goals/)
-- The Mythical Man-Month (Brooks, 1975): John Savage recommendation
+```figure
+kind: cards
+columns: 3
+cards:
+  - { symbol: books, title: "[The Scrum Guide](https://scrumguides.org/scrum-guide.html)", text: "The official, 13-page definition of Scrum." }
+  - { symbol: clipboard, title: "[Manifesto for Agile Software Development](https://agilemanifesto.org/)", text: "The four values and twelve principles." }
+  - { symbol: scales, title: "[GAO-14-694: HealthCare.gov](https://www.gao.gov/products/gao-14-694)", text: "The full report behind the case study." }
+  - { symbol: thought, title: "[Spotify's Failed #SquadGoals](https://www.jeremiahlee.com/posts/failed-squad-goals/)", text: "Why copying another company's org chart doesn't work." }
+  - { symbol: notebook, title: "*The Mythical Man-Month*", text: "Frederick Brooks (1975). Recommended by John Savage." }
+```

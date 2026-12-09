@@ -1,7 +1,7 @@
 # Defuse the Device: Sarah's "The 72-Hour Clock", played on an incident case with three modules.
-# The scenario, decisions, options and outcome notes are all hers, word for word. Each decision's
-# outcome note is the feedback for every option in it, as on the page. Claude wrote only the start
-# label and the ending title (draft_by). `picture:` names a module drawn in
+# The scenario, decisions and options are hers, word for word. Claude wrote the feedback for each
+# choice from her outcome notes (the game has no A/B/C letters, so "1: B" meant nothing there),
+# the start label and the ending title (draft_by). `picture:` names a module drawn in
 # scripts/pixel/scenes/games/defuse-the-device.mjs. The hidden `clock` meter is the lid's story time:
 # 72 hours left at Tuesday 10:00, 25 left at Thursday 09:00 (47 hours in), the only times in her text.
 id: 72-hour-clock
@@ -31,14 +31,14 @@ scenes:
     choices:
       - id: quiet-fix
         label: "Quietly fix it."
-        feedback: "**1: B.** Hiding it turns a mistake into a cover-up; the 72-hour clock may already be running."
+        feedback: "Not quite. Hiding it turns a mistake into a cover-up. The 72-hour clock may already be running, so fix it and report it via the incident channel."
       - id: report
         label: "Fix it and report it via the incident channel."
         effects: { m1: 1 }
-        feedback: "**1: B.** Hiding it turns a mistake into a cover-up; the 72-hour clock may already be running."
+        feedback: "Right. Fixing it and reporting it via the incident channel starts the response properly. Hiding it would turn a mistake into a cover-up and the 72-hour clock may already be running."
       - id: slack
         label: "Post it in team Slack."
-        feedback: "**1: B.** Hiding it turns a mistake into a cover-up; the 72-hour clock may already be running."
+        feedback: "Not quite. Team Slack isn't the incident process. It spreads the details to people who don't need them and nobody owns the response. Fix it and report it via the incident channel: the 72-hour clock may already be running."
 
   - id: d2
     picture: logs
@@ -49,15 +49,15 @@ scenes:
       - id: access-logs
         label: "Access logs: was it downloaded?"
         effects: { m2: 1, clock: -47 }
-        feedback: "**2: A.** Risk depends on whether data was accessed. Incident reviews are blameless."
+        feedback: "Right. The risk to people depends on whether the data was accessed, so the access logs come first."
       - id: who-wrote
         label: "Who wrote the config."
         effects: { clock: -47 }
-        feedback: "**2: A.** Risk depends on whether data was accessed. Incident reviews are blameless."
+        feedback: "Not yet. Incident reviews are blameless, so who wrote the config doesn't change what you do now. The risk depends on whether the data was accessed: check the access logs first."
       - id: file-sizes
         label: "File sizes."
         effects: { clock: -47 }
-        feedback: "**2: A.** Risk depends on whether data was accessed. Incident reviews are blameless."
+        feedback: "Not quite. File sizes don't tell you whether anyone saw the data. The risk depends on whether it was accessed: check the access logs first."
 
   - id: d3
     picture: hotline
@@ -68,16 +68,16 @@ scenes:
     choices:
       - id: no-passwords
         label: "No, since there were no passwords or card details."
-        feedback: "**3: B.** The clock started when the company became aware (Tuesday 10:00). Names and emails enable phishing, so this is a risk to people's rights. You can notify in phases if facts are still missing (Art. 33(4))."
+        feedback: "Not quite. Names and emails enable phishing, so this is still a risk to people's rights. The clock started when the company became aware (Tuesday 10:00), so notify before Friday 10:00."
       - id: before-friday
         label: "Yes, before Friday 10:00."
         effects: { m3: 1 }
-        feedback: "**3: B.** The clock started when the company became aware (Tuesday 10:00). Names and emails enable phishing, so this is a risk to people's rights. You can notify in phases if facts are still missing (Art. 33(4))."
+        feedback: "Right. The clock started when the company became aware (Tuesday 10:00). Names and emails enable phishing, so this is a risk to people's rights. You can notify in phases if facts are still missing (Art. 33(4))."
       - id: wait
         label: "Wait until the investigation is fully finished."
-        feedback: "**3: B.** The clock started when the company became aware (Tuesday 10:00). Names and emails enable phishing, so this is a risk to people's rights. You can notify in phases if facts are still missing (Art. 33(4))."
+        feedback: "Too late. The clock started when the company became aware (Tuesday 10:00), not when the investigation ends. You can notify in phases if facts are still missing (Art. 33(4))."
 
 endings:
   - id: open
     title: "The case is open"
-    text: "**Breaches** (Arts. 33–34): notify the regulator **within 72 hours** of becoming aware, and tell affected users if the risk is high. Accidental internal exposure counts."
+    text: "**Breaches** (Arts. 33–34): notify the regulator **within 72 hours** of becoming aware and tell affected users if the risk is high. Accidental internal exposure counts."

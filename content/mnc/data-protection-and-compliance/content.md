@@ -17,7 +17,7 @@ alt: "Pixel art: a blue storage bucket with its lid off and leaning beside it. S
  
 Data protection law sets the rules for what you can do with information about people: what you collect, why, where you store it, who can see it and when you delete it. In the EU that law is the **General Data Protection Regulation (GDPR)**. It applies to anyone handling EU residents' data, wherever they are based (Art. 3).
  
-For engineers joining an MNC, Ireland is a special case. Meta, Google, TikTok, LinkedIn and Apple run their EU operations from Dublin, so under the "one-stop-shop" rule (Art. 56) Ireland's **Data Protection Commission (DPC)** leads most big tech cases. Fines can reach **€20 million or 4% of worldwide annual turnover, whichever is higher** (Art. 83(5)).
+For engineers joining an MNC, Ireland is a special case. Meta, Google, TikTok, LinkedIn and Apple run their EU operations from Dublin, so under the "one-stop-shop" rule (Art. 56: a company deals with the regulator where its main EU base is) Ireland's **Data Protection Commission (DPC)** leads most big tech cases. Fines can reach **€20 million or 4% of worldwide annual turnover, whichever is higher** (Art. 83(5)).
  
 At an MNC you'll meet GDPR as privacy reviews, data classification, retention jobs and deletion tickets. Developers often equate privacy with security and struggle to put GDPR into code (Hadar et al., 2018; Alhazmi and Arachchilage, 2021).
  
@@ -42,20 +42,21 @@ cards:
 |---|---|
 | Purpose limitation | A table collected for fraud detection isn't reused for ad targeting |
 | Data minimisation | Store "over 18: yes/no" instead of a full date of birth if that's all you need |
-| Storage limitation | TTLs, retention jobs and log expiry |
+| Storage limitation | TTLs (time-to-live settings that expire stored data), retention jobs and log expiry |
 | Integrity and confidentiality | Encryption, least-privilege access, nothing sensitive in logs |
-| Accountability | Design docs, audit logs and DPIAs that prove the above |
+| Accountability | Design docs, audit logs and DPIAs (Data Protection Impact Assessments) that prove the above |
  
 ### 3. Lawful bases (Art. 6)
  
-Every activity needs one of six bases: **consent, contract, legal obligation, vital interests, public task** or **legitimate interests**. Consent is often not the right one: a delivery address falls under **contract**, and security logging under **legitimate interests**. Where consent is used, pre-ticked boxes don't count (Art. 4(11)).
+Every activity needs one of six bases: **consent, contract, legal obligation, vital interests, public task** or **legitimate interests**. Consent is often not the right one. A delivery address falls under **contract** and security logging under **legitimate interests**. Where consent is used, pre-ticked boxes don't count (Art. 4(11)).
  
 ### 4. Privacy by design, rights and breaches
  
-* **Privacy by design and by default** (Art. 25): build protection in from the start, and make the most private option the default.
-* **DPIAs** (Art. 35): high-risk processing needs a Data Protection Impact Assessment before launch. Many teams use **LINDDUN** (Deng et al., 2011), a privacy version of STRIDE threat modelling.
+* **Privacy by design and by default** (Art. 25): build protection in from the start and make the most private option the default.
+* **DPIAs** (Art. 35): high-risk processing needs a Data Protection Impact Assessment before launch. Many teams use **LINDDUN** (Deng et al., 2011), a privacy version of STRIDE, a common method for listing security threats.
 * **Data subject rights** (Arts. 15–22): access, rectification, erasure, portability and objection, normally answered **within one month** (Art. 12(3)). The hard part is finding every copy: caches, warehouses, backups, logs.
-* **Breaches** (Arts. 33–34): notify the regulator **within 72 hours** of becoming aware, and tell affected users if the risk is high. Accidental internal exposure counts.
+* **Breaches** (Arts. 33–34): notify the regulator **within 72 hours** of becoming aware and tell affected users if the risk is high. Accidental internal exposure counts.
+
 ---
  
 ## Case Study
@@ -66,34 +67,59 @@ Every activity needs one of six bases: **consent, contract, legal obligation, vi
 kind: cards
 columns: 2
 cards:
-  - { symbol: servers, title: "The architecture problem: €1.2 billion (2023)", text: "In May 2023 the DPC fined Meta Platforms Ireland **€1.2 billion**, the largest GDPR fine to date, and ordered it to suspend transfers of EU users' data to the US. Its contractual safeguards didn't protect EU users from US surveillance." }
+  - { symbol: servers, title: "The architecture problem: €1.2 billion (2023)", text: "In May 2023 the DPC fined Meta Platforms Ireland **€1.2 billion**, the largest GDPR fine to date. It also ordered Meta to suspend transfers of EU users' data to the US. Its contractual safeguards didn't protect EU users from US surveillance." }
   - { symbol: access-key, title: "The logging problem: €91 million (2024)", text: "In 2019 Meta discovered that hundreds of millions of Facebook and Instagram passwords had been stored in **plaintext** on internal systems, largely through logging, searchable by thousands of staff. No outsider saw them, but in 2024 the DPC fined Meta **€91 million** for weak security and failing to report the breach (Arts. 32, 33)." }
 ```
  
-**Lesson:** a region setting or a single log line can cost millions, no attacker needed.
+```figure
+kind: cards
+columns: 2
+cards:
+  - { symbol: notebook, title: "Lesson", text: "A region setting or a single log line can cost millions, with no attacker needed." }
+```
  
 ---
  
-## Exercise
- 
+## Practice
+
 ### Trim the sign-up form
- 
+
 A music streaming MNC's free sign-up form asks for:
- 
+
 **full name, email, password, date of birth, gender, phone number, home address, favourite genres, PPS number, profile photo**
- 
+
 1. Which fields would you remove, make optional or change? Why?
 2. For each field you keep, which lawful basis applies?
+
 <details>
 <summary><strong>Click to reveal a suggested answer</strong></summary>
+
 * **Keep:** email and password (**contract**: needed to run the account).
 * **Change:** date of birth to a simple age check, if that's all the service needs (**data minimisation**).
 * **Make optional:** gender, favourite genres and profile photo, with **consent** for any use beyond the core service, such as recommendations or marketing.
 * **Remove:** phone number and home address, unless a specific feature needs them.
 * **Remove completely:** the PPS number. A streaming service has no reason to collect a national ID number.
+
 </details>
----
- 
+
+### The 72-Hour Clock
+
+<!-- interactive: 72-hour-clock -->
+
+```figure
+kind: cards
+title: "Talk it through"
+columns: 3
+cards:
+  - { symbol: warn, title: "1. Your first move", text: "What did you do when you found the bucket? What would make you hesitate to report it in real life?" }
+  - { symbol: clipboard, title: "2. Your form", text: "Which field from the sign-up form did you find hardest to decide on?" }
+  - { symbol: talk, title: "3. With a partner", text: "Compare your trimmed form with a partner's. Which lawful bases did you disagree on?" }
+```
+
+<!-- The Exercise and the game were merged into this Practice section (see CLAUDE.md). The
+     72-Hour Clock asks a different question from the sign-up form, so the worked exercise stays
+     first, then the game. The original Interactive Element text, kept for the team:
+
 ## Interactive Element (optional)
  
 ### The 72-Hour Clock
@@ -116,12 +142,21 @@ A) No, since there were no passwords or card details. B) Yes, before Friday 10:0
 * **3: B.** The clock started when the company became aware (Tuesday 10:00). Names and emails enable phishing, so this is a risk to people's rights. You can notify in phases if facts are still missing (Art. 33(4)).
 </details>
 ---
- 
+-->
+
 ## Additional Resources
  
-* **[Data Protection Commission (Ireland)](https://www.dataprotection.ie):** guidance for organisations and published decisions.
-* **[LINDDUN](https://linddun.org):** free privacy threat modelling cards and tutorials.
-* **[OWASP Top 10 Privacy Risks](https://owasp.org/www-project-top-10-privacy-risks/)** and the **[OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)** (what never to log).
+```figure
+kind: cards
+columns: 2
+cards:
+  - { symbol: scales, title: "[Data Protection Commission (Ireland)](https://www.dataprotection.ie)", text: "Guidance for organisations and published decisions." }
+  - { symbol: shield, title: "[LINDDUN](https://linddun.org)", text: "Free privacy threat modelling cards and tutorials." }
+  - { symbol: clipboard, title: "[OWASP Top 10 Privacy Risks](https://owasp.org/www-project-top-10-privacy-risks/)", text: "An engineering checklist of the biggest privacy risks." }
+  - { symbol: scrub-log, title: "[OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)", text: "What never to log." }
+```
+
+
 ### References
  
 * Alhazmi, A. and Arachchilage, N.A.G. (2021) 'I'm all ears! Listening to software developers on putting GDPR principles into software development practice', *Personal and Ubiquitous Computing*, 25(5), 879–892.

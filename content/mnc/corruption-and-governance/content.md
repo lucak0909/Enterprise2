@@ -20,7 +20,7 @@ alt: "Pixel art: a monitor at night showing an audit log, line after line of tim
 
 ```figure
 kind: cards
-title: "Form, and what it looks like"
+title: "Form and what it looks like"
 columns: 2
 cards:
   - { symbol: coins, title: "Bribery or extortion", text: "A permit officer asks for an unofficial payment" }
@@ -31,7 +31,7 @@ cards:
 
 **Governance** is the rules and checks that make these hard to do and easy to catch.
 
-At an MNC this isn't just for lawyers. Your company will operate where officials expect bribes, sell to governments, and sit close to political power. Think of the tech CEOs at the January 2025 US inauguration: *who gets in the room when the rules are written?*
+At an MNC this isn't only for lawyers. Your company will operate where officials expect bribes, sell to governments and sit close to political power. Think of the tech CEOs at the January 2025 US inauguration: *who gets in the room when the rules are written?*
 
 You probably won't be offered a bribe. You're more likely to **build the system** (the approval workflow, the audit log, the supplier database) that either makes corruption hard or makes it invisible.
 
@@ -41,20 +41,21 @@ You probably won't be offered a bribe. You're more likely to **build the system*
 
 ### 1. "Grease" or "sand" in the wheels?
 
-Some argue a bribe "greases the wheels" where regulation is slow. Others say corruption is **sand in the wheels**, adding cost and uncertainty and destroying trust (Gillanders, 2026). The evidence mostly supports **sand**: more corrupt countries grow more slowly because they attract less investment (Mauro, 1995), and for Ugandan firms **bribes slowed growth more than taxes did** (Fisman and Svensson, 2007).
+Some argue a bribe "greases the wheels" where regulation is slow. Others say corruption is **sand in the wheels**, adding cost and uncertainty and destroying trust (Gillanders, 2026). The evidence mostly supports **sand**. More corrupt countries grow more slowly because they attract less investment (Mauro, 1995). For Ugandan firms, **bribes slowed growth more than taxes did** (Fisman and Svensson, 2007).
 
 **For you:** a "facilitation payment" to speed up a data-centre permit isn't a shortcut. It's a recurring cost with legal risk (see Concept 4).
 
 ### 2. Political connections have a price
 
 * When rumours spread that Indonesia's President Suharto was ill, connected firms' share prices fell further than others'. For the best-connected firms, roughly **a quarter** of their value came from their ties to the regime (Fisman, 2001).
-* After South Korea's 2007 election, state firms run by the president's network gave more contracts to firms in the same network, and those contracts **performed worse and were renegotiated upward more often** (Schoenherr, 2019).
+* After South Korea's 2007 election, state firms run by the president's network gave more contracts to firms in the same network. Those contracts **performed worse and were renegotiated upward more often** (Schoenherr, 2019).
+
 **For you:** contracts won through connections mean worse software at a higher price.
 
 ### 3. Corruption costs lives
 
 * Over a 30-year period, **83%** of deaths from building collapses in earthquakes happened in countries more corrupt than their income would predict (Ambraseys and Bilham, 2011).
-* Politically connected Chinese firms had **2–3×** the worker death rate of firms without those ties (Fisman and Wang, 2015).
+* Politically connected Chinese firms had **2 to 3 times** the worker death rate of firms without those ties (Fisman and Wang, 2015).
 
 **For you:** a safety check someone can quietly override is as dangerous in software as in a building inspection.
 
@@ -68,27 +69,28 @@ An MNC can be prosecuted at home for a bribe paid abroad:
 | **UK Bribery Act 2010, s.7** | A company is guilty if it **fails to prevent** bribery, unless it had "adequate procedures" |
 | **Ireland: Criminal Justice (Corruption Offences) Act 2018, s.18** | A company is liable for staff or agents' corruption, unless it took **all reasonable steps and exercised all due diligence** |
 
-The company must **prove it had working controls**, and most of those are software: approval flows, segregation of duties, audit logs and vendor checks.
+The company must **prove it had working controls**. Most of those are software: approval flows, segregation of duties, audit logs and vendor checks.
 
 ### 5. What actually reduces corruption
 
 ```figure
 kind: cards
-title: "Approach, and what it changes"
+title: "Approach and what it changes"
 columns: 2
 cards:
-  - { symbol: door, title: "**Reduce opportunities**", text: "Less hidden discretion", label: "The engineering version", more: "Fewer manual overrides; readable rules" }
-  - { symbol: eye, title: "**Detect and respond**", text: "Records, audits, consequences", label: "The engineering version", more: "Append-only logs, anomaly alerts" }
-  - { symbol: talk, title: "**Change expectations**", text: "Professional norms", label: "The engineering version", more: "Code review culture" }
-  - { symbol: shield, title: "**Protect people**", text: "Safe reporting", label: "The engineering version", more: "Fallbacks, appeals, anonymous channels" }
+  - { symbol: door, title: "Reduce opportunities", text: "Less hidden discretion", label: "The engineering version", more: "Fewer manual overrides and readable rules" }
+  - { symbol: eye, title: "Detect and respond", text: "Records, audits, consequences", label: "The engineering version", more: "Append-only logs, anomaly alerts" }
+  - { symbol: talk, title: "Change expectations", text: "Professional norms", label: "The engineering version", more: "Code review culture" }
+  - { symbol: shield, title: "Protect people", text: "Safe reporting", label: "The engineering version", more: "Fallbacks, appeals, anonymous channels" }
 ```
 
 *(Adapted from Gillanders, 2026.)*
 
 **Audits work if they are credible.** In over 600 Indonesian village road projects, raising the audit probability from 4% to 100% cut missing spending by about **8 percentage points** (Olken, 2007).
+
 ### 6. Technology helps, but only if you design it carefully
 
-Digital systems remove bargaining at the desk but create new risks, such as an administrator quietly changing the record. India's biometric smartcards made welfare payments **faster and less corrupt** (Muralidharan, Niehaus and Sukhtankar, 2016), but another biometric reform cut off **1.5–2 million legitimate beneficiaries** at some point (Muralidharan, Niehaus and Sukhtankar, 2025). **Fallbacks and appeals are part of the design.**
+Digital systems remove bargaining at the desk but create new risks, such as an administrator quietly changing the record. India's biometric smartcards made welfare payments **faster and less corrupt** (Muralidharan, Niehaus and Sukhtankar, 2016). But another biometric reform cut off **1.5 to 2 million legitimate beneficiaries** at some point (Muralidharan, Niehaus and Sukhtankar, 2025). **Fallbacks and appeals are part of the design.**
 
 Before shipping a system that handles money, permits or contracts, ask (Gillanders, 2026):
 
@@ -103,7 +105,7 @@ Before shipping a system that handles money, permits or contracts, ask (Gillande
 
 ### Siemens: bribery as a business process
 
-In December 2008, Siemens AG settled bribery charges for about **US$1.6 billion** across the US and Germany, then the largest penalty ever for foreign bribery. The SEC found that between 2001 and 2007 Siemens made **4,283 payments totalling about US$1.4 billion** to government officials, winning work such as metro lines in Venezuela and national ID cards in Argentina (SEC, 2008).
+In December 2008, Siemens AG settled bribery charges for about **US$1.6 billion** across the US and Germany, then the largest penalty ever for foreign bribery. The SEC (the US Securities and Exchange Commission) found that between 2001 and 2007 Siemens made **4,283 payments totalling about US$1.4 billion** to government officials, winning work such as metro lines in Venezuela and national ID cards in Argentina (SEC, 2008).
 
 The bribes were **built into everyday business processes**:
 
@@ -111,16 +113,38 @@ The bribes were **built into everyday business processes**:
 kind: cards
 columns: 3
 cards:
-  - { symbol: coins, title: "Slush funds", text: 'off-books "slush funds";' }
-  - { symbol: clipboard, title: "Sham consultants", text: 'sham "consultants" paid on invented invoices;' }
-  - { symbol: postit-approval, title: "Post-it approvals", text: "approvals signed on removable Post-it notes, so no record showed who approved them." }
+  - { symbol: coins, title: "Slush funds", text: 'Off-the-books "slush funds" (secret pots of cash).' }
+  - { symbol: clipboard, title: "Sham consultants", text: 'Sham "consultants" paid on invented invoices.' }
+  - { symbol: postit-approval, title: "Post-it approvals", text: "Approvals signed on removable Post-it notes, so no record showed who approved them." }
 ```
 
-Each is a **failed governance control**: vendor onboarding, invoice matching, audit trails.
-
-**Lesson:** at MNC scale, corruption runs through systems. The same systems, designed well, are how it gets caught.
+```figure
+kind: cards
+columns: 2
+cards:
+  - { symbol: notebook, title: "Lesson", text: "Each of these is a **failed governance control**: vendor onboarding, invoice matching and audit trails. At MNC scale, corruption runs through systems. The same systems, designed well, are how it gets caught." }
+```
 
 ---
+
+## Practice
+
+<!-- interactive: who-controls-the-audit-log -->
+
+```figure
+kind: cards
+title: "Talk it through"
+columns: 3
+cards:
+  - { symbol: flag, title: "1. Your flags", text: "Which tender did you flag that has an innocent explanation?" }
+  - { symbol: snip-scope, title: "2. Your rule", text: "What would your flagging rule miss?" }
+  - { symbol: talk, title: "3. With a partner", text: "Compare your two platform decisions with a partner's. Where did you disagree?" }
+```
+
+<!-- The Exercise and the game were merged into this Practice section (see CLAUDE.md). The
+     exercise's tenders and the two decisions now live in the game
+     (interactive/who-controls-the-audit-log.yaml). The original Exercise and Interactive
+     Element, kept for the team:
 
 ## Exercise
 
@@ -164,7 +188,6 @@ A flag is a **reason to look**, not proof; send it to a human.
 
 </details>
 
----
 
 ## Interactive Element (optional)
 
@@ -198,18 +221,18 @@ B) Ship it with a staffed fallback, an appeal route and monitoring of false reje
 ### Idea for the web team
 
 One decision at a time, ending with Key Concept 6's four questions as a checklist. Make the red-flag table tickable.
-
----
+-->
 
 ## Additional Resources
 
-* **[Corruption Perceptions Index](https://www.transparency.org/en/cpi)**: country scores before entering a market.
-* **[Red Flags in Public Procurement](https://www.open-contracting.org/resources/red-flags-in-public-procurement-a-guide-to-using-data-to-detect-and-mitigate-risks/)**: detecting risk from tender data.
-* **[A Resource Guide to the FCPA](https://www.justice.gov/criminal/criminal-fraud/fcpa-resource-guide)**: how regulators judge internal controls.
-
-## Declaration of Generative AI and AI-assisted technologies in the writing process
-
-Claude (Anthropic) helped structure and draft this section from the masterclass slides and cited sources. The author reviewed, edited and checked it.
+```figure
+kind: cards
+columns: 3
+cards:
+  - { symbol: gauge, title: "[Corruption Perceptions Index](https://www.transparency.org/en/cpi)", text: "Country scores to check before entering a market." }
+  - { symbol: flag, title: "[Red Flags in Public Procurement](https://www.open-contracting.org/resources/red-flags-in-public-procurement-a-guide-to-using-data-to-detect-and-mitigate-risks/)", text: "Detecting risk from tender data." }
+  - { symbol: scales, title: "[A Resource Guide to the FCPA](https://www.justice.gov/criminal/criminal-fraud/fcpa-resource-guide)", text: "How regulators judge internal controls." }
+```
 
 ## References
 
