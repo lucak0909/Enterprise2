@@ -11,23 +11,36 @@ const tone = z.enum(["green", "amber", "blue", "violet", "grey"]);
 
 const base = z.object({ title: z.string().optional(), caption: z.string().optional() });
 
-/** A picture, with an optional key: colour swatches explained beside or below it. */
+/**
+ * A picture, with an optional key: colour swatches explained beside or below it.
+ * `layout: pick` makes each key entry a choice: click its part of the picture (`x`, from and to as
+ * percentages of the picture's width) or its name below, and its `text` shows under the picture.
+ */
 const art = base.extend({
   kind: z.literal("art"),
   art: z.string(),
   alt: z.string(),
-  layout: z.enum(["wide", "side", "below"]).default("wide"),
+  layout: z.enum(["wide", "side", "below", "pick"]).default("wide"),
+  prompt: z.string().optional(),
   key: z
-    .array(z.object({ tone, title: z.string(), value: z.string().optional(), text: z.string().optional() }).strict())
+    .array(
+      z
+        .object({ tone, title: z.string(), value: z.string().optional(), text: z.string().optional(), x: z.tuple([z.number(), z.number()]).optional() })
+        .strict(),
+    )
     .default([]),
 });
 
-const step = z.object({ symbol: z.string(), title: z.string(), text: z.string(), focus: z.string().optional() }).strict();
+/** `focus` highlights a step: a string adds a flag with those words, `true` only highlights it. */
+const step = z.object({ symbol: z.string(), title: z.string(), text: z.string(), focus: z.union([z.string(), z.literal(true)]).optional() }).strict();
 
 /** Stages along a road, in phases, with a way back from the end of the first phase. */
 const road = base.extend({
   kind: z.literal("road"),
-  phases: z.array(z.object({ title: z.string(), text: z.string(), tone, steps: z.array(step).min(1) }).strict()).min(1),
+  /** A phase's `text` follows its title on the same line; `under` goes on a line of its own below it. */
+  phases: z
+    .array(z.object({ title: z.string(), text: z.string().default(""), under: z.string().optional(), tone, steps: z.array(step).min(1) }).strict())
+    .min(1),
   back: z.string().optional(),
 });
 
@@ -39,7 +52,7 @@ const checks = base.extend({
   kind: z.literal("checks"),
   checks: z.array(z.object({ name: z.string(), pass: z.boolean(), means: z.string(), build: z.string() }).strict()).min(1),
   verdict: z.string(),
-  text: z.string(),
+  text: z.string().default(""),
 });
 
 /** What each group tells you, you in the middle, and what you give back. */

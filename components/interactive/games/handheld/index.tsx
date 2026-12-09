@@ -73,9 +73,8 @@ function Meters({ meters, state }: { meters: Meter[]; state: GameState }) {
                 <span style={{ width: `${((value - (m.min ?? 0)) / range) * 100}%` }} />
               </span>
             ) : (
-              <span className={s.noBar} aria-hidden="true">
-                a month
-              </span>
+              // The meter's label says it's monthly; this keeps the row the same height as the bars
+              <span className={s.noBar} aria-hidden="true" />
             )}
             {d !== 0 && (
               // Keyed by turn, so the chip pops again each time
