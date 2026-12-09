@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import type { Anecdote } from "@/lib/homeSections";
+import { pixelUrl } from "@/lib/pixelAsset";
+import { getSiteText } from "@/lib/siteText";
 import { citeHtml, isPlaceholder, placeholderPrompt, roleHtml, sourceHtml, type World } from "@/lib/world";
 
 /** Inline HTML we built ourselves from escaped world.yaml text (see citeHtml). */
@@ -52,18 +54,37 @@ export function ImagineBox({ lines }: { lines: string[] }) {
   );
 }
 
-export function RacerProfile({ profile }: { profile: NonNullable<World["racer_profile"]> }) {
+/**
+ * A quote box: photo, quote, then name and role. With a LinkedIn link the name links to it, as on
+ * the credits page. `round` crops the photo to a circle (the testimonies page, whose photos are
+ * LinkedIn profile pictures).
+ */
+export function RacerProfile({ profile, round = false }: { profile: NonNullable<World["racer_profile"]>; round?: boolean }) {
   const noPhoto = isPlaceholder(profile.photo);
   const noName = isPlaceholder(profile.name);
   const noQuote = isPlaceholder(profile.quote);
+  const photoClass = `racer-photo${round ? " is-round" : ""}`;
+  const name = noName ? (
+    <em className="placeholder">[Name]</em>
+  ) : profile.linkedin ? (
+    <a className="racer-linkedin" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+      <img className="pixelated" src={pixelUrl("ui/linkedin.svg")} width={16} height={16} alt="" />
+      <span>
+        {profile.name}
+        <span className="sr-only"> {getSiteText().shared.credits.linkedin}</span>
+      </span>
+    </a>
+  ) : (
+    profile.name
+  );
   return (
     <figure className="pbx racer">
       {noPhoto ? (
-        <div className="racer-photo is-placeholder" aria-hidden="true">
+        <div className={`${photoClass} is-placeholder`} aria-hidden="true">
           [Photo]
         </div>
       ) : (
-        <img className="racer-photo" src={profile.photo} width={200} height={200} alt={noName ? "" : profile.name} />
+        <img className={photoClass} src={profile.photo} width={200} height={200} alt={noName ? "" : profile.name} />
       )}
       <div className="racer-body">
         <blockquote className="racer-quote">
@@ -76,7 +97,7 @@ export function RacerProfile({ profile }: { profile: NonNullable<World["racer_pr
           )}
         </blockquote>
         <figcaption className="racer-name">
-          {noName ? <em className="placeholder">[Name]</em> : profile.name}
+          {name}
           {profile.role && (
             <>
               , <Rich html={roleHtml(profile.role)} />

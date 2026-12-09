@@ -877,6 +877,9 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
   .racer-photo { width: 160px; height: 160px; }
 }
 
+/* Testimonies: LinkedIn profile pictures, so a circle. */
+.racer-photo.is-round { border-radius: 50%; }
+
 .racer-photo.is-placeholder {
   display: flex;
   align-items: center;
@@ -890,6 +893,19 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
 
 .racer-quote { margin: 0 0 8px; font-size: 19px; }
 .racer-quote p { margin: 0; }
+
+.racer-linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  color: inherit;
+}
+.racer-linkedin:hover { color: var(--gold); }
+.racer-linkedin img { flex: none; }
+
+/* The testimonies page: one quote box under another. */
+.testimonies { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; }
 
 .racer-name {
   font-weight: 600;
@@ -3641,10 +3657,6 @@ a.author-tag svg { flex: none; }
 
 .about-world { border-top: 4px solid var(--panel); }
 
-.ai-use { margin: 0; max-width: 90ch; font-size: 16px; }
-.ai-use > div { padding: 10px 0; border-bottom: 2px solid var(--panel); }
-.ai-use dt { font-weight: 600; }
-.ai-use dd { margin: 4px 0 0; color: var(--muted); }
 
 /* ---------- Credits ---------- */
 

@@ -59,7 +59,6 @@ export const COPY = {
   backToMap: "Back to the world map",
 
   footer: "Enterprise II project, ISE",
-  aboutLink: "Sources and AI use",
 } as const;
 
 /** Fit-check heading wording per path ("Is the founder road for you?"). */

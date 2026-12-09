@@ -1,0 +1,65 @@
+# The testimonies page (/testimonies).
+#
+# One entry per person, in the order they appear. The fields are the same as a path page's
+# racer_profile in world.yaml:
+#   photo:    a file in public/people/, e.g. /people/ryan-morrisey.jpg. The page crops it to a
+#             circle, so a LinkedIn profile picture works as it is.
+#   name:     their name. With a linkedin link, the name links to their profile.
+#   role:     e.g. "ISE student and founder, Hoplite". A domain at the end becomes a link.
+#   quote:    their words, without quotation marks (the page adds them).
+#   linkedin: their LinkedIn profile URL (optional).
+#   consent:  how they agreed to be quoted. Get written consent before publishing (brief rule).
+# Anything still PLACEHOLDER shows as a grey box, so the layout can be checked before the
+# quotes come in.
+
+title: Testimonies
+description: What ISE students and graduates say about the roads they took.
+intro: What ISE students and graduates say about the roads they took.
+
+people:
+  - photo: /people/mikey-fennely.png
+    name: Mikey Fennelly
+    role: Final year ISE student, first engineer at Hoplite (YC S26)
+    quote: >-
+      I really enjoyed the Joining a Startup path of the website, as it lines up with what I
+      would like to do when I graduate this May. I found the Data Protection section
+      particularly interesting and engaging. It was a good follow-on from the talk we had in
+      class. I hope I can bring what I learned from reading it to my work in my next residency.
+    linkedin: https://www.linkedin.com/in/mikeyfennelly/
+    consent: Written consent needed before publishing (brief rule).
+  - photo: /people/emmett-macken.png
+    name: Emmett Macken
+    role: Founder, Custova
+    quote: >-
+      I found the Founder path really helpful as someone who's about to start my own company.
+      The Finance section really stood out to me. It was something I didn't have much prior
+      knowledge of, and it was explained in a way that was both understandable and fun!
+    linkedin: https://www.linkedin.com/in/emmettmacken/
+    consent: Written consent needed before publishing (brief rule).
+  - photo: /people/alby-mcnamara.png
+    name: Alby McNamara
+    role: First year ISE student
+    quote: >-
+      I think the design and layout of the website are really cool and stand out. The topics
+      are also really easy to follow, and the site really helps you learn through the
+      interactive parts.
+    linkedin: https://www.linkedin.com/in/albymcnamara/
+    consent: Written consent needed before publishing (brief rule).
+  - photo: /people/fred-sheppard.png
+    name: Fred Sheppard
+    role: Master's student in Immersive Software Engineering, former software engineer intern at AWS
+    quote: >-
+      I loved the website. The games made it really easy to engage with the content. I think
+      this is a great resource for graduating engineers, as it's actually fun.
+    linkedin: https://www.linkedin.com/in/fred-sheppard/
+    consent: Written consent needed before publishing (brief rule).
+  - photo: PLACEHOLDER
+    name: PLACEHOLDER
+    role: ISE student, [Company]
+    quote: "PLACEHOLDER: what surprised you most about the road you took?"
+    consent: Written consent needed before publishing (brief rule).
+  - photo: PLACEHOLDER
+    name: PLACEHOLDER
+    role: ISE student, [Company]
+    quote: "PLACEHOLDER: what surprised you most about the road you took?"
+    consent: Written consent needed before publishing (brief rule).
