@@ -181,6 +181,12 @@ export default function DefuseTheDevice({ game: raw, onComplete }: DeviceProps) 
 
           {scene && (phase === "module" || phase === "result") ? (
             <>
+              {game.recap ? (
+                <p className={s.recap}>
+                  <span className={s.recapLabel}>Case file</span>
+                  <Rich text={game.recap} />
+                </p>
+              ) : null}
               {scene.body.map((t) => (
                 <p key={t} className={s.question}>
                   <Rich text={t} />

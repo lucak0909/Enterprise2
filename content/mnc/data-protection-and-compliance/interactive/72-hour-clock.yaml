@@ -13,6 +13,8 @@ intro:
   - "It contains CSV exports of names, emails and order histories for about 40,000 EU customers."
   - "Make three decisions."
 startLabel: "Start module 1"
+# Shown above every decision, so each one makes sense once the intro is gone (Claude, from the intro's words).
+recap: "A storage bucket has been publicly readable for two weeks. It contains CSV exports of names, emails and order histories for about 40,000 EU customers."
 start: d1
 
 meters:
