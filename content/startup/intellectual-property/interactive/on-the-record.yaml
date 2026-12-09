@@ -10,7 +10,7 @@ draft_by: "claude (verdicts, notebook lines, headlines and closing drafted from 
 intro:
   - "The founders send you to represent the start-up in an interview."
   - "You’re cleared to use the company’s public product description and an approved demo screenshot made with synthetic data. The team is still considering patent protection for its calibration method and hasn’t filed."
-  - "Pick one answer for each question before reading the feedback. Whatever you say goes in the reporter’s notebook, and the notebook goes to print."
+  - "Pick one answer for each question. Whatever you say goes in the reporter’s notebook. The notebook goes to print."
 startLabel: "Sit down for the interview"
 start: q1
 
@@ -120,13 +120,13 @@ endings:
     title: "“How a Dublin start-up spots a weak battery”"
     when: { flag: method-out }
     text:
-      - "The article explains how the calibration works. It’s public now, and the team hasn’t filed."
+      - "The article explains how the calibration works. It’s public now. The team hasn’t filed."
       - "Public disclosure before filing can affect novelty. Tell the team straight away. [European Patent Convention, Article 54](https://www.epo.org/en/legal/epc/2020/a54.html)"
   - id: file-out
     title: "“Dublin start-up helps technicians find weak batteries”"
     when: { flag: file-out }
     text:
-      - "The article is fine. The source file is on the reporter’s laptop, and you no longer control where it goes."
+      - "The article is fine. The source file is on the reporter’s laptop and you no longer control where it goes."
       - "Tell the team straight away, so they can deal with it."
   - id: wrong-market
     title: "“Dublin start-up takes aim at battery manufacturers”"
