@@ -7,6 +7,12 @@ status: final
 ai_use: "Paraphrasing"
 ---
 
+```figure
+kind: art
+art: bedside-night
+alt: "Pixel art: a hospital ward at night. A patient sleeps under a blue blanket, and the only light in the room comes from a tablet on a stand beside the bed."
+```
+
 ## Introduction
 
 ### Doing Good, Responsibly
@@ -86,6 +92,8 @@ The bedside tablet made me think about **who should see information**. GyneConne
 
 ## Exercise
 
+<!-- no checklist -->
+
 ### The Busy-Ward Authentication Dilemma
 
 **Scenario (fictional):** Your team is testing a bedside application. A hospital manager asks you to remove the sign-in step because staff say it slows them down during busy shifts. You understand the frustration: delays can interfere with work. But the tablet may be visible to people who are not authorised to see private patient information.
@@ -97,7 +105,9 @@ The bedside tablet made me think about **who should see information**. GyneConne
 3. **What would you propose?** Could a faster authorised sign-in, different information views, an unattended-screen lock or another approved approach reduce both risks?
 4. **How would you test it?** Who should be consulted, and what evidence would show that the solution works in a busy ward?
 
-**Compare your thinking with this example response:** Rather than removing authentication for everyone, I would first observe the workflow with staff and involve the hospital's clinical and information-governance teams. I would explore a quicker approved sign-in method and limit what remains visible on an unattended screen. I would then test whether authorised staff can retrieve necessary information promptly without increasing inappropriate access. I would document any remaining risks and seek the appropriate approval before release.
+Once you've answered the questions, compare your thinking with this example response.
+
+Rather than removing authentication for everyone, I would first observe the workflow with staff and involve the hospital's clinical and information-governance teams. I would explore a quicker approved sign-in method and limit what remains visible on an unattended screen. I would then test whether authorised staff can retrieve necessary information promptly without increasing inappropriate access. I would document any remaining risks and seek the appropriate approval before release.
 
 This is **one defensible response, not the only correct answer**. The aim is to explain your reasoning and avoid treating patient privacy and staff usability as an either/or choice.
 
@@ -123,11 +133,16 @@ There is **no universally safest hosting option**. The challenge is to recognise
 
 Before a team commits to a feature or architecture, ask:
 
-- **Purpose:** What specific patient or staff need are we solving?
-- **Access:** Who genuinely needs each category of information, and why?
-- **Harm:** What could happen if information is exposed, incorrect or unavailable?
-- **Inclusion:** Can people with different needs actually use the service?
-- **Accountability:** Who will review the risks, approve decisions and maintain the safeguards?
+```figure
+kind: cards
+columns: 5
+cards:
+  - { symbol: target, title: "Purpose", text: "What specific patient or staff need are we solving?" }
+  - { symbol: access-key, title: "Access", text: "Who genuinely needs each category of information, and why?" }
+  - { symbol: hurt, title: "Harm", text: "What could happen if information is exposed, incorrect or unavailable?" }
+  - { symbol: user, title: "Inclusion", text: "Can people with different needs actually use the service?" }
+  - { symbol: scales, title: "Accountability", text: "Who will review the risks, approve decisions and maintain the safeguards?" }
+```
 
 **The key takeaway:** Building software that makes someone's job easier is valuable. Building software that people can trust—and that stays safe when real-world conditions are messy—is just as important.
 

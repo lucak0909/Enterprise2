@@ -1,0 +1,549 @@
+/* The Bedside Tablet. Phone first: the ward strip at 2x, the tablet's casing at 2x, roles two by two
+   and one section per row. From 560px the art goes to 3x and sections sit two to a row; from 820px
+   the ward is 4x and the roles sit in one row. The screen is a light, lit tablet in a dark ward. */
+
+.device {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ink: #1b1840;
+  --soft: #4a4570;
+  --edge: #d5d0ea;
+  --violet: #4a2ec0;
+  --violet-deep: #2a1c6e;
+  --violet-tint: #f3efff;
+  --good-ink: #0b5a3a;
+  --good-bg: #dff9ec;
+  --good-edge: #1fa070;
+  --bad-ink: #8a1630;
+  --bad-bg: #ffe3e8;
+  --bad-edge: #d23a55;
+
+  max-width: 760px;
+  margin: 32px auto 40px;
+  font-family: var(--font-body-stack);
+  color: var(--ink);
+}
+
+/* The game sits inside .prose: reset what it styles. */
+.device p,
+.device ul,
+.device li,
+.device h4,
+.device dl,
+.device dt,
+.device dd,
+.device fieldset {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.device fieldset {
+  border: 0;
+}
+.device li::before,
+.device li::marker {
+  content: none;
+}
+
+/* Controls feel like the tablet's own: no grey tap flash, no double-tap wait, no text selection on
+   a long press. Press feedback is the :active scale below. */
+.device button,
+.pick {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---------- the ward ---------- */
+
+.ward {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  background: #120c2e;
+  border-radius: 16px 16px 0 0;
+}
+.wardArt {
+  display: block;
+  width: 320px;
+  height: 112px;
+  max-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* ---------- the tablet ---------- */
+
+.tablet {
+  border: 16px solid #2e2758;
+  border-image: url("/pixel/games/bedside-tablet/frame.png") 8 / 16px stretch;
+  image-rendering: pixelated;
+  margin-top: -2px;
+}
+.screen {
+  overflow: hidden;
+  background: #f4f6fb;
+  border-radius: 2px;
+  image-rendering: auto;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 14px;
+  background: var(--violet-deep);
+  color: #fff;
+}
+.appName {
+  font-size: 14px;
+  font-weight: 600;
+  color: #d9ccff;
+}
+.device .appTitle {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.counters {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1 1 240px;
+  max-width: 300px;
+  gap: 8px;
+}
+.counters > div {
+  flex: 1 1 112px;
+  justify-content: space-between;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+.device .counters dt {
+  font-size: 14px;
+  font-weight: 700;
+}
+.device .counters dd {
+  font-family: var(--font-pixel-stack);
+  font-size: 16px;
+  min-width: 2ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.good {
+  background: var(--good-bg);
+  color: var(--good-ink);
+}
+.bad {
+  background: var(--bad-bg);
+  color: var(--bad-ink);
+}
+
+.body {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  min-height: 420px;
+  padding: 16px 14px 20px;
+  container: screen / inline-size;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.body[data-step="intro"],
+.body[data-step="end"] {
+  align-content: center;
+}
+
+.device .heading {
+  margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.heading:focus {
+  outline: none;
+}
+.device .panelTitle {
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--soft);
+}
+.device .hint {
+  margin: -4px 0 12px;
+  color: var(--soft);
+}
+
+.intro {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  max-width: 62ch;
+}
+.device .intro p {
+  font-size: 17px;
+  line-height: 1.5;
+}
+.device .final {
+  font-weight: 700;
+}
+
+/* ---------- roles ---------- */
+
+.roles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.role {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 104px;
+  padding: 10px 8px;
+  background: #fff;
+  border: 2px solid var(--edge);
+  border-radius: 12px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+.role:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.role[aria-pressed="true"] {
+  background: var(--violet-tint);
+  border-color: var(--violet);
+  box-shadow: inset 0 0 0 1px var(--violet);
+}
+.role:disabled {
+  cursor: default;
+}
+.role:disabled:not([aria-pressed="true"]) {
+  opacity: 0.6;
+}
+.portrait {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #e7e0ff;
+  overflow: hidden;
+}
+.portrait img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin-top: 8px;
+}
+.roleLabel {
+  text-align: center;
+  line-height: 1.2;
+}
+.tried {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--good-bg);
+  color: var(--good-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ---------- the record's sections ---------- */
+
+.fields {
+  min-width: 0;
+}
+.sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.section {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 10px;
+  min-height: 64px;
+  padding: 10px 12px;
+  background: #fff;
+  border: 2px solid var(--edge);
+  border-radius: 12px;
+}
+.sym {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+.device .sectionLabel {
+  font-weight: 700;
+  line-height: 1.3;
+}
+/* Placeholder lines for the record's contents: there is no patient data here, only its shape. */
+.lines {
+  grid-column: 2 / -1;
+  height: 14px;
+  background:
+    linear-gradient(#e4e1f2, #e4e1f2) 0 0 / 72% 5px no-repeat,
+    linear-gradient(#e4e1f2, #e4e1f2) 0 9px / 44% 5px no-repeat;
+}
+
+.locked .section {
+  background: #eceaf5;
+  border-style: dashed;
+}
+.locked .sym {
+  opacity: 0.55;
+}
+.locked .sectionLabel {
+  color: var(--soft);
+}
+
+.pick {
+  grid-template-columns: 24px 32px minmax(0, 1fr);
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    background-color 120ms ease;
+}
+.pick input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--violet);
+  cursor: pointer;
+}
+.pick .lines {
+  grid-column: 3 / -1;
+}
+/* Shown/Hidden sits under the label, so a long label keeps the whole row. */
+.pick input,
+.pick .sym {
+  grid-row: 1 / span 2;
+}
+.pick .state {
+  grid-column: 3;
+  grid-row: 2;
+  margin-top: -4px;
+}
+.pick .lines {
+  grid-column: 3;
+  grid-row: 3;
+}
+
+.pick[data-on] {
+  background: var(--violet-tint);
+  border-color: var(--violet);
+}
+.pick[data-on] .lines {
+  background:
+    linear-gradient(#c9bdf5, #c9bdf5) 0 0 / 72% 5px no-repeat,
+    linear-gradient(#c9bdf5, #c9bdf5) 0 9px / 44% 5px no-repeat;
+}
+.pick:focus-within {
+  outline: 3px solid var(--violet-deep);
+  outline-offset: 2px;
+}
+.state {
+  font-size: 14px;
+  font-weight: 700;
+  color: #5e5a86;
+}
+.pick[data-on] .state {
+  color: var(--violet);
+}
+
+/* Verdicts after "Check my choices": in words and colour, coming in one after another. */
+.call {
+  align-items: start;
+  animation: rise 220ms var(--ease-out) both;
+}
+.call:nth-child(2) { animation-delay: 40ms; }
+.call:nth-child(3) { animation-delay: 75ms; }
+.call:nth-child(4) { animation-delay: 105ms; }
+.call:nth-child(5) { animation-delay: 130ms; }
+.call:nth-child(6) { animation-delay: 150ms; }
+.call:nth-child(7) { animation-delay: 165ms; }
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.isGood {
+  background: #f0fcf6;
+  border-color: var(--good-edge);
+}
+.isBad {
+  background: #fff4f6;
+  border-color: var(--bad-edge);
+}
+.callText {
+  display: grid;
+  gap: 2px;
+}
+.badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  vertical-align: 1px;
+}
+.isGood .badge {
+  background: var(--good-bg);
+  color: var(--good-ink);
+}
+.isBad .badge {
+  background: var(--bad-bg);
+  color: var(--bad-ink);
+}
+.device .verdict {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--soft);
+}
+
+/* ---------- deciding what next ---------- */
+
+.decide {
+  display: grid;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 2px solid var(--edge);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.primary,
+.secondary {
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 150ms ease;
+}
+.primary {
+  background: var(--violet);
+  border: 2px solid var(--violet);
+  color: #fff;
+}
+.secondary {
+  background: #fff;
+  border: 2px solid var(--violet);
+  color: var(--violet);
+}
+.primary:active,
+.secondary:active {
+  transform: scale(0.97);
+}
+form > .primary {
+  margin-top: 14px;
+}
+
+.device button:focus-visible {
+  outline: 3px solid var(--violet-deep);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .role:hover:not(:disabled) {
+    border-color: #8b76e0;
+  }
+  .pick:hover:not([data-on]) {
+    border-color: #8b76e0;
+  }
+  .primary:hover {
+    background: #3b22a6;
+    border-color: #3b22a6;
+  }
+  .secondary:hover {
+    background: var(--violet-tint);
+  }
+}
+
+@media (min-width: 560px) {
+  .wardArt {
+    width: 480px;
+    height: 168px;
+  }
+  .tablet {
+    border-width: 24px;
+    border-image-width: 24px;
+  }
+  .bar {
+    padding: 14px 18px;
+  }
+  .body {
+    padding: 20px 20px 24px;
+    min-height: 480px;
+  }
+}
+
+@container screen (min-width: 600px) {
+  .sections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .roles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 820px) {
+  .wardArt {
+    width: 640px;
+    height: 224px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .call {
+    animation-name: fade;
+  }
+  .role,
+  .primary,
+  .secondary {
+    transition: none;
+  }
+  .role:active:not(:disabled),
+  .primary:active,
+  .secondary:active {
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

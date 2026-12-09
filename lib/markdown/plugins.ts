@@ -46,10 +46,35 @@ function isFinalEditNote(node: Element): boolean {
   );
 }
 
+const NO_CHECKLIST = /^\s*no checklist\s*$/i;
+
+/**
+ * Marks the first numbered list after `at` (up to the next `##`) so the page
+ * doesn't turn it into a checklist (`enableQuestLog` in components/Article.tsx).
+ */
+function markNoChecklist(siblings: Array<RootContent | ElementContent>, at: number): void {
+  for (const node of siblings.slice(at + 1)) {
+    if (node.type !== "element") continue;
+    if (/^h[12]$/.test(node.tagName)) return;
+    let list: Element | undefined;
+    visit(node, "element", (child) => {
+      if (child.tagName !== "ol") return undefined;
+      list = child;
+      return false;
+    });
+    if (list) {
+      list.properties.dataChecklist = "off";
+      return;
+    }
+  }
+}
+
 /**
  * HTML comments and "Final edit" blockquotes are notes for the team, not
  * content, so they are removed.
  * `<!-- interactive: id -->` comments become mount points for interactives.
+ * `<!-- no checklist -->` under a heading keeps the section's numbered list a
+ * plain list.
  */
 export function rehypeStripNotes() {
   return (tree: Root) => {
@@ -57,6 +82,7 @@ export function rehypeStripNotes() {
       if (!parent || index === undefined) return;
 
       if (node.type === "comment") {
+        if (NO_CHECKLIST.test(node.value)) markNoChecklist(parent.children, index);
         const marker = INTERACTIVE_MARKER.exec(node.value);
         if (marker) {
           parent.children[index] = el("div", {
