@@ -24,6 +24,13 @@ the build reads), not a hand-placed file in `public/pixel/`. See `docs/ui-design
 Restyling a topic page or building its game: follow `docs/topic-page-guide.md` and the page's brief in
 `docs/rollout/`. Never change the author's words.
 
+### AI-use declarations
+
+Path and topic pages don't show their `ai_use` declaration at the bottom. Every declaration is
+collected on one page, `/about` ("Sources and AI use"), linked in the site footer beside Credits.
+Authors still fill in `ai_use` in their frontmatter, because that page reads it. Don't add an
+AI-use line back to a page.
+
 ### UI design and polish
 
 - `frontend-design`: new pages or components, or reshaping an existing one. Keep to the

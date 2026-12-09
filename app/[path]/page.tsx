@@ -198,11 +198,6 @@ export default async function WorldPage({ params }: { params: Promise<{ path: st
               <p>
                 {t.credit} <AuthorTag author={home.author} raw={home.frontmatter.author} />
               </p>
-              {home.frontmatter.ai_use && home.frontmatter.ai_use !== "none" && (
-                <p>
-                  <span className="muted">{t.ai_use}</span> {home.frontmatter.ai_use}
-                </p>
-              )}
             </footer>
           )}
         </div>

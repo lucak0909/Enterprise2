@@ -50,12 +50,12 @@ Finish line.
 Have a think about these before you start. You'll come back to them at the end.
 
 1. You and two classmates start a company tomorrow. One writes most of the code, one has
-   the contacts in hospitals, and one puts in their savings. How would you split the
+   the contacts in hospitals and one puts in their savings. How would you split the
    ownership? What happens if one of them walks away after six months?
 2. Think of an app or subscription you pay for. What made you start paying, and what would
    make you cancel?
-3. Would you rather own all of a company worth €100,000, or a fifth of one worth
-   €10 million? What would you have to give up to get the second one?
+3. Would you rather own all of a company worth €100,000 or a fifth of one worth
+   €10 million? What would you be willing to give up to get the second one?
 4. Once a company has investors, staff and customers, who should the founder answer to?
 5. Every founder pitches a future that doesn't exist yet. Where is the line between selling
    the vision and misleading the people who fund it?
@@ -67,16 +67,15 @@ Think these over once you've finished all four topics.
 1. Go back to the three-way split. Would you still divide it the same way? What would you
    now want written down on day one: vesting, roles, who owns the code?
 2. Pick one company from this path: Snapchat, Stripe, Quibi, PayPal, FTX, Facebook, Dropbox
-   or Theranos. Which single founder decision shaped how it turned out, and which topic
-   explains it best?
+   or Theranos. Which founder decision shaped how it turned out?
 3. All of €100,000 or a fifth of €10 million: has your answer changed now that you've seen
    how dilution and runway work? What would have to be true about the business for taking
    investment to be the right call?
 4. Back to the nurses' shift-swap app. Commercialisation says get a paying customer early;
-   finance says watch your burn. How would your first paying hospital change how long your
-   savings last, and what you could ask investors for?
+   finance says watch your burn. How could your first paying hospital change how long your
+   savings last? What you could ask investors for?
 5. Reggie Brown, Eduardo Saverin, the Theranos board and FTX all show what happens when the
-   rules aren't written down, or nobody enforces them. Which three rules would you want in
+   rules aren't written down or nobody enforces them. Which three rules would you want in
    place from day one, and who would hold you to them?
 6. Which topic changed your mind the most? Did your quiz result feel right by the end?
 
@@ -99,10 +98,10 @@ was signing terms he didn't fully understand, which didn't treat every founder t
      "lawsuit claimed" wording. -->
 
 **The video that sold a product that wasn't finished (Dropbox, 2008).** File syncing
-was hard to build, and Drew Houston didn't want to spend years on it if nobody wanted it.
+was hard to build and Drew Houston didn't want to spend years on it if nobody wanted it.
 So he recorded a three-minute video showing how Dropbox would work and posted it to an
 online community of early adopters. The beta waiting list went from about 5,000 to 75,000
-people overnight. That was the proof of demand he needed, and he had it before the product
+people overnight. That was the proof of demand he needed and he had it before the product
 was ready. *Links to: Commercialisation.*
 
 <!-- Sources: Eric Ries, The Lean Startup (2011), ch. 6 ("Test") for the 5,000 to 75,000

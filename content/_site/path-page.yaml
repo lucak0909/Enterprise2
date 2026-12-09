@@ -51,7 +51,6 @@ quiz:
   # {path} is the path's name from world.yaml, e.g. "becoming a founder".
   heading: Is {path} right for you?
   intro: "{count} quick questions, one at a time."
-  note: About one minute. A fun self-check, not a validated test.
   last_score: "Your last score here: {score}%."
   start: Start the quiz
   progress: Question {n} of {total}
@@ -78,6 +77,5 @@ sources:
   empty: Sources for this path are coming soon.
 
 credit: Path page by
-ai_use: "AI use:"
 # Shown only on the development site, on paths Claude drafted.
 draft_tag: "Draft: path lead to review"
