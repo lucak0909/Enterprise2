@@ -86,7 +86,22 @@ cards:
 
 A music streaming MNC's free sign-up form asks for:
 
-**full name, email, password, date of birth, gender, phone number, home address, favourite genres, PPS number, profile photo**
+```ts
+// Saved for every new user
+interface SignUp {
+  fullName: string;
+  email: string;
+  password: string;
+  dateOfBirth: string;
+  gender: string;
+  phoneNumber: string;
+  homeAddress: string;
+  favouriteGenres: string[];
+  // Irish national ID number
+  ppsNumber: string;
+  profilePhoto: File;
+}
+```
 
 1. Which fields would you remove, make optional or change? Why?
 2. For each field you keep, which lawful basis applies?
