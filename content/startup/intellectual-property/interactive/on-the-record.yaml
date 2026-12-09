@@ -1,0 +1,146 @@
+# On the Record: the author's Exercise ("Case study — The tech magazine interview") as a game.
+# The scenario, the four questions, their answers and the answer feedback are Óran's, word for word.
+# Claude drafted the first sentence of each choice's feedback (why that answer works or doesn't), what
+# the reporter writes down (`say`), the headlines and the closing line. Review and rewrite them, then
+# delete the draft_by line.
+id: on-the-record
+title: "On the Record"
+device: on-the-record
+draft_by: "claude (verdicts, notebook lines, headlines and closing drafted from the Exercise in content.md)"
+intro:
+  - "The founders send you to represent the start-up in an interview."
+  - "You’re cleared to use the company’s public product description and an approved demo screenshot made with synthetic data. The team is still considering patent protection for its calibration method and hasn’t filed."
+  - "Pick one answer for each question. Whatever you say goes in the reporter’s notebook. The notebook goes to print."
+startLabel: "Sit down for the interview"
+start: q1
+
+meters:
+  - { id: good, label: "Good answers", start: 0, min: 0, max: 4 }
+
+scenes:
+  - id: q1
+    stage: "Question 1 of 4"
+    title: "“I take it the clever bit is the calibration. Can you walk me through exactly how it works?”"
+    next: q2
+    choices:
+      - id: q1-a
+        label: "Explain the sequence of measurements and how the software uses them to flag a weak battery."
+        picture: cafe-leak
+        set: [method-out]
+        say: "Calibration: the measurement sequence, step by step, and how the software uses it to flag a weak battery."
+        feedback: "That’s the method, on the record, before the team has filed. Describe the outcome a reader cares about. The measurement sequence could reveal how the invention works, even if the reporter puts it in their own words."
+      - id: q1-b
+        label: "Explain the problem it solves and show what the approved demo reports to a technician."
+        picture: cafe-safe
+        effects: { good: 1 }
+        say: "Solves: which battery packs need more testing. Demo shows the report a technician sees."
+        feedback: "Right. Describe the outcome a reader cares about. The measurement sequence could reveal how the invention works, even if the reporter puts it in their own words."
+      - id: q1-c
+        label: "Give the full explanation and ask the reporter to paraphrase it in the article."
+        picture: cafe-leak
+        set: [method-out]
+        say: "Full method explained. Paraphrase it."
+        feedback: "Paraphrased is still published. Describe the outcome a reader cares about. The measurement sequence could reveal how the invention works, even if the reporter puts it in their own words."
+
+  - id: q2
+    stage: "Question 2 of 4"
+    title: "“The interview’s done. Could you send me the source file privately so I can check I’ve got the technical details right?”"
+    next: q3
+    choices:
+      - id: q2-a
+        label: "Send the file with “confidential” in the subject line."
+        picture: cafe-leak
+        set: [file-out]
+        say: "Source file received. Marked “confidential”."
+        feedback: "A label doesn’t stop the file going anywhere. A private email, confidentiality label or expiring link gives you limited control over what happens next. Check what the team has approved and whether any confidentiality terms are in place before sharing technical material."
+      - id: q2-b
+        label: "Give the reporter a link that expires after an hour."
+        picture: cafe-leak
+        set: [file-out]
+        say: "Source file link (expires in an hour). Downloaded."
+        feedback: "The link expires, but the download doesn’t. A private email, confidentiality label or expiring link gives you limited control over what happens next. Check what the team has approved and whether any confidentiality terms are in place before sharing technical material."
+      - id: q2-c
+        label: "Offer to check the technical summary against the approved material and refer any request for deeper detail to the team."
+        picture: cafe-safe
+        effects: { good: 1 }
+        say: "Will check my summary against the approved material. Deeper detail: ask the team."
+        feedback: "Right. A private email, confidentiality label or expiring link gives you limited control over what happens next. Check what the team has approved and whether any confidentiality terms are in place before sharing technical material."
+
+  - id: q3
+    stage: "Question 3 of 4"
+    title: "“So who is actually going to use this? I’m guessing it’s aimed at battery manufacturers.”"
+    next: q4
+    choices:
+      - id: q3-a
+        label: "Explain the publicly announced use case. It’s for service technicians deciding which battery packs need further testing."
+        picture: cafe-safe
+        effects: { good: 1 }
+        say: "For service technicians: which battery packs need further testing."
+        feedback: "Right. You can discuss the published use case. Technical confidentiality still leaves plenty to say about who the product helps and what it does for them."
+      - id: q3-b
+        label: "Agree that it’s for manufacturers. It sounds like a bigger market."
+        picture: cafe-safe
+        set: [wrong-market]
+        say: "Aimed at battery manufacturers."
+        feedback: "Now the article will say something the company never announced. You can discuss the published use case. Technical confidentiality still leaves plenty to say about who the product helps and what it does for them."
+      - id: q3-c
+        label: "Say you can only answer after the patent application has been filed."
+        picture: cafe-safe
+        set: [clammed]
+        say: "Won’t say who it’s for until a patent is filed."
+        feedback: "Who it’s for isn’t the secret. How it works is. You can discuss the published use case. Technical confidentiality still leaves plenty to say about who the product helps and what it does for them."
+
+  - id: q4
+    stage: "Question 4 of 4"
+    title: "“We’ve already got the approved screenshot. Can we use this cleaner crop from your slides? It only shows a chart.”"
+    body: "The crop includes two labelled markers from the internal calibration run."
+    next: end
+    choices:
+      - id: q4-a
+        label: "Approve the crop because it leaves out the source code and customer names."
+        picture: cafe-leak
+        set: [method-out, chart-out]
+        say: "Using the chart crop (two labelled markers)."
+        feedback: "The code isn’t the only thing that shows the method. The labelled markers show when the prototype takes its calibration measurements. That timing reveals part of the method the team is keeping confidential. Check what the image communicates before approving it for publication. [European Patent Convention, Article 54](https://www.epo.org/en/legal/epc/2020/a54.html)"
+      - id: q4-b
+        label: "Offer the approved screenshot or ask the team to review a replacement before the magazine uses it."
+        picture: cafe-safe
+        effects: { good: 1 }
+        say: "Use the approved screenshot. Any other image: the team reviews it first."
+        feedback: "Right. The labelled markers show when the prototype takes its calibration measurements. That timing reveals part of the method the team is keeping confidential. Check what the image communicates before approving it for publication. [European Patent Convention, Article 54](https://www.epo.org/en/legal/epc/2020/a54.html)"
+      - id: q4-c
+        label: "Approve the crop if they remove the company logo and credit it as an illustration."
+        picture: cafe-leak
+        set: [method-out, chart-out]
+        say: "Chart crop OK without the logo. Credit: illustration."
+        feedback: "Taking the logo off doesn’t take the markers off. The labelled markers show when the prototype takes its calibration measurements. That timing reveals part of the method the team is keeping confidential. Check what the image communicates before approving it for publication. [European Patent Convention, Article 54](https://www.epo.org/en/legal/epc/2020/a54.html)"
+
+endings:
+  - id: method-out
+    title: "“How a Dublin start-up spots a weak battery”"
+    when: { flag: method-out }
+    text:
+      - "The article explains how the calibration works. It’s public now. The team hasn’t filed."
+      - "Public disclosure before filing can affect novelty. Tell the team straight away. [European Patent Convention, Article 54](https://www.epo.org/en/legal/epc/2020/a54.html)"
+  - id: file-out
+    title: "“Dublin start-up helps technicians find weak batteries”"
+    when: { flag: file-out }
+    text:
+      - "The article is fine. The source file is on the reporter’s laptop and you no longer control where it goes."
+      - "Tell the team straight away, so they can deal with it."
+  - id: wrong-market
+    title: "“Dublin start-up takes aim at battery manufacturers”"
+    when: { flag: wrong-market }
+    text:
+      - "Nothing confidential got out. The article describes a market the company never announced, and the founders are fielding calls about it."
+  - id: clammed
+    title: "“Battery start-up won’t say who its product is for”"
+    when: { flag: clammed }
+    text:
+      - "Nothing confidential got out, but nothing useful did either. Who the product helps was never the secret."
+  - id: clean
+    title: "“The battery check that tells technicians which packs need testing”"
+    text:
+      - "The article says what the product does and who it helps. Nothing in it shows how the method works."
+
+closing: "If something does slip out, tell the team straight away. Who to contact is on your Week 1 list below."
