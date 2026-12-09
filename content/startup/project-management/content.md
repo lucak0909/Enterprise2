@@ -184,6 +184,24 @@ grew.
 **Discuss:** at what point would running everything on one server have stopped being a sensible
 shortcut and become a reckless one?
 
+## Practice
+
+<!-- interactive: six-week-bet -->
+
+```figure
+kind: cards
+title: "Talk it through"
+columns: 3
+cards:
+  - { symbol: clipboard, title: "1. Your cuts", text: "Which project was hardest to leave off your plan? Defend that cut in two sentences." }
+  - { symbol: thought, title: "2. Your numbers", text: "Which RICE score did you trust that you would now question?" }
+  - { symbol: talk, title: "3. With a partner", text: "Compare your plan with a partner's. Where did you disagree? That's the conversation to have *before* the cycle starts." }
+```
+
+<!-- The Exercise and the game were merged into this Practice section (see CLAUDE.md).
+     The exercise's scenario and projects now live in the game's intro and betting table
+     (interactive/six-week-bet.yaml). The original Exercise and spec, kept for the team:
+
 ## Exercise
 
 ### Plan the next six-week bet
@@ -240,6 +258,7 @@ person-weeks are the fuel:
 
 A good run fixes the sync bug, keeps the rewrite out, only bets big on shaped work, limits work in
 progress and cuts scope instead of extending.
+-->
 
 ## Additional Resources
 
