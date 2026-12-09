@@ -109,10 +109,12 @@ export function parseWorld(data: unknown, file: string): World {
 }
 
 const cache = new Map<string, World | null>();
+/** In development, re-read world.yaml on every request so edits show without a server restart. */
+const useCache = process.env.NODE_ENV === "production";
 
 /** The world for a path, or null when it has no world.yaml yet. */
 export function getWorld(pathSlug: string): World | null {
-  if (cache.has(pathSlug)) return cache.get(pathSlug) ?? null;
+  if (useCache && cache.has(pathSlug)) return cache.get(pathSlug) ?? null;
   const file = path.join(CONTENT_DIR, pathSlug, "world.yaml");
   let world: World | null = null;
   if (fs.existsSync(file)) {

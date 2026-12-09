@@ -63,7 +63,7 @@ export function RacerProfile({ profile }: { profile: NonNullable<World["racer_pr
           [Photo]
         </div>
       ) : (
-        <img className="racer-photo" src={profile.photo} width={120} height={120} alt={noName ? "" : profile.name} />
+        <img className="racer-photo" src={profile.photo} width={200} height={200} alt={noName ? "" : profile.name} />
       )}
       <div className="racer-body">
         <blockquote className="racer-quote">
