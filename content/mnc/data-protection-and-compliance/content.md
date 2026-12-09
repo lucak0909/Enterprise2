@@ -4,7 +4,7 @@ path: mnc
 topic_order: 2
 author: "Sarah"
 status: draft
-ai_use: "Claude (Anthropic) used to help structure and draft content; reviewed and edited by the author"
+ai_use: "Claude (Anthropic) helped structure the page and drafted the game's feedback and the code example. Reviewed and edited by the author."
 ---
  
 ```figure
