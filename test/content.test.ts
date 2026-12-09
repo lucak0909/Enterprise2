@@ -55,10 +55,25 @@ describe("content loader", () => {
   });
 
   it("falls back to the path label for an unwritten home page", async () => {
-    const home = await getPathHome("mnc");
-    expect(home.isPlaceholder).toBe(true);
-    expect(home.title).toBe("Joining an MNC");
-    expect(home.isEmpty).toBe(true);
+    // Every real home page is now written, so test against a copy of the blank template.
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "content-"));
+    const dir = path.join(root, "content", "mnc");
+    fs.mkdirSync(dir, { recursive: true });
+    fs.copyFileSync(path.join(process.cwd(), "content", "_template", "home.md"), path.join(dir, "home.md"));
+    fs.copyFileSync(path.join(process.cwd(), "content", "mnc", "world.yaml"), path.join(dir, "world.yaml"));
+    const cwd = vi.spyOn(process, "cwd").mockReturnValue(root);
+    try {
+      vi.resetModules();
+      const content = await import("../lib/content.js");
+      const home = await content.getPathHome("mnc");
+      expect(home.isPlaceholder).toBe(true);
+      expect(home.title).toBe("Joining an MNC");
+      expect(home.isEmpty).toBe(true);
+    } finally {
+      cwd.mockRestore();
+      vi.resetModules();
+      fs.rmSync(root, { recursive: true, force: true });
+    }
   });
 
   it("loads a topic with frontmatter, html and a file reference", async () => {

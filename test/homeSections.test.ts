@@ -1,5 +1,9 @@
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
 import { describe, expect, it } from "vitest";
 import { getPathHome } from "../lib/content.js";
+import { renderMarkdown } from "../lib/markdown";
 import { isBlank, parseAnecdotes, parseQuestions, splitHomeSections, stripTags } from "../lib/homeSections.js";
 
 describe("home.md sections", () => {
@@ -24,7 +28,9 @@ describe("home.md sections", () => {
   });
 
   it("leaves template home pages without brief sections", async () => {
-    const s = splitHomeSections((await getPathHome("mnc")).contentHtml);
+    // Every real home page is now written, so render the blank template itself.
+    const template = fs.readFileSync(path.join(process.cwd(), "content", "_template", "home.md"), "utf8");
+    const s = splitHomeSections((await renderMarkdown(matter(template).content)).html);
     expect(s.preReading).toBeUndefined();
     expect(s.anecdotes).toBeUndefined();
   });
