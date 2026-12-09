@@ -100,6 +100,20 @@ describe("renderMarkdown", () => {
     expect(html).toContain("<blockquote>");
   });
 
+  it("marks a section's numbered list as no checklist when asked", async () => {
+    const src = "## Exercise\n\n<!-- no checklist -->\n\n### Task\n\nAnswer these:\n\n1. One\n2. Two\n\n## Next\n\n1. Kept\n";
+    const { html } = await renderMarkdown(src, reader);
+    expect(html).not.toContain("no checklist");
+    expect(html.match(/<ol data-checklist="off">/g)).toHaveLength(1);
+    expect(html).toMatch(/<ol data-checklist="off">\s*<li>One<\/li>/);
+    expect(html).toMatch(/<h2[^>]*>Next<\/h2>\s*<ol>/);
+  });
+
+  it("leaves the Exercise list a checklist without the comment", async () => {
+    const { html } = await renderMarkdown("## Exercise\n\n1. One\n2. Two\n", reader);
+    expect(html).not.toContain("data-checklist");
+  });
+
   it("turns interactive markers into mount points", async () => {
     const { html } = await renderMarkdown("<!-- interactive: slotbook -->", reader);
     expect(html).toContain('data-interactive="slotbook"');
