@@ -10,12 +10,12 @@ world:
   banner_alt: 'Pixel art of Geneva on a clear starry night: a crescent moon over the Palais des Nations and its row of flags, the wooden globe at CERN, Mont Blanc and the Jet d''Eau on the lake.'
   weather: moon
 what:
-- This path means writing software for a charity, an NGO, a public body or a research lab. The organisation
-  exists for a mission, not for profit, so the roadmap is set by the people it serves, by funders and
-  by science.
-- 'It is bigger than people think: Ireland has about 11,500 registered charities [1], and the sector employs
-  roughly one in eight workers [2]. Since October 2025, Ireland is also an associate member of CERN, so
-  Irish citizens can apply for its staff jobs and fellowships [3].'
+- This path means writing software for a charity, an NGO, a public body or a research lab.
+- These groups often exist for a mission, not for profit. They depend on donors' trust and hold some of
+  the most sensitive data there is, usually with tiny teams and tight budgets. Here, the engineer often
+  has to decide who can see a patient's record, whether a feature is legal to ship, who signs off on a
+  payment, and how to keep a free service running and show that it helps. This path looks at what it
+  means to do good work, and to do it responsibly.
 imagine:
 - It's June 2027. You've just finished ISE, and you've joined a three-person tech team at a health charity.
   Your app helps nurses book home visits for patients at risk.
@@ -24,10 +24,10 @@ imagine:
 - Whose needs come first? How do you keep patient data safe on a charity budget? And how do you prove
   the software is making a difference?
 racer_profile:
-  photo: PLACEHOLDER
-  name: PLACEHOLDER
-  role: engineer, [Charity or research lab]
-  quote: 'PLACEHOLDER: what keeps you working for a mission rather than for a bigger salary?'
+  photo: /people/fionn-mowlds.jpg
+  name: Fionn Mowlds
+  role: 1st year ISE student, Kidscope.ie
+  quote: "Honestly, the best part is how good it feels. Kidscope runs free check-ups for young children in Cork, and I know the website I built is helping parents find the clinic, use the resources and get their kids seen. No amount of money gives you that feeling. When I close my laptop, I know what I made is helping someone, and that's what keeps me coming back."
   consent: Written consent needed before publishing (brief rule).
 checkpoint_icons:
 - icon: heart
@@ -51,7 +51,7 @@ checkpoint_icons:
   topic: economics-and-sustainability
   colour: "#E5322D" # a flag at the Palais des Nations
 fit_check:
-  basis: They are based on the dimensions of public service motivation [4].
+  basis: They are based on the four dimensions of public service motivation [1].
   questions:
   - q: 'A problem in your community makes you:'
     options:
@@ -61,6 +61,22 @@ fit_check:
       points: 1
     - label: Feel bad, then move on
       points: 0
+  - q: 'Volunteering your coding skills for a local club or charity:'
+    options:
+    - label: I already do, or would love to
+      points: 2
+    - label: Maybe, if someone asked
+      points: 1
+    - label: Not for me
+      points: 0
+  - q: 'Your app is for people going through a hard time. That makes you:'
+    options:
+    - label: Care more about getting it right
+      points: 2
+    - label: Feel the pressure
+      points: 1
+    - label: Rather build for anyone else
+      points: 0
   - q: Would you take a lower salary for work you believe in?
     options:
     - label: Yes, a real cut
@@ -69,29 +85,13 @@ fit_check:
       points: 1
     - label: 'No'
       points: 0
-  - q: 'Writing a grant report to prove your impact sounds:'
+  - q: 'Your code helps thousands of people, but nobody knows you wrote it. That feels:'
     options:
-    - label: Worth it
+    - label: Fine by me
       points: 2
-    - label: A necessary chore
+    - label: A bit disappointing
       points: 1
-    - label: Painful
-      points: 0
-  - q: 'Your users are vulnerable people, not paying customers. That feels:'
-    options:
-    - label: Motivating
-      points: 2
-    - label: A big responsibility
-      points: 1
-    - label: Not for me
-      points: 0
-  - q: 'A research problem that may take ten years to solve:'
-    options:
-    - label: Sounds amazing
-      points: 2
-    - label: Interesting, if I can see progress
-      points: 1
-    - label: Too slow
+    - label: Like a deal-breaker
       points: 0
   - q: 'Public policy and how decisions get made:'
     options:
@@ -115,15 +115,8 @@ fit_check:
     text: Mission-first work may not be your path right now, and that is fine. Try the Zurich or Dublin
       paths.
 sources:
-- 'Charities Regulator, Annual Report 2025: 11,466 registered charities at the end of 2025 (via Law Society
-  Gazette, July 2026).'
-- 'Charities Regulator, 2023 figures: an estimated 281,250 people employed in the charity sector, almost
-  one in eight workers (via Law Society Gazette, July 2024).'
-- CERN, Ireland becomes an Associate Member State of CERN (22 October 2025); RTÉ News on eligibility for
-  staff positions and fellowships. home.cern
-- Perry (1996), Measuring public service motivation, Journal of Public Administration Research and Theory
-  6(1).
-draft_by: claude
+- 'Perry, J.L. (1996) Measuring public service motivation: an assessment of construct reliability and
+  validity, Journal of Public Administration Research and Theory 6(1), 5-22. doi:10.1093/oxfordjournals.jpart.a024303'
 suggested_pre_reading:
   note: Suggestions only, NOT rendered. Path lead copies what they want into home.md under "## Pre-reading
     Questions".

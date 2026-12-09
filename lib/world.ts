@@ -109,10 +109,12 @@ export function parseWorld(data: unknown, file: string): World {
 }
 
 const cache = new Map<string, World | null>();
+/** In development, re-read world.yaml on every request so edits show without a server restart. */
+const useCache = process.env.NODE_ENV === "production";
 
 /** The world for a path, or null when it has no world.yaml yet. */
 export function getWorld(pathSlug: string): World | null {
-  if (cache.has(pathSlug)) return cache.get(pathSlug) ?? null;
+  if (useCache && cache.has(pathSlug)) return cache.get(pathSlug) ?? null;
   const file = path.join(CONTENT_DIR, pathSlug, "world.yaml");
   let world: World | null = null;
   if (fs.existsSync(file)) {
@@ -201,6 +203,16 @@ export function sourceHtml(text: string): string {
     const id = doi[1] as string;
     return `${safe.slice(0, doi.index)}<a href="https://doi.org/${id}">doi:${id}</a>${doi[2] ?? ""}`;
   }
+  return linkTrailingUrl(safe);
+}
+
+/** A racer's role, e.g. "ISE student, Kidscope.ie", with a trailing domain turned into a link. */
+export function roleHtml(text: string): string {
+  return linkTrailingUrl(citeHtml(text));
+}
+
+/** Turns a domain or URL at the very end of already-escaped text into a link. */
+function linkTrailingUrl(safe: string): string {
   const url = safe.match(/((?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s]*)?)([.,;]?)$/i);
   if (url && url.index !== undefined) {
     const target = url[1] as string;

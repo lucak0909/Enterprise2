@@ -7,6 +7,12 @@ status: draft # draft | review | final
 ai_use: "Claude used to research sources and to draft and edit the text and quiz."
 ---
 
+```figure
+kind: art
+art: harbour-one-light
+alt: "Pixel art: a small harbour on a lake at dusk, with a fountain's tall jet in the distance. Boats lie moored along a stone breakwater, and on the quay stands a dark harbour house with one lit window."
+```
+
 ## Introduction
 
 **What governance and corruption mean.** *Governance* is how an organisation is directed and held to account: who makes decisions, and who checks them. *Corruption* is "the abuse of entrusted power for private gain" ([Transparency International][ti]). The two are linked. Weak governance is usually what lets corruption happen, and what keeps it hidden.
@@ -62,7 +68,19 @@ Six ideas from charity governance, anti-corruption law and fraud prevention expl
 
 Fraud usually needs three things at once:
 
-![The fraud triangle: fraud needs pressure (a financial need or target), opportunity (a weakness that makes fraud possible) and rationalisation (an excuse), all at once.](/diagrams/fraud-triangle.svg)
+```figure
+kind: art
+art: fraud-triangle-corners
+alt: "Pixel art: a triangle with a round plate at each corner. At the top, an amber plate with an iron weight pressing down; bottom left, a blue plate with an open padlock; bottom right, a violet plate with a thought bubble. A grey point sits in the middle, where the three meet."
+layout: side
+key:
+  - { tone: amber, title: "Pressure", text: "a financial need or target" }
+  - { tone: blue, title: "Opportunity", text: "a weakness that makes fraud possible" }
+  - { tone: violet, title: "Rationalisation", text: "an excuse" }
+  - { tone: grey, title: "Fraud" }
+```
+
+[The fraud triangle: fraud needs pressure (a financial need or target), opportunity (a weakness that makes fraud possible) and rationalisation (an excuse), all at once.](/diagrams/fraud-triangle.svg)
 
 Opportunity is the easiest of the three to control ([AGA][aga]), and many of those controls are built into software.
 
@@ -84,11 +102,16 @@ Console was a suicide bereavement charity founded by Paul Kelly in 2002. It was 
 
 **What the audit found** ([RTÉ][rte-audit]):
 
-- **One person in control.** Paul Kelly ran the charity entirely. He kept acting as a shadow director after resigning as a director in 2013.
-- **No approval for payments.** Payments to him and his wife had no contracts and no board approval.
-- **Credit cards.** The Kelly family held 11 of the charity's 20 cards. Those cards accounted for 63% of card spending, or €464,777.
-- **Cash.** There were no records of how €87,027 in cash withdrawals was used.
-- **Records.** A clothing-allowance policy dated 2010 appeared to have been created only hours before it was emailed to the auditors.
+```figure
+kind: cards
+columns: 3
+cards:
+  - { symbol: user, title: "One person in control", text: "Paul Kelly ran the charity entirely. He kept acting as a shadow director after resigning as a director in 2013." }
+  - { symbol: postit-approval, title: "No approval for payments", text: "Payments to him and his wife had no contracts and no board approval." }
+  - { symbol: coin, title: "Credit cards", text: "The Kelly family held 11 of the charity's 20 cards. Those cards accounted for 63% of card spending, or €464,777." }
+  - { symbol: coins, title: "Cash", text: "There were no records of how €87,027 in cash withdrawals was used." }
+  - { symbol: clipboard, title: "Records", text: "A clothing-allowance policy dated 2010 appeared to have been created only hours before it was emailed to the auditors." }
+```
 
 Console went into liquidation in July 2016, a few weeks after RTÉ broadcast the audit findings ([RTÉ][rte-video]).
 

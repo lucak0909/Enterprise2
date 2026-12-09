@@ -14,6 +14,7 @@ import {
   orderPaths,
   parseWorld,
   placeholderPrompt,
+  roleHtml,
   sourceHtml,
 } from "../lib/world.js";
 
@@ -126,6 +127,14 @@ describe("text helpers", () => {
       'href="https://doi.org/10.1037/0021-9010.91.2.259"',
     );
     expect(sourceHtml("A book (2012)")).toBe("A book (2012)");
+  });
+
+  it("links a trailing domain in a racer's role, and leaves other roles alone", () => {
+    expect(roleHtml("1st year ISE student, Kidscope.ie")).toBe(
+      '1st year ISE student, <a href="https://Kidscope.ie">Kidscope.ie</a>',
+    );
+    expect(roleHtml("ISE student and founder, Hoplite")).toBe("ISE student and founder, Hoplite");
+    expect(roleHtml("engineer, [Startup]")).toBe('engineer, <em class="placeholder">[Startup]</em>');
   });
 });
 

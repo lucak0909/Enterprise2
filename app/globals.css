@@ -817,16 +817,10 @@ sup.cite a {
 
 sup.cite a:hover { color: var(--pink); text-decoration: underline; }
 
-/* Imagine yourself + Racer profile */
+/* Imagine yourself, with the racer profile stacked underneath it */
 .pair {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  gap: 0 40px;
-  align-items: start;
-}
-
-@media (max-width: 900px) {
-  .pair { grid-template-columns: minmax(0, 1fr); }
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .dialogue {
@@ -854,21 +848,33 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
   50% { opacity: 0; }
 }
 
+/* Photo on the left, quote beside it; the photo moves above the quote on phones. */
 .racer {
   margin: 4px;
-  padding: 18px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 28px;
   align-items: center;
 }
 
+@media (max-width: 640px) {
+  .racer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 18px;
+  }
+}
+
 .racer-photo {
-  width: 120px;
-  height: 120px;
-  flex: none;
+  width: 200px;
+  height: 200px;
   object-fit: cover;
   outline: 4px solid var(--accent);
+}
+
+@media (max-width: 640px) {
+  .racer-photo { width: 160px; height: 160px; }
 }
 
 .racer-photo.is-placeholder {
@@ -880,7 +886,7 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
   font-size: 14px;
 }
 
-.racer-body { flex: 1 1 220px; min-width: 0; }
+.racer-body { min-width: 0; max-width: 62ch; }
 
 .racer-quote { margin: 0 0 8px; font-size: 19px; }
 .racer-quote p { margin: 0; }

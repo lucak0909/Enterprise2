@@ -1,0 +1,457 @@
+/*
+ * Harbour Tower Defence. The harbour is 160 x 96 art pixels at a whole-number scale (--s): 1x below
+ * 320px of game width, 2x on a phone, 3x from 480px. Under it: the points meter, then the panel with
+ * the plots, the year's boats or the year end. The only movement is a boat sailing in when the player
+ * brings it in; under reduced motion it is simply there. The game sits inside .prose, so paragraphs,
+ * lists and headings are reset here.
+ */
+.game {
+  container-type: inline-size;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --pass: #3df5a0;
+  --fail: #ff8a7a;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px 0;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.game p,
+.game ul,
+.game ol,
+.game h4,
+.game h5 {
+  margin: 0;
+  padding: 0;
+}
+.game li {
+  margin: 0;
+  list-style: none;
+}
+.game li::marker {
+  content: none;
+}
+
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.game .title {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--text-strong);
+}
+.hudStage {
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+/* ---------- the harbour ---------- */
+.stageArea {
+  --s: 1;
+  --px: calc(1px * var(--s));
+  display: grid;
+  justify-items: center;
+}
+@container (min-width: 320px) {
+  .stageArea {
+    --s: 2;
+  }
+}
+@container (min-width: 480px) {
+  .stageArea {
+    --s: 3;
+  }
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  width: calc(160 * var(--px));
+  height: calc(96 * var(--px));
+  background: #0b0820 url(/pixel/games/harbour-defence/backdrop.png) 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 4px #0b0820, 0 0 0 8px var(--line);
+}
+.sprite,
+.boat {
+  position: absolute;
+  background: 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.boat {
+  left: 0;
+  will-change: transform;
+}
+.sailing {
+  transition: transform 1100ms var(--ease-in-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sailing {
+    transition: none;
+  }
+}
+
+/* ---------- the points meter ---------- */
+.meter {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--panel-deep);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.meterLabel,
+.meterValue {
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.meterValue {
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.pips {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 3px;
+}
+.pip,
+.pipOn {
+  height: 10px;
+  background: #241e4e;
+}
+.pipOn {
+  background: var(--gold);
+}
+
+/* ---------- the panel ---------- */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px;
+  background: var(--panel-deep);
+  box-shadow: 0 0 0 3px var(--line);
+}
+@container (max-width: 400px) {
+  .panel {
+    padding: 14px;
+  }
+}
+.stageName {
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--accent);
+}
+.game .heading {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-strong);
+  scroll-margin-top: 100px;
+}
+.game .heading:focus {
+  outline: none;
+}
+.game .heading:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.hint {
+  font-size: 15px;
+  color: var(--muted);
+}
+.points {
+  color: var(--text-strong);
+}
+
+/* The eight plots. */
+.plots {
+  display: grid;
+  gap: 8px;
+}
+@container (min-width: 640px) {
+  .plots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.plots li {
+  display: grid;
+}
+.game .plot {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 76px;
+  padding: 6px 12px 6px 8px;
+  justify-content: stretch;
+  text-align: left;
+  background: #120c2e;
+  color: var(--text-strong);
+  box-shadow: inset 0 0 0 3px var(--line);
+}
+.plot[aria-pressed="true"] {
+  background: #241a4e;
+  box-shadow: inset 0 0 0 3px var(--accent);
+}
+.plot[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+.plot[aria-disabled="true"] .thumb,
+.plot[aria-disabled="true"] .plotName,
+.plot[aria-disabled="true"] .plotSide {
+  opacity: 0.5;
+}
+.thumb {
+  width: 32px;
+  height: 64px;
+  background: 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.plotText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.plotName {
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.plotBuilding {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.reason {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--fail);
+}
+.plotSide {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+}
+.cost {
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: var(--gold);
+}
+.builtTag,
+.emptyTag {
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.builtTag {
+  color: var(--accent);
+}
+.emptyTag {
+  color: var(--muted);
+}
+/* On a phone the cost and state sit under the name, so the name gets the width. */
+@container (max-width: 479px) {
+  .game .plot {
+    grid-template-columns: 32px minmax(0, 1fr);
+  }
+  .thumb {
+    grid-row: span 2;
+  }
+  .plotSide {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+}
+
+/* One boat. The verdict box keeps its room so the button below doesn't jump when the boat arrives. */
+.game .incident {
+  padding: 10px 14px;
+  background: #120c2e;
+  box-shadow: inset 0 0 0 2px var(--line);
+  color: var(--text-strong);
+}
+.verdictBox {
+  display: grid;
+  gap: 8px;
+  min-height: 8.5em;
+  align-content: start;
+}
+.caught,
+.missed {
+  padding: 10px 14px;
+  background: #1e1844;
+  color: var(--text-strong);
+}
+.caught {
+  box-shadow: inset 4px 0 0 var(--pass);
+}
+.missed {
+  box-shadow: inset 4px 0 0 var(--fail);
+}
+.caught .tag {
+  color: var(--pass);
+}
+.missed .tag {
+  color: var(--fail);
+}
+.also {
+  font-size: 15px;
+  color: var(--muted);
+}
+.tag {
+  white-space: nowrap;
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-right: 4px;
+}
+
+/* The year end. */
+.audit {
+  display: grid;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #2a1a30;
+  box-shadow: inset 4px 0 0 var(--gold);
+  color: var(--text-strong);
+}
+.big {
+  font-family: var(--font-pixel-stack);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--gold);
+}
+.outcomes {
+  display: grid;
+  gap: 8px;
+}
+.game .outcomes li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  padding: 10px 14px;
+  background: #120c2e;
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+@container (max-width: 479px) {
+  .game .outcomes li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+.pass {
+  color: var(--pass);
+}
+.fail {
+  color: var(--fail);
+}
+.line {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.game .subhead {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.chosen {
+  display: grid;
+  gap: 4px;
+}
+.game .chosen li {
+  padding-left: 18px;
+  text-indent: -18px;
+}
+.chosen li::before {
+  content: "+ ";
+  display: inline-block;
+  width: 18px;
+  text-indent: 0;
+  font-family: var(--font-pixel-stack);
+  color: var(--accent);
+}
+.feedback {
+  display: grid;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #1e1844;
+  box-shadow: inset 4px 0 0 var(--accent);
+  color: var(--text-strong);
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 0;
+  font: 600 16px/1.35 var(--font-body-stack, inherit);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms var(--ease-out), box-shadow 160ms ease, background-color 160ms ease;
+}
+.btn:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(0.97);
+}
+.btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.primary {
+  width: 100%;
+  background: var(--accent);
+  color: #000;
+  text-align: center;
+}
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent) 80%, #fff);
+  }
+  .plot:hover:not([aria-disabled="true"]) {
+    box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--accent) 70%, #fff);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: box-shadow 160ms ease, background-color 160ms ease;
+  }
+  .btn:active:not(:disabled):not([aria-disabled="true"]) {
+    transform: none;
+  }
+}

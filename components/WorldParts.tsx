@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Anecdote } from "@/lib/homeSections";
-import { citeHtml, isPlaceholder, placeholderPrompt, sourceHtml, type World } from "@/lib/world";
+import { citeHtml, isPlaceholder, placeholderPrompt, roleHtml, sourceHtml, type World } from "@/lib/world";
 
 /** Inline HTML we built ourselves from escaped world.yaml text (see citeHtml). */
 function Rich({ html, as: Tag = "span", className }: { html: string; as?: "span" | "p" | "div"; className?: string }) {
@@ -63,7 +63,7 @@ export function RacerProfile({ profile }: { profile: NonNullable<World["racer_pr
           [Photo]
         </div>
       ) : (
-        <img className="racer-photo" src={profile.photo} width={120} height={120} alt={noName ? "" : profile.name} />
+        <img className="racer-photo" src={profile.photo} width={200} height={200} alt={noName ? "" : profile.name} />
       )}
       <div className="racer-body">
         <blockquote className="racer-quote">
@@ -79,7 +79,7 @@ export function RacerProfile({ profile }: { profile: NonNullable<World["racer_pr
           {noName ? <em className="placeholder">[Name]</em> : profile.name}
           {profile.role && (
             <>
-              , <Rich html={citeHtml(profile.role)} />
+              , <Rich html={roleHtml(profile.role)} />
             </>
           )}
         </figcaption>
