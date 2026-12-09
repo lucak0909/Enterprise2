@@ -24,10 +24,15 @@ the build reads), not a hand-placed file in `public/pixel/`. See `docs/ui-design
 Restyling a topic page or building its game: follow `docs/topic-page-guide.md` and the page's brief in
 `docs/rollout/`. Never change the author's words.
 
+**The founder path is final** (signed off by Julia, December 2026): `content/founder/` and its
+games. Don't change its wording, figures or games unless Julia asks for that page by name.
+Use it as the model for the other paths.
+
 ### Editing pages: the house style
 
 When Julia asks for edits to a page, apply these everywhere on it, not only where she points.
-They are her recurring comments from the founder home and Founder contracts pages.
+They are her recurring comments from the founder path (home, contracts, commercialisation,
+finance and governance pages).
 
 - **No unnecessary commas before "and" or "or".** No Oxford comma in lists ("skills and who is
   going full-time"), and none when "and" joins two parts of a sentence ("hard to build and Drew
@@ -49,6 +54,42 @@ They are her recurring comments from the founder home and Founder contracts page
   ("About one minute. A fun self-check").
 - **Grammar:** "one in five businesses close"; plural verbs for plural meanings.
 - **No long dashes (—).** Use a colon, a comma or a full stop.
+- **Capitalise what an acronym stands for:** "CFO (Chief Financial Officer)", "MRR (Monthly
+  Recurring Revenue)". Each step or card text in a figure starts with a capital letter.
+- **Plain words over legal or formal ones.** Not "directors owe statutory duties to act in good
+  faith and exercise care, skill and diligence" but "duties every director must follow by law.
+  Act honestly in the company's interest. Take real care over every decision."
+- **No colon before a list or an example inside a sentence.** Make it its own sentence: "...a
+  decision. This includes cash, gifts..." and "...clash with the company's. For example,
+  hiring...".
+- **Say what a big number counts.** Not "$1.9 trillion in total volume" but "took $1.9
+  trillion in payments from their customers".
+- **No drama or filler words.** Cut "just", "from the trenches" and the like.
+- **Every figure must make sense on its own.** If a diagram only repeats the paragraph or can't
+  be read without it (the FTX money-flow diagram), cut it. A hero image shows the page's own
+  topic and lines up with the text column.
+- **Check the sums.** A worked answer must follow from the question's own numbers. If it
+  doesn't, fix the working, ask Julia which answer to keep and flag it for the author.
+
+### Exercises with calculations
+
+- **Answer boxes, not tick boxes.** A question with one right answer gets an answer-box marker
+  (see `content/README.md`) so the reader can check it. A list with answer boxes gets no quest
+  tick boxes.
+- **No LaTeX on pages.** KaTeX renders badly beside the site font. Write sums as plain text:
+  "$1M ÷ $10M = **10%**", "$100,000 × 1.12<sup>n</sup> ≥ $350,000".
+- **Name every letter in a formula** ("Let *n* be the number of months from now").
+- **Hints are hidden** behind a "Need a hint?" link (`<details class="hint">`), so the reader
+  tries first.
+- **Worked solutions start with the answer**, in the bold line ("**SAFE ownership: 10%.**"),
+  then give the steps in short sentences.
+
+### Games
+
+- Cut any feature that doesn't change what the player decides or learns ("Inspect a detail" in
+  the inspector's booth) and filler footers ("No sound. Keyboard, tap or sliders...").
+- Button labels match the words the intro uses for them ("stamp it as either **Fine**,
+  **Disclose** or **Red flag**").
 
 ### AI-use declarations
 
@@ -71,7 +112,9 @@ Every topic page has one `## Practice` section in place of the separate "Exercis
    through"`, one numbered card per question, so it doesn't get lost under the game. Don't
    repeat what the game already asked.
 
-Don't introduce the scenario on the page as well; the game's intro does it. Keep the author's
+Don't introduce the scenario on the page as well; the game's intro does it. The exception is a
+free-play simulator that can't ask the exercise's questions (`founder/finance-valuation`): there
+the worked exercise comes first, then the simulator to check answers, then "Talk it through". Keep the author's
 old Exercise and game spec in an HTML comment at the end of the section, for the team. Game
 wording Claude writes keeps `draft_by: claude` so the author checks it.
 `content/founder/contract-negotiations/` is the example.

@@ -56,6 +56,9 @@ const schema: SanitizeSchema = {
     ...attrs,
     div: [...(attrs.div ?? []), ["className", "interactive-slot"], "dataInteractive"],
     code: [["className", /^language-./, "math-inline", "math-display"]],
+    // Answer markers for worked exercises (lib/answerCheck.ts).
+    details: [...(attrs.details ?? []), ["className", "hint"]],
+    span: [...(attrs.span ?? []), "dataAnswer", "dataUnit", "dataChoices", "dataDisplay"],
   },
 };
 

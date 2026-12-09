@@ -83,7 +83,7 @@ const pathPageSchema = z.object({
     hide: s,
     empty: s,
   }),
-  additional_resources: z.object({ title: s, stories_title: s, empty: s }),
+  additional_resources: z.object({ title: s, stories_title: s, reading_title: s, empty: s }),
   sources: z.object({ title: s, empty: s }),
   credit: s,
   draft_tag: s,

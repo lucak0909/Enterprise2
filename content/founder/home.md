@@ -126,13 +126,13 @@ in prison. *Links to: Corruption and governance, Finance and valuation.*
 
 ## Additional resources
 
-- [Paul Graham, "Default Alive or Default Dead?"](https://paulgraham.com/aord.html): a
-  two-minute test for whether your startup survives on the money it already has.
-- [The Mom Test, Rob Fitzpatrick](https://www.momtestbook.com): how to talk to customers
-  without them just telling you what you want to hear.
-- [Y Combinator Startup School](https://www.startupschool.org): free online course on
-  starting a company, including how to find a co-founder.
-- [Y Combinator, "YC's Essential Startup Advice"](https://www.ycombinator.com/library/4D-yc-s-essential-startup-advice):
-  the short list of rules YC gives every new batch.
-- [Bad Blood, John Carreyrou](https://www.penguinrandomhouse.com/books/549478/bad-blood-by-john-carreyrou/):
-  the full Theranos story, from the journalist who broke it.
+```figure
+kind: cards
+columns: 3
+cards:
+  - { symbol: thought, title: "[Default Alive or Default Dead?](https://paulgraham.com/aord.html)", text: "Paul Graham: a two-minute test for whether your startup survives on the money it already has." }
+  - { symbol: notebook, title: "[The Mom Test](https://www.momtestbook.com)", text: "Rob Fitzpatrick: how to talk to customers without them just telling you what you want to hear." }
+  - { symbol: books, title: "[Y Combinator Startup School](https://www.startupschool.org)", text: "Free online course on starting a company, including how to find a co-founder." }
+  - { symbol: clipboard, title: "[YC's Essential Startup Advice](https://www.ycombinator.com/library/4D-yc-s-essential-startup-advice)", text: "Y Combinator: the short list of rules YC gives every new batch." }
+  - { symbol: notebook, title: "[Bad Blood](https://www.penguinrandomhouse.com/books/549478/bad-blood-by-john-carreyrou/)", text: "John Carreyrou: the full Theranos story, from the journalist who broke it." }
+```

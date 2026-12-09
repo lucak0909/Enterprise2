@@ -149,6 +149,7 @@ export default async function WorldPage({ params }: { params: Promise<{ path: st
             {anecdoteFallback && <div className="prose measure" dangerouslySetInnerHTML={{ __html: anecdoteFallback }} />}
           </>
         )}
+        {!isBlank(sections.resources?.html) && <h3 className="small-title">{t.additional_resources.reading_title}</h3>}
         {moreHtml && <Article html={moreHtml} pageKey={`/${pathSlug}`} />}
       </Section>
     ),

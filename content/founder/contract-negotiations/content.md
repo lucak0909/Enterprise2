@@ -92,7 +92,34 @@ cards:
 
 <!-- The Exercise and the game were merged into this Practice section (see CLAUDE.md).
      The original exercise questions now live in the game's briefing and clauses
-     (interactive/founders-agreement.yaml). Original spec, kept for the team:
+     (interactive/founders-agreement.yaml). The original Exercise and spec, kept for the team:
+
+## Exercise
+
+You and two ISE classmates are starting a company. One (the Builder) wrote the prototype,
+one (the Connector) has industry contacts, and one (the Part-Timer) can only work part-time
+until graduation.
+
+```figure
+kind: cards
+columns: 3
+cards:
+  - { symbol: spanner, title: "the Builder", text: "wrote the prototype" }
+  - { symbol: phone, title: "the Connector", text: "has industry contacts" }
+  - { symbol: books, title: "the Part-Timer", text: "can only work part-time until graduation" }
+```
+
+1. Propose an equity split and justify it in two sentences.
+2. Set a vesting schedule. What happens if the Part-Timer leaves at month 9? Month 24?
+3. Who makes the final call on a disagreement about the product?
+4. Who currently owns the prototype code — and how do you transfer it to the company?
+5. Turn your answers into a one-page founders' agreement, adding what happens if someone
+   leaves on bad terms. Then enter your draft into the **Founders' Agreement Stress Test**
+   below and fast-forward 3 years. How many events did it survive, and which clauses would
+   you change?
+
+Compare your answers with a partner. Where did you disagree? That's the conversation to
+have *before* you incorporate.
 
 ## Interactive Element (optional)
 

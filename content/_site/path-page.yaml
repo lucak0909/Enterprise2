@@ -70,6 +70,7 @@ finish_line:
 additional_resources:
   title: Additional resources
   stories_title: Real-world stories
+  reading_title: Further reading
   empty: Additional resources are coming soon.
 
 sources:
