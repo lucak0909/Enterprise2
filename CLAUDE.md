@@ -93,10 +93,14 @@ finance and governance pages).
 
 ### AI-use declarations
 
-Path and topic pages don't show their `ai_use` declaration at the bottom. Every declaration is
-collected on one page, `/about` ("Sources and AI use"), linked in the site footer beside Credits.
-Authors still fill in `ai_use` in their frontmatter, because that page reads it. Don't add an
-AI-use line back to a page.
+Path and topic pages don't show their `ai_use` declaration at the bottom. The site has one
+declaration for the whole project, on `/about` ("AI use and sources", linked in the site footer
+beside Credits); its wording is in `content/_site/shared.yaml` under `about:`. Authors still fill
+in `ai_use` in their frontmatter for the team's records. Don't add an AI-use line back to a page.
+
+`/about` also lists every source on the site, read from each page by `lib/sources.ts`: the items
+under a "References" heading, every "Additional Resources" card and any other external link. So a
+source added to a page shows up there without editing `/about`.
 
 ### Put it into Practice: one section for the exercise and the game
 

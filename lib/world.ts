@@ -56,6 +56,8 @@ export const worldSchema = z.object({
       role: z.string().default(""),
       quote: z.string().default("PLACEHOLDER"),
       consent: z.string().default(""),
+      /** Their LinkedIn profile: the name under the quote links to it. */
+      linkedin: z.string().url().optional(),
     })
     .optional(),
   checkpoint_icons: z

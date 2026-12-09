@@ -19,7 +19,8 @@ header:
 footer:
   text: Enterprise II project, ISE
   credits_link: Credits
-  about_link: Sources and AI use
+  about_link: AI use and sources
+  testimonies_link: Testimonies
 
 not_found:
   page_title: Page not found
@@ -64,18 +65,18 @@ credits:
   linkedin: on LinkedIn (opens in a new tab)
 
 about:
-  title: Sources and AI use
-  description: Every source behind the four paths, and how each page declares its use of AI.
-  intro: >-
-    Every number on a path page links to a source on that page. This page collects them all,
-    path by path, followed by each page's own declaration of how generative AI was used to
-    write it. Sources for a topic are listed at the end of that topic.
-  heading: "Path {number}: {path} · {city}"
-  sources: Sources
-  no_sources: No sources for this path yet.
-  ai_use: AI use
-  path_page: Path page ({path})
-  world_data: Path page details (world.yaml)
-  drafted_by: Drafted by {who}; the path lead reviews and edits it.
-  not_written: Not written yet.
-  none_declared: None declared.
+  title: AI use and sources
+  description: How generative AI was used to build this site, and every source behind its pages.
+  ai_heading: Declaration of Generative AI and AI-assisted technologies in the writing process
+  ai_text: >-
+    Anthropic's Claude Opus 5.5 was used in the development of the website by the dev team.
+    All content and writing was written by the writer named at the end of each page. The UI
+    was designed and brainstormed by the UI team, user flow and visuals were first decided upon
+    by the team and then Claude was used to write the code to build the website. All code edit
+    requests made by Claude were reviewed by the tech team before merging to main.
+  sources_heading: Sources
+  sources_intro: Sources for a topic are listed at the end of that topic. This page collects them all.
+  # One heading per path, e.g. "Becoming a founder: San Francisco".
+  world_heading: "{path}: {city}"
+  home_page: Home page
+  no_sources: No sources listed yet.

@@ -105,12 +105,29 @@ const topicPageSchema = z.object({
   empty: s,
 });
 
+/** One person on the testimonies page; the same fields as a path page's racer_profile. */
+const testimonySchema = z.object({
+  photo: s.default("PLACEHOLDER"),
+  name: s.default("PLACEHOLDER"),
+  role: s.default(""),
+  quote: s.default("PLACEHOLDER"),
+  consent: s.default(""),
+  linkedin: z.string().url().optional(),
+});
+
+const testimoniesSchema = z.object({
+  title: s,
+  description: s,
+  intro: s,
+  people: z.array(testimonySchema).default([]),
+});
+
 const sharedSchema = z.object({
   site_name: s,
   description: s,
   skip_link: s,
   header: z.object({ home: s, build_kart: s }),
-  footer: z.object({ text: s, credits_link: s, about_link: s }),
+  footer: z.object({ text: s, credits_link: s, about_link: s, testimonies_link: s }),
   not_found: z.object({ page_title: s, title: s, back: s }),
   garage: z.object({
     title: s,
@@ -140,16 +157,13 @@ const sharedSchema = z.object({
   about: z.object({
     title: s,
     description: s,
-    intro: s,
-    heading: s,
-    sources: s,
+    ai_heading: s,
+    ai_text: s,
+    sources_heading: s,
+    sources_intro: s,
+    world_heading: s,
+    home_page: s,
     no_sources: s,
-    ai_use: s,
-    path_page: s,
-    world_data: s,
-    drafted_by: s,
-    not_written: s,
-    none_declared: s,
   }),
   credits: z.object({ title: s, description: s, intro: s, writers: s, linkedin: s }),
 });
@@ -159,6 +173,7 @@ const FILES = {
   pathPage: ["path-page.yaml", pathPageSchema],
   topicPage: ["topic-page.yaml", topicPageSchema],
   shared: ["shared.yaml", sharedSchema],
+  testimonies: ["testimonies.yaml", testimoniesSchema],
 } as const;
 
 export interface SiteText {
@@ -166,6 +181,7 @@ export interface SiteText {
   pathPage: z.infer<typeof pathPageSchema>;
   topicPage: z.infer<typeof topicPageSchema>;
   shared: z.infer<typeof sharedSchema>;
+  testimonies: z.infer<typeof testimoniesSchema>;
 }
 
 /** Validates one parsed file; throws "content/_site/<file>: field.path: message". */
@@ -201,6 +217,7 @@ export function getSiteText(): SiteText {
     pathPage: load("pathPage"),
     topicPage: load("topicPage"),
     shared: load("shared"),
+    testimonies: load("testimonies"),
   };
   return cache;
 }
