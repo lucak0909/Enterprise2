@@ -24,6 +24,32 @@ the build reads), not a hand-placed file in `public/pixel/`. See `docs/ui-design
 Restyling a topic page or building its game: follow `docs/topic-page-guide.md` and the page's brief in
 `docs/rollout/`. Never change the author's words.
 
+### Editing pages: the house style
+
+When Julia asks for edits to a page, apply these everywhere on it, not only where she points.
+They are her recurring comments from the founder home and Founder contracts pages.
+
+- **No unnecessary commas before "and" or "or".** No Oxford comma in lists ("skills and who is
+  going full-time"), and none when "and" joins two parts of a sentence ("hard to build and Drew
+  Houston didn't want...", "decides it in a week and you ship").
+- **Short sentences, one idea each.** Split a sentence held together by a semicolon or a dash:
+  "Leave before 12 months and you keep nothing. After that shares vest monthly."
+- **One question per question.** Cut a tacked-on second half ("...and which topic explains it
+  best?"), or make it its own question.
+- **Say it once.** If a paragraph and a figure say the same thing, keep the figure and move any
+  detail only the paragraph had into it. Don't introduce a scenario on the page and again in
+  the game.
+- **Nothing gets lost under a figure.** A lesson, a "Watch" link or discussion questions that
+  follow a figure or game go in a `cards` figure of their own, not loose paragraphs.
+- **Explain a term the first time**, in a short bracket: "a 1-year cliff (the cliff is a
+  waiting period: no shares are yours until you reach it)".
+- **Numbers a reader can follow.** Prefer round fractions and percentages to raw ratios ("a
+  third of their shares", not "18/48"), and pick example numbers that make that work.
+- **Cut what contradicts the rest of the page**, and filler lines that tell the reader nothing
+  ("About one minute. A fun self-check").
+- **Grammar:** "one in five businesses close"; plural verbs for plural meanings.
+- **No long dashes (—).** Use a colon, a comma or a full stop.
+
 ### AI-use declarations
 
 Path and topic pages don't show their `ai_use` declaration at the bottom. Every declaration is
