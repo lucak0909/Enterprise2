@@ -13,7 +13,7 @@ const NO_GAMES: Interactive[] = [];
 /**
  * Renders a section's HTML and brings its interactive bits to life:
  * - GFM checklists become tickable, remembered per page in localStorage
- * - the first numbered list in the Exercise section becomes a tickable quest log
+ * - the first numbered list in the Exercise (or Practice) section becomes a tickable quest log
  * - ```mermaid blocks are drawn as diagrams in the arcade palette
  * - "Quick check" quizzes get answer buttons (the static list and "Show answer" box stay for no-JS)
  * The HTML comes from our own markdown at build time.
@@ -125,12 +125,12 @@ function enableChecklists(root: HTMLElement, pageKey: string): () => void {
 }
 
 /**
- * Quest log: the items of the first numbered list in the Exercise section get a
+ * Quest log: the items of the first numbered list in the Exercise or Practice section get a
  * checkbox each (kept inside the <ol>, so it's still a list). Ticks are saved with
  * the rest of the player's progress.
  */
 function enableQuestLog(root: HTMLElement, pageKey: string): () => void {
-  const exercise = Array.from(root.querySelectorAll("h2")).find((h) => /^exercise/i.test(h.textContent?.trim() ?? ""));
+  const exercise = Array.from(root.querySelectorAll("h2")).find((h) => /^(exercise|practice)/i.test(h.textContent?.trim() ?? ""));
   if (!exercise) return () => {};
   let list: HTMLOListElement | null = null;
   for (let el = exercise.nextElementSibling; el && el.tagName !== "H2"; el = el.nextElementSibling) {

@@ -25,11 +25,10 @@ alt: "Pixel art: three founders lean over one desk in a small room at dusk. One 
 
 ## Introduction
 
-Most startups don't fail because the code was bad — they fail because the founders fell
-out. When you start a company with classmates, everything feels equal and informal. That
+When you start a company with classmates, everything feels equal and informal. That
 is exactly the moment to write things down. A founders' agreement is a short, uncomfortable
 conversation now that saves you a long, expensive one later. This section covers what to
-agree on, how to split ownership fairly, and what protects you if a co-founder walks away.
+agree on, how to split ownership fairly and what protects you if a co-founder walks away.
 
 ## Key Concepts
 
@@ -37,10 +36,10 @@ agree on, how to split ownership fairly, and what protects you if a co-founder w
 kind: cards
 columns: 3
 cards:
-  - { symbol: coins, title: "1. Equity split.", text: "Who owns what percentage of the company. An equal split is simple and signals trust, but it should reflect future contribution, not just who had the idea. Ideas are cheap; four years of execution is not. Discuss time commitment, skills, and who is going full-time first." }
-  - { symbol: calendar, title: "2. Vesting and the cliff.", text: "Founders earn their shares over time — typically **4 years with a 1-year cliff**. Leave before 12 months and you keep nothing; after that, shares vest monthly. *Example:* a co-founder with 30% who leaves at month 18 keeps 18/48 of their shares (11.25% of the company), and the rest returns to the company." }
-  - { symbol: scales, title: "3. Roles and decision-making.", text: "Agree who is CEO, who owns the product/tech, and how deadlocks are broken. A 50/50 company with no tie-break rule can grind to a halt." }
-  - { symbol: proto, title: "4. IP assignment.", text: "All code, designs, and inventions created for the company must be legally owned by the company — not by individual founders. Investors check this first. As ISE students, also check whether anything was built during placements or university projects, since employers and the university may have IP policies that apply." }
+  - { symbol: coins, title: "1. Equity split.", text: "Who owns what percentage of the company. An equal split is simple and signals trust, but it should reflect future contribution, not just who had the idea. Ideas are cheap; four years of execution is not. Discuss time commitment, skills and who is going full-time first." }
+  - { symbol: calendar, title: "2. Vesting and the cliff.", text: "Founders earn their shares over time: typically **4 years with a 1-year cliff** (the cliff is a waiting period: no shares are yours until you reach it). Leave before 12 months and you keep nothing. After that shares vest monthly. *Example:* a co-founder with 30% leaves at month 16. That's 16 of 48 months, a third of the way through, so they keep a third of their shares (10% of the company) and the other 20% returns to the company." }
+  - { symbol: scales, title: "3. Roles and decision-making.", text: "Agree who is CEO, who owns the product/tech and how deadlocks are broken. A 50/50 company with no tie-break rule can grind to a halt." }
+  - { symbol: proto, title: "4. IP assignment.", text: "All code, designs and inventions created for the company must be legally owned by the company, not by individual founders. Investors check this first. As ISE students, also check whether anything was built during placements or university projects, since employers and the university may have IP policies that apply." }
   - { symbol: door, title: "5. Leaver provisions.", text: "What happens to shares when someone leaves. A *good leaver* (illness, mutual agreement) usually keeps vested shares; a *bad leaver* (misconduct, joining a competitor) may have to sell them back at a low price." }
 ```
 
@@ -49,65 +48,51 @@ cards:
 
 ## Case Study
 
-**Snapchat (2011–2014).** In April 2011, Stanford student Reggie Brown pitched Evan
-Spiegel the idea for a disappearing-photo app, and Spiegel brought in Bobby Murphy to code
-it. Nothing about ownership was ever signed. Brown says there was a verbal deal; the others
-denied it. Four months later Brown was locked out. He sued in 2013, claiming he was a
-co-founder owed equity, and in 2014 Snapchat settled, crediting him with the original
-idea. Snap's 2017 IPO filing later revealed the payout: **$157.5 million**.
-
 ```figure
 kind: road
+title: "Snapchat (2011–2014)"
 phases:
-  - title: "Snapchat (2011–2014)"
-    text: "Nothing about ownership was ever signed."
+  - title: "Nothing about ownership was ever signed."
+    text: ""
     tone: amber
     steps:
-      - { symbol: talk, title: "April 2011", text: "Reggie Brown pitched Evan Spiegel the idea for a disappearing-photo app" }
-      - { symbol: door, title: "Four months later", text: "Brown was locked out." }
+      - { symbol: talk, title: "April 2011", text: "Stanford student Reggie Brown pitched Evan Spiegel the idea for a disappearing-photo app. Spiegel brought in Bobby Murphy to code it." }
+      - { symbol: door, title: "Four months later", text: "Brown says there was a verbal deal; the others denied it. Brown was locked out." }
       - { symbol: scales, title: "He sued in 2013", text: "claiming he was a co-founder owed equity" }
       - { symbol: briefcase, title: "2014", text: "Snapchat settled, crediting him with the original idea" }
-      - { symbol: coins, title: "Snap's 2017 IPO filing", text: "$157.5 million", focus: "the payout" }
+      - { symbol: coins, title: "Snap's 2017 IPO filing", text: "revealed the payout: $157.5 million", focus: "the payout" }
 ```
 
-*Lesson:* a one-page agreement signed at the start — covering equity, vesting and IP —
-would have made ownership far clearer and likely avoided a long, costly lawsuit.
-
-**Watch:** [How Much Equity to Give Your Cofounder — Michael Seibel, Y Combinator](https://www.youtube.com/watch?v=9NhEBVPlJs4)
-(~9 min). Why near-equal splits are usually right, and why vesting with a cliff is your
-main safety net if a co-founder leaves.
+```figure
+kind: cards
+columns: 2
+cards:
+  - { symbol: notebook, title: "Lesson", text: "Draft a one-page agreement signed at the start. This should cover equity, vesting and IP. In Snapchat's case this would have made ownership far clearer and likely avoided a long, costly lawsuit." }
+  - { symbol: play, title: "Watch", text: "[How Much Equity to Give Your Cofounder — Michael Seibel, Y Combinator](https://www.youtube.com/watch?v=9NhEBVPlJs4) (~9 min). Why near-equal splits are usually right, and why vesting with a cliff is your main safety net if a co-founder leaves." }
+```
 
 <!-- Sources: TechCrunch (Feb & Jul 2013, Feb 2017), Bloomberg (Sep 2014), CNBC (Feb 2017).
      https://techcrunch.com/2013/07/31/spiegel-murphy-say-alleged-snapchat-co-founder-never-had-equity
      https://www.bloomberg.com/news/articles/2014-09-09/snapchat-settles-reggie-brown-suit-credits-him-with-original-idea
      https://techcrunch.com/2017/02/02/snapchat-reggie-brown/-->
 
-## Exercise
+## Practice
 
-You and two ISE classmates are starting a company. One (the Builder) wrote the prototype,
-one (the Connector) has industry contacts, and one (the Part-Timer) can only work part-time
-until graduation.
+<!-- interactive: founders-agreement -->
 
 ```figure
 kind: cards
+title: "Talk it through"
 columns: 3
 cards:
-  - { symbol: spanner, title: "the Builder", text: "wrote the prototype" }
-  - { symbol: phone, title: "the Connector", text: "has industry contacts" }
-  - { symbol: books, title: "the Part-Timer", text: "can only work part-time until graduation" }
+  - { symbol: coins, title: "1. Your split", text: "Justify your equity split in two sentences." }
+  - { symbol: clipboard, title: "2. Your clauses", text: "How many events did your agreement survive and which clauses would you change?" }
+  - { symbol: talk, title: "3. With a partner", text: "Compare your answers with a partner. Where did you disagree? That's the conversation to have *before* you incorporate." }
 ```
 
-1. Propose an equity split and justify it in two sentences.
-2. Set a vesting schedule. What happens if the Part-Timer leaves at month 9? Month 24?
-3. Who makes the final call on a disagreement about the product?
-4. Who currently owns the prototype code — and how do you transfer it to the company?
-5. Turn your answers into a one-page founders' agreement, adding what happens if someone
-   leaves on bad terms. Then enter your draft into the **Founders' Agreement Stress Test**
-   below and fast-forward 3 years. How many events did it survive, and which clauses would
-   you change?
-
-Compare your answers with a partner. Where did you disagree? That's the conversation to
-have *before* you incorporate.
+<!-- The Exercise and the game were merged into this Practice section (see CLAUDE.md).
+     The original exercise questions now live in the game's briefing and clauses
+     (interactive/founders-agreement.yaml). Original spec, kept for the team:
 
 ## Interactive Element (optional)
 
@@ -139,11 +124,17 @@ cap-table bar from the Runway & Dilution Simulator (Finance and Valuation topic)
 Ending line: *"Snapchat settled for $157.5M because none of this was signed."*
 
 **Accessibility:** keyboard-friendly cards; results stated in text, not just colour.
+-->
 
 ## Additional Resources
 
-- Y Combinator Startup Library — co-founder and equity guides: https://www.ycombinator.com/library
-- Noam Wasserman, *The Founder's Dilemmas* (Princeton University Press, 2012)
-- Carta — guide to vesting schedules and cliffs: https://carta.com/learn/
-- Local Enterprise Office (Ireland) — free advice for early-stage founders: https://www.localenterprise.ie
-- Companies Registration Office (CRO) — registering an Irish company: https://cro.ie
+```figure
+kind: cards
+columns: 3
+cards:
+  - { symbol: books, title: "[Y Combinator Startup Library](https://www.ycombinator.com/library)", text: "Co-founder and equity guides." }
+  - { symbol: notebook, title: "*The Founder's Dilemmas*", text: "Noam Wasserman (Princeton University Press, 2012)." }
+  - { symbol: calendar, title: "[Carta](https://carta.com/learn/)", text: "Guide to vesting schedules and cliffs." }
+  - { symbol: talk, title: "[Local Enterprise Office (Ireland)](https://www.localenterprise.ie)", text: "Free advice for early-stage founders." }
+  - { symbol: briefcase, title: "[Companies Registration Office (CRO)](https://cro.ie)", text: "Registering an Irish company." }
+```

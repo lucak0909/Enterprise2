@@ -31,6 +31,34 @@ collected on one page, `/about` ("Sources and AI use"), linked in the site foote
 Authors still fill in `ai_use` in their frontmatter, because that page reads it. Don't add an
 AI-use line back to a page.
 
+### Practice: one section for the exercise and the game
+
+Every topic page has one `## Practice` section in place of the separate "Exercise" and
+"Interactive Element" sections, because the two asked much the same thing. In it:
+
+1. The game, placed with `<!-- interactive: <id> -->`. The game is the exercise: its intro sets
+   the exercise's scenario, each exercise question becomes a step in it, and each step's text and
+   every choice's feedback explain why, using the page's own key concepts. No one should need
+   the page beside them to understand a step.
+2. "Talk it through": two or three questions for a partner or seminar, about the player's own
+   result (which choices, what they'd change), as a `cards` figure with `title: "Talk it
+   through"`, one numbered card per question, so it doesn't get lost under the game. Don't
+   repeat what the game already asked.
+
+Don't introduce the scenario on the page as well; the game's intro does it. Keep the author's
+old Exercise and game spec in an HTML comment at the end of the section, for the team. Game
+wording Claude writes keeps `draft_by: claude` so the author checks it.
+`content/founder/contract-negotiations/` is the example.
+
+### Additional resources
+
+Every topic's "Additional Resources" section is a `cards` figure, not a bullet list of links.
+One card per resource: the title is the resource's name, linked to it (a book with no link is
+the name in italics); the text is the author's one-line description. Pick a symbol that says what
+it is, for example `books` for a library or set of guides, `notebook` for a book, `play` for a
+video, `talk` for an advice service. Use `columns: 3`, or 2 when there are only two or four.
+`content/founder/contract-negotiations/content.md` is the example.
+
 ### UI design and polish
 
 - `frontend-design`: new pages or components, or reshaping an existing one. Keep to the

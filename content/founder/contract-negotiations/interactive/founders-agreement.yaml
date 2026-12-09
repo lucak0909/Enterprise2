@@ -6,8 +6,8 @@ title: "Founders' Agreement Stress Test"
 device: tower-stacker
 draft_by: "claude (built from the spec in content.md)"
 intro:
-  - "Draft an agreement for the trio from the Exercise: the Builder (wrote the prototype), the Connector (has the industry contacts) and the Part-Timer (part-time until graduation)."
-  - "Pick one option per clause, then fast-forward three years and see which events your agreement survives."
+  - "You and two ISE classmates are starting a company. The Builder wrote the prototype, the Connector has the industry contacts and the Part-Timer can only work part-time until graduation."
+  - "Before you incorporate, write down your founders' agreement: one option for each of five clauses. Then fast-forward three years and see which events it survives."
 startLabel: "Draft the agreement"
 start: split
 
@@ -18,6 +18,7 @@ scenes:
   - id: split
     stage: "Draft · Clause 1 of 5"
     title: "Equity split (Builder / Connector / Part-Timer)"
+    body: "Who owns what? The split should reflect what each of you will put in from now on, not just who had the idea."
     next: vesting
     choices:
       - { id: split-equal, label: "33 / 33 / 33", set: [split-equal], feedback: "Simple, and it signals trust. The split doesn't affect your score; the clauses below do." }
@@ -27,37 +28,43 @@ scenes:
   - id: vesting
     stage: "Draft · Clause 2 of 5"
     title: "Vesting"
-    body: "Vesting means founders earn their shares over time instead of owning them all on day one."
+    body:
+      - "Vesting means founders earn their shares over time instead of owning them all on day one."
+      - "Think about the Part-Timer: what should they keep if they leave at month 9? At month 24?"
     next: tiebreak
     choices:
-      - { id: vest-none, label: "None: everyone owns their shares outright", set: [vest-none] }
-      - { id: vest-4, label: "4 years, monthly", set: [vest-4] }
+      - { id: vest-none, label: "None: everyone owns their shares outright", set: [vest-none], feedback: "Anyone who leaves keeps all of their shares, however soon they go." }
+      - { id: vest-4, label: "4 years, monthly", set: [vest-4], feedback: "Shares are earned month by month, but someone who leaves after a few months still keeps what they've earned." }
       - { id: vest-cliff, label: "4 years with a 1-year cliff", set: [vest-4, vest-cliff], feedback: "Standard for startups: nothing vests until month 12, then monthly." }
 
   - id: tiebreak
     stage: "Draft · Clause 3 of 5"
     title: "Tie-break on disagreements"
+    body: "Who makes the final call when you disagree about the product? A company with no tie-break rule can grind to a halt."
     next: ip
     choices:
-      - { id: tb-none, label: "None: we'll talk it out", set: [tb-none] }
-      - { id: tb-ceo, label: "The CEO has the final say", set: [tb-ceo] }
-      - { id: tb-adviser, label: "An agreed outside adviser decides", set: [tb-adviser] }
+      - { id: tb-none, label: "None: we'll talk it out", set: [tb-none], feedback: "Fine while you agree. When you don't, nothing decides it." }
+      - { id: tb-ceo, label: "The CEO has the final say", set: [tb-ceo], feedback: "Quick and clear, as long as you've agreed who the CEO is." }
+      - { id: tb-adviser, label: "An agreed outside adviser decides", set: [tb-adviser], feedback: "Slower, but neutral: no founder gets to overrule the others." }
 
   - id: ip
     stage: "Draft · Clause 4 of 5"
     title: "Intellectual property"
-    body: "The Builder wrote the prototype before the company existed. Who owns that code?"
+    body:
+      - "The Builder wrote the prototype before the company existed. Who owns that code and how does it become the company's?"
+      - "Investors check this first."
     next: leaver
     choices:
-      - { id: ip-later, label: "“We'll sort it later”", set: [ip-later] }
-      - { id: ip-assigned, label: "All founders assign their IP to the company", set: [ip-assigned] }
+      - { id: ip-later, label: "“We'll sort it later”", set: [ip-later], feedback: "Until it's sorted, the prototype is the Builder's personal property, not the company's." }
+      - { id: ip-assigned, label: "All founders assign their IP to the company", set: [ip-assigned], feedback: "The company owns the code, designs and inventions. Check nothing came from a placement or university project, which may have its own IP policy." }
 
   - id: leaver
     stage: "Draft · Clause 5 of 5"
     title: "Leaver terms"
+    body: "What happens to someone's shares if they leave on bad terms?"
     next: events
     choices:
-      - { id: leaver-none, label: "None", set: [leaver-none] }
+      - { id: leaver-none, label: "None", set: [leaver-none], feedback: "Anyone who leaves keeps their vested shares, whatever the reason." }
       - { id: leaver-clause, label: "Good leaver / bad leaver clause", set: [leaver-clause], feedback: "Someone who leaves on bad terms (e.g. for a competitor) gets their shares bought back cheaply." }
 
   - id: events
@@ -80,7 +87,7 @@ scenes:
         fail: "With no leaver terms, a founder now working for your competitor keeps their vested shares and their vote."
       - title: "The Builder and the Connector deadlock on a pivot"
         when: { any: [{ flag: tb-ceo }, { flag: tb-adviser }] }
-        pass: "Your tie-break decides it in a week, and you ship."
+        pass: "Your tie-break decides it in a week and you ship."
         fail: "No tie-break. Three months of arguments while the runway shrinks."
       - title: "An investor asks who owns the code"
         when: { flag: ip-assigned }
