@@ -161,7 +161,7 @@ describe("SlotBook", () => {
 
   it("describes meter changes in words", () => {
     expect(describeDeltas(slotbook, { days: -1, evidence: 10, estimate: 5 })).toBe("−1 day, +10 Evidence");
-    expect(describeDeltas(slotbook, { days: -3, mrr: -49 })).toBe("−3 days, −€49 MRR");
+    expect(describeDeltas(slotbook, { days: -3, mrr: -49 })).toBe("−3 days, −€49 Monthly revenue");
   });
 });
 

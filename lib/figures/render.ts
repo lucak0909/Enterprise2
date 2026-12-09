@@ -80,6 +80,44 @@ function body(f: Figure): Child[] {
           ),
         ];
       }
+      if (f.layout === "pick") {
+        // Hidden radios, one per group; the picture's hotspots and the names below are their labels.
+        // CSS (:has) shows the chosen group's text. No script, and the arrow keys move between groups.
+        const id = `pick-${f.art}`;
+        return [
+          h(
+            "div.fig-keyed.is-pick",
+            {},
+            ...f.key.map((_, i) => h("input.pick-radio", { type: "radio", name: id, id: `${id}-${i}` })),
+            h(
+              "div.pick-art",
+              {},
+              art,
+              ...f.key.map((k, i) =>
+                k.x ? h(`label.pick-spot.tone-${k.tone}`, { htmlFor: [`${id}-${i}`], style: `left: ${k.x[0]}%; width: ${k.x[1] - k.x[0]}%` }) : undefined,
+              ),
+            ),
+            h(
+              "div.pick-tabs",
+              {},
+              ...f.key.map((k, i) =>
+                h(
+                  `label.pick-tab.tone-${k.tone}`,
+                  { htmlFor: [`${id}-${i}`] },
+                  h("strong", {}, ...inline(k.title)),
+                  k.value && h("span.fig-value", {}, ` ${k.value}`),
+                ),
+              ),
+            ),
+            f.prompt && h("p.pick-prompt", {}, ...inline(f.prompt)),
+            h(
+              "ul.pick-panels",
+              { ariaLive: "polite" },
+              ...f.key.map((k) => h(`li.tone-${k.tone}`, {}, h("strong", {}, ...inline(k.title)), " ", ...inline(k.text ?? ""))),
+            ),
+          ),
+        ];
+      }
       return [
         h(
           `div.fig-keyed.is-${f.layout}`,
@@ -111,7 +149,7 @@ function body(f: Figure): Child[] {
             h(
               `div.road-phase.tone-${p.tone}`,
               {},
-              h("p.road-name", {}, h("strong", {}, p.title), " ", ...inline(p.text)),
+              h("p.road-name", {}, h("strong", {}, p.title), " ", ...inline(p.text), p.under && h("span.road-under", {}, ...inline(p.under))),
               h(
                 "ol.road-steps",
                 {},
@@ -122,7 +160,7 @@ function body(f: Figure): Child[] {
                     symbol(s.symbol),
                     h("strong", {}, s.title),
                     h("span.fig-text", {}, ...inline(s.text)),
-                    s.focus && h("span.fig-flag", {}, s.focus),
+                    typeof s.focus === "string" && h("span.fig-flag", {}, s.focus),
                   ),
                 ),
               ),
@@ -149,7 +187,7 @@ function body(f: Figure): Child[] {
                 symbol(s.symbol),
                 h("strong", {}, s.title),
                 h("span.fig-text", {}, ...inline(s.text)),
-                s.focus && h("span.fig-flag", {}, s.focus),
+                typeof s.focus === "string" && h("span.fig-flag", {}, s.focus),
               ),
             ),
           ),
@@ -172,7 +210,7 @@ function body(f: Figure): Child[] {
             ),
           ),
         ),
-        h("p.checks-verdict", {}, h("strong", {}, f.verdict), " ", ...inline(f.text)),
+        h(`p.checks-verdict${f.checks.every((c) => c.pass) ? ".is-pass" : ""}`, {}, h("strong", {}, f.verdict), " ", ...inline(f.text)),
       ];
 
     case "signals":
