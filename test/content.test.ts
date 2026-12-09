@@ -44,7 +44,7 @@ describe("content loader", () => {
   it("orders written topics by topic_order and puts unstarted templates last", () => {
     const topics = (path: string) => getNavTree().find((p) => p.slug === path)?.topics ?? [];
     expect(topics("founder")[0]?.slug).toBe("contract-negotiations");
-    expect(topics("startup").at(-1)?.isPlaceholder).toBe(true);
+    expect(topics("startup").at(-1)?.slug).toBe("intellectual-property");
   });
 
   it("loads a path home page with frontmatter and rendered html", async () => {

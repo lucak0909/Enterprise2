@@ -43,9 +43,9 @@ checkpoint_icons:
   title: Project management
   topic: project-management
   colour: "#C56C4A" # Georgian brick
-- icon: tbc
-  title: Topic 4 (TBC)
-  topic: topic-4
+- icon: shield
+  title: Intellectual property
+  topic: intellectual-property
   colour: "#FF5A4A" # the Poolbeg chimney light
 fit_check:
   basis: They are based on the preferences that separate joiners from founders and from people who prefer
