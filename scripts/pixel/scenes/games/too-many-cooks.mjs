@@ -270,10 +270,14 @@ function today() {
 // ---------- the page's figures ----------
 const TONES = { green: GREEN, amber: GOLD, blue: BLUE, violet: ["#2A2058", "#5A48A8", "#8A78D8", "#C8BCF4"] };
 
-/** The iron triangle: scope, time and cost at the corners, a plate of quality squeezed in the middle. 160 x 112. */
+/**
+ * The iron triangle: scope, time and cost at the corners, a plate of quality squeezed in the middle. 160 x 140.
+ * Drawn for the figure's `layout: triangle`: corners at the same proportions as the fraud triangle, so the
+ * corner labels line up, and the middle left clear for the "Quality" label with the plate just below it.
+ */
 function ironTriangle() {
-  const c = new Canvas(160, 112);
-  const A = [80, 12], B = [18, 98], C = [142, 98];
+  const c = new Canvas(160, 140);
+  const A = [80, 20], B = [20, 117], C = [140, 117];
   // Rails between the corners, two pixels thick, lit on top
   for (const [p, q] of [[A, B], [B, C], [C, A]]) {
     c.line(p[0], p[1] - 1, q[0], q[1] - 1, STEEL[3]);
@@ -282,9 +286,9 @@ function ironTriangle() {
     c.line(p[0], p[1] + 2, q[0], q[1] + 2, STEEL[0]);
   }
   // Pressure lines from the corners in toward the middle
-  const M = [80, 70];
+  const M = [80, 85];
   for (const [p, t] of [[A, "green"], [B, "amber"], [C, "blue"]]) {
-    for (let k = 0.3; k < 0.7; k += 0.12) {
+    for (let k = 0.3; k < 0.62; k += 0.1) {
       const x = p[0] + (M[0] - p[0]) * k, y = p[1] + (M[1] - p[1]) * k;
       c.rect(x - 1, y - 1, 2, 2, TONES[t][1]);
     }
@@ -309,12 +313,14 @@ function ironTriangle() {
     c.rect(C[0] - 5, C[1] + 3 - j * 3, 10, 1, GOLD[3]);
     c.rect(C[0] + 4, C[1] + 3 - j * 3, 1, 3, GOLD[1]);
   }
-  // Quality: a plate in the middle, in a violet glow, cracked under the squeeze
-  c.ellipse(M[0], M[1], 18, 12, (x, y, u, v) => (u * u + v * v > 0.8 ? TONES.violet[0] : u * u + v * v > 0.55 ? TONES.violet[1] : null));
-  c.ellipse(M[0], M[1], 13, 7, (x, y, u, v) => (v < -0.3 && u < 0.2 ? PAPER[3] : u * u + v * v > 0.7 ? PAPER[1] : PAPER[2]));
-  c.ellipse(M[0], M[1], 7, 3, PAPER[1]);
-  // A crack from the rim to the middle, corner to corner
-  for (const [[x0, y0], [x1, y1]] of [[[88, 64], [85, 67]], [[85, 67], [87, 69]], [[87, 69], [83, 73]], [[85, 67], [80, 68]]]) c.line(x0, y0, x1, y1, INK);
+  // Quality: a plate under the middle label, in a violet glow, cracked under the squeeze
+  const P = [80, 103];
+  c.ellipse(P[0], P[1], 16, 9, (x, y, u, v) => (u * u + v * v > 0.8 ? TONES.violet[0] : u * u + v * v > 0.55 ? TONES.violet[1] : null));
+  c.ellipse(P[0], P[1], 12, 6, (x, y, u, v) => (v < -0.3 && u < 0.2 ? PAPER[3] : u * u + v * v > 0.7 ? PAPER[1] : PAPER[2]));
+  c.ellipse(P[0], P[1], 6, 3, PAPER[1]);
+  // A crack from the rim to the middle
+  const [px, py] = [P[0] - 80, P[1] - 70];
+  for (const [[x0, y0], [x1, y1]] of [[[88, 65], [85, 67]], [[85, 67], [87, 69]], [[87, 69], [83, 72]], [[85, 67], [80, 68]]]) c.line(x0 + px, y0 + py, x1 + px, y1 + py, INK);
   return c.px;
 }
 
@@ -322,9 +328,14 @@ function node(c, [x, y], ramp) {
   c.ellipse(x, y, 13, 13, (xx, yy, u, v) => (u * u + v * v > 0.85 ? ramp[0] : band(ramp.slice(1), 0.75 - (u + v) * 0.35, xx, yy, 0.3)));
 }
 
-/** Teams of 4, 8 and 16 cooks in rings, with a line between every pair: 6, 28 and 120. 320 x 104. */
+/**
+ * Teams of 4, 8 and 16 cooks in rings, with a line between every pair: 6, 28 and 120. 640 x 208.
+ * Drawn at twice the scale of the other figures so the lines stay one fine pixel wide and the
+ * 120 pairs read as a web of crossing lines, not a solid blob. The heads are drawn 2x to match.
+ */
 function teamPairs() {
-  const c = new Canvas(320, 104);
+  const S = 2;
+  const c = new Canvas(320 * S, 104 * S);
   const groups = [
     { n: 4, cx: 46, r: 22, tone: TONES.green },
     { n: 8, cx: 140, r: 32, tone: TONES.amber },
@@ -333,23 +344,24 @@ function teamPairs() {
   for (const g of groups) {
     const pts = Array.from({ length: g.n }, (_, i) => {
       const a = -Math.PI / 2 + (i / g.n) * Math.PI * 2;
-      return [Math.round(g.cx + g.r * Math.cos(a)), Math.round(52 + g.r * Math.sin(a))];
+      return [Math.round((g.cx + g.r * Math.cos(a)) * S), Math.round((52 + g.r * Math.sin(a)) * S)];
     });
     for (let i = 0; i < g.n; i++) for (let j = i + 1; j < g.n; j++) c.line(pts[i][0], pts[i][1], pts[j][0], pts[j][1], g.tone[1]);
-    for (const [x, y] of pts) miniCook(c, x, y);
+    for (const [x, y] of pts) miniCook(c, x, y, S);
   }
   return c.px;
 }
 
-/** A cook's head in a toque, 7 x 9, centred on (x, y). */
-function miniCook(c, x, y) {
-  c.rect(x - 3, y - 4, 7, 9, INK);
-  c.rect(x - 2, y - 4, 5, 4, WHITES[2]);
-  c.rect(x + 1, y - 4, 2, 4, WHITES[1]);
-  c.rect(x - 2, y, 5, 4, SKIN.fair[1]);
-  c.rect(x - 2, y, 1, 4, SKIN.fair[2]);
-  c.set(x - 1, y + 2, INK);
-  c.set(x + 1, y + 2, INK);
+/** A cook's head in a toque, 7 x 9 at scale 1, centred on (x, y). */
+function miniCook(c, x, y, s = 1) {
+  const r = (dx, dy, w, h, col) => c.rect(x + dx * s, y + dy * s, w * s, h * s, col);
+  r(-3, -4, 7, 9, INK);
+  r(-2, -4, 5, 4, WHITES[2]);
+  r(1, -4, 2, 4, WHITES[1]);
+  r(-2, 0, 5, 4, SKIN.fair[1]);
+  r(-2, 0, 1, 4, SKIN.fair[2]);
+  r(-1, 2, 1, 1, INK);
+  r(1, 2, 1, 1, INK);
 }
 
 // ---------- exports ----------
