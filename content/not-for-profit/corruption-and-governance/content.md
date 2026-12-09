@@ -136,6 +136,22 @@ cards:
 
 <!-- interactive: protect-the-charity -->
 
+```figure
+kind: cards
+title: "Talk it through"
+columns: 3
+cards:
+  - { symbol: shield, title: "1. Your controls", text: "Which control did you leave out? Which incident got through because of it?" }
+  - { symbol: founders, title: "2. A small team", text: "Which of your controls would be hardest to set up in a charity of five people?" }
+  - { symbol: talk, title: "3. With a partner", text: "Compare your harbour with a partner's. Who spent their points better?" }
+```
+
+<!-- The Exercise and the game were merged into this Practice section (see CLAUDE.md). The
+     game's intro sets the scenario, so the page no longer introduces it. The old lead-in,
+     kept for the team: "You are the only software engineer at a small charity, with 10 points
+     to spend on controls for the year. Pick your controls, then watch the year play out and
+     see which incidents they catch." -->
+
 ### Quick check
 
 Pick an answer to see if you're right.
@@ -203,22 +219,6 @@ The risk exists before anything goes wrong. In the Charity Commission's study, m
 The bribes paid for what their logins let them do: look up private user details, unlock phones and install malware on the network. In a not-for-profit, the same goes for anyone with access to donor or service-user records, including engineers.
 
 </details>
-
-```figure
-kind: cards
-title: "Talk it through"
-columns: 3
-cards:
-  - { symbol: shield, title: "1. Your controls", text: "Which control did you leave out? Which incident got through because of it?" }
-  - { symbol: founders, title: "2. A small team", text: "Which of your controls would be hardest to set up in a charity of five people?" }
-  - { symbol: talk, title: "3. With a partner", text: "Compare your harbour with a partner's. Who spent their points better?" }
-```
-
-<!-- The Exercise and the game were merged into this Practice section (see CLAUDE.md). The
-     game's intro sets the scenario, so the page no longer introduces it. The old lead-in,
-     kept for the team: "You are the only software engineer at a small charity, with 10 points
-     to spend on controls for the year. Pick your controls, then watch the year play out and
-     see which incidents they catch." -->
 
 ## Additional Resources
 

@@ -27,11 +27,12 @@ describe("Defuse the Device", () => {
       expect(s.meters.clock).toBe(25);
     }
   });
-  it("gives every option in a decision her outcome note", () => {
+  it("explains every option in a decision, with one right answer", () => {
     for (const scene of game.scenes) {
       if (scene.kind !== "choice") continue;
       expect(scene.choices).toHaveLength(3);
-      expect(new Set(scene.choices.map((c) => c.feedback)).size).toBe(1);
+      for (const c of scene.choices) expect(c.feedback?.length).toBeGreaterThan(20);
+      expect(scene.choices.filter((c) => c.feedback?.startsWith("Right.")).length).toBe(1);
     }
   });
 });
