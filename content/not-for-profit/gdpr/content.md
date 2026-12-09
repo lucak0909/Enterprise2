@@ -7,6 +7,12 @@ status: draft # draft | review | final
 ai_use: "Planning and source research. All outputs reviewed by Author" # declare any AI use here, or "none"
 ---
 
+```figure
+kind: art
+art: private-parcel-worker
+alt: "Pixel art: a charity worker in a violet hoodie stands in a depot between shelves of ordinary parcels, holding one parcel at their chest. It is bound in red tape both ways, with a gold padlock where the tape crosses."
+```
+
 ## Introduction
 
 Not-for-profits are not exempt from GDPR, and they often hold the most sensitive data there is: health records, sexuality, details about children and people at risk. Yet they are usually small teams with no Data Protection Officer and no legal team.
@@ -26,30 +32,25 @@ The Ethics section covers *why* privacy matters, including data minimisation and
 - Processing health, sexuality, religion or ethnicity data is banned unless an exception applies, such as explicit consent ([Art. 9][gdpr]).
 - One exception is written for this sector. A not-for-profit with a political, philosophical, religious or trade union aim may process its members' special category data, as long as it is not shared outside without consent ([Art. 9(2)(d)][gdpr]).
 - In Ireland, under-16s need a parent's consent for online services ([DPA 2018, s.31][dpa-31]).
-- **In software:** separate, role-restricted storage and age checks on sign-up.
 
 ### 2. Consent and donors
 
 - Consent must be provable, and withdrawing it must be as easy as giving it ([Art. 7][gdpr]).
 - Email and SMS marketing generally need prior consent ([S.I. 336/2011][eprivacy]). Postal fundraising to existing supporters can rely on *legitimate interests* instead, but people can always object to direct marketing ([Art. 21][gdpr]).
 - Donor data is a known risk area. In 2016, the UK regulator fined the RSPCA and the British Heart Foundation for secretly "wealth screening" supporters to estimate how much more they could be persuaded to give ([Civil Society][rspca]).
-- **In software:** a consent record (who, when, which wording, which channel), not an `opted_in` column.
 
 ### 3. People's rights
 
 - People can ask to see, correct or delete their data, or to stop marketing, and most of the time, you have **one month** to respond.
-- **In software:** a full data export, deletion that reaches every tool, and a "do not contact" list.
 
 ### 4. Third-party tools and volunteers
 
 - Your email platform and CRM are processors. You stay responsible for them and need a contract with each.
-- **In software:** a list of every tool that touches personal data, and approved tools that are easy enough that volunteers don't need workarounds.
 
 ### 5. Security and breaches
 
 - Security must match the risk ([Art. 32][gdpr]). For special category data, that bar is high.
 - A breach must be reported to the Data Protection Commission (DPC) within **72 hours** where feasible ([DPC][dpc-breach]).
-- **In software:** encryption, access control and audit logs, so you can answer the regulator's first question: *whose data was affected?*
 
 ### 6. Research centres
 
@@ -59,7 +60,19 @@ Research has its own rules under GDPR. Some are more flexible, and some are stri
 - **The condition.** That flexibility only applies with "appropriate safeguards", such as pseudonymisation and data minimisation ([Art. 89][gdpr]).
 - **Stricter in Ireland.** Under the Health Research Regulations 2018, explicit consent is the default for using identifiable data in health research. The only alternative is a consent declaration from a national committee, granted only when getting consent is not possible and the public interest clearly outweighs it ([HRB][hrb]).
 - **Before you collect.** High-risk processing, such as large-scale health data, needs a Data Protection Impact Assessment before it starts ([Art. 35][gdpr]). Research centres usually also need approval from a research ethics committee.
-- **In software:** a pseudonymisation step with the re-identification key stored separately; consent records that track exactly which studies a participant agreed to; and synthetic or pseudonymised data for development and testing, never real participant records.
+
+```figure
+kind: cards
+title: "In software:"
+columns: 3
+cards:
+  - { symbol: heart, title: "1. Special category data and vulnerable people", text: "separate, role-restricted storage and age checks on sign-up." }
+  - { symbol: postit-approval, title: "2. Consent and donors", text: "a consent record (who, when, which wording, which channel), not an `opted_in` column." }
+  - { symbol: user, title: "3. People's rights", text: "a full data export, deletion that reaches every tool, and a \"do not contact\" list." }
+  - { symbol: servers, title: "4. Third-party tools and volunteers", text: "a list of every tool that touches personal data, and approved tools that are easy enough that volunteers don't need workarounds." }
+  - { symbol: shield, title: "5. Security and breaches", text: "encryption, access control and audit logs, so you can answer the regulator's first question: *whose data was affected?*" }
+  - { symbol: cipher-lock, title: "6. Research centres", text: "a pseudonymisation step with the re-identification key stored separately; consent records that track exactly which studies a participant agreed to; and synthetic or pseudonymised data for development and testing, never real participant records." }
+```
 
 ## Case Study
 
@@ -85,13 +98,17 @@ The app had a genuine health purpose. The failure was in the engineering process
 
 ### Which controls would have prevented these failures?
 
-| Failure | Control that would have helped |
-| --- | --- |
-| Public-by-default settings (Mermaids) | Private by default, checked by a second person |
-| Unnoticed for three years (Mermaids) | Regular review of what each tool exposes |
-| Sensitive data in group email (Mermaids) | Kept in an encrypted, access-controlled system |
-| Real patient records used for testing (Royal Free) | Synthetic or pseudonymised test data, and a DPIA before any real data is shared |
-| Patients not told (Royal Free) | A clear privacy notice before the data is used for a new purpose |
+```figure
+kind: swap
+left: "Failure"
+right: "Control that would have helped"
+rows:
+  - { not: "Public-by-default settings (Mermaids)", but: "Private by default, checked by a second person" }
+  - { not: "Unnoticed for three years (Mermaids)", but: "Regular review of what each tool exposes" }
+  - { not: "Sensitive data in group email (Mermaids)", but: "Kept in an encrypted, access-controlled system" }
+  - { not: "Real patient records used for testing (Royal Free)", but: "Synthetic or pseudonymised test data, and a DPIA before any real data is shared" }
+  - { not: "Patients not told (Royal Free)", but: "A clear privacy notice before the data is used for a new purpose" }
+```
 
 **What these cases have in common:** none of the organisations set out to cause harm. Each failure came from a default, a shortcut or a step done too late. Those are exactly the decisions an engineer makes.
 

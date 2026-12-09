@@ -4,6 +4,7 @@
 # Review and rewrite them, then delete the draft_by line.
 id: ship-it-or-block-it
 title: "Ship It or Block It"
+device: parcel-depot
 draft_by: "claude (requests, explanations and headlines drafted from the spec in content.md)"
 intro:
   - "You're the only engineer at a small Irish charity that supports young people. Five requests arrive, one at a time. Each touches one of the Key Concepts above."
