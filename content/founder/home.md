@@ -73,7 +73,7 @@ Think these over once you've finished all four topics.
    investment to be the right call?
 4. Back to the nurses' shift-swap app. Commercialisation says get a paying customer early;
    finance says watch your burn. How could your first paying hospital change how long your
-   savings last? What you could ask investors for?
+   savings last? What could you ask investors for?
 5. Reggie Brown, Eduardo Saverin, the Theranos board and FTX all show what happens when the
    rules aren't written down or nobody enforces them. Which three rules would you want in
    place from day one, and who would hold you to them?
