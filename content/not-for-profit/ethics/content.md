@@ -90,7 +90,7 @@ For a hospital, the ethical question is not simply *“Where should we host this
 
 The bedside tablet made me think about **who should see information**. GyneConnect made me think about **whether information stays accurate, secure and usable throughout a workflow**. Both showed me why listening to healthcare staff matters, but also why software teams need to consider patients and other affected people who might not be in the room when requirements are discussed.
 
-## Practice
+## Put it into Practice
 
 <!-- no checklist -->
 

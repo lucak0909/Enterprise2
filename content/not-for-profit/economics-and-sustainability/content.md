@@ -132,7 +132,7 @@ Engineers face a smaller version of that decision when they choose how to host a
 
 ---
 
-## Practice
+## Put it into Practice
 
 ### Build a sustainable budget for CivicCode
 

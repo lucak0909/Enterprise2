@@ -117,7 +117,7 @@ cards:
   - { symbol: notebook, title: "What these cases have in common", text: "None of the organisations set out to cause harm. Each failure came from a default, a shortcut or a step done too late. Those are exactly the decisions an engineer makes." }
 ```
 
-## Practice
+## Put it into Practice
 
 <!-- interactive: ship-it-or-block-it -->
 

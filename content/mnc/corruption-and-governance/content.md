@@ -127,7 +127,7 @@ cards:
 
 ---
 
-## Practice
+## Put it into Practice
 
 <!-- interactive: who-controls-the-audit-log -->
 

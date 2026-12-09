@@ -196,7 +196,7 @@ steps:
 
 One founder's lesson, in *Forbes*: "shipping fast, listening early and iterating often beats perfection" ([Forbes Tech Council, 2025](https://www.forbes.com/councils/forbestechcouncil/2025/08/08/what-20-successful-tech-founders-learned-from-startup-mistakes/)).
 
-## Practice
+## Put it into Practice
 
 <!-- interactive: slotbook -->
 

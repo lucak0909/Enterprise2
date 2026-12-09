@@ -110,7 +110,7 @@ cards:
 
 ---
 
-## Practice
+## Put it into Practice
 
 ### The launch deadline
 

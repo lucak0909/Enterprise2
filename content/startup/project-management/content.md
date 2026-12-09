@@ -185,7 +185,7 @@ cards:
   - { symbol: talk, title: "Discuss", text: "At what point would running everything on one server have stopped being a sensible shortcut and become a reckless one?" }
 ```
 
-## Practice
+## Put it into Practice
 
 <!-- interactive: six-week-bet -->
 

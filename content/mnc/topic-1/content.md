@@ -99,7 +99,7 @@ cards:
   - { symbol: notebook, title: "Lesson", text: "Software projects rarely fail because of one line of bad code. More often, nobody has the authority, information or courage to say \"this isn't ready, here is what we need to cut\"." }
 ```
 
-## Practice
+## Put it into Practice
 
 <!-- interactive: too-many-cooks -->
 

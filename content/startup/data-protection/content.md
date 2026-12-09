@@ -105,7 +105,7 @@ cards:
   - { symbol: notebook, title: "Lesson", text: "Don't stop building ambitious data products. Ask the privacy by design questions *before* the pipeline ships: what's our legal basis, did we tell people and can someone opt out? Otherwise a journalist or regulator will ask them for you." }
 ```
 
-## Practice
+## Put it into Practice
 
 <!-- interactive: spot-the-mistake -->
 

@@ -80,7 +80,7 @@ cards:
  
 ---
  
-## Practice
+## Put it into Practice
 
 ### Trim the sign-up form
 

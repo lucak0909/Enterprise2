@@ -132,7 +132,7 @@ cards:
 | Undocumented cash | Segregation of duties | Receipt required before a withdrawal is reconciled |
 | Policy apparently created just before the audit | Accountability and transparency | Document version history that the author cannot edit |
 
-## Practice
+## Put it into Practice
 
 <!-- interactive: protect-the-charity -->
 
