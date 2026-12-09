@@ -16,7 +16,8 @@ const art = base.extend({
   kind: z.literal("art"),
   art: z.string(),
   alt: z.string(),
-  layout: z.enum(["wide", "side", "below"]).default("wide"),
+  /** triangle: the key's first three entries label the top, bottom-left and bottom-right corners; a fourth sits in the middle. */
+  layout: z.enum(["wide", "side", "below", "triangle"]).default("wide"),
   key: z
     .array(z.object({ tone, title: z.string(), value: z.string().optional(), text: z.string().optional() }).strict())
     .default([]),
