@@ -1,0 +1,348 @@
+/*
+ * Parcel Depot: the depot (160 x 100 art) above a card with the request, the levers and the trust gauge.
+ * Everything in the depot is placed in art pixels times --s (2 on phones, 3 from 520px), so it stays on
+ * the pixel grid. The positions match scripts/pixel/scenes/games/parcel-depot.mjs and SPOTS in index.tsx.
+ */
+.game {
+  --s: 2;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --kraft: #e0a86a;
+  container-type: inline-size;
+  max-width: 880px;
+  padding: 16px;
+  color: var(--text);
+  background: var(--panel);
+  box-shadow: inset 4px 4px 0 var(--line-strong), inset -4px -4px 0 var(--panel-deep);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+/* The page's .prose styles reach in here (two classes beat .prose + an element). */
+.game.game :is(h3, h4, p, ul, ol, li, pre, code) {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  list-style: none;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+.game.game li::marker { content: none; }
+.game.game strong { color: var(--text-strong); font-weight: 700; }
+.game.game img { margin: 0; max-width: none; border: 0; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 16px; }
+
+/* ---------- the depot ---------- */
+
+.stageWrap { display: grid; justify-content: center; width: 100%; overflow: hidden; }
+.stage {
+  position: relative;
+  width: calc(var(--s) * 160px);
+  height: calc(var(--s) * 100px);
+  overflow: hidden;
+}
+@container (min-width: 520px) {
+  .stage { --s: 3; }
+}
+.full { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* The loading door's opening: the van drives out of it and is hidden by the wall. */
+.door {
+  position: absolute;
+  left: calc(var(--s) * 112px);
+  top: calc(var(--s) * 14px);
+  width: calc(var(--s) * 44px);
+  height: calc(var(--s) * 59px);
+  overflow: hidden;
+}
+.van {
+  position: absolute;
+  left: calc(var(--s) * 1px);
+  top: calc(var(--s) * 32px);
+  width: calc(var(--s) * 42px);
+  height: calc(var(--s) * 26px);
+}
+.van[data-leaving] { animation: drive 700ms var(--ease-in-out) forwards; }
+@keyframes drive {
+  to { transform: translateX(calc(var(--s) * 48px)); }
+}
+
+/* A parcel stands at (--tx, --ty) in depot pixels. */
+.parcel,
+.mover {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--s) * 20px);
+  height: calc(var(--s) * 16px);
+  transform: translate(calc(var(--s) * var(--tx) * 1px), calc(var(--s) * var(--ty) * 1px));
+}
+.mover img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+
+/* Arriving: down the conveyor, closed, then it opens on the bench. */
+.mover[data-path="arrive"] { animation: arrive 520ms var(--ease-out) both; }
+.mover[data-path="arrive"] .closed { animation: hide 520ms steps(1, end) both; }
+.mover[data-path="arrive"] .open { animation: show 520ms steps(1, end) both; }
+@keyframes arrive {
+  from { transform: translate(calc(var(--s) * var(--fx) * 1px), calc(var(--s) * var(--fy) * 1px)); }
+}
+@keyframes hide { from { opacity: 1; } to { opacity: 0; } }
+@keyframes show { from { opacity: 0; } to { opacity: 1; } }
+
+/* Ship: the parcel closes and goes into the van. */
+.mover[data-path="ship"] { animation: toVan 640ms var(--ease-in-out) both; }
+.mover[data-path="ship"] .closed { opacity: 1; }
+
+/* Block: onto its place on the shelf, and it stays there. */
+.mover[data-path="block"] { animation: toShelf 640ms var(--ease-in-out) both; }
+.mover[data-path="block"] .closed { opacity: 1; }
+
+/* Fix: down to the repair bench, sealed there, then out to the van. */
+.mover[data-path="fix"] { animation: viaRepair 1100ms var(--ease-in-out) both; }
+.mover[data-path="fix"] .closed { animation: sealOff 1100ms linear both; }
+.mover[data-path="fix"] .sealed { animation: sealOn 1100ms linear both; }
+
+@keyframes toVan {
+  0% { transform: translate(calc(var(--s) * var(--fx) * 1px), calc(var(--s) * var(--fy) * 1px)); opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate(calc(var(--s) * var(--tx) * 1px), calc(var(--s) * var(--ty) * 1px)); opacity: 0; }
+}
+@keyframes toShelf {
+  from { transform: translate(calc(var(--s) * var(--fx) * 1px), calc(var(--s) * var(--fy) * 1px)); }
+}
+@keyframes viaRepair {
+  0% { transform: translate(calc(var(--s) * var(--fx) * 1px), calc(var(--s) * var(--fy) * 1px)); opacity: 1; }
+  35%, 55% { transform: translate(calc(var(--s) * var(--mx) * 1px), calc(var(--s) * var(--my) * 1px)); opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translate(calc(var(--s) * var(--tx) * 1px), calc(var(--s) * var(--ty) * 1px)); opacity: 0; }
+}
+@keyframes sealOff {
+  0%, 44% { opacity: 1; }
+  45%, 100% { opacity: 0; }
+}
+@keyframes sealOn {
+  0%, 44% { opacity: 0; }
+  45%, 100% { opacity: 1; }
+}
+
+/* ---------- the card ---------- */
+/* Tall enough for the longest turn, so the page doesn't jump between reading and result. */
+@container (min-width: 520px) {
+  .card { min-height: 720px; }
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  width: 100%;
+  max-width: 720px;
+  min-height: 940px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+  background: var(--panel-deep);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.meta { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.counter,
+.manifestStage,
+.gaugeEnds,
+.listHead {
+  font-family: var(--font-pixel-stack) !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+}
+.counter { color: var(--accent, #c08bff) !important; }
+
+.heading {
+  font-weight: 600 !important;
+  font-size: 20px !important;
+  line-height: 1.3 !important;
+  color: var(--text-strong) !important;
+}
+.heading:focus,
+.headline:focus { outline: none; }
+.heading:focus-visible,
+.headline:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.body { color: var(--text-strong) !important; }
+
+/* The pull request's diff, in real monospace. Long lines wrap rather than scroll. */
+.code {
+  display: block;
+  padding: 12px !important;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace !important;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #d6f0ff !important;
+  background: #0b0820 !important;
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.code code { font: inherit !important; white-space: inherit; }
+
+/* ---------- the levers ---------- */
+
+.levers { display: grid; gap: 8px; }
+
+.choice {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 12px;
+  border: 0;
+  text-align: left;
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--text);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button.choice {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+}
+button.choice:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  button.choice:hover { background: #241c56; }
+}
+button.choice:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.choice[data-dim] { color: var(--muted); }
+.choice[data-picked] { box-shadow: inset 0 0 0 2px var(--gold); }
+.choice[data-picked] .label { color: var(--text-strong); }
+.label { min-width: 0; }
+
+.lever { position: relative; display: block; width: 32px; height: 48px; }
+.lever img { position: absolute; inset: 0; width: 32px; height: 48px; }
+.leverDown,
+.lever[data-pulled] .leverUp { visibility: hidden; }
+.lever[data-pulled] .leverDown { visibility: visible; }
+/* Pressing the button pulls its lever. */
+button.choice:active .leverUp { visibility: hidden; }
+button.choice:active .leverDown { visibility: visible; }
+
+/* ---------- what happened ---------- */
+
+.feedback {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  background: var(--panel);
+  box-shadow: inset 4px 0 0 var(--line-strong);
+}
+.feedback[data-change="1"] { box-shadow: inset 4px 0 0 var(--ok); }
+.feedback[data-change="-1"] { box-shadow: inset 4px 0 0 var(--bad); }
+.went { font-weight: 600; color: var(--text-strong) !important; }
+.shelfCount { font-weight: 400; color: var(--kraft); }
+
+/* ---------- the trust gauge ---------- */
+
+.gauge { display: grid; gap: 6px; }
+.gaugeHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.gaugeValue { font-family: var(--font-pixel-stack); font-size: 14px; }
+.gaugeValue[data-sign="1"] { color: var(--ok) !important; }
+.gaugeValue[data-sign="-1"] { color: var(--bad) !important; }
+.gaugeChange { color: var(--muted); }
+.cells { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 3px; }
+.cell { height: 16px; background: #0b0820; box-shadow: inset 0 0 0 2px var(--line); }
+.cell[data-zero] { box-shadow: inset 0 0 0 2px var(--text-strong); }
+.cell[data-on] { background: var(--ok); box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.25); }
+.cell[data-on][data-neg] { background: var(--bad); }
+.gaugeEnds { display: flex; justify-content: space-between; color: var(--muted) !important; }
+
+/* ---------- the morning after ---------- */
+
+.paper {
+  display: grid;
+  gap: 8px;
+  justify-self: center;
+  width: 100%;
+  max-width: 360px;
+  padding: 10px;
+  color: #140e30;
+  background: #fffdf7;
+  box-shadow: 4px 4px 0 #000;
+  animation: offThePress 480ms var(--ease-out) both;
+}
+@keyframes offThePress {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.masthead,
+.columns { width: 100%; height: auto; }
+.headline {
+  font-weight: 700 !important;
+  font-size: 22px !important;
+  line-height: 1.2 !important;
+  color: #140e30 !important;
+}
+.standfirst { font-size: 16px !important; color: #2a2450 !important; }
+
+.listHead { color: var(--gold) !important; }
+.manifest { display: grid; gap: 0; }
+.game.game .manifest li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.manifest li > img { width: 40px; height: 32px; margin-top: 2px !important; }
+.manifest li > div { display: grid; gap: 4px; }
+.manifestStage { color: var(--accent, #c08bff) !important; }
+.manifestTitle { font-weight: 600; color: var(--text-strong) !important; }
+.why { color: var(--muted) !important; }
+.closing { padding: 12px !important; background: var(--panel) !important; color: var(--text-strong) !important; }
+
+/* ---------- next ---------- */
+
+.go {
+  justify-self: start;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 0;
+  font-family: var(--font-pixel-stack);
+  font-size: 12px;
+  line-height: 1.4;
+  color: #000;
+  background: var(--gold);
+  box-shadow: 4px 4px 0 #000;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.go:active { transform: scale(0.97); }
+.go:disabled { cursor: default; opacity: 0.6; }
+.go:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mover[data-path],
+  .mover[data-path] img,
+  .van[data-leaving],
+  .paper { animation: none !important; }
+  /* Without the journey, each parcel is simply where it ended up. */
+  .mover[data-path="arrive"] .open,
+  .mover[data-path="block"] .closed { opacity: 1; }
+  .mover[data-path="ship"],
+  .mover[data-path="fix"] { visibility: hidden; }
+  button.choice,
+  .go { transition: none; }
+  button.choice:active,
+  .go:active { transform: none; }
+}
