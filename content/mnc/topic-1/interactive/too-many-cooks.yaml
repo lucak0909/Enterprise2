@@ -1,0 +1,64 @@
+# Too Many Cooks: Peter's login-page exercise ("Name the trade-off") run as a hotel kitchen in Zurich.
+# Quoted lines are copied from content.md. Claude drafted the rest (draft_by): the intro, what you see
+# after each move, the model note, the ending titles and the invitation to try again. The numbers are
+# in components/interactive/games/too-many-cooks/logic.ts.
+id: too-many-cooks
+title: "Too Many Cooks"
+device: too-many-cooks
+draft_by: claude
+data:
+  # From the exercise, word for word.
+  exercise: "Your team has promised a new login page in 2 weeks. With one week left, you realise the remaining work will take about 3 more weeks. Your manager says the date can't move."
+  question: "Which option would you choose, and what does it cost?"
+  # Drafted.
+  intro:
+    - "Here it's a hotel kitchen in Zurich. The login page is the order, and it has two dishes on the ticket. Your team of four cooks every day, Monday to Friday, and on Friday night the pass closes."
+    - "Each morning, pick one move. Then watch the kitchen and read what it cost."
+  model: "A simplified model: work is in person-days, 60 in all. Each cook does one a day, and the team splits its time between the dishes until you cut one."
+  start: "Open the kitchen"
+  days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+  dishes:
+    email: "Email login"
+    google: "Google sign-in"
+  # In the page's order: the four options when you're behind, then carrying on as you are.
+  # `cost` is the page's own words; `see` is drafted.
+  moves:
+    - id: cut
+      label: "Cut a dish"
+      see: "Google sign-in goes up on the rail for the next release. Every cook is on email login now."
+      cost: "You can cut scope, which moves features to a later release."
+    - id: add
+      label: "Add two cooks"
+      see: "Two new cooks stand about by the door, and two of the team stop to show them round."
+      cost: "You can add people, which costs money now and often causes more delay ."
+    - id: date
+      label: "Ask to move the date"
+      see: "You walk to the pass and ask. The manager says no, and the kitchen carries on as before."
+      cost: "You can move the date, which costs trust with customers or other teams."
+    - id: rush
+      label: "Rush"
+      see: "Everyone goes faster. Plates come back cracked, and nobody stops to taste."
+      cost: "Or the team can \"just work harder\", which costs quality, testing and weekends, and leaves you with tech debt and burnout."
+    - id: cook
+      label: "Cook on"
+      see: "Steady work, split between the two dishes. Nothing changes, and you're still behind."
+      cost: "Nothing, but you're behind."
+  manager: "Your manager says the date can't move."
+  brooks:
+    law: "Brooks's law: \"adding manpower to a late software project makes it later\" (Brooks, 1975)."
+    pairs: "New people need onboarding, and every extra person adds communication paths: n people have n(n−1)/2 possible pairs."
+  # Peter's answers, word for word, and the options they explain.
+  options:
+    A: "A) Ask for two more engineers to join for the last week."
+    B: "B) Launch with email login now and add Google sign-in in the next release."
+    C: "C) Have everyone work late every night until it's done."
+  answers:
+    A: "A usually makes things later. New people need time to get up to speed, and that time comes from the team that's already behind."
+    B: "B. If the date is fixed, cut scope . The cost is that one feature arrives later, but users still get a working login page on time."
+    C: "C gives up quality and testing to save the date. Bugs in a login page are a security risk, and a tired team makes more of them."
+  # Drafted.
+  endings:
+    smaller: "On time, with a smaller menu"
+    unsafe: "On time, but not safe to serve"
+    late: "Late"
+  again: "Try another way. Your weeks stay side by side below, so you can compare them."

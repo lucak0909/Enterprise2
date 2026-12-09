@@ -1,0 +1,235 @@
+---
+title: "Corruption & Governance in Not-for-Profits"
+path: not-for-profit # founder | startup | mnc | not-for-profit
+topic_order: 3 # 
+author: "Rosie McInerney"
+status: draft # draft | review | final
+ai_use: "Claude used to research sources and to draft and edit the text and quiz."
+---
+
+## Introduction
+
+**What governance and corruption mean.** *Governance* is how an organisation is directed and held to account: who makes decisions, and who checks them. *Corruption* is "the abuse of entrusted power for private gain" ([Transparency International][ti]). The two are linked. Weak governance is usually what lets corruption happen, and what keeps it hidden.
+
+**Why not-for-profits are different.** A company has owners watching the money. A not-for-profit has none. Donors and funders give on trust, and the people it serves rarely have a say in how it is run. Oversight therefore has to come from the board, internal controls and the regulator.
+
+When that oversight fails, the damage spreads beyond one organisation. In 2013 it emerged that the Central Remedial Clinic, a Dublin charity, had used donations to top up senior salaries. Its public collections that year fell from over €400,000 to €190,000 ([UK Fundraising][crc]).
+
+**Why it matters to you.** Many of these controls now live in the systems engineers build and run: donation platforms, donor databases, finance tools and case records about the people the organisation helps. Those systems decide who can approve a payment, who can edit a record and what gets logged. In a small team, the engineer may also be the person who decides who gets access to what. If you build those systems, you are part of the organisation's governance, whether or not anyone tells you so.
+
+**The scale in Ireland.** In 2025, the Charities Regulator received 681 concerns about the country's 11,466 registered charities, up 38% on 2024 ([Irish Examiner][ie-2025], [Law Society Gazette][lsg-2026]). Governance was the most common type of concern ([QIDN][qidn]).
+
+## Key Concepts
+
+### Why are not-for-profits vulnerable to corruption?
+
+One of the biggest threats to not-for-profits is *insider fraud*, committed by someone inside the organisation: a trustee, an employee or a volunteer. A 2018 study of insider fraud in charities by the Charity Commission for England and Wales found ([Charity Commission][cc-insider]):
+
+- **Missing controls** were the main enabler in 19 of 20 cases examined.
+- **Too much trust** in one person, or a lack of challenge and oversight, enabled nearly 70% of frauds in its survey.
+- **Small teams** make it hard to separate duties. Typical failures were a single signatory on the bank account and bank statements nobody reconciled.
+- **Insiders at every level** were responsible: employees in 43% of cases, trustees in 33% and volunteers in 10%.
+
+Ireland's Charities Regulator sees the same pattern of one individual taking excessive control of a charity ([Law Society Gazette][lsg-2026]).
+
+Six ideas from charity governance, anti-corruption law and fraud prevention explain most of what goes wrong, including in the case study.
+
+### Trustee oversight
+
+- The board of trustees is legally responsible for overseeing the CEO and protecting the charity's assets.
+- Irish charities must follow the [Charities Governance Code][code]. Its six principles include *behaving with integrity*, *exercising control* and *being accountable and transparent*. A charity that does not meet one of the Code's standards must explain why.
+
+### Conflicts of interest
+
+- A conflict arises when a personal interest could influence a decision you make for the charity. For example, a trustee's company bids for the charity's IT contract.
+- The Charities Regulator says conflicts are not the problem in themselves; failing to manage them is ([Charities Regulator][cr-coi]).
+- **In software:** a conflicts register, and checks that flag a supplier whose bank details or address match a staff member's or trustee's.
+
+### Bribery and the Criminal Justice (Corruption Offences) Act 2018
+
+- **Bribery** means offering, giving, asking for or accepting a gift or advantage to influence how someone does their job. In a not-for-profit, it could be a supplier offering the person choosing a new donor database a free trip or a "consultancy fee", or a staff member taking cash to move someone up a housing list.
+- The [Criminal Justice (Corruption Offences) Act 2018][cjcoa] is Ireland's main law on bribery and corruption. It covers the private sector as well as public officials, and its explanatory memorandum says it is meant to reach voluntary bodies such as charities ([Legal 500][l500]).
+- It works both ways. *Active corruption* is offering or giving a bribe; *passive corruption* is asking for or accepting one. Most offences carry up to 10 years in prison and an unlimited fine ([gov.ie][govie-cjcoa]).
+- **The organisation can be guilty too.** Under section 18, a body corporate, such as a charity set up as a company, can be convicted if anyone acting on its behalf commits a corruption offence. Its only defence is to prove it took all reasonable steps and exercised all due diligence to prevent the offence ([gov.ie][govie-cjcoa]).
+- **It happens in tech.** A Twitter manager took bribes from Saudi officials in exchange for private details of the kingdom's critics, and was jailed for 42 months ([US DOJ][doj-twitter]). At AT&T, a fraudster paid call-centre staff more than $1 million in bribes to unlock phones, and later to install malware on the company's network ([The Record][record-att]). Engineers hold exactly this kind of access; in a not-for-profit, it could be records about vulnerable service users or donors.
+
+### Segregation of duties
+
+- No one person should control a transaction from start to finish, for example by requesting, approving and paying the same invoice.
+- **In software:** approval workflows that block self-approval, and role-based access so no single account can do everything.
+
+### The fraud triangle
+
+Fraud usually needs three things at once:
+
+![The fraud triangle: fraud needs pressure (a financial need or target), opportunity (a weakness that makes fraud possible) and rationalisation (an excuse), all at once.](/diagrams/fraud-triangle.svg)
+
+Opportunity is the easiest of the three to control ([AGA][aga]), and many of those controls are built into software.
+
+### Whistleblowing
+
+- Tips are the most common way fraud is detected. They uncovered 43% of the cases in the Association of Certified Fraud Examiners' 2024 global study ([ACFE][acfe]).
+- In Ireland, organisations with 50 or more employees must have internal channels for reporting wrongdoing, and the law protects workers who use them ([WRC][wrc]).
+- **In software:** a reporting tool that keeps the reporter's identity confidential, including from IT admins.
+
+## Case Study
+
+### Console, an Irish charity wound up in 2016
+
+Console was a suicide bereavement charity founded by Paul Kelly in 2002. It was funded in part by the HSE. An HSE audit of its 2012 to 2014 finances found serious governance failures.
+
+**Before you read on:** Console had 20 charity credit cards. Can you guess how many were held by the founder's family, and what share of all card spending went through them?
+
+<!-- Interactive idea: let the reader type or pick a guess before the audit findings are revealed (11 of 20 cards; 63% of card spending). -->
+
+**What the audit found** ([RTÉ][rte-audit]):
+
+- **One person in control.** Paul Kelly ran the charity entirely. He kept acting as a shadow director after resigning as a director in 2013.
+- **No approval for payments.** Payments to him and his wife had no contracts and no board approval.
+- **Credit cards.** The Kelly family held 11 of the charity's 20 cards. Those cards accounted for 63% of card spending, or €464,777.
+- **Cash.** There were no records of how €87,027 in cash withdrawals was used.
+- **Records.** A clothing-allowance policy dated 2010 appeared to have been created only hours before it was emailed to the auditors.
+
+Console went into liquidation in July 2016, a few weeks after RTÉ broadcast the audit findings ([RTÉ][rte-video]).
+
+**Watch:** [Console: The inside story of a con that shook the nation][rte-video] (RTÉ Prime Time, 2024). The investigation began in 2012 with a phone call from a member of the public, and it took about four years to gather the evidence. It is a reminder that tips are how most fraud comes to light.
+
+<!-- Interactive idea: embed "Console: The inside story of a con that shook the nation" if RTÉ allows embedding; otherwise show a link card. -->
+
+### Which controls would have prevented these failures?
+
+| Failure at Console | Governance concept | Control that would have helped |
+| --- | --- | --- |
+| One person in control | Trustee oversight | Board-approved roles; system access granted by role and reviewed by the board |
+| Payments to family with no approval | Conflicts of interest | Payments to related parties sent to the board for approval |
+| Family cards, 63% of spending | Segregation of duties | Card limits; statements checked by someone other than the cardholder |
+| Undocumented cash | Segregation of duties | Receipt required before a withdrawal is reconciled |
+| Policy apparently created just before the audit | Accountability and transparency | Document version history that the author cannot edit |
+
+## Exercise
+
+### Quick check
+
+Four questions, about two minutes. Pick an answer to see if you're right.
+
+**1. A software vendor bidding for a charity's new donor database offers the charity's IT lead a free trip to a conference abroad if she recommends their product. Under the Criminal Justice (Corruption Offences) Act 2018, which is true?**
+
+- a) The Act doesn't apply, because it only covers bribes to public officials
+- b) Both people commit an offence, and the vendor's company can be liable too
+- c) It's allowed if the IT lead declares the trip once the contract is signed
+- d) Only the vendor's rep commits an offence, because he made the offer
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: b)** Both people commit an offence, and the vendor's company can be liable too.
+
+The Act covers the private sector and charities, not just public officials. Offering a bribe and accepting one are both offences, and under section 18 a company can be liable for what someone does on its behalf.
+
+</details>
+
+**2. A charity's board wants to reduce fraud risk. Which measure reduces opportunity rather than pressure or rationalisation?**
+
+- a) A financial wellbeing programme for staff
+- b) Ethics training on the charity's code of conduct
+- c) A pay rise for the finance team
+- d) Requiring two people to approve payments over €2,000
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: d)** Requiring two people to approve payments over €2,000.
+
+A second approver removes the chance to act alone, which is the opportunity. The wellbeing programme and the pay rise address pressure; ethics training addresses rationalisation.
+
+</details>
+
+**3. At a small charity, the finance officer can add new suppliers, approve invoices and release payments. She has worked there for 15 years and nothing has gone wrong. What is the main problem?**
+
+- a) There is no problem, because she is trusted and the books balance
+- b) It is a conflict of interest
+- c) There is no segregation of duties: one person controls a payment from start to finish
+- d) It only becomes a problem once a fraud is found
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: c)** There is no segregation of duties: one person controls a payment from start to finish.
+
+The risk exists before anything goes wrong. In the Charity Commission's study, missing controls were the main enabler in 19 of 20 insider fraud cases, and too much trust in one person was the most common factor in its survey.
+
+</details>
+
+**4. A Twitter manager took bribes from Saudi officials, and AT&T call-centre staff took more than $1 million in bribes from a fraudster. What were they being paid for?**
+
+- a) Their access to systems and data
+- b) Their seniority in the company
+- c) Their control over the company's budget
+- d) Their influence over which suppliers got contracts
+
+<details>
+<summary>Show answer</summary>
+
+**Answer: a)** Their access to systems and data.
+
+The bribes paid for what their logins let them do: look up private user details, unlock phones and install malware on the network. In a not-for-profit, the same goes for anyone with access to donor or service-user records, including engineers.
+
+</details>
+
+## Play it: Protect the charity
+
+You are the only software engineer at a small charity, with 10 points to spend on controls for the year. Pick your controls, then watch the year play out and see which incidents they catch.
+
+<!-- interactive: protect-the-charity -->
+
+## Additional Resources
+
+- [Charities Governance Code][code]: the standards Irish charities must meet, with a checklist.
+- [Focus on insider fraud in charities][cc-insider]: the Charity Commission's research on how and why insider fraud happens.
+- [Red Flags in Public Procurement][ocp]: how to detect corruption risks in data, with indicators you can build into software.
+- [Criminal Justice (Corruption Offences) Act 2018][cjcoa]: the full text of Ireland's anti-corruption law, on the Irish Statute Book.
+
+
+**Sources:**
+
+- [Transparency International: What is corruption?][ti]
+- [UK Fundraising: Central Remedial Clinic donations fall][crc]
+- [Irish Examiner: Charities Regulator received 681 complaints][ie-2025]
+- [Law Society Gazette: Governance issues linger at some charities][lsg-2026]
+- [QIDN: Charities Regulator 2025 annual report][qidn]
+- [Charity Commission: Focus on insider fraud in charities][cc-insider]
+- [Charities Regulator: Charities Governance Code][code]
+- [Charities Regulator: Guide to managing conflicts of interest][cr-coi]
+- [Irish Statute Book: Criminal Justice (Corruption Offences) Act 2018][cjcoa]
+- [Legal 500: Anti-corruption legislation passed][l500]
+- [gov.ie: Commencement of the Criminal Justice (Corruption Offences) Act 2018][govie-cjcoa]
+- [US DOJ: Former Twitter employee sentenced to 42 months][doj-twitter]
+- [The Record: Man who bribed AT&T employees to install malware gets 12 years][record-att]
+- [AGA: The fraud triangle][aga]
+- [ACFE: Occupational Fraud 2024, A Report to the Nations][acfe]
+- [WRC: Obligations under the Protected Disclosures (Amendment) Act 2022][wrc]
+- [RTÉ: Interim report raises concerns over Console][rte-audit]
+- [RTÉ Prime Time: Console, the inside story of a con that shook the nation][rte-video]
+
+<!-- Reference link definitions used throughout the page. -->
+
+[ti]: https://www.transparency.org/en/what-is-corruption
+[crc]: https://fundraising.co.uk/?p=205309
+[ie-2025]: https://www.irishexaminer.com/news/arid-41882842.html
+[lsg-2026]: https://production.lawsociety.ie/gazette/top-stories/2026/july/governance-issues-linger-at-some-charities/
+[qidn]: https://qidn.ie/?p=3095
+[cc-insider]: https://www.gov.uk/government/publications/focus-on-insider-fraud-in-charities/focus-on-insider-fraud-research-report
+[code]: https://www.charitiesregulator.ie/en/information-for-charities/charities-governance-code
+[cr-coi]: https://www.charitiesregulator.ie/ga/faisnéis-don-phobal/ár-nuacht/2018/may/charities-regulator-launches-guide-to-help-charity-trustees-manage-conflicts-of-interest
+[cjcoa]: https://www.irishstatutebook.ie/eli/2018/act/9/enacted/en
+[l500]: https://www.legal500.com/intelligence/ireland/criminal-law/anti-corruption-legislation-passed
+[govie-cjcoa]: https://www.gov.ie/en/department-of-justice-home-affairs-and-migration/press-releases/minister-flanagan-announces-commencement-of-criminal-justice-corruption-offences-act-2018/
+[doj-twitter]: https://www.justice.gov/opa/pr/former-twitter-employee-sentenced-42-months-federal-prison-acting-foreign-agent
+[record-att]: https://therecord.media/man-who-bribed-att-employees-to-install-malware-on-the-companys-network-gets-12-years-in-prison/
+[aga]: https://www.agacgfm.org/resource/the-fraud-triangle/
+[acfe]: https://legacy.acfe.com/report-to-the-nations/2024/
+[wrc]: https://workplacerelations.ie/en/what_you_should_know/employer-obligations/protection-of-whistleblowers/new-obligations-under-the-protected-disclosures-amendment-act-2022/
+[rte-audit]: https://www.rte.ie/news/2016/0628/798832-console-investigations
+[rte-video]: https://www.rte.ie/news/primetime/2024/0222/1433824-console-inside-story/
+[ocp]: https://open-contracting.org/redflags
+ 

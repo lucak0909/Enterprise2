@@ -1,0 +1,602 @@
+/*
+ * Six-Lap Grand Prix. The stage is 160 x 90 art pixels, shown at a whole-number scale (--s): 1x
+ * below 320px of game width, 2x on a phone, 3x from 480px. Under it: the dashboard (four meters),
+ * then the panel with the author's words and the buttons. The game sits inside .prose, so its
+ * paragraphs, lists, tables and quotes are reset here.
+ */
+.game {
+  container-type: inline-size;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --kerb: #e04848;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px 0;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.5;
+  scroll-margin-top: 100px;
+}
+
+.game p,
+.game ul,
+.game ol,
+.game blockquote,
+.game table {
+  margin: 0;
+  padding: 0;
+}
+.game li {
+  margin: 0;
+  list-style: none;
+}
+.game li::marker {
+  content: none;
+}
+.game blockquote {
+  border: 0;
+  font-style: normal;
+}
+
+/* ---------- the stage ---------- */
+.stageArea {
+  --s: 1;
+  --px: calc(1px * var(--s));
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+@container (min-width: 320px) {
+  .stageArea {
+    --s: 2;
+  }
+}
+@container (min-width: 480px) {
+  .stageArea {
+    --s: 3;
+  }
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  width: calc(160 * var(--px));
+  height: calc(90 * var(--px));
+  background: #140e30 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 4px #0b0820, 0 0 0 8px var(--line);
+}
+.garage {
+  background-image: url(/pixel/games/six-lap-grand-prix/garage.png);
+}
+.podium {
+  background-image: url(/pixel/games/six-lap-grand-prix/podium.png);
+}
+
+.img,
+.kart {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(calc(var(--x) * var(--px)), calc(var(--y) * var(--px)));
+}
+.img {
+  width: calc(var(--w) * var(--px));
+  height: calc(var(--h) * var(--px));
+  background: 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.kart {
+  width: calc(48 * var(--px));
+  height: calc(28 * var(--px));
+}
+.kartSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The circuit: two layers, each two loops wide, so they can scroll one loop and start again. */
+.layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(640 * var(--px));
+  background-repeat: repeat-x;
+  background-position: 0 0;
+  image-rendering: pixelated;
+}
+.far {
+  height: calc(56 * var(--px));
+  background-image: url(/pixel/games/six-lap-grand-prix/far.png);
+  background-size: calc(320 * var(--px)) 100%;
+}
+.near {
+  height: calc(90 * var(--px));
+  background-image: url(/pixel/games/six-lap-grand-prix/near.png);
+  background-size: calc(320 * var(--px)) 100%;
+}
+
+/* The trailer's shutter comes down when the plan is locked. */
+.shutter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(144 * var(--px));
+  height: calc(22 * var(--px));
+  transform: translate(calc(var(--x) * var(--px)), calc(var(--y) * var(--px)));
+  background: url(/pixel/games/six-lap-grand-prix/shutter.png) 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  clip-path: inset(0 0 100% 0);
+}
+.shut {
+  clip-path: inset(0);
+}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* The drive: the near layer passes one loop in two seconds, the far one half that. */
+  .rolling.near {
+    animation: roll 2s linear both;
+  }
+  .rolling.far {
+    animation: rollFar 2s linear both;
+  }
+  .driving {
+    animation: bob 200ms steps(1) 10;
+  }
+  .rolling ~ .puff {
+    animation: drift 2s linear both;
+  }
+  .shutter {
+    transition: clip-path 280ms var(--ease-out);
+  }
+  /* The warning light blinks five times, then stays lit. */
+  .warning {
+    background-size: 200% 100%;
+    animation: blink 600ms steps(1) 5;
+  }
+}
+.warning {
+  background-size: 200% 100%;
+  background-position: 0 0;
+}
+
+@keyframes roll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes rollFar {
+  to {
+    transform: translateX(-25%);
+  }
+}
+@keyframes bob {
+  50% {
+    translate: 0 calc(-1 * var(--px));
+  }
+}
+@keyframes drift {
+  to {
+    translate: calc(-12 * var(--px)) calc(-3 * var(--px));
+    opacity: 0.4;
+  }
+}
+@keyframes blink {
+  50% {
+    background-position: 100% 0;
+  }
+}
+
+/* ---------- laps ---------- */
+.laps {
+  display: flex;
+  gap: 6px;
+}
+.laps li {
+  width: 14px;
+  height: 10px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+}
+.laps .done {
+  background: repeating-conic-gradient(#fffdf7 0 25%, #140e30 0 50%) 0 0 / 5px 5px;
+  box-shadow: inset 0 0 0 2px #fffdf7;
+}
+.laps .now {
+  background: var(--accent);
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+/* ---------- the dashboard ---------- */
+.dash {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 10px;
+  background: #0b0820;
+  box-shadow: 0 0 0 3px var(--line);
+}
+@container (min-width: 600px) {
+  .dash {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.gauge {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px;
+  background: var(--panel-deep);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.gauge dt {
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.gauge dd {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  font-family: var(--font-pixel-stack);
+  font-size: 14px;
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+}
+.big {
+  font-size: 18px;
+  color: var(--gold);
+}
+.reading {
+  white-space: nowrap;
+}
+.cells {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 2px;
+  height: 10px;
+}
+.cells span {
+  background: #241e4e;
+}
+.fuel .on {
+  background: var(--accent);
+}
+.runway .on {
+  background: #7cc0f0;
+}
+.debt .on {
+  background: #c4c2d6;
+}
+
+/* ---------- the panel ---------- */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px;
+  background: var(--panel-deep);
+  box-shadow: 0 0 0 3px var(--line);
+}
+
+.stageName {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--accent);
+}
+.event {
+  padding: 2px 6px;
+  background: #2a2458;
+  color: var(--gold);
+}
+
+.game .heading {
+  margin: 0;
+  font-family: var(--font-body-stack, inherit);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-strong);
+  scroll-margin-top: 100px;
+}
+.game .heading:focus {
+  outline: none;
+}
+.game .heading:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.game .gold {
+  color: var(--gold);
+}
+.game .silver {
+  color: #d4d2ea;
+}
+.game .bronze {
+  color: #e8a86e;
+}
+
+.game .quote {
+  padding: 10px 14px;
+  background: #1e1844;
+  box-shadow: inset 4px 0 0 var(--accent);
+  color: var(--text-strong);
+}
+.game .quote footer {
+  margin-top: 4px;
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.outcome {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #120c2e;
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.you {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.tag {
+  margin-right: 6px;
+  padding: 2px 6px;
+  background: var(--accent);
+  color: #000;
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  font-weight: 400;
+  vertical-align: 2px;
+}
+.deltas {
+  font-family: var(--font-pixel-stack);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--gold);
+}
+.closing {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+/* ---------- buttons ---------- */
+.choices,
+.yard {
+  display: grid;
+  gap: 10px;
+}
+
+.btn,
+.crate {
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms var(--ease-out), box-shadow 160ms ease, background-color 160ms ease;
+}
+.btn:active,
+.crate:active:not([aria-disabled="true"]) {
+  transform: scale(0.97);
+}
+.btn:focus-visible,
+.crate:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 16px;
+  font: 600 16px/1.35 var(--font-body-stack, inherit);
+  text-align: left;
+}
+.primary {
+  width: 100%;
+  justify-content: center;
+  background: var(--accent);
+  color: #000;
+  text-align: center;
+}
+.secondary {
+  align-self: start;
+  background: var(--panel);
+  color: var(--text-strong);
+  box-shadow: inset 0 0 0 3px var(--line-strong);
+}
+.choice {
+  width: 100%;
+  justify-content: flex-start;
+  background: var(--panel);
+  color: var(--text-strong);
+  box-shadow: inset 0 0 0 3px var(--line-strong);
+}
+.icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  background: 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover {
+    background: color-mix(in srgb, var(--accent) 80%, #fff);
+  }
+  .choice:hover,
+  .secondary:hover,
+  .crate:hover:not([aria-disabled="true"]) {
+    box-shadow: inset 0 0 0 3px var(--accent);
+  }
+}
+
+/* A crate in the yard: the crate itself (as long as its effort), then its name, effort and score. */
+.crate {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  background: var(--panel);
+  color: var(--text-strong);
+  box-shadow: inset 0 0 0 3px var(--line-strong);
+  font: 600 16px/1.35 var(--font-body-stack, inherit);
+  text-align: left;
+}
+.crateArt {
+  --s: 1;
+  max-width: 100%;
+  width: calc(var(--w) * var(--s) * 1px);
+  height: calc(16px * var(--s));
+  background: 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+@container (min-width: 320px) {
+  .crateArt {
+    --s: 2;
+  }
+}
+.crateName {
+  color: var(--text-strong);
+}
+.crateNums {
+  font-family: var(--font-pixel-stack);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--gold);
+}
+.reason {
+  font-weight: 400;
+  color: var(--muted);
+}
+.off {
+  cursor: not-allowed;
+  background: #120c2e;
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.off .crateArt {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+.off .crateName,
+.off .crateNums {
+  color: var(--muted);
+}
+
+/* ---------- the podium's scorecard ---------- */
+/* .game first, so the page's own table styles (accent header, zebra rows, phone cards) stay out. */
+.game .scorecard {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.game .scorecard caption {
+  padding-bottom: 6px;
+  text-align: left;
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  color: var(--accent);
+}
+.game .scorecard thead {
+  display: table-header-group;
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+}
+.game .scorecard tbody {
+  display: table-row-group;
+}
+.game .scorecard tr {
+  display: table-row;
+  padding: 0;
+  background: none;
+}
+.game .scorecard th,
+.game .scorecard td {
+  display: table-cell;
+  max-width: none;
+  padding: 8px;
+  border: 0;
+  border-top: 2px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  background: none;
+  color: var(--text);
+  font-weight: 400;
+}
+.game .scorecard thead th {
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  color: var(--muted);
+}
+.game .scorecard tbody th {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.game .grade {
+  font-family: var(--font-pixel-stack);
+  font-size: 16px;
+  text-align: center;
+}
+.game .gA {
+  color: var(--ok);
+}
+.game .gB {
+  color: var(--gold);
+}
+.game .gC {
+  color: var(--bad);
+}
+@container (max-width: 479px) {
+  /* On a phone each row stacks: the concept and grade, then why. */
+  .game .scorecard thead {
+    display: none;
+  }
+  .game .scorecard tbody {
+    display: block;
+  }
+  .game .scorecard tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    border-top: 2px solid var(--line);
+  }
+  .game .scorecard th,
+  .game .scorecard td {
+    display: block;
+    border-top: 0;
+  }
+  .game .scorecard tbody td:last-child {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+}
+
+/* Places whose picture is built from layers rather than one image. */
+.track,
+.trailer {
+  background-color: #8ea0c4;
+}

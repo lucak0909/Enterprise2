@@ -1,0 +1,7 @@
+# Protect the charity: a hand-built component
+# (components/interactive/ProtectTheCharityGame.tsx). Its controls, costs and
+# incidents live in components/interactive/protectTheCharity.data.ts: edit the
+# wording there.
+id: protect-the-charity
+title: "Protect the Charity"
+component: protect-the-charity

@@ -1,0 +1,165 @@
+/*
+ * Raise a Bot: the keyring gadget (96 x 120 art at 3x) beside a card with the decision. Phone first:
+ * the card sits under the gadget; from 640px wide they sit side by side.
+ */
+.game {
+  --lcd: #a8b496;
+  --ink: #26301e;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  container-type: inline-size;
+  max-width: 880px;
+  padding: 16px;
+  color: var(--text);
+  background: var(--panel);
+  box-shadow: inset 4px 4px 0 var(--line-strong), inset -4px -4px 0 var(--panel-deep);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+/* The container query can't style the element it measures, so the grid is one level in. */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 16px; }
+
+/* The page's .prose styles reach in here (two classes beat .prose + an element). */
+.game.game :is(h3, p, ul, li) { margin: 0; padding: 0; max-width: none; list-style: none; font: inherit; color: inherit; }
+.game.game li::marker { content: none; }
+.game.game strong { color: var(--text-strong); }
+
+/* ---------- the gadget ---------- */
+
+.gadget { position: relative; width: 288px; height: 360px; flex: none; }
+.shell { position: absolute; inset: 0; width: 288px; height: 360px; }
+
+.screen { position: absolute; left: 75px; top: 99px; width: 138px; height: 120px; overflow: hidden; }
+
+.bot {
+  position: absolute;
+  left: 21px;
+  top: 0;
+  width: 96px;
+  height: 96px;
+  background-size: 192px 96px;
+  image-rendering: pixelated;
+  animation: frames 1.2s steps(2, jump-none) 4;
+}
+.bot[data-mood="glitch"] { animation-duration: 0.5s; animation-iteration-count: 10; }
+@keyframes frames {
+  from { background-position: 0 0; }
+  to { background-position: -96px 0; }
+}
+
+.signal,
+.bubble { position: absolute; top: 4px; right: 4px; display: grid; }
+.bubble { left: 4px; right: auto; padding: 3px; background: #fffdf7; box-shadow: 0 0 0 3px var(--ink); }
+.signal[data-blink] { animation: blink 0.8s steps(1) 6; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.status {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--ink);
+}
+
+.keys { position: absolute; left: 60px; top: 254px; display: flex; gap: 16px; }
+.key {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  background: url("/pixel/games/raise-a-bot/button.png") center / 36px 36px no-repeat;
+  image-rendering: pixelated;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.key:active { transform: scale(0.94); }
+.key:disabled { cursor: default; opacity: 0.55; transform: none; }
+.key:focus-visible { outline: 3px solid var(--text-strong); outline-offset: 0; border-radius: 50%; }
+
+/* ---------- the card ---------- */
+
+.card { display: grid; gap: 12px; align-content: start; width: 100%; min-width: 0; }
+.game.game .title { font-family: var(--font-pixel-stack); font-size: 13px; color: var(--accent); }
+.game.game .heading { font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--text-strong); }
+.heading:focus { outline: none; }
+.heading:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+.game.game .choices { display: grid; gap: 8px; }
+.choice,
+.go {
+  min-height: 44px;
+  border: 0;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.choice {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  color: var(--text);
+  background: var(--panel-deep);
+  box-shadow: inset 0 0 0 2px var(--line);
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+}
+.choice[data-sel] { box-shadow: inset 0 0 0 3px var(--accent); }
+.letter { font-family: var(--font-pixel-stack); font-size: 13px; line-height: 1.8; color: var(--accent); }
+.go {
+  justify-self: start;
+  padding: 10px 16px;
+  color: #0b0820;
+  background: var(--accent);
+  font-family: var(--font-pixel-stack);
+  font-size: 13px;
+}
+.choice:active,
+.go:active { transform: scale(0.97); }
+.choice:focus-visible,
+.go:focus-visible { outline: 3px solid var(--text-strong); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .choice:not([data-sel]):hover { box-shadow: inset 0 0 0 2px var(--text); }
+}
+
+.feedback { display: grid; gap: 6px; padding: 12px; background: var(--panel-deep); }
+.game.game .chose { font-size: 15px; color: var(--muted); }
+.game.game .reminder { font-size: 18px; }
+
+/* Meters in the pet's style: a square that fills when its decision went well. */
+.game.game .meters { display: flex; flex-wrap: wrap; gap: 6px 14px; font-family: var(--font-pixel-stack); font-size: 11px; line-height: 1.4; color: var(--muted); }
+.meters li { display: flex; align-items: center; gap: 6px; }
+.pip { width: 12px; height: 12px; box-shadow: inset 0 0 0 2px var(--muted); }
+.meters li[data-full] { color: var(--text-strong); }
+.meters li[data-full] .pip { background: var(--lcd); box-shadow: inset 0 0 0 2px var(--text-strong); }
+
+/* Too narrow for 3x (a 320px phone): draw the gadget at exactly 2x. Its keys stay over 24px, and
+   the full-size option buttons beside it are 44px. */
+@container (max-width: 319px) {
+  .gadget { transform: scale(calc(2 / 3)); transform-origin: top center; margin-bottom: -120px; }
+}
+
+@container (min-width: 640px) {
+  .layout { grid-template-columns: auto minmax(0, 1fr); align-items: start; justify-items: stretch; gap: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bot,
+  .signal[data-blink] { animation: none; }
+  .key,
+  .choice,
+  .go { transition: none; }
+  .key:active,
+  .choice:active,
+  .go:active { transform: none; }
+}

@@ -1,0 +1,17 @@
+{
+  "note": "The office at midnight. # wall, . floor, D a desk with a screen (each haunted by one wisp), S where you start. Read by logic.ts and scripts/pixel/scenes/games/ghost-hunt.mjs.",
+  "tile": 12,
+  "rows": [
+    "#############",
+    "#...#...#...#",
+    "#.D.#.D.#.D.#",
+    "#...........#",
+    "##.##.#.##.##",
+    "#.....S.....#",
+    "#.D.##.##.D.#",
+    "#...#...#...#",
+    "#.#.#.D.#.#.#",
+    "#...........#",
+    "#############"
+  ]
+}

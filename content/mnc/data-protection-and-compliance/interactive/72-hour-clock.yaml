@@ -1,0 +1,83 @@
+# Defuse the Device: Sarah's "The 72-Hour Clock", played on an incident case with three modules.
+# The scenario, decisions, options and outcome notes are all hers, word for word. Each decision's
+# outcome note is the feedback for every option in it, as on the page. Claude wrote only the start
+# label and the ending title (draft_by). `picture:` names a module drawn in
+# scripts/pixel/scenes/games/defuse-the-device.mjs. The hidden `clock` meter is the lid's story time:
+# 72 hours left at Tuesday 10:00, 25 left at Thursday 09:00 (47 hours in), the only times in her text.
+id: 72-hour-clock
+title: "The 72-Hour Clock"
+device: defuse-the-device
+draft_by: claude
+intro:
+  - "**Tuesday, 10:00.** While debugging, you find a storage bucket that has been publicly readable for two weeks."
+  - "It contains CSV exports of names, emails and order histories for about 40,000 EU customers."
+  - "Make three decisions."
+startLabel: "Start module 1"
+start: d1
+
+meters:
+  - { id: clock, label: "Hours left", start: 72, min: 0, max: 72, hidden: true }
+  - { id: m1, label: "Module 1", start: 0, min: 0, max: 1 }
+  - { id: m2, label: "Module 2", start: 0, min: 0, max: 1 }
+  - { id: m3, label: "Module 3", start: 0, min: 0, max: 1 }
+
+scenes:
+  - id: d1
+    picture: chat
+    stage: "Tuesday, 10:00"
+    title: "Decision 1"
+    body: "What do you do first?"
+    next: d2
+    choices:
+      - id: quiet-fix
+        label: "Quietly fix it."
+        feedback: "**1: B.** Hiding it turns a mistake into a cover-up; the 72-hour clock may already be running."
+      - id: report
+        label: "Fix it and report it via the incident channel."
+        effects: { m1: 1 }
+        feedback: "**1: B.** Hiding it turns a mistake into a cover-up; the 72-hour clock may already be running."
+      - id: slack
+        label: "Post it in team Slack."
+        feedback: "**1: B.** Hiding it turns a mistake into a cover-up; the 72-hour clock may already be running."
+
+  - id: d2
+    picture: logs
+    title: "Decision 2"
+    body: "The incident team asks what to check first."
+    next: d3
+    choices:
+      - id: access-logs
+        label: "Access logs: was it downloaded?"
+        effects: { m2: 1, clock: -47 }
+        feedback: "**2: A.** Risk depends on whether data was accessed. Incident reviews are blameless."
+      - id: who-wrote
+        label: "Who wrote the config."
+        effects: { clock: -47 }
+        feedback: "**2: A.** Risk depends on whether data was accessed. Incident reviews are blameless."
+      - id: file-sizes
+        label: "File sizes."
+        effects: { clock: -47 }
+        feedback: "**2: A.** Risk depends on whether data was accessed. Incident reviews are blameless."
+
+  - id: d3
+    picture: hotline
+    stage: "Thursday 09:00 (47 hours in)"
+    title: "Decision 3"
+    body: "Logs show unknown IPs downloaded the files. Notify the DPC?"
+    next: end
+    choices:
+      - id: no-passwords
+        label: "No, since there were no passwords or card details."
+        feedback: "**3: B.** The clock started when the company became aware (Tuesday 10:00). Names and emails enable phishing, so this is a risk to people's rights. You can notify in phases if facts are still missing (Art. 33(4))."
+      - id: before-friday
+        label: "Yes, before Friday 10:00."
+        effects: { m3: 1 }
+        feedback: "**3: B.** The clock started when the company became aware (Tuesday 10:00). Names and emails enable phishing, so this is a risk to people's rights. You can notify in phases if facts are still missing (Art. 33(4))."
+      - id: wait
+        label: "Wait until the investigation is fully finished."
+        feedback: "**3: B.** The clock started when the company became aware (Tuesday 10:00). Names and emails enable phishing, so this is a risk to people's rights. You can notify in phases if facts are still missing (Art. 33(4))."
+
+endings:
+  - id: open
+    title: "The case is open"
+    text: "**Breaches** (Arts. 33–34): notify the regulator **within 72 hours** of becoming aware, and tell affected users if the risk is high. Accidental internal exposure counts."

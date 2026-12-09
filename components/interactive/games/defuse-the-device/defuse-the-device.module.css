@@ -1,0 +1,232 @@
+/*
+ * Defuse the Device: the desk scene (160 x 100 art) with the case on it, above a card with the module.
+ * Everything on the desk is placed in art pixels times --s (2 on phones, 3 from 560px), so it stays on
+ * the pixel grid. The positions match scripts/pixel/scenes/games/defuse-the-device.mjs.
+ */
+.game {
+  --s: 2;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --amber: #f2b42e;
+  container-type: inline-size;
+  max-width: 880px;
+  padding: 16px;
+  color: var(--text);
+  background: var(--panel);
+  box-shadow: inset 4px 4px 0 var(--line-strong), inset -4px -4px 0 var(--panel-deep);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+/* The page's .prose styles reach in here (two classes beat .prose + an element). */
+.game.game :is(h3, p, ul, ol, li) { margin: 0; padding: 0; max-width: none; list-style: none; font: inherit; color: inherit; }
+.game.game li::marker { content: none; }
+.game.game strong { color: var(--text-strong); font-weight: 700; }
+.game.game em { font-style: normal; color: var(--muted); }
+.game.game img { margin: 0; max-width: none; border: 0; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 16px; }
+
+/* ---------- the desk ---------- */
+
+/* On the narrowest phones the desk is wider than the game: crop its edges, keep the case whole. */
+.stageWrap { display: grid; justify-content: center; width: 100%; overflow: hidden; }
+.stage {
+  position: relative;
+  width: calc(var(--s) * 160px);
+  height: calc(var(--s) * 100px);
+  flex: none;
+}
+@container (min-width: 520px) {
+  .stage { --s: 3; }
+}
+.stage img { position: absolute; display: block; }
+.desk { left: 0; top: 0; width: 100%; height: 100%; }
+
+.caseClosed,
+.caseOpen { position: absolute; left: calc(var(--s) * 32px); }
+.caseClosed { top: calc(var(--s) * 34px); width: calc(var(--s) * 96px); height: calc(var(--s) * 60px); }
+.caseOpen { top: calc(var(--s) * 18px); width: calc(var(--s) * 96px); height: calc(var(--s) * 76px); }
+.caseClosed img,
+.caseOpen img { position: static; width: 100%; height: 100%; }
+
+/* A wrong cut buzzes the case: one art pixel side to side, three times, then still. */
+.caseClosed[data-buzz] { animation: buzz 300ms cubic-bezier(0.77, 0, 0.175, 1) 1; }
+@keyframes buzz {
+  0%, 100% { transform: translateX(0); }
+  17%, 50%, 83% { transform: translateX(calc(var(--s) * -1px)); }
+  33%, 67% { transform: translateX(calc(var(--s) * 1px)); }
+}
+
+.clock {
+  position: absolute;
+  left: calc(var(--s) * 63px);
+  top: calc(var(--s) * 45px);
+  display: flex;
+  gap: calc(var(--s) * 1px);
+}
+.clock img { position: static; height: calc(var(--s) * 11px); }
+.digit { width: calc(var(--s) * 7px); }
+.colon { width: calc(var(--s) * 3px); }
+
+.light,
+.alarm { width: calc(var(--s) * 8px); height: calc(var(--s) * 8px); }
+.light { top: calc(var(--s) * 64px); }
+.alarm { left: calc(var(--s) * 108px); top: calc(var(--s) * 45px); }
+/* The alarm light flashes three times, then stays lit. */
+.alarm[data-on] { animation: flash 900ms steps(1) 1; }
+@keyframes flash {
+  0%, 33%, 67% { opacity: 1; }
+  17%, 50%, 83% { opacity: 0.25; }
+}
+
+/* ---------- the card ---------- */
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  width: 100%;
+  max-width: 720px;
+  min-height: 560px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+  background: var(--panel-deep);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.counter,
+.when,
+.score {
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.counter { color: var(--accent, #5fb6ff); }
+.when { color: var(--amber); }
+
+.heading {
+  font-weight: 600 !important;
+  font-size: 20px !important;
+  line-height: 1.3 !important;
+  color: var(--text-strong) !important;
+}
+.heading:focus { outline: none; }
+.heading:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.question { font-size: 18px; color: var(--text-strong); }
+
+.face { width: 192px; height: 112px; justify-self: center; }
+@container (min-width: 520px) {
+  .face { width: 288px; height: 168px; }
+}
+
+.wires { display: grid; gap: 8px; }
+
+.choice {
+  display: grid;
+  grid-template-columns: 96px auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 12px 8px 8px;
+  border: 0;
+  text-align: left;
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--text);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button.choice { cursor: pointer; user-select: none; -webkit-user-select: none; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+button.choice:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  button.choice:hover { background: #241c56; }
+}
+button.choice:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.choice[data-dim] { color: var(--muted); }
+.choice[data-cut] { box-shadow: inset 0 0 0 2px var(--gold); }
+
+.wire { width: 96px; height: 20px; }
+.letter {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  color: #000;
+  background: var(--gold);
+}
+.label { min-width: 0; overflow-wrap: anywhere; }
+
+/* On a narrow phone the wire sits above its words. */
+@container (max-width: 400px) {
+  .choice { grid-template-columns: auto minmax(0, 1fr); }
+  .wire { grid-column: 1 / -1; }
+}
+
+.feedback {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  background: var(--panel);
+  box-shadow: inset 4px 0 0 var(--bad);
+}
+.feedback[data-right] { box-shadow: inset 4px 0 0 var(--ok); }
+.verdict { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--bad) !important; }
+.feedback[data-right] .verdict { color: var(--ok) !important; }
+.verdict img { width: 16px; height: 16px; flex: none; }
+
+.score { color: var(--gold); }
+
+.timeline { display: grid; gap: 0; }
+.timeline li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  grid-template-areas: "dot when" "dot what";
+  column-gap: 12px;
+  padding: 8px 0 8px 0;
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.timeline li > img,
+.flag { grid-area: dot; width: 16px; height: 16px; margin-top: 4px !important; }
+.flag { background: repeating-conic-gradient(#fff 0 25%, #000 0 50%) 0 0 / 8px 8px; }
+.tlWhen { grid-area: when; font-family: var(--font-pixel-stack); font-size: 11px; line-height: 1.8; color: var(--amber); }
+.tlWhat { grid-area: what; }
+
+.reminder { padding: 12px; background: var(--panel); }
+
+.go {
+  justify-self: start;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 0;
+  font-family: var(--font-pixel-stack);
+  font-size: 12px;
+  line-height: 1.4;
+  color: #000;
+  background: var(--gold);
+  box-shadow: 4px 4px 0 #000;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.go:active { transform: scale(0.97); }
+.go:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .caseClosed[data-buzz],
+  .alarm[data-on] { animation: none; }
+  button.choice,
+  .go { transition: none; }
+  button.choice:active,
+  .go:active { transform: none; }
+}

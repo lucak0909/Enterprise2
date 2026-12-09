@@ -1,0 +1,455 @@
+/*
+ * Ghost Hunt. The office maze is 13 x 11 tiles of 12 art pixels, shown at a whole-number scale (--s):
+ * 2x on a phone (312px), 3x from 600px wide. The console beside it (below it on a phone) holds the
+ * words and the buttons. The scale is the largest whole number the game's own width allows (container
+ * queries below). The game sits inside .prose, so its paragraphs, lists and code are reset here.
+ */
+.game {
+  container-type: inline-size;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --night: #0b1030;
+  --glow: #7cc0f0;
+  --green: #3df5a0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.5;
+  scroll-margin-top: 100px;
+}
+
+.game p,
+.game ul,
+.game ol {
+  margin: 0;
+  padding: 0;
+}
+.game li {
+  margin: 0;
+  list-style: none;
+}
+.game li::marker {
+  content: none;
+}
+
+.stageArea,
+.console {
+  --s: 1;
+  --tile: calc(12px * var(--s));
+}
+@container (min-width: 320px) {
+  .stageArea,
+  .console {
+    --s: 2;
+  }
+}
+@container (min-width: 480px) {
+  .stageArea,
+  .console {
+    --s: 3;
+  }
+}
+
+.stageArea {
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------- the office ---------- */
+.office {
+  position: relative;
+  flex: none;
+  width: calc(13 * var(--tile));
+  height: calc(11 * var(--tile));
+  background: url(/pixel/games/ghost-hunt/office-dark.png) 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 4px var(--night), 0 0 0 8px var(--line);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.office:focus {
+  outline: none;
+}
+.office:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 10px;
+}
+
+.floorLit {
+  position: absolute;
+  inset: 0;
+  background: url(/pixel/games/ghost-hunt/office-lit.png) 0 0 / 100% 100% no-repeat;
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out);
+}
+.lit .floorLit {
+  opacity: 1;
+}
+
+.sprite {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--tile);
+  height: var(--tile);
+  background: 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  transform: translate(calc(var(--x) * var(--tile)), calc(var(--y) * var(--tile)));
+}
+
+/* The torch: hard-edged rings of dark round you, so only the corridor near you is clear. */
+.dark {
+  position: absolute;
+  inset: 0;
+  --cx: calc((var(--x) + 0.5) * var(--tile));
+  --cy: calc((var(--y) + 0.5) * var(--tile));
+  background: radial-gradient(
+    circle at var(--cx) var(--cy),
+    transparent 0 calc(var(--tile) * 1.7),
+    rgb(4 4 18 / 0.5) calc(var(--tile) * 1.7) calc(var(--tile) * 3),
+    rgb(4 4 18 / 0.78) calc(var(--tile) * 3)
+  );
+  pointer-events: none;
+  transition: opacity 700ms var(--ease-out);
+}
+.lit .dark {
+  opacity: 0;
+}
+
+.glow,
+.trap {
+  z-index: 1;
+}
+.wisp {
+  z-index: 2;
+  /* Two frames side by side: the strip is twice as wide as a tile. */
+  background-size: 200% 100%;
+}
+.you {
+  z-index: 3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Idle bob, for about five seconds only. */
+  .wisp:not(.held) {
+    animation: bob 1s steps(1) 5;
+  }
+  .trapped {
+    animation: intoTrap 420ms var(--ease-in-out) forwards;
+  }
+  .harmless {
+    animation: driftOff 650ms var(--ease-out) forwards;
+  }
+  .slipped {
+    animation: slip 450ms var(--ease-in-out) forwards;
+  }
+  .trap {
+    animation: trapIn 220ms var(--ease-out);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trapped,
+  .harmless,
+  .slipped {
+    animation: fadeOut 300ms ease forwards;
+  }
+}
+
+@keyframes bob {
+  50% {
+    background-position: 100% 0;
+  }
+}
+@keyframes intoTrap {
+  to {
+    transform: translate(calc(var(--x) * var(--tile)), calc((var(--y) + 0.25) * var(--tile))) scale(0.4);
+    opacity: 0;
+  }
+}
+@keyframes driftOff {
+  to {
+    transform: translate(calc(var(--x) * var(--tile)), calc((var(--y) - 1.5) * var(--tile)));
+    opacity: 0;
+  }
+}
+@keyframes slip {
+  to {
+    transform: translate(calc((var(--x) + var(--dx, 0)) * var(--tile)), calc((var(--y) + var(--dy, -1)) * var(--tile)));
+    opacity: 0;
+  }
+}
+.slip-up {
+  --dx: 0;
+  --dy: -1;
+}
+.slip-down {
+  --dx: 0;
+  --dy: 1;
+}
+.slip-left {
+  --dx: -1;
+  --dy: 0;
+}
+.slip-right {
+  --dx: 1;
+  --dy: 0;
+}
+@keyframes trapIn {
+  from {
+    transform: translate(calc(var(--x) * var(--tile)), calc(var(--y) * var(--tile))) scale(0.9);
+    opacity: 0;
+  }
+}
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------- the console ---------- */
+.console {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 300px;
+  padding: 18px;
+  background: var(--panel-deep);
+  box-shadow: 0 0 0 3px var(--line);
+}
+
+.stage {
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--accent);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-body-stack, inherit);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-strong);
+}
+.heading:focus {
+  outline: none;
+}
+.heading:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.good {
+  color: var(--ok);
+}
+.bad {
+  color: var(--bad);
+}
+.heading img {
+  flex: none;
+}
+
+.status {
+  min-height: 1.5em;
+  color: var(--muted);
+}
+.verdict {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.how {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+}
+.how li {
+  padding-left: 18px;
+  position: relative;
+}
+.how li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  background: var(--green);
+}
+
+/* The screen: the form, log line or code in real monospace text. */
+.monitor {
+  padding: 8px;
+  background: #2a2458;
+  box-shadow: inset 3px 3px 0 #3a3470, inset -3px -3px 0 #140e30;
+}
+.code {
+  margin: 0;
+  padding: 12px;
+  overflow-x: auto;
+  background: var(--night);
+  box-shadow: inset 0 0 0 2px #1e2a5e;
+  color: #d6f0ff;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  /* Wrapped, never scrolled: the end of a line (the GPS values, the token, the comment) is the evidence. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.code code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 0;
+  font: 600 16px/1.3 var(--font-body-stack, inherit);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.primary {
+  width: 100%;
+  background: var(--accent);
+  color: #000;
+}
+.choice {
+  width: 100%;
+  background: var(--panel);
+  color: var(--text-strong);
+  box-shadow: inset 0 0 0 3px var(--line-strong);
+}
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent) 80%, #fff);
+  }
+  .choice:hover {
+    box-shadow: inset 0 0 0 3px var(--accent);
+  }
+}
+
+/* Controls, not content: no double-tap zoom, tap flash or long-press text selection. */
+.btn,
+.padKey {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The on-screen pad: a plus of four keys, each 48px. */
+.pad {
+  display: grid;
+  grid-template: "  . up    .  " 48px "left .  right" 48px "  . down  .  " 48px / 48px 48px 48px;
+  gap: 4px;
+  justify-content: center;
+}
+.padKey {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 3px var(--line-strong);
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+.padKey:active:not(:disabled) {
+  transform: scale(0.95);
+}
+.padKey:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.up {
+  grid-area: up;
+}
+.down {
+  grid-area: down;
+}
+.left {
+  grid-area: left;
+}
+.right {
+  grid-area: right;
+}
+.arrow {
+  width: 0;
+  height: 0;
+  border: 8px solid transparent;
+  border-bottom: 10px solid var(--text-strong);
+  border-top: 0;
+}
+.down .arrow {
+  rotate: 180deg;
+}
+.left .arrow {
+  rotate: -90deg;
+}
+.right .arrow {
+  rotate: 90deg;
+}
+
+/* The lights-on list of all six screens */
+.report {
+  display: grid;
+  gap: 10px;
+}
+.report li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.report img {
+  margin-top: 2px;
+}
+.small {
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  color: var(--muted);
+}
+.was {
+  display: block;
+  color: var(--muted);
+}
+
+/* From 1000px the console sits beside the maze. */
+@media (min-width: 1000px) {
+  .game {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+  }
+  .console {
+    min-height: calc(11 * var(--tile));
+  }
+}

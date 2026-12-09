@@ -1,0 +1,7 @@
+# Mission and Runway Simulator, played as the Town Builder
+# (components/interactive/games/town-builder). Its numbers, events and responses live in
+# lib/sim/mission.ts, so `data` is empty.
+id: mission-runway
+title: "Mission and Runway Simulator"
+device: town-builder
+data: {}

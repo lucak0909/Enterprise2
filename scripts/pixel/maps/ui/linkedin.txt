@@ -1,0 +1,12 @@
+// LinkedIn's mark, beside each name on the Credits page.
+b #0A66C2
+w #FFFFFF
+---
+.bbbbbb.
+bwbbbbbb
+bbbbbbbb
+bwbwwwbb
+bwbwbbwb
+bwbwbbwb
+bwbwbbwb
+.bbbbbb.
