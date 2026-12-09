@@ -7,7 +7,7 @@ title: "SlotBook Simulator"
 draft_by: "claude (transcribed from slotbook-simulator-design.md; gaps filled)"
 intro:
   - "You're founding engineer #3 at SlotBook, a class-booking app for Irish gyms (fictional). 120 gyms pay €49 a month. The founders' planning meeting is in 20 engineering days."
-  - "One support ticket arrives. Decide how to investigate it, what to build, how to test it and how to pitch it. Every choice moves your meters. Bad choices don't end the game; they cost days, trust or money, and the consequences show up later."
+  - "One support ticket arrives. Decide how to investigate it, what to build, how to test it and how to pitch it. Every choice moves your meters. Bad choices don't end the game. They cost days, trust or money and the consequences show up later."
 startLabel: "Open the support inbox"
 start: s1-ticket
 # Plays on the handheld. `picture:` names a drawing in scripts/pixel/scenes/slotbook.mjs.
@@ -91,7 +91,7 @@ scenes:
         set: [truthFound]
         say: "They're furious. Two quit last month because they can never get in."
         cards: [{ id: quitters, text: "Waitlisted members are quitting: 2 left last month" }]
-        feedback: "That's the real problem. No-shows aren't an admin annoyance; they lock paying members out."
+        feedback: "That's the real problem. No-shows aren't an admin annoyance. They lock paying members out."
       - id: q-would-you-use
         picture: gym-yes
         label: "“Would you use an automatic reminder feature?”"
@@ -116,7 +116,7 @@ scenes:
     speaker: "Your CTO"
     stage: "Stage 2 · Research (Days 2–5)"
     title: "The data"
-    body: "Pick two queries to run (one day each), or skip research and start building."
+    body: "Pick two queries to run (one day each) or skip research and start building."
     pick: 2
     next: s3-design
     skip:
@@ -251,17 +251,17 @@ scenes:
             effects: { days: -8, mrr: -98, trust: -15 }
             set: [burned]
             picture: burned
-            feedback: "Members were charged deposits overnight with no warning. Angry posts, two gyms cancelled, and the founders paused the feature."
+            feedback: "Members were charged deposits overnight with no warning. There were angry posts and two gyms cancelled. The founders paused the feature."
 
   # ---------------- Stage 4 ----------------
   - id: s4-estimate
     picture: desk-sums
-    quote: { who: "Your CTO", text: "So what's it worth? How much a year will this make us, or save us?" }
+    quote: { who: "Your CTO", text: "So what's it worth? How much a year will this make us or save us?" }
     kind: number
     stage: "Stage 4 · The commercial case (Day 16)"
     title: "Estimate the impact"
     body:
-      - "Before the simulation tells you, make your own estimate. How much money a year will your feature make for SlotBook, or save it?"
+      - "Before the simulation tells you, make your own estimate. How much money a year will your feature make for SlotBook or save it?"
       - "For scale: 120 gyms × €49 × 12 months = €70,560 a year in revenue today. A gym that leaves costs €588 a year."
     meter: estimate
     label: "Your estimate, per year"
@@ -303,7 +303,7 @@ scenes:
         picture: priced
         label: "€25/month add-on"
         effects: { mrr: 250 }
-        feedback: "Sim: only 10 gyms opt in. 10 × €25 × 12 = €3,000 a year, and fewer gyms helped."
+        feedback: "Sim: only 10 gyms opt in. 10 × €25 × 12 = €3,000 a year and fewer gyms helped."
         also:
           - when: { meter: estimate, gte: 2250, lte: 3750 }
             effects: { evidence: 5 }
@@ -476,7 +476,7 @@ endings:
     picture: desk-backlog
     title: "Backlogged"
     when: { meter: days, lte: 0 }
-    text: "The days ran out and you had little to show. Gyms kept cancelling, and the founders decided without you."
+    text: "The days ran out and you had little to show. Gyms kept cancelling and the founders decided without you."
   - id: approved
     picture: end-approved
     title: "Approved"
@@ -504,7 +504,7 @@ scorecard:
     grades:
       - { grade: A, when: { flag: goodEstimate }, text: "Your estimate was within 25% of the simulation." }
       - { grade: C, when: { all: [{ chose: p-25 }, { chose: q-pay }] }, text: "You priced off what Aoife said she'd pay, not what gyms actually did." }
-      - { grade: B, text: "You picked a model; next time, sanity-check the size of the prize before you build." }
+      - { grade: B, text: "You picked a model. Next time, sanity-check the size of the prize before you build." }
   - skill: "Founder communication"
     grades:
       - { grade: A, when: { meter: trust, gte: 75 }, text: "Customer-first, evidence-backed, honest about trade-offs." }
@@ -512,4 +512,4 @@ scorecard:
       - { grade: C, when: { meter: trust, gte: 35 }, text: "The founders weren't fully convinced." }
       - { grade: D, text: "You led with code and hope. Lead with the customer and the evidence." }
 
-closing: "Concepts you used: the Mom Test, the validation ladder, building for the customers you can win, and crossing the chasm. They're all on this page, above."
+closing: "Concepts you used: the Mom Test, the validation ladder, building for the customers you can win and crossing the chasm. They're all on this page."
