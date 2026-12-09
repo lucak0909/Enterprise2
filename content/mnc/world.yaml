@@ -13,9 +13,9 @@ what:
 - Joining a multinational means working at a company with thousands of engineers, offices in many countries
   and products used by millions. You join a team inside a much bigger machine, with code review, on-call
   rotas, design docs and a promotion ladder.
-- 'In Ireland this is the most common first job in tech: multinationals backed by IDA Ireland employ about
-  312,000 people, around 11% of all employment [1]. Zurich is home to Google''s largest engineering office
-  outside the US [2].'
+- 'In Ireland, the most common first job in tech is within an MNC. Multinationals backed by IDA Ireland employ
+  about 312,000 people, around 11% of all employment [1]. So many large companies, particularly US firms,
+  have their European headquarters in Ireland. Examples of these include Google, Meta, Apple, Amazon etc.'
 imagine:
 - It's June 2027. You've just finished ISE and you've accepted a graduate offer at a big tech company.
   Week one is laptops, security training and a 40-page onboarding doc.
@@ -49,7 +49,7 @@ checkpoint_icons:
   colour: "#D2BE98" # Grossmünster sandstone
 fit_check:
   basis: 'They flip the founder traits: research finds managers score differently from entrepreneurs on
-    four of the Big Five [3], and people who prefer established firms value different job features [4].'
+    four of the Big Five [2], and people who prefer established firms value different job features [3].'
   questions:
   - q: 'A clear grad programme with mentors sounds:'
     options:
@@ -113,8 +113,6 @@ fit_check:
 sources:
 - 'IDA Ireland, Annual Report 2025: on-the-ground employment in client companies reached 312,468, around
   11% of total national employment. idaireland.com'
-- 'Google, Zurich calling: expanding our European tech hub (2016); swissinfo.ch (2004 opening with two
-  staff). blog.google'
 - Zhao & Seibert (2006), Journal of Applied Psychology 91(2). doi:10.1037/0021-9010.91.2.259
 - Roach & Sauermann (2015), Management Science 61(9).
 draft_by: claude
