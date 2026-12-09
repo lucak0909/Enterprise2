@@ -45,7 +45,7 @@ back: "No fit? Pivot."
 
 ### Who are you building for and who's next?
 
-What you build decides who will buy it. These two models help you choose your first customers. They also show what engineering it takes to reach the group after them.
+Your backlog is a market decision in disguise. These two models inform you on who to build for now and what engineering it'll take to win the next share of the market.
 
 ```figure
 kind: art
