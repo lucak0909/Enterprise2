@@ -192,6 +192,8 @@ export const decisionGame = z.object({
   /** Set when Claude drafted the text and the section author hasn't reviewed it yet. Not shown on the site. */
   draft_by: z.string().optional(),
   startLabel: z.string().default("Start"),
+  /** A short reminder of the scenario, shown above every decision once the intro is gone (Defuse the Device). */
+  recap: z.string().optional(),
   /** What the game plays on: the arcade cabinet, or a folder in components/interactive/games (e.g. "handheld"). */
   device: deviceName.default("cabinet"),
   /** Handheld games: the title picture. */

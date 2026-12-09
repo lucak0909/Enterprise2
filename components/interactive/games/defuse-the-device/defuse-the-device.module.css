@@ -114,6 +114,23 @@
 .heading:focus { outline: none; }
 .heading:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
+/* The scenario stays in view once the intro is gone, so each decision makes sense on its own. */
+.game.game .recap {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px 10px 15px;
+  background: var(--panel);
+  box-shadow: inset 3px 0 0 var(--amber);
+  color: var(--muted) !important;
+  font-size: 15px;
+}
+.recapLabel {
+  font-family: var(--font-pixel-stack);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--amber);
+}
+
 .question { font-size: 18px; color: var(--text-strong); }
 
 .face { width: 192px; height: 112px; justify-self: center; }
