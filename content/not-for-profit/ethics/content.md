@@ -31,7 +31,7 @@ The **ACM Code of Ethics** asks computing professionals to contribute to society
 
 Patient information can include medical conditions, dietary requirements and mobility needs. Some details are essential for safe care, but not everyone needs access to everything. **Data minimisation** means limiting personal data to what is necessary for a defined purpose, while **privacy by design and by default** means considering those limits from the start (Data Protection Commission n.d.a). The Irish Data Protection Commission also advises that staff access should reflect the data they need to perform their duties (Data Protection Commission n.d.b).
 
-For developers, that can influence role permissions, what is visible on a shared screen, session timeouts, audit logs and how much information an interface reveals by default. Importantly, these decisions should be made with the hospital's authorised clinical and information-governance teams—not by developers guessing what each job title should see. Privacy also does not mean blocking information that a professional legitimately needs to provide safe care.
+For developers, that can influence role permissions, what is visible on a shared screen, session timeouts, audit logs and how much information an interface reveals by default. Importantly, these decisions should be made with the hospital's authorised clinical and information-governance teams-not by developers guessing what each job title should see. Privacy also does not mean blocking information that a professional legitimately needs to provide safe care.
 
 ### 2. Safety, accuracy and availability
 
@@ -50,7 +50,7 @@ Accessibility is therefore an ethical concern as well as a design concern. The W
 There is rarely a perfect option. A quick sign-in process may help staff access urgent information, but a poorly designed shortcut could expose private records. Two useful ways to reason about this are:
 
 - **Consequences:** What benefits and harms are likely for patients, staff and the wider service? Which groups carry the risks, and how serious could those risks be?
-- **Duties and rights:** What responsibilities must be respected even when a shortcut would save time—for example, confidentiality, honesty, fairness and professional care?
+- **Duties and rights:** What responsibilities must be respected even when a shortcut would save time-for example, confidentiality, honesty, fairness and professional care?
 
 A third perspective is **care**: pay particular attention to people who may be vulnerable or dependent on the service. In practice, these perspectives work best together. A proposal should not be judged only by how many minutes it saves or only by whether it is technically possible.
 
@@ -64,7 +64,7 @@ A useful habit is to ask: **Who benefits? Who could be harmed? What do we still 
 
 The following examples draw on projects I worked on during my internship at the **Rapid Innovation Unit**. They describe the purpose of the projects and the ethical questions they raised for me. Where specific safeguards are discussed, they are proposed design considerations rather than claims about what was implemented or deployed.
 
-### Case Study 1: The patient bedside tablet — care versus confidentiality
+### Case Study 1: The patient bedside tablet - care versus confidentiality
 
 One project involved a **patient bedside tablet application** intended to make important information more accessible. It included details such as medical conditions, dietary requirements and mobility needs, helping healthcare staff understand individual care requirements.
 
@@ -74,7 +74,7 @@ As a software engineer, I would begin by separating **what information exists** 
 
 This example illustrates a wider ethical point: **a more convenient interface is not necessarily a better interface unless it protects the people whose information it displays.**
 
-### Case Study 2: GyneConnect — efficiency versus reliability and trust
+### Case Study 2: GyneConnect - efficiency versus reliability and trust
 
 Another project was **GyneConnect**, a digital pre-assessment form application for gynaecological surgery. Hospital staff explained that paper documents could be misplaced and that collecting signatures and approvals across departments took time. The aim was to centralise the process so documentation would be easier to manage and administrative work could move more efficiently.
 
@@ -113,13 +113,13 @@ This is **one defensible response, not the only correct answer**. The aim is to 
 
 ## Interactive Element (optional)
 
-### Activity 1 — Who Should Have Access?
+### Activity 1 - Who Should Have Access?
 
-**Try the bedside tablet challenge.** Choose a role—**doctor, nurse, catering staff or visitor**—then select which categories of fictional patient information that person should be allowed to view. Submit your choices to receive feedback explaining what may be needed for safe care and what could unnecessarily expose private information.
+**Try the bedside tablet challenge.** Choose a role-**doctor, nurse, catering staff or visitor**-then select which categories of fictional patient information that person should be allowed to view. Submit your choices to receive feedback explaining what may be needed for safe care and what could unnecessarily expose private information.
 
 **Example:** You select *catering staff* and allow access to dietary requirements **and** the patient's full medical history. Feedback explains that allergy information can be important for meal safety, but unrelated medical details should not normally be disclosed. Try a different role to see why the answer changes with the task and circumstances. These are educational scenarios, not real hospital access rules.
 
-### Activity 2 — The Healthcare Hosting Dilemma
+### Activity 2 - The Healthcare Hosting Dilemma
 
 **Make a deployment decision for a fictional hospital pre-assessment system.** Choose **managed cloud hosting, private on-premises hosting or an offline-first approach**. You then face a complication associated with your choice and decide how to respond.
 
@@ -144,7 +144,7 @@ cards:
   - { symbol: scales, title: "Accountability", text: "Who will review the risks, approve decisions and maintain the safeguards?" }
 ```
 
-**The key takeaway:** Building software that makes someone's job easier is valuable. Building software that people can trust—and that stays safe when real-world conditions are messy—is just as important.
+**The key takeaway:** Building software that makes someone's job easier is valuable. Building software that people can trust-and that stays safe when real-world conditions are messy-is just as important.
 
 ### References
 
