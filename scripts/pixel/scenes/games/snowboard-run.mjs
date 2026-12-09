@@ -1,14 +1,13 @@
 // Snowboard Run: the Finance and Valuation page pictures.
 //
-// The game is the mountain the player rides; this file draws the page's hero, the rider,
+// The game is the mountain the player rides; this file draws the page's hero (a founder's desk), the rider,
 // the lodge, the lift and the few props the ride needs. 24 x 28 riders, 16 x 16 pines,
 // a 48 x 32 lodge, all in the city's sunset and snow ramps, lit from the top left.
 
-import { Canvas, band, noise } from "../kit.mjs";
+import { Canvas, band } from "../kit.mjs";
 
 const INK = "#0B0820";
 const SKY = ["#1A1648", "#2A1C5A", "#4A2A6E", "#7A3C72", "#B05A66", "#E88A5E", "#FFC87A"];
-const SNOW = ["#1C2450", "#2A3A6A", "#465C9A", "#7A96CE", "#BCD4F4", "#EAF6FF"];
 const PINE = ["#0E2A38", "#14503E", "#1E7A4A", "#3DB04E"];
 const ROCK = ["#1A1638", "#342C5C", "#5E5A86", "#9A96BC"];
 const WOOD = ["#2A1430", "#6A3440", "#A85E48", "#E09A62"];
@@ -135,94 +134,129 @@ function rider(pose) {
   return c.px;
 }
 
-/** The page hero: a rider at the top of a long run, looking down at sunrise. 320 x 112. */
+/** The page hero: a founder's desk at dusk. The whiteboard holds the topic's two pictures, the
+ *  cap table (the simulator's colours) and a runway chart where falling cash meets rising profit.
+ *  Drawn on 320 x 96, then cropped to 288 x 96 so the whiteboard's frame and the window's frame
+ *  sit on the picture's edges and line up with the text. */
 function hero() {
   const W = 320;
-  const H = 112;
-  const c = new Canvas(W, H, "#1A1648");
+  const H = 96;
+  const c = new Canvas(W, H, "#2A1C4E");
+  const PAPER = ["#4E4A7A", "#B8B2D8", "#F4F0FF", "#FFFFFF"];
+  const STEEL = ["#140E30", "#5E5A86", "#9A96BC", "#D4D2EA"];
+  const DARK = ["#0B0820", "#1E1844", "#342C66", "#5A5090"];
+  const box = (x, y, w, h, [dark, shade, mid, light]) => {
+    c.rect(x - 1, y - 1, w + 2, h + 2, dark);
+    c.rect(x, y, w, h, mid);
+    c.rect(x, y, w, 1, light);
+    c.rect(x, y, 1, h, light);
+    c.rect(x + w - 1, y + 1, 1, h - 1, shade);
+    c.rect(x + 1, y + h - 1, w - 1, 1, shade);
+  };
 
-  // Sky, then a low sun with two flat rings.
-  for (let y = 0; y < 58; y++)
-    for (let x = 0; x < W; x++) c.set(x, y, band(SKY, (y / 58) ** 0.7, x, y, 0.32));
-  for (const [r, col] of [[15, "#8A4A66"], [12, "#E88A5E"], [9, "#FFC87A"], [6, "#FFF6D0"]]) c.ellipse(252, 22, r, r, col);
+  // Wall: darker at the ceiling.
+  c.rect(0, 0, W, 4, "#1E1444");
+  c.rect(0, 4, W, 2, "#241850");
 
-  // Far ridge, then the nearer one, each with snow on the lit top.
-  const ridge = (base, amp, seed, ramp) => {
-    for (let x = 0; x < W; x++) {
-      const top = Math.round(base - amp * (0.55 + 0.45 * noise(x / 26, seed, seed)) - amp * 0.5 * noise(x / 9, seed + 2, seed));
-      for (let y = top; y < 62; y++) c.set(x, y, band(ramp, (y - top) / 26, x, y, 0.35));
-      for (let y = top; y < top + 2; y++) c.set(x, y, "#D6F0FF");
+  // Window on the right: the city's sunset in flat bands, the sun low, towers in front.
+  box(236, 8, 70, 48, STEEL);
+  for (let y = 9; y < 55; y++)
+    for (let x = 237; x < 305; x++) c.set(x, y, band(SKY, ((y - 9) / 46) ** 0.8, x, y, 0.3));
+  for (const [r, col] of [[9, "#E88A5E"], [6, "#FFC87A"], [3, "#FFF6D0"]]) c.ellipse(288, 40, r, r, col);
+  for (const [x, w, top] of [[238, 9, 36], [248, 6, 42], [255, 10, 30], [266, 7, 40], [274, 5, 24], [280, 9, 44], [290, 8, 38], [299, 6, 46]]) {
+    c.rect(x, top, w, 55 - top, "#1A1648");
+    for (let y = top + 3; y < 53; y += 4) for (let i = 1; i < w - 1; i += 3) if ((x + y + i) % 7 < 3) c.set(x + i, y, "#FFC87A");
+  }
+  poly(c, [[274, 24], [276, 16], [278, 24]], "#1A1648");
+  c.rect(270, 8, 2, 48, STEEL[1]);
+  c.rect(237, 31, 68, 1, STEEL[1]);
+
+  // Whiteboard, with a marker tray under it.
+  box(20, 8, 200, 48, STEEL);
+  c.rect(22, 10, 196, 44, PAPER[2]);
+  c.rect(22, 10, 196, 1, PAPER[3]);
+  c.rect(150, 56, 36, 2, STEEL[1]);
+  c.rect(154, 54, 10, 2, "#E8483E");
+  c.rect(168, 54, 10, 2, "#1FA070");
+
+  // Cap table: founders, SAFE investors, option pool, Series A (63 / 7 / 10 / 20).
+  const SLICES = [[0.63, "#FF8A5C"], [0.07, "#F2B42E"], [0.1, "#7CC0F0"], [0.2, "#B8A8F4"]];
+  const cx = 62, cy = 32, R = 17.6; // a fractional radius keeps the rim free of one-pixel bumps
+  c.ellipse(cx, cy, R + 1, R + 1, PAPER[0]);
+  c.ellipse(cx, cy, R, R, (x, y) => {
+    const a = (Math.atan2(y - cy, x - cx) / (2 * Math.PI) + 1.25) % 1;
+    let edge = 0;
+    for (const [share, col] of SLICES) {
+      edge += share;
+      if (a < edge) return col;
+    }
+    return SLICES[0][1];
+  });
+  // Paper-coloured cuts between the slices, from the centre out.
+  let edge = 0;
+  for (const [share] of SLICES) {
+    const a = edge * 2 * Math.PI - Math.PI / 2;
+    c.line(cx, cy, cx + Math.cos(a) * R, cy + Math.sin(a) * R, PAPER[2]);
+    edge += share;
+  }
+
+  // Runway chart: axes, cash falling and levelling off, profit rising to meet it.
+  const x0 = 104, x1 = 210, yTop = 15, yBot = 50;
+  c.rect(x0, yTop, 2, yBot - yTop + 1, PAPER[0]);
+  c.rect(x0, yBot, x1 - x0 + 1, 2, PAPER[0]);
+  for (let x = x0 + 14; x < x1; x += 16) c.rect(x, yBot + 2, 1, 2, PAPER[1]);
+  const cash = (u) => yTop + 3 + 22 * (1 - (1 - Math.min(u, 0.8) / 0.8) ** 2) - (u > 0.8 ? (u - 0.8) * 8 : 0);
+  const profit = (u) => yBot - 4 - 29 * u ** 1.8;
+  const span = x1 - x0 - 4;
+  let cross = null;
+  for (let x = x0 + 4; x < x1; x++) {
+    const u = (x - x0 - 4) / span;
+    for (const [f, col] of [[cash, "#E8483E"], [profit, "#1FA070"]]) {
+      const y = Math.round(f(u)), yn = Math.round(f(u + 1 / span));
+      for (let k = Math.min(y, yn); k <= Math.max(y, yn); k++) {
+        c.set(x, k, col);
+        c.set(x, k + 1, col);
+      }
+    }
+    if (!cross && profit(u) <= cash(u)) cross = [x, Math.round(cash(u))];
+  }
+  if (cross) {
+    c.ellipse(cross[0], cross[1], 3, 3, GOLD[1]);
+    c.ellipse(cross[0], cross[1], 2, 2, GOLD[3]);
+  }
+
+  // Desk.
+  c.rect(0, 70, W, 5, WOOD[2]);
+  c.rect(0, 70, W, 1, WOOD[3]);
+  c.rect(0, 74, W, 1, WOOD[1]);
+  c.rect(0, 75, W, H - 75, "#3A2036");
+  c.rect(10, 75, 300, 2, WOOD[1]);
+
+  // Laptop, its screen showing a small bar chart.
+  box(34, 54, 46, 15, DARK);
+  c.rect(37, 56, 40, 11, "#1E1844");
+  for (const [i, h] of [[0, 3], [1, 4], [2, 4], [3, 6], [4, 8], [5, 10]]) c.rect(40 + i * 6, 66 - h, 3, h, i > 2 ? "#3DF5A0" : "#1FA070");
+  c.rect(28, 69, 58, 2, STEEL[2]);
+
+  // Coin stacks, each taller than the last.
+  const stack = (x, n) => {
+    for (let i = 0; i < n; i++) {
+      const y = 68 - i * 3;
+      c.ellipse(x, y, 7, 2, GOLD[1]);
+      c.ellipse(x, y - 1, 7, 2, GOLD[2]);
+      c.rect(x - 4, y - 2, 4, 1, GOLD[3]);
     }
   };
-  ridge(43, 15, 1, ["#3A2A6A", "#4A3A86", "#6A5AA8", "#8A7EDC"]);
-  ridge(50, 10, 5, ["#1E2454", "#2E3A74", "#465C9A", "#7A96CE"]);
+  stack(112, 1);
+  stack(130, 2);
+  stack(148, 3);
+  stack(166, 4);
 
-  // The long run: lit at the ridge, deepening into shadow at the bottom.
-  for (let y = 54; y < H; y++)
-    for (let x = 0; x < W; x++) {
-      const near = Math.max(0, 1 - Math.abs(x - 90) / 190);
-      c.set(x, y, band(SNOW, 0.72 - (y - 54) / 130 + 0.06 * near, x, y, 0.3));
-    }
-  // Wind-packed lines down the fall line.
-  for (let i = 0; i < 9; i++) {
-    const x0 = 18 + i * 36;
-    for (let y = 58; y < H; y++) if ((y + i) % 3 === 0) c.set(x0 + Math.round((y - 58) * 0.35), y, SNOW[2]);
-  }
-
-  pine(c, 14, 82, 30);
-  pine(c, 34, 74, 20);
-  pine(c, 300, 88, 28);
-  pine(c, 286, 78, 16);
-
-  // The line the rider has already carved, curving down towards the lodge.
-  for (let i = 0; i < 14; i++) {
-    const x = 92 + Math.round(i * 5.4);
-    const y = 96 + Math.round(i * 0.9 + Math.sin(i / 3) * 1.5);
-    c.rect(x, y, 3, 1, "#EAF6FF");
-  }
-
-  // The lift: two towers, a cable and two chairs, climbing the right of the run.
-  const cable = (x) => 40 + (x - 201) * (8 / 92);
-  for (const [x, top, base] of [[200, 38, 106], [292, 46, 100]]) {
-    c.rect(x, top, 2, base - top, "#5E5A86");
-    c.rect(x, top, 1, base - top, "#9A96BC");
-    c.rect(x - 3, top, 8, 1, "#9A96BC");
-    c.rect(x - 3, top + 1, 8, 1, "#5E5A86");
-  }
-  for (let x = 201; x <= 293; x++) c.set(x, Math.round(cable(x)), "#9A96BC");
-  for (const x of [226, 262]) {
-    const hang = Math.round(cable(x));
-    c.rect(x, hang + 1, 1, 7, "#5E5A86");
-    c.rect(x - 3, hang + 8, 7, 4, "#E05048");
-    c.rect(x - 3, hang + 8, 7, 1, "#FF9A80");
-  }
-
-  // The lodge: warm walls, a snow-capped roof and a door onto the snow.
-  c.rect(226, 74, 56, 22, WOOD[2]);
-  c.rect(226, 74, 56, 2, WOOD[3]);
-  c.rect(226, 92, 56, 4, WOOD[1]);
-  poly(c, [[224, 76], [254, 60], [284, 76]], WOOD[1]);
-  poly(c, [[224, 73], [254, 57], [284, 73]], "#EAF6FF");
-  c.rect(250, 54, 4, 6, "#3A2036");
-  c.rect(248, 52, 8, 2, "#BCD4F4");
-  for (const x of [231, 236, 266, 271]) {
-    c.rect(x, 79, 4, 5, "#FFDC6E");
-    c.rect(x, 79, 4, 1, "#FFF6D0");
-  }
-  c.rect(248, 83, 10, 13, "#2A1430");
-  c.rect(250, 86, 2, 1, "#FFDC6E");
-
-  // Rocks at the bottom, where the money runs out.
-  for (const [x, y, w] of [[40, 104, 14], [58, 106, 9], [96, 105, 12], [280, 103, 10]]) {
-    c.ellipse(x, y, w / 2, 4, ROCK[1]);
-    c.ellipse(x - 1, y - 1, w / 2 - 2, 2, ROCK[3]);
-    c.rect(x - 2, y - 3, 4, 1, "#EAF6FF");
-  }
-
-  // The rider at the top, looking down the run.
-  const r = rider("carve");
-  for (let y = 0; y < r.length; y++) for (let x = 0; x < r[0].length; x++) if (r[y][x]) c.set(66 + x, 58 + y, r[y][x]);
-  return c.px;
+  // Calculator.
+  box(200, 59, 20, 11, STEEL);
+  c.rect(203, 61, 14, 3, "#3DF5A0");
+  for (let i = 0; i < 4; i++) c.rect(203 + i * 4, 66, 2, 2, DARK[2]);
+  return c.px.map((row) => row.slice(19, 307));
 }
 
 /** The lift, as a game prop: 48 x 44. */

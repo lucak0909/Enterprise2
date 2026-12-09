@@ -493,11 +493,6 @@
   border: 0;
 }
 
-.foot {
-  color: var(--snow-muted);
-  font-size: 13px;
-}
-
 /* ---------- phone ---------- */
 
 @media (max-width: 640px) {

@@ -81,6 +81,15 @@ with the real names and owners.
   first line is `**Answer: b)** ...` followed by the explanation. Readers without
   JavaScript see the list and the "Show answer" box. See
   `not-for-profit/corruption-and-governance/content.md` for an example.
+- **Answer boxes for worked exercises:** end a question with a marker holding its answer, and
+  readers get a box to type into and a Check button (two wrong tries reveal the answer). Use
+  `<span data-answer="31.5" data-unit="%"></span>` for a percentage,
+  `<span data-answer="25000000" data-unit="$" data-display="$25,000,000"></span>` for money, or
+  `<span data-answer="Default Alive" data-choices="Default Alive|Default Dead"></span>` to pick
+  one. See the exercise in `founder/finance-valuation/content.md`.
+- **Hints:** put a hint behind a link the reader opens with
+  `<details class="hint"><summary>Need a hint?</summary>Hint text here.</details>`. It works
+  inside a list item, before the answer box.
 - **Notes for editors or the web team** go in HTML comments (`<!-- ... -->`) or a blockquote
   starting `> **Final edit:**`. Readers never see these.
 - Headings with nothing under them (like an unfilled template section) are hidden from

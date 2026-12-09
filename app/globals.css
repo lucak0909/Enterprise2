@@ -1491,6 +1491,10 @@ a.author-tag svg { flex: none; }
 }
 
 #resources .prose { margin-top: 28px; } /* the links under the story cards */
+/* Resource cards line up with the story cards above them: same width, same gaps. */
+#resources .prose > .fig { max-width: none; margin-inline: 4px; margin-top: 0; }
+#resources .small-title + .prose { margin-top: 4px; } /* same gap as under "Real-world stories" */
+#resources .fig-deck { column-gap: 24px; }
 
 .prose > * { max-width: var(--measure); }
 .prose > .fig,
@@ -1693,6 +1697,24 @@ a.author-tag svg { flex: none; }
 .prose details[open] > summary::before { rotate: 90deg; }
 .prose details[open] > summary { margin-bottom: 10px; }
 
+/* A hint inside a question: a link that opens the hint text in place. */
+.prose details.hint { margin: 8px 0 0; padding: 0; background: none; }
+.prose details.hint > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 400;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose details.hint > summary::before { display: none; }
+.prose details.hint > summary:hover { color: var(--pink); }
+.prose details.hint > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.prose details.hint[open] > summary { margin-bottom: 4px; }
+.prose details.hint[open] { padding: 0 0 4px 12px; border-left: 3px solid var(--gold); }
+.prose details.hint[open] > summary { margin-left: -12px; padding-left: 12px; }
+
 .prose .contains-task-list { list-style: none; padding-left: 0.4em; }
 
 .prose .task-list-item input,
@@ -1806,6 +1828,55 @@ a.author-tag svg { flex: none; }
 .quiz-buttons button.is-wrong { background: var(--bad); color: #000; box-shadow: none; }
 .quiz-buttons button:is(.is-right, .is-wrong) .quiz-letter { color: #000; }
 .quiz-buttons button.is-other { box-shadow: inset 0 0 0 2px var(--line); }
+
+/* Answer boxes under worked-exercise questions (components/AnswerCheck.tsx). */
+.answer-mount { display: block; margin: 10px 0 4px; }
+.answer-check { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.answer-form, .answer-choices { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.answer-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+  color: var(--muted);
+}
+.answer-field:focus-within { box-shadow: inset 0 0 0 2px var(--ok); }
+.answer-field input {
+  width: 9.5em;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 17px; /* 16px or more, so phones don't zoom in */
+  outline: none;
+}
+.answer-check button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+  font: inherit;
+  font-size: 16px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.answer-check button:not(:disabled):not([aria-disabled="true"]):active { background: var(--track); }
+.answer-check button:disabled, .answer-check button[aria-disabled="true"] { cursor: default; opacity: 0.6; }
+@media (hover: hover) and (pointer: fine) {
+  .answer-check button:not(:disabled):not([aria-disabled="true"]):hover { box-shadow: inset 0 0 0 2px var(--ok); }
+}
+.answer-check button.is-right { background: var(--ok); color: #000; box-shadow: none; opacity: 1; }
+.answer-check button.is-wrong { background: var(--bad); color: #000; box-shadow: none; }
+.answer-check[data-state="right"] .answer-field { box-shadow: inset 0 0 0 2px var(--ok); }
+.answer-status { font-size: 16px; }
+.answer-check[data-state="right"] .answer-status { color: var(--ok); }
+.answer-check[data-state="wrong"] .answer-status { color: var(--text); }
 
 .quiz-tag {
   flex: none;

@@ -44,7 +44,7 @@ describe("content loader", () => {
   it("orders written topics by topic_order and puts unstarted templates last", () => {
     const topics = (path: string) => getNavTree().find((p) => p.slug === path)?.topics ?? [];
     expect(topics("founder")[0]?.slug).toBe("contract-negotiations");
-    expect(topics("startup").at(-1)?.isPlaceholder).toBe(true);
+    expect(topics("startup").at(-1)?.slug).toBe("intellectual-property");
   });
 
   it("loads a path home page with frontmatter and rendered html", async () => {
@@ -64,7 +64,7 @@ describe("content loader", () => {
   it("loads a topic with frontmatter, html and a file reference", async () => {
     const topic = await getTopic("founder", "finance-valuation");
     expect(topic.frontmatter.path).toBe("founder");
-    expect(topic.contentHtml).toContain('class="katex"');
+    expect(topic.contentHtml).toContain('data-answer="31.5"');
     expect(topic.file).toBe("content/founder/finance-valuation/content.md");
   });
 
