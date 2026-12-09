@@ -190,7 +190,7 @@ describe("checkpoints", () => {
   it("links the startup path's fourth checkpoint to the intellectual property topic", () => {
     const last = getCheckpoints("startup").checkpoints[3];
     expect(last?.isPlaceholder).toBe(false);
-    expect(last?.icon).toBe("/pixel/icons/dublin/shield.svg");
+    expect(last?.icon).toBe("/pixel/icons/dublin/battery.svg");
   });
 
   it("keeps every topic folder reachable", () => {

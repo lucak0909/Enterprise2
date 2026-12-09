@@ -43,8 +43,9 @@ checkpoint_icons:
   title: Project management
   topic: project-management
   colour: "#C56C4A" # Georgian brick
-- icon: shield
+- icon: battery
   title: Intellectual property
+  game: On the Record
   topic: intellectual-property
   colour: "#FF5A4A" # the Poolbeg chimney light
 fit_check:

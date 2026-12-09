@@ -83,6 +83,18 @@ function cafe(mood) {
   for (let y = G; y < H; y++) for (let x = 0; x < W; x++) c.set(x, y, y === G ? FLOOR[3] : band(FLOOR, 0.5 - (y - G) / 40, x, y, 0.2));
   for (let y = G + 4; y < H; y += 5) c.rect(0, y, W, 1, FLOOR[0]);
 
+  // Two café chairs: a seat at waist height and splayed legs to the floor
+  for (const cx of [46, 116]) {
+    c.rect(cx - 9, 72, 18, 3, INK);
+    c.rect(cx - 8, 72, 16, 1, WOOD[3]);
+    c.rect(cx - 8, 73, 16, 1, WOOD[2]);
+    c.line(cx - 7, 75, cx - 9, G, WOOD[1]);
+    c.line(cx + 6, 75, cx + 8, G, WOOD[0]);
+    c.line(cx - 2, 75, cx - 2, G - 1, WOOD[1]);
+    c.rect(cx - 9, G, 4, 1, FLOOR[0]);
+    c.rect(cx + 6, G, 4, 1, FLOOR[0]);
+  }
+
   // The two of you, seated either side of the table
   const leak = mood === "leak", safe = mood === "safe";
   person(c, YOU, 46, 72, { seated: true, look: 1, arms: leak ? "point" : "down", face: leak ? "sweat" : safe ? "happy" : "ok" });
@@ -120,6 +132,14 @@ function cafe(mood) {
   else if (safe) c.rect(89, 64, 4, 1, DARK[2]);
   c.line(100, 60, 108, 57, GOLD[2]);
   c.set(100, 60, INK);
+  if (leak) {
+    // The calibration chart, printed, slid across to the reporter's side: white sheet, curve, red markers
+    c.rect(84, 63, 14, 3, INK);
+    c.rect(85, 63, 12, 2, PAPER[3]);
+    c.set(86, 64, "#3D79C4"); c.set(88, 63, "#3D79C4"); c.set(91, 63, "#3D79C4"); c.set(94, 63, "#3D79C4");
+    c.rect(89, 63, 1, 2, RED[2]);
+    c.rect(93, 63, 1, 2, RED[2]);
+  }
   return c.px;
 }
 
@@ -146,7 +166,7 @@ function magBody(leak) {
     // The calibration chart: axes, a curve and two labelled markers, in red
     c.rect(8, 6, 1, 22, DARK[1]);
     c.rect(8, 27, 44, 1, DARK[1]);
-    for (let x = 9; x < 50; x++) c.set(x, Math.round(10 + 14 * (1 - Math.exp(-(x - 9) / 12))), "#3D79C4");
+    for (let x = 9; x < 50; x++) c.set(x, Math.round(25 - 15 * (1 - Math.exp(-(x - 9) / 10))), "#3D79C4");
     for (const mx of [20, 38]) {
       for (let y = 6; y < 27; y += 2) c.set(mx, y, RED[2]);
       c.rect(mx - 1, 5, 3, 2, RED[2]);

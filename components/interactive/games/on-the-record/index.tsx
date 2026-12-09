@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { preload } from "react-dom";
 import { choose, currentScene, evaluateEnding, getScene, newGame, type GameState } from "@/lib/game/engine";
 import type { Choice, DecisionGame, Scene } from "@/lib/game/schema";
 import type { DeviceProps } from "../../InteractiveView";
@@ -17,10 +18,13 @@ import s from "./on-the-record.module.css";
 const ART = "/pixel/games/on-the-record";
 type Phase = "intro" | "ask" | "answered" | "print";
 const LETTERS = "ABCDEFGH";
+/** Every picture the game can switch to, fetched up front so a swap never shows an empty frame. */
+const PICTURES = ["cafe-ask", "cafe-safe", "cafe-leak", "mag-top", "mag-body", "mag-body-leak"];
+const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/;
 
 /** Text with [links](https://...) in it, as the author wrote the feedback. */
 function linked(text: string): ReactNode {
-  const parts = text.split(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/);
+  const parts = text.split(LINK);
   return parts.map((p, i) =>
     i % 3 === 1 ? (
       <a key={i} href={parts[i + 1]} target="_blank" rel="noreferrer">
@@ -37,6 +41,7 @@ const choiceOf = (scene: Scene, id: string) => (scene.kind === "choice" ? scene.
 
 export default function OnTheRecord({ game: raw, onComplete }: DeviceProps) {
   const game = raw as DecisionGame;
+  for (const p of PICTURES) preload(`${ART}/${p}.png`, { as: "image" });
   const [view, setView] = useState<{ state: GameState; phase: Phase }>(() => ({ state: newGame(game), phase: "intro" }));
   const { state, phase } = view;
 
@@ -111,7 +116,7 @@ export default function OnTheRecord({ game: raw, onComplete }: DeviceProps) {
                 </h3>
                 {ending.text.map((t) => (
                   <p key={t} className={s.standfirst}>
-                    {t}
+                    {linked(t)}
                   </p>
                 ))}
                 <img

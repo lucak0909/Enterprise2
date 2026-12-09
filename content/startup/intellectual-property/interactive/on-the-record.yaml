@@ -121,7 +121,7 @@ endings:
     when: { flag: method-out }
     text:
       - "The article explains how the calibration works. It’s public now, and the team hasn’t filed."
-      - "Public disclosure before filing can affect novelty. Tell the team straight away."
+      - "Public disclosure before filing can affect novelty. Tell the team straight away. [European Patent Convention, Article 54](https://www.epo.org/en/legal/epc/2020/a54.html)"
   - id: file-out
     title: "“Dublin start-up helps technicians find weak batteries”"
     when: { flag: file-out }

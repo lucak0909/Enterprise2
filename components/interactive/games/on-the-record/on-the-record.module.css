@@ -29,12 +29,16 @@
   color: inherit;
   background: none;
   border: 0;
+  /* The page sets break-word on these, which lets one long word widen a grid. */
+  overflow-wrap: inherit;
 }
 .game.game li::marker { content: none; }
 .game.game li::before { content: none; }
 .game.game strong { color: var(--text-strong); font-weight: 700; }
 .game.game img { margin: 0; max-width: none; border: 0; }
 .game.game a { color: var(--accent, #3df5a0); text-decoration: underline; text-underline-offset: 3px; }
+/* On the printed paper the topic colour is too light (3:1); the notebook's dark red reads at 7:1. */
+.game.game .paper a { color: #a02838; }
 
 /* On a phone the two frames would squeeze the text: thinner padding there. */
 @media (max-width: 519px) {
@@ -61,6 +65,8 @@
 /* Tall enough for the longest turn, so the page doesn't jump between asking and answering. */
 .card {
   display: grid;
+  /* One track no wider than the card, so a long file name or link wraps instead of widening it. */
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 12px;
   width: 100%;
@@ -126,6 +132,7 @@ button.choice {
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
   transition: transform 160ms var(--ease-out), background-color 160ms ease;
 }
 button.choice:active { transform: scale(0.97); }
@@ -163,6 +170,9 @@ button.choice:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .feedback[data-good] { box-shadow: inset 4px 0 0 var(--ok); }
 .feedback[data-leak] { box-shadow: inset 4px 0 0 var(--bad); }
 .verdict { color: var(--text-strong) !important; }
+@keyframes fade {
+  from { opacity: 0; }
+}
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(4px); }
 }
@@ -188,7 +198,7 @@ button.choice:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   color: var(--ink);
 }
 .game.game .padLines li[data-leak] { color: #a02838; }
-.game.game .padLines li:last-child { animation: write 360ms var(--ease-out) both; }
+.game.game .padLines li:last-child { animation: write 280ms var(--ease-out) both; }
 @keyframes write {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0 0 0 0); }
@@ -268,13 +278,15 @@ button.choice:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 .go:active { transform: scale(0.97); }
 .go:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Gentler, not gone: what changed still fades in, but nothing moves or wipes. */
   .feedback,
-  .paper,
+  .paper { animation: fade 200ms var(--ease-out) both !important; }
   .game.game .padLines li:last-child { animation: none !important; }
   button.choice,
   .go { transition: none; }
