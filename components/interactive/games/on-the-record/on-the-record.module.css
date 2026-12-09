@@ -1,0 +1,283 @@
+/*
+ * On the Record: the café (160 x 100 art, at 2x on phones and 3x from 520px) above a card with the
+ * reporter's question, the three answers, why, and the reporter's notebook. At the end the card is the
+ * printed article and the full notebook.
+ */
+.game {
+  --s: 2;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --paper: #fffdf7;
+  --ink: #140e30;
+  --red: #ff5a4a;
+  container-type: inline-size;
+  max-width: 880px;
+  padding: 16px;
+  color: var(--text);
+  background: var(--panel);
+  box-shadow: inset 4px 4px 0 var(--line-strong), inset -4px -4px 0 var(--panel-deep);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+/* The page's .prose styles reach in here (two classes beat .prose + an element). */
+.game.game :is(h3, h4, p, ul, ol, li) {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  list-style: none;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+.game.game li::marker { content: none; }
+.game.game li::before { content: none; }
+.game.game strong { color: var(--text-strong); font-weight: 700; }
+.game.game img { margin: 0; max-width: none; border: 0; }
+.game.game a { color: var(--accent, #3df5a0); text-decoration: underline; text-underline-offset: 3px; }
+
+/* On a phone the two frames would squeeze the text: thinner padding there. */
+@media (max-width: 519px) {
+  .game { padding: 8px; }
+  .card { padding: 12px; }
+}
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 16px; }
+
+/* ---------- the café ---------- */
+
+.stageWrap { display: grid; justify-content: center; width: 100%; overflow: hidden; }
+.stage {
+  position: relative;
+  width: calc(var(--s) * 160px);
+  height: calc(var(--s) * 100px);
+}
+@container (min-width: 520px) {
+  .stage { --s: 3; }
+}
+.full { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ---------- the card ---------- */
+/* Tall enough for the longest turn, so the page doesn't jump between asking and answering. */
+.card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  width: 100%;
+  max-width: 720px;
+  min-height: 900px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+  background: var(--panel-deep);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+@container (min-width: 520px) {
+  .card { min-height: 760px; }
+}
+
+.counter,
+.listHead,
+.padHead,
+.noteStage,
+.stamp {
+  font-family: var(--font-pixel-stack) !important;
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+}
+.counter { color: var(--accent, #3df5a0) !important; }
+
+.heading {
+  font-weight: 600 !important;
+  font-size: 20px !important;
+  line-height: 1.3 !important;
+  color: var(--text-strong) !important;
+}
+.heading:focus,
+.headline:focus { outline: none; }
+.heading:focus-visible,
+.headline:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.body { color: var(--text-strong) !important; }
+
+/* ---------- the answers ---------- */
+
+.answers { display: grid; gap: 8px; }
+
+.choice {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 0;
+  text-align: left;
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--text);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button.choice {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+}
+button.choice:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  button.choice:hover { background: #241c56; }
+}
+button.choice:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.choice[data-dim] { color: var(--muted); }
+.choice[data-picked] { box-shadow: inset 0 0 0 2px var(--gold); }
+.choice[data-picked] .label { color: var(--text-strong); }
+.label { min-width: 0; }
+
+.letter {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-family: var(--font-pixel-stack);
+  font-size: 12px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 2px 2px 0 #000;
+}
+.choice[data-dim] .letter { opacity: 0.5; }
+.choice[data-picked] .letter { background: var(--gold); }
+
+/* ---------- why ---------- */
+
+.feedback {
+  padding: 12px;
+  background: var(--panel);
+  box-shadow: inset 4px 0 0 var(--line-strong);
+  animation: fadeIn 200ms var(--ease-out) both;
+}
+.feedback[data-good] { box-shadow: inset 4px 0 0 var(--ok); }
+.feedback[data-leak] { box-shadow: inset 4px 0 0 var(--bad); }
+.verdict { color: var(--text-strong) !important; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+}
+
+/* ---------- the reporter's notebook ---------- */
+
+.pad {
+  display: grid;
+  padding: 0 12px 24px;
+  color: var(--ink);
+  background:
+    linear-gradient(to right, transparent 22px, #ffb09a 22px, #ffb09a 24px, transparent 24px),
+    repeating-linear-gradient(to bottom, var(--paper) 0 23px, #c8d4f0 23px 24px);
+  box-shadow: 4px 4px 0 #000;
+}
+.game.game .padHead { color: #a02838; padding-left: 20px; line-height: 24px !important; }
+.game.game .padEmpty { padding-left: 20px; color: #5e5a86; font-style: italic; line-height: 24px; }
+.padLines { display: grid; }
+.game.game .padLines li {
+  padding-left: 20px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
+}
+.game.game .padLines li[data-leak] { color: #a02838; }
+.game.game .padLines li:last-child { animation: write 360ms var(--ease-out) both; }
+@keyframes write {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+.stamp {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 6px;
+  line-height: 18px !important;
+  vertical-align: 1px;
+  color: #fff !important;
+  background: #a02838;
+  transform: rotate(-2deg);
+}
+
+/* ---------- in print ---------- */
+
+.paper {
+  display: grid;
+  gap: 8px;
+  justify-self: center;
+  width: 100%;
+  max-width: 380px;
+  padding: 10px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 4px 4px 0 #000;
+  animation: offThePress 480ms var(--ease-out) both;
+}
+@keyframes offThePress {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.masthead,
+.columns { width: 100%; height: auto; }
+.headline {
+  font-weight: 700 !important;
+  font-size: 22px !important;
+  line-height: 1.2 !important;
+  color: var(--ink) !important;
+}
+.standfirst { font-size: 16px !important; color: #2a2450 !important; }
+
+.score { color: var(--text-strong) !important; }
+.listHead { color: var(--gold) !important; }
+.notebook { display: grid; }
+.game.game .notebook li {
+  display: grid;
+  gap: 4px;
+  padding: 12px 0;
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.noteStage { color: var(--accent, #3df5a0) !important; }
+.noteQuestion { font-weight: 600; color: var(--text-strong) !important; }
+.noteLine { color: var(--text) !important; }
+.game.game .notebook li[data-leak] .noteLine { color: var(--red) !important; }
+.why { color: var(--muted) !important; }
+.closing { padding: 12px !important; background: var(--panel) !important; color: var(--text-strong) !important; }
+
+/* ---------- next ---------- */
+
+.go {
+  justify-self: start;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 0;
+  font-family: var(--font-pixel-stack);
+  font-size: 12px;
+  line-height: 1.4;
+  color: #000;
+  background: var(--gold);
+  box-shadow: 4px 4px 0 #000;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.go:active { transform: scale(0.97); }
+.go:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .feedback,
+  .paper,
+  .game.game .padLines li:last-child { animation: none !important; }
+  button.choice,
+  .go { transition: none; }
+  button.choice:active,
+  .go:active { transform: none; }
+}
