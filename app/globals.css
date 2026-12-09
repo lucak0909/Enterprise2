@@ -1996,6 +1996,42 @@ a.author-tag svg { flex: none; }
 .fig-keyed.is-below .fig-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
 .fig-key li { padding-left: 14px; border-left: 8px solid var(--tone); }
 
+/* A triangle: a label at each corner, and the point where all three meet in the middle. */
+.fig-keyed.is-triangle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "top top" "art art" "left right";
+  gap: 8px 16px;
+}
+.is-triangle .fig-art { grid-area: art; width: min(100%, 432px); justify-self: center; }
+.is-triangle .fig-key { display: contents; }
+.is-triangle .fig-key li { padding: 0; border: 0; }
+.is-triangle .fig-key strong { display: block; font-size: 19px; color: var(--tone); }
+.is-triangle .at-top { grid-area: top; text-align: center; }
+.is-triangle .at-left { grid-area: left; }
+.is-triangle .at-right { grid-area: right; text-align: right; }
+/* The art's middle sits 53% of its width down from its top. */
+.is-triangle .at-middle {
+  grid-area: art;
+  align-self: start;
+  justify-self: center;
+  margin-top: calc(min(100%, 432px) * 0.53);
+  transform: translateY(-50%);
+}
+.is-triangle .at-middle strong {
+  font-family: var(--font-pixel-stack);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-strong);
+}
+@media (min-width: 720px) {
+  .fig-keyed.is-triangle { grid-template-columns: 1fr 432px 1fr; grid-template-areas: ". top ." "left art right"; }
+  /* Titles level with the bottom corners, 73% of the art's width down. */
+  .is-triangle .at-left { align-self: start; margin-top: calc(432px * 0.73 - 14px); text-align: right; }
+  .is-triangle .at-right { align-self: start; margin-top: calc(432px * 0.73 - 14px); text-align: left; }
+}
+
 /* A picture whose groups you click: hidden radios, hotspots over the picture, names below, one text shown. */
 .pick-radio { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .pick-art { position: relative; max-width: 960px; margin: 0 auto 20px; }

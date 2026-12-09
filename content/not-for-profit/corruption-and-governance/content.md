@@ -71,8 +71,8 @@ Fraud usually needs three things at once:
 ```figure
 kind: art
 art: fraud-triangle-corners
-alt: "Pixel art: a triangle with a round plate at each corner. At the top, an amber plate with an iron weight pressing down; bottom left, a blue plate with an open padlock; bottom right, a violet plate with a thought bubble. A grey point sits in the middle, where the three meet."
-layout: side
+alt: "Pixel art: a triangle with an iron weight at the top corner, an open padlock at the bottom left and a thought bubble at the bottom right."
+layout: triangle
 key:
   - { tone: amber, title: "Pressure", text: "A financial need or target" }
   - { tone: blue, title: "Opportunity", text: "A weakness that makes fraud possible" }

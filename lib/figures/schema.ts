@@ -20,7 +20,8 @@ const art = base.extend({
   kind: z.literal("art"),
   art: z.string(),
   alt: z.string(),
-  layout: z.enum(["wide", "side", "below", "pick"]).default("wide"),
+  /** triangle: the key's first three entries label the top, bottom-left and bottom-right corners; a fourth sits in the middle. */
+  layout: z.enum(["wide", "side", "below", "pick", "triangle"]).default("wide"),
   prompt: z.string().optional(),
   key: z
     .array(

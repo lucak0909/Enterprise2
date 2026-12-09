@@ -58,6 +58,28 @@ function body(f: Figure): Child[] {
     case "art": {
       const art = pixelImg(`figures/${f.art}.png`, "fig-art", f.alt, 3);
       if (f.key.length === 0) return [art];
+      if (f.layout === "triangle") {
+        if (f.key.length < 3 || f.key.length > 4) throw new Error("a triangle needs three corners and at most one middle");
+        return [
+          h(
+            "div.fig-keyed.is-triangle",
+            {},
+            art,
+            h(
+              "ul.fig-key",
+              {},
+              ...f.key.map((k, i) =>
+                h(
+                  `li.tone-${k.tone}.at-${["top", "left", "right", "middle"][i]}`,
+                  {},
+                  h("strong", {}, ...inline(k.title)),
+                  k.text && h("span.fig-text", {}, ...inline(k.text)),
+                ),
+              ),
+            ),
+          ),
+        ];
+      }
       if (f.layout === "pick") {
         // Hidden radios, one per group; the picture's hotspots and the names below are their labels.
         // CSS (:has) shows the chosen group's text. No script, and the arrow keys move between groups.

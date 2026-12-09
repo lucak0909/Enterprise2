@@ -599,9 +599,7 @@ function fraudTriangle() {
     c.line(p[0], p[1], q[0], q[1], "#5A5090");
     c.line(p[0] + 1, p[1] + 1, q[0] + 1, q[1] + 1, DARK[0]);
   }
-  // the centre, where all three meet: fraud, in the key's grey
-  const GREY = ["#3A3666", "#5E5A86", "#8A84B4", "#C4C0E0"];
-  c.ellipse(48, 52, 6, 6, (x, y, u, v) => (Math.hypot(u, v) > 0.8 ? GREY[0] : u + v < -0.5 ? GREY[3] : u + v > 0.6 ? GREY[1] : GREY[2]));
+  // the middle stays empty: the figure's "Fraud" label sits there (layout: triangle)
   // three corner plates in the key's colours
   const plate = (cx, cy, ramp) => {
     c.ellipse(cx, cy, 12, 12, (x, y, u, v) => (Math.hypot(u, v) > 0.86 ? ramp[0] : u + v < -0.6 ? ramp[3] : u + v > 0.8 ? ramp[1] : ramp[2]));
