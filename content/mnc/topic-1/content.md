@@ -7,19 +7,6 @@ status: draft # draft | review | final
 ai_use: "Used Claude for topic research (verified sources myself) and draft structure" # declare any AI use here, or "none"
 ---
 
-```figure
-kind: art
-title: "The iron triangle"
-art: iron-triangle-kitchen
-alt: "Pixel art: a triangle of steel rails. At its top corner is a stack of order tickets, at the bottom left a clock and at the bottom right a stack of coins. Squeezed in the middle is a cracked white plate in a violet glow."
-layout: side
-key:
-  - { tone: green, title: "Scope" }
-  - { tone: amber, title: "Time" }
-  - { tone: blue, title: "Cost" }
-  - { tone: violet, title: "Quality" }
-```
-
 ## Introduction
 
 Project management is how a group of people gets a defined piece of work done. It means agreeing what will be built, by when and for how much. It also means deciding who settles it when those things collide.
@@ -31,7 +18,19 @@ You probably won't be the project manager in your first role. But you will estim
 
 ### 1. The iron triangle: you can't fix everything
 
-Every project trades off scope, time and cost, with quality caught in the middle. Fix all three corners and quality is what quietly gives way.
+Every project is shaped by three things: scope (what you're building), time (when it's due) and cost (money and people). These three are linked, so changing one affects the others. If you try to lock all three in place, something else has to give, and that's usually quality.
+
+```figure
+kind: art
+art: iron-triangle-kitchen
+alt: "Pixel art: a triangle of steel rails. At its top corner is a stack of order tickets, at the bottom left a clock and at the bottom right a stack of coins. Squeezed in the middle is a cracked white plate in a violet glow."
+layout: triangle
+key:
+  - { tone: green, title: "Scope" }
+  - { tone: amber, title: "Time" }
+  - { tone: blue, title: "Cost" }
+  - { tone: violet, title: "Quality" }
+```
 
 If the deadline is fixed and you're behind, you have four options. Each one costs something.
 
@@ -47,7 +46,7 @@ cards:
 
 ### 2. Plan-driven vs. agile
 
-Plan-driven ("waterfall") work moves through fixed phases: requirements, design, build, test, release. Ironically, Royce's 1970 paper, usually cited as its origin, called the one-pass version "risky and invites failure".
+Plan-driven ("waterfall") work moves through fixed phases: requirements, design, build, test, release. Ironically, Royce's 1970 paper, usually cited as its origin, called the one-pass version "risky and invites failure" ([Royce, 1970](https://www.praxisframework.org/files/royce1970.pdf)).
 
 Agile delivers in short cycles and adjusts the plan as you learn. It values working software and responding to change over heavy documentation and fixed plans (Beck et al., 2001). Scrum, the most common framework, uses fixed-length sprints, a prioritised backlog, daily stand-ups and retrospectives.
 
@@ -55,12 +54,12 @@ At an MNC you'll usually see a hybrid: agile teams running sprints inside annual
 
 ### 3. Agile at scale
 
-SAFe (the Scaled Agile Framework) groups teams into "release trains" that plan together every 8 to 12 weeks. The "Spotify model" uses autonomous squads grouped into tribes (Kniberg and Ivarsson, 2012). A former Spotify engineer later wrote that the model was never fully implemented even at Spotify (Lee, 2020). Copying an org chart doesn't copy the culture.
+SAFe (the Scaled Agile Framework) groups teams into "release trains" that plan together every 8 to 12 weeks ([Scaled Agile](https://framework.scaledagile.com/planning-interval)). The "Spotify model" uses autonomous squads grouped into tribes (Kniberg and Ivarsson, 2012). A former Spotify engineer later wrote that the model was never fully implemented even at Spotify (Lee, 2020). Copying an org chart doesn't copy the culture.
 
 ### 4. Estimation is hard and adding people makes it worse
 
 - **Planning fallacy:** people underestimate how long their own tasks will take, even when they know similar tasks overran before (Kahneman and Tversky, 1979).
-- **Cone of uncertainty:** at the start of a project, estimates can be off by a factor of four in either direction. They narrow only as decisions get made (Boehm, 1981; McConnell, 2006).
+- **Cone of uncertainty:** early estimates are mostly guesses, because so much is still undecided. At the very start, a project you estimate at 6 months could really take anywhere from about 6 weeks to 2 years (up to 4 times shorter or longer). The range narrows as requirements, design and other decisions get settled, so estimates get more reliable as the project goes on (Boehm, 1981; McConnell, 2006).
 - **Brooks's law:** "adding manpower to a late software project makes it later" (Brooks, 1975). New people need onboarding. Every extra person also adds communication paths: n people have n(n−1)/2 possible pairs.
 
 ```figure
