@@ -1,9 +1,9 @@
 ---
-title: "Path title here, e.g. Becoming a Founder"
+title: "Joining a Startup"
 path: startup # founder | startup | mnc | not-for-profit
-author: "Your name (Path Lead)"
+author: "Patrick O'Shea (Path Lead)"
 status: draft # draft | review | final
-ai_use: "none" # declare any AI use here, or "none"
+ai_use: "Claude (AI assistant) drafted the questions and stories from the topic pages and helped revise them; the author edited the content and checked the facts against the sources listed in the comments."
 ---
 
 <!--
@@ -14,9 +14,9 @@ the parts marked [world.yaml] live in content/<path>/world.yaml, in the field na
 Comments like this one never appear on the site.
 
   Page title, tagline, city banner   [world.yaml]  world: path_label, tagline
-  1. Before you read                 [home.md]     "## Before you read" below
-  2. Overview                        [world.yaml]  what:
-  3. Imagine yourself                [world.yaml]  imagine: and racer_profile:
+  1. Overview                        [world.yaml]  what:
+  2. Imagine yourself                [world.yaml]  imagine: and racer_profile:
+  3. Before you read                 [home.md]     "## Before you read" below
   4. Choose a topic                  [world.yaml]  checkpoint_icons: (title, icon, topic folder)
   5. Quiz                            [world.yaml]  fit_check:
   6. Finish line                     [home.md]     "## Finish line" below
@@ -28,55 +28,114 @@ Section headings on the page come from content/_site/path-page.yaml, so keep the
 headings below exactly as they are. A section left empty shows "coming soon" on the page.
 -->
 
-## Before you read
-
 <!--
-Questions to think about before starting the topics. Readers don't type answers: these are
-food for thought, and the Finish line brings them back at the end.
-Write one short line to introduce them, then a numbered list. For example:
+PATH OVERVIEW (for the web team / Editor-in-Chief)
+  Topics on this path (titles as in world.yaml):
+    1. Commercialisation for founding engineers   (Julia Hooper)
+    2. Data protection                            (Luca)
+    3. Project management                         (Patrick O'Shea)
+    4. To be confirmed
+
+OVERLAP CHECK: the topic pages use Clearview AI (data protection), Instagram, Basecamp and
+Intercom (project management), and the founder path's stories use Facebook, Dropbox and
+Theranos, so the stories below use WhatsApp, Friendster and Strava instead.
+
+The questions refer back to the "Imagine yourself" scenario in world.yaml (a 12-person
+fintech in Dogpatch Labs, share options, the payments service on day one, a customer demo on
+Thursday). If that scenario changes, update questions 1, 2 and 5 of the Finish line.
+-->
+
+## Pre-reading Questions
 
 Have a think about these before you start. You'll come back to them at the end.
 
-1. If you started a company with two friends tomorrow, how would you split the ownership?
-2. Think of a product you pay for. Why do you pay for it, and what would make you stop?
--->
+1. Would you rather own a whole feature at a small company or a small part of a famous
+   product? What would you learn in each?
+2. A startup offers you less salary plus share options (the right to buy shares later at
+   today's price). What would have to be true about the company for that to be a good deal?
+3. Your startup collects customer data from day one. Who is responsible for protecting it?
+   The founders, a lawyer or the engineer who writes the code?
+4. Your team has six weeks, a long list of ideas and a bug customers keep complaining about.
+   How would you decide what gets built first?
+5. There's no sales team yet. How much of an engineer's job is finding out whether anyone
+   wants the product?
 
-<!-- 2. Overview, 3. Imagine yourself, 4. Choose a topic and 5. Quiz: see world.yaml. -->
+## Reflection Questions
 
-## Finish line
+Think these over once you've finished the topics.
 
-<!--
-Questions to think over once the reader has finished all four topics. They unlock on the
-page when every topic has been opened. Again, nothing to type: questions to reflect on,
-ideally looking back at the "Before you read" ones.
-Write one short line to introduce them, then a numbered list. For example:
+1. Back to your first week at the Dogpatch fintech. You own the payments service and there's
+   a customer demo on Thursday. What would you do first?
+2. In that same week, what would you say no to?
+3. Whole feature at a small company or small part of a famous product: has your answer
+   changed? Which topic changed it?
+4. Share options for a lower salary: now that you've seen how few startups reach a big exit,
+   what would you ask the founders before you signed?
+5. The payments service handles customers' payment details. Which data protection rule
+   would you build in on day one, before anyone asks you to?
+6. WhatsApp kept saying no, Friendster kept saying yes and Strava shipped a default nobody
+   questioned. Which idea from this path would have helped each one?
+7. Which topic changed your mind the most? Did your quiz result feel right by the end?
 
-Think these over once you've finished all four topics.
+## Anecdotes
 
-1. Go back to how you'd split the company between three friends. Would you change it now?
-2. Which topic changed your mind the most, and what did you believe before?
--->
+**Fifty-five people, 450 million users (WhatsApp, 2014).** In February 2014 Facebook agreed
+to buy WhatsApp for $19 billion. The app had about 450 million people using it every month
+and only around 55 staff, 32 of them engineers. The team stayed small by saying no. A note
+on co-founder Jan Koum's desk read "No Ads! No Games! No Gimmicks!" Instead of selling ads,
+WhatsApp charged users about $1 a year. Every engineer owned a big piece of the product and
+the staff shared $3 billion in Facebook shares. Most startups never get near an exit like
+this, though. Treat share options as a bonus, not a salary.
+*Links to: Project management, Commercialisation.*
 
-## Real-world stories
+<!-- Sources: Facebook newsroom, "Facebook to Acquire WhatsApp" (19 Feb 2014), for the
+     $16bn + $3bn RSU figures and 450 million monthly users; Jim Goetz (Sequoia), "Four
+     Numbers That Explain Why Facebook Acquired WhatsApp" (Feb 2014), for 32 engineers;
+     Parmy Olson, "Exclusive: The Rags-To-Riches Tale Of How Jan Koum Built WhatsApp", Forbes
+     (19 Feb 2014), for the desk note; Brian Acton, "Why we don't sell ads", WhatsApp blog
+     (18 Jun 2012), for the subscription model.
+     Check: "about 55 staff" is the widely reported figure at the time of the deal. -->
 
-<!--
-Short true stories that bring this path to life. Each one is its own paragraph and starts
-with a bold title, which becomes the title of its card on the page. For example:
+**The site that was too slow to keep its users (Friendster, 2003–2006).** Friendster was the
+first big social network. In 2003 it reportedly turned down a $30 million offer from Google.
+As millions of people joined, its pages slowed down until some took as long as 40 seconds
+to load. The board spent its meetings talking about new features and future deals while the
+site kept getting slower. Users moved to MySpace, which worked. Fixing what's broken before
+building what's new sounds boring, but it was the decision that mattered most.
+*Links to: Project management.*
 
-**The video that sold the product before it worked (Dropbox, 2007).** Drew Houston made a
-short demo video before the product was finished, and the beta waiting list went from
-5,000 to 75,000 sign-ups overnight. *Links to: Commercialisation.*
+<!-- Sources: Gary Rivlin, "Wallflower at the Web Party", The New York Times (15 Oct 2006),
+     for the 40-second load times, the board discussions and the Google offer.
+     Check: the $30 million Google offer is as reported by the NYT, not confirmed by
+     Google, so keep the "reportedly" wording. -->
 
-Put the sources for each story in a comment under it, and check every figure.
-If you quote a seminar leader, get their written consent first and note it here.
--->
+**The fitness map that showed secret bases (Strava, 2018).** In November 2017 Strava
+published a world map built from more than a billion runs and rides its users had logged.
+In January 2018 Nathan Ruser, a 20-year-old Australian student, noticed something. In
+places like Syria and Afghanistan, the only bright lines were the jogging routes of soldiers
+on military bases. Nobody had hacked anything. The users had shared their data under
+Strava's default settings and the map put it all together. Strava had to explain how to opt
+out and later changed the map. Privacy settings are product decisions and an engineer
+usually writes the default. *Links to: Data protection.*
+
+<!-- Sources: Alex Hern, "Fitness tracking app Strava gives away location of secret US army
+     bases", The Guardian (28 Jan 2018); Strava, "Strava Releases Global Heatmap" (Nov 2017),
+     for the one billion activities figure.
+     Check: Ruser was studying international security at the Australian National University
+     (Guardian / BBC, Jan 2018). -->
+
+<!-- Seminar leader quote: none yet. If you add one, get written consent first and note it
+     here, e.g. "Quoted with written consent from [name], [date]." -->
 
 ## Additional resources
 
-<!--
-Optional: anything else worth reading or watching, e.g. a short list of links:
-
-- [The Lean Startup, Eric Ries](https://theleanstartup.com/): why to test demand early.
--->
-
-<!-- 8. Sources: see world.yaml (sources:). Cite them in world.yaml text as [1], [2], ... -->
+```figure
+kind: cards
+columns: 3
+cards:
+  - { symbol: coins, title: "[Rewarding Talent](https://www.indexventures.com/rewardingtalent/)", text: "Index Ventures: a plain-English guide to how share options work at European startups." }
+  - { symbol: books, title: "[Data Protection Commission guidance](https://www.dataprotection.ie/en/organisations)", text: "The Irish regulator's own guides to GDPR (General Data Protection Regulation), including for small businesses." }
+  - { symbol: thought, title: "[Why we don't sell ads](https://blog.whatsapp.com/why-we-don-t-sell-ads)", text: "Brian Acton: WhatsApp's 2012 blog post on charging users instead of selling ads." }
+  - { symbol: clipboard, title: "[We Don't Sell Saddles Here](https://medium.com/@stewart/we-dont-sell-saddles-here-4c59524d650d)", text: "Stewart Butterfield: the memo Slack's co-founder sent his team before launch, on what the product is really for." }
+  - { symbol: books, title: "[Y Combinator Startup School](https://www.startupschool.org)", text: "A free online course on how startups work, from the people who fund them." }
+```

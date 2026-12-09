@@ -6,7 +6,7 @@ id: six-week-bet
 title: "The Six-Week Bet"
 draft_by: "claude (built from the spec and the FarmLink exercise in content.md)"
 intro:
-  - "You're one of three engineers at FarmLink, the Irish agritech startup from the Exercise. The next six-week cycle is a six-lap race, and your team's 18 person-weeks are the fuel."
+  - "You're one of three engineers at FarmLink, an Irish agritech startup with an app that lets dairy farmers log milk yields. The next six-week cycle is a six-lap race and your team's 18 person-weeks are the fuel."
   - "Shape one idea in the cool-down, load your plan at the betting table, then deal with whatever each lap throws at you. Bad calls don't end the race. They cost runway, value or tech debt, and the podium shows which laps to drive differently."
 startLabel: "Start the cool-down"
 device: six-lap-grand-prix
