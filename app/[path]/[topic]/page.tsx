@@ -127,11 +127,6 @@ export default async function TopicPage({ params }: Params) {
                   {t.written_by} <AuthorTag author={topic.author} raw={topic.frontmatter.author} />
                 </p>
               )}
-              {topic.frontmatter.ai_use && topic.frontmatter.ai_use !== "none" && (
-                <p>
-                  <span className="muted">{t.ai_use}</span> {topic.frontmatter.ai_use}
-                </p>
-              )}
             </footer>
           )}
         </div>

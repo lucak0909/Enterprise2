@@ -30,31 +30,32 @@ alt: "Pixel art: a founder leans on a café counter with an open notebook and a 
 ## Introduction
 
 As engineers we're trained to ask "can we build it?" but as a founder the question that
-actually matters is "will anyone pay for it?" Commercialisation is pretty much everything
-between having a working prototype and having customers who keep paying you for it, and
-in fairness it's where a lot of technically strong startups quietly die. When CB Insights
-went through 101 startup post-mortems in 2014, the most common reason founders gave was
-**no market need** (42%), which basically means they built something nobody wanted. Their
-2021 update still had it near the top at 35%, just behind running out of cash. This section
+actually matters is "will anyone pay for it?". Commercialisation is pretty much everything
+between having a working prototype and having customers who keep paying you for it.
+This is exactly where a lot of technically strong startups quietly die. When CB Insights
+went through 101 startup post-mortems in 2014, the most common reason founders gave for the
+failure was **no market need** (42%). That basically means they built something nobody
+wanted. Their 2021 update still had a lack of market need near the top of causes of failure
+at 35%, just behind running out of cash. This section
 covers how to test demand before you sink months into building, how to tell if you've
-actually found product-market fit, and how to get your first few customers in the door.
+actually found product-market fit and how to get your first few customers in the door.
 
 ```figure
 kind: road
 phases:
   - title: "Test demand"
-    text: "before you sink months into building"
+    text: ""
     tone: amber
     steps:
-      - { symbol: talk, title: "Problem before product", text: "customer discovery interviews" }
-      - { symbol: proto, title: "Minimum viable product (MVP)", text: "tests the assumption you're least sure about" }
-      - { symbol: gauge, title: "Product-market fit (PMF)", text: "people stick around, come back and tell their mates about it", focus: "the 40% check" }
+      - { symbol: talk, title: "Problem before product", text: "Customer discovery interviews" }
+      - { symbol: proto, title: "Minimum viable product (MVP)", text: "Tests the assumptions you're least certain about" }
+      - { symbol: gauge, title: "Product-market fit (PMF)", text: "People stick around, come back and tell their friends about it", focus: "the 40% check" }
   - title: "Your first few customers"
-    text: "customers who keep paying you for it"
+    text: ""
     tone: green
     steps:
-      - { symbol: till, title: "Business model and pricing", text: "who pays and how" }
-      - { symbol: flag, title: "Go-to-market (GTM)", text: "how you get the product in front of customers" }
+      - { symbol: till, title: "Business model and pricing", text: "Who pays for it" }
+      - { symbol: flag, title: "Go-to-market (GTM)", text: "How you get the product in front of customers" }
 ```
 
 ## Key Concepts
@@ -66,7 +67,7 @@ cards:
   - symbol: talk
     title: "1. Problem before product."
     text: >-
-      Start with a problem that a specific group of people already has and is annoyed by, not a cool bit of tech you're trying to find a use for. The way you check this is with **customer discovery** interviews, and the best guide to them is *The Mom Test*. The idea is simple enough. Talk about their life rather than your idea, ask what they actually did the last time the problem came up rather than what they *would* do, and listen a lot more than you talk. If someone says "that sounds great!" they're just being nice to you, it isn't evidence.
+      Start with a problem that a specific group of people already faces, not a cool bit of tech you're trying to find a use for. The way you check this is with **customer discovery** interviews. Use *The Mom Test* as a guide. The idea is simple enough: listen a lot more than you talk and ask about their experiences, not your idea. If someone says "that sounds great!" they're just being nice to you. It isn't evidence.
   - symbol: proto
     title: "2. Minimum viable product (MVP)."
     text: >-
@@ -74,24 +75,15 @@ cards:
   - symbol: gauge
     title: "3. Product-market fit (PMF)."
     text: >-
-      This is when the market starts pulling the product out of you, so people stick around, come back and tell their mates about it. A common way to check is the **Sean Ellis test**, where you ask users how they'd feel if they couldn't use your product anymore. If more than 40% say "very disappointed" that's a strong sign you're there. Sign-ups are nice to look at but whether people actually stay is what matters.
+      This is when people want your product without you having to push it on them. They keep using it, come back and tell their friends about it. A common way to check is the **Sean Ellis test**: ask users how they'd feel if they couldn't use your product anymore. If more than 40% say they'd be "very disappointed" that's a strong sign you're there. Sign-ups are nice to look at but whether people actually stay is what matters.
   - symbol: till
     title: "4. Business model and pricing."
     text: >-
-      You need to work out *who* pays and *how*, whether that's a subscription, paying per use, a cut of each transaction or a licence. In B2B the person **using** your product (a nurse, a developer) usually isn't the person **buying** it (a manager with a budget), so you have to win over both. Price on the value you're giving people rather than what it costs you to run, and start charging early since someone actually handing over money is the one bit of validation you can't fake. (Whether each sale actually makes you money is covered in Finance & Valuation.)
+      You need to work out *who* pays and *how*, whether that's a subscription, paying per use, a cut of each transaction or a licence. In B2B (selling to businesses) the person **using** your product (a nurse, a developer) usually isn't the person **buying** it (a manager with a budget), so you have to win over both. Price on the value you're giving people rather than what it costs you to run. Start charging early: someone actually handing over money is the one bit of validation you can't fake.
   - symbol: flag
     title: "5. Go-to-market (GTM)."
     text: >-
-      This is just how you get the product in front of customers. Pick a small **beachhead** market you can properly own first and expand out from there. You also need to decide how you sell. **Self-serve** means a low price and lots of users signing up online by themselves, while **sales-led** means a high price, a handful of big customers, long sales cycles and a pile of procurement paperwork. Ireland is a small market so it's worth planning to sell abroad from early on.
-```
-
-```figure
-kind: swap
-left: "Instead of"
-right: "Ask about"
-rows:
-  - { not: "your idea", but: "their life" }
-  - { not: "what they *would* do", but: "what they actually did the last time the problem came up" }
+      This is how you get the product in front of customers. Pick a small **beachhead** market (a first foothold) you can properly own first and expand out from there. You also need to decide how you sell. **Self-serve** means a low price and lots of users signing up online by themselves. **Sales-led** means a high price, a handful of big customers, long sales cycles and a pile of procurement paperwork. Ireland is a small market so it's worth planning to sell abroad from early on.
 ```
 
 <!-- Optional extra if space allows: Irish supports for this stage. New Frontiers
@@ -103,29 +95,31 @@ rows:
 
 ## Case Study
 
-**Stripe (2010 to today).** Patrick and John Collison grew up in Dromineer in Co.
+**Stripe (2010 to now).** Patrick and John Collison grew up in Dromineer in Co.
 Tipperary and went to secondary school in Castletroy College in Limerick. Back in 2010,
 taking payments online meant weeks of paperwork with banks and integrations that were a
-pain to set up. Stripe picked a very specific beachhead, **developers**, and made
+pain to set up. Stripe picked a very specific beachhead, **developers**. It made
 accepting payments a matter of a few lines of code.
 
 Getting the first users was done completely by hand. Y Combinator calls what they did a
-**"Collison installation"**. Most founders would say "we'll send you a link", but the
+**"Collison installation"**. Most founders would say "we'll send you a link". The
 brothers would ask for the person's laptop and set Stripe up for them there and then. It
 didn't scale at all, but it got people actually using Stripe and gave the brothers a
-direct line for feedback. In 2025 alone, businesses on Stripe processed **$1.9 trillion**
-in total volume.
+direct line for feedback. In 2025 alone, businesses on Stripe took **$1.9 trillion** in
+payments from their customers.
 
-*Contrast:* Quibi raised **$1.75 billion** before it launched in April 2020 and announced
-it was shutting down about six months later because not enough people would pay for it.
+*In contrast:* Quibi raised **$1.75 billion** before it launched in April 2020. About six months
+later it announced it was shutting down, because not enough people would pay for it.
 Its own founders admitted the idea might not have been strong enough. They scaled up
 before they'd checked that anyone actually wanted it.
 
-*Lesson:* find a small group of people with a real problem and win them over one at a time.
-
-**Watch:** [How to Talk to Users (Eric Migicovsky, Y Combinator)](https://www.youtube.com/watch?v=MT4Ig2uqjTc)
-(~32 min). A practical script for interviewing users that draws on *The Mom Test*, plus the 40%
-check for product-market fit.
+```figure
+kind: cards
+columns: 2
+cards:
+  - { symbol: notebook, title: "Lesson", text: "Find a small group of people with a real problem and win them over one at a time." }
+  - { symbol: play, title: "Watch", text: "[How to Talk to Users (Eric Migicovsky, Y Combinator)](https://www.youtube.com/watch?v=MT4Ig2uqjTc) (~32 min). A practical script for interviewing users that draws on *The Mom Test*, plus the 40% check for product-market fit." }
+```
 
 <!-- Sources:
      Paul Graham, "Do Things That Don't Scale" (Jul 2013): https://paulgraham.com/ds.html
@@ -137,6 +131,24 @@ check for product-market fit.
      CB Insights 2021 update (111 post-mortems, 38% cash / 35% no market need):
      https://www.smartcompany.com.au/startupsmart/analysis/startups-fail-founders-capital/
      New Frontiers TUS 2026 call (€15,000): https://tus.submit.com//show/87 -->
+
+## Practice
+
+<!-- interactive: customer-interview -->
+
+```figure
+kind: cards
+title: "Talk it through"
+columns: 3
+cards:
+  - { symbol: talk, title: "1. Your questions", text: "Which of your questions got real evidence and which got false positives? Write one bad question you would've asked before reading this." }
+  - { symbol: till, title: "2. Your price", text: "Pick a pricing model and a price for ShiftSwap and justify it in two sentences." }
+  - { symbol: flag, title: "3. Your beachhead", text: "Pick your beachhead (cafés in Limerick city, for example) and list how you'd get your first ten customers. What's *your* version of the Collison installation? Compare with another group: usually the narrower beachhead wins." }
+```
+
+<!-- The Exercise and the game were merged into this Practice section (see CLAUDE.md).
+     The exercise's scenario and questions now live in the game (interactive/customer-interview.yaml)
+     and the cards above. The original Exercise and spec, kept for the team:
 
 ## Exercise
 
@@ -186,12 +198,18 @@ They asked for your laptop."*
 
 **Accessibility:** keyboard-friendly cards; results stated in text, not just colour. Reuse
 the card style from the Founders' Agreement Stress Test (Contract Negotiations topic).
+-->
 
 ## Additional Resources
 
-- Rob Fitzpatrick, *The Mom Test* (2013): how to talk to customers without being lied to
-- Paul Graham, "Do Things That Don't Scale" (2013): https://paulgraham.com/ds.html
-- Steve Blank, *The Four Steps to the Epiphany* (2005): where customer development started
-- Y Combinator Startup Library: PMF, pricing and sales guides: https://www.ycombinator.com/library
-- Enterprise Ireland: New Frontiers and Pre-Seed Start Fund: https://www.enterprise-ireland.com
-- Knowledge Transfer Ireland: commercialising university research: https://www.enterprise-ireland.com/en/kti
+```figure
+kind: cards
+columns: 3
+cards:
+  - { symbol: notebook, title: "*The Mom Test*", text: "Rob Fitzpatrick (2013): how to talk to customers without being lied to." }
+  - { symbol: thought, title: "[Do Things That Don't Scale](https://paulgraham.com/ds.html)", text: "Paul Graham (2013)." }
+  - { symbol: notebook, title: "*The Four Steps to the Epiphany*", text: "Steve Blank (2005): where customer development started." }
+  - { symbol: books, title: "[Y Combinator Startup Library](https://www.ycombinator.com/library)", text: "PMF, pricing and sales guides." }
+  - { symbol: coins, title: "[Enterprise Ireland](https://www.enterprise-ireland.com)", text: "New Frontiers and Pre-Seed Start Fund." }
+  - { symbol: proto, title: "[Knowledge Transfer Ireland](https://www.enterprise-ireland.com/en/kti)", text: "Commercialising university research." }
+```

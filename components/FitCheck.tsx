@@ -132,7 +132,6 @@ export function FitCheck({
           <p>
             {fill(t.intro, { count: questions.length })} <span dangerouslySetInnerHTML={{ __html: basisHtml }} />
           </p>
-          <p className="note">{t.note}</p>
           {lastScore !== undefined && <p className="note">{fill(t.last_score, { score: lastScore })}</p>}
           <button
             type="button"

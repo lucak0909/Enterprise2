@@ -6,11 +6,16 @@ import type { Interactive } from "@/lib/game/schema";
 import { getProgress, setQuest, updateProgress } from "@/lib/progress";
 import { InteractiveView } from "./interactive/InteractiveView";
 import { QuickCheck, readQuiz, type QuizQuestion } from "./QuickCheck";
+import { AnswerCheck } from "./AnswerCheck";
+import { readSpec, type AnswerSpec } from "@/lib/answerCheck";
+
+/** One shared list: a new [] on every render would re-run the slots effect forever, and links would stop working. */
+const NO_GAMES: Interactive[] = [];
 
 /**
  * Renders a section's HTML and brings its interactive bits to life:
  * - GFM checklists become tickable, remembered per page in localStorage
- * - the first numbered list in the Exercise section becomes a tickable quest log
+ * - the first numbered list in the Exercise (or Practice) section becomes a tickable quest log
  * - ```mermaid blocks are drawn as diagrams in the arcade palette
  * - "Quick check" quizzes get answer buttons (the static list and "Show answer" box stay for no-JS)
  * The HTML comes from our own markdown at build time.
@@ -18,7 +23,7 @@ import { QuickCheck, readQuiz, type QuizQuestion } from "./QuickCheck";
 export function Article({
   html,
   pageKey,
-  interactives = [],
+  interactives = NO_GAMES,
   checkpoint,
 }: {
   html: string;
@@ -81,11 +86,29 @@ export function Article({
     setQuizzes(found);
   }, [root, html]);
 
+  // Answer boxes: each `<span data-answer>` marker in a worked exercise becomes one, under its question.
+  const [answers, setAnswers] = useState<Array<{ el: HTMLElement; spec: AnswerSpec }>>([]);
+  useEffect(() => {
+    if (!root) return;
+    const found = Array.from(root.querySelectorAll<HTMLElement>("span[data-answer]")).flatMap((el) => {
+      const spec = readSpec(el);
+      if (!spec) return [];
+      const li = el.closest("li");
+      if (li && el.parentElement !== li) li.appendChild(el);
+      el.classList.add("answer-mount");
+      return [{ el, spec }];
+    });
+    setAnswers(found);
+  }, [root, html]);
+
   return (
     <>
       <div ref={setRef} className="prose" dangerouslySetInnerHTML={{ __html: html }} />
       {slots.map(({ el, game }) => createPortal(<InteractiveView game={game} checkpoint={checkpoint} />, el, game.id))}
       {quizzes.map(({ el, questions }, i) => createPortal(<QuickCheck questions={questions} />, el, `quiz-${i}`))}
+      {answers.map(({ el, spec }, i) =>
+        createPortal(<AnswerCheck spec={spec} />, el, `answer-${i}`),
+      )}
     </>
   );
 }
@@ -122,20 +145,21 @@ function enableChecklists(root: HTMLElement, pageKey: string): () => void {
 }
 
 /**
- * Quest log: the items of the first numbered list in the Exercise section get a
+ * Quest log: the items of the first numbered list in the Exercise or Practice section get a
  * checkbox each (kept inside the <ol>, so it's still a list). Ticks are saved with
  * the rest of the player's progress.
  */
 function enableQuestLog(root: HTMLElement, pageKey: string): () => void {
-  const exercise = Array.from(root.querySelectorAll("h2")).find((h) => /^exercise/i.test(h.textContent?.trim() ?? ""));
+  const exercise = Array.from(root.querySelectorAll("h2")).find((h) => /^(exercise|practice)/i.test(h.textContent?.trim() ?? ""));
   if (!exercise) return () => {};
   let list: HTMLOListElement | null = null;
   for (let el = exercise.nextElementSibling; el && el.tagName !== "H2"; el = el.nextElementSibling) {
-    if (el.classList.contains("interactive-slot") || el.classList.contains("quiz")) continue;
+    if (el.classList.contains("interactive-slot") || el.classList.contains("quiz") || el.tagName === "FIGURE") continue;
     list = el.tagName === "OL" ? (el as HTMLOListElement) : el.querySelector("ol");
     if (list) break;
   }
-  if (!list) return () => {};
+  // Questions with answer boxes are checked by the boxes, so they don't get tick boxes too.
+  if (!list || list.querySelector("span[data-answer]")) return () => {};
 
   const items = Array.from(list.children).filter((li): li is HTMLLIElement => li.tagName === "LI");
   if (!list.dataset.quest) {

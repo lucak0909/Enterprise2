@@ -5,6 +5,7 @@ const RULES: Array<[RegExp, string]> = [
   [/^key concepts?\b/i, "Key concepts"],
   [/^case stud(y|ies)\b/i, "Case study"],
   [/^exercises?\b/i, "Exercise"],
+  [/^practi[cs]e\b/i, "Practice"],
   [/^(try it|interactive element|play it|mini-?game)\b/i, "Mini-game"],
   [/^(additional resources|go deeper|further reading|resources)\b/i, "Resources"],
   [/^references?\b|^sources?\b/i, "Sources"],

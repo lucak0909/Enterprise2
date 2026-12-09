@@ -64,7 +64,7 @@ describe("content loader", () => {
   it("loads a topic with frontmatter, html and a file reference", async () => {
     const topic = await getTopic("founder", "finance-valuation");
     expect(topic.frontmatter.path).toBe("founder");
-    expect(topic.contentHtml).toContain('class="katex"');
+    expect(topic.contentHtml).toContain('data-answer="31.5"');
     expect(topic.file).toBe("content/founder/finance-valuation/content.md");
   });
 

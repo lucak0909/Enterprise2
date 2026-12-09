@@ -3,7 +3,8 @@ title: "Red Flag or Fine?"
 device: inspectors-booth
 draft_by: "claude; Rory to review the wording"
 intro:
-  - "You're the CTO, on the compliance desk for a day. Seven people bring you paperwork. Read it, then stamp it **Fine**, **Disclose it** or **Red flag**."
+  - "You're the CTO of an ISE startup about to sign your first big public-sector contract. Today you're on the compliance desk."
+  - "Seven people bring you paperwork. Read it, then stamp it as either **Fine**, **Disclose** or **Red flag**."
 startLabel: "Open the booth"
 start: case-procurement
 meters:
@@ -16,9 +17,9 @@ scenes:
     body: "The client's procurement officer suggests you hire their cousin as a \"local consultant\"."
     next: case-chocolate
     choices:
-      - { id: fine, label: "Fine", feedback: "a classic disguised bribe; the company is liable under the 2018 Act." }
-      - { id: disclose, label: "Disclose it", feedback: "a classic disguised bribe; the company is liable under the 2018 Act." }
-      - { id: red-flag, label: "Red flag", effects: { health: 1 }, feedback: "a classic disguised bribe; the company is liable under the 2018 Act." }
+      - { id: fine, label: "Fine", feedback: "A classic disguised bribe. The company is liable under the 2018 Act." }
+      - { id: disclose, label: "Disclose", feedback: "A classic disguised bribe. The company is liable under the 2018 Act." }
+      - { id: red-flag, label: "Red flag", effects: { health: 1 }, feedback: "A classic disguised bribe. The company is liable under the 2018 Act." }
 
   - id: case-chocolate
     picture: case-chocolate
@@ -27,9 +28,9 @@ scenes:
     body: "A supplier sends the team a €40 box of chocolates at Christmas."
     next: look-tender
     choices:
-      - { id: fine, label: "Fine", effects: { health: 1 }, feedback: "modest, open and not tied to a decision." }
-      - { id: disclose, label: "Disclose it", feedback: "modest, open and not tied to a decision." }
-      - { id: red-flag, label: "Red flag", feedback: "modest, open and not tied to a decision." }
+      - { id: fine, label: "Fine", effects: { health: 1 }, feedback: "Modest, open and not tied to a decision." }
+      - { id: disclose, label: "Disclose", feedback: "Modest, open and not tied to a decision." }
+      - { id: red-flag, label: "Red flag", feedback: "Modest, open and not tied to a decision." }
 
   - id: look-tender
     picture: look-tender
@@ -38,9 +39,9 @@ scenes:
     body: "The same box arrives mid-tender."
     next: look-hamper
     choices:
-      - { id: fine, label: "Fine", feedback: "Flip to Red flag if it arrives mid-tender, or is a €400 hamper." }
-      - { id: disclose, label: "Disclose it", feedback: "Flip to Red flag if it arrives mid-tender, or is a €400 hamper." }
-      - { id: red-flag, label: "Red flag", feedback: "Flip to Red flag if it arrives mid-tender, or is a €400 hamper." }
+      - { id: fine, label: "Fine", feedback: "Mid-tender, the same box flips to Red flag." }
+      - { id: disclose, label: "Disclose", feedback: "Mid-tender, the same box flips to Red flag." }
+      - { id: red-flag, label: "Red flag", feedback: "Mid-tender, the same box flips to Red flag." }
 
   - id: look-hamper
     picture: look-hamper
@@ -49,9 +50,9 @@ scenes:
     body: "The same supplier sends a €400 hamper."
     next: case-board-adviser
     choices:
-      - { id: fine, label: "Fine", feedback: "Flip to Red flag if it arrives mid-tender, or is a €400 hamper." }
-      - { id: disclose, label: "Disclose it", feedback: "Flip to Red flag if it arrives mid-tender, or is a €400 hamper." }
-      - { id: red-flag, label: "Red flag", feedback: "Flip to Red flag if it arrives mid-tender, or is a €400 hamper." }
+      - { id: fine, label: "Fine", feedback: "At €400, it flips to Red flag." }
+      - { id: disclose, label: "Disclose", feedback: "At €400, it flips to Red flag." }
+      - { id: red-flag, label: "Red flag", feedback: "At €400, it flips to Red flag." }
 
   - id: case-board-adviser
     picture: case-board-adviser
@@ -60,9 +61,9 @@ scenes:
     body: "A board adviser invests in your round."
     next: case-users
     choices:
-      - { id: fine, label: "Fine", feedback: "These aren't automatically illegal, but they must be disclosed and approved by someone independent." }
-      - { id: disclose, label: "Disclose it", effects: { health: 1 }, feedback: "These aren't automatically illegal, but they must be disclosed and approved by someone independent." }
-      - { id: red-flag, label: "Red flag", feedback: "These aren't automatically illegal, but they must be disclosed and approved by someone independent." }
+      - { id: fine, label: "Fine", feedback: "A conflict of interest. It isn't automatically illegal, but it must be disclosed and approved by someone independent." }
+      - { id: disclose, label: "Disclose", effects: { health: 1 }, feedback: "A conflict of interest. It isn't automatically illegal, but it must be disclosed and approved by someone independent." }
+      - { id: red-flag, label: "Red flag", feedback: "A conflict of interest. It isn't automatically illegal, but it must be disclosed and approved by someone independent." }
 
   - id: case-users
     picture: case-users
@@ -71,9 +72,9 @@ scenes:
     body: "Your CEO wants to report \"10,000 users\" to investors. 10,000 have signed up; 900 are active."
     next: case-rent
     choices:
-      - { id: fine, label: "Fine", feedback: "misleading investors; report active users." }
-      - { id: disclose, label: "Disclose it", feedback: "misleading investors; report active users." }
-      - { id: red-flag, label: "Red flag", effects: { health: 1 }, feedback: "misleading investors; report active users." }
+      - { id: fine, label: "Fine", feedback: "Misleading investors. Report active users." }
+      - { id: disclose, label: "Disclose", feedback: "Misleading investors. Report active users." }
+      - { id: red-flag, label: "Red flag", effects: { health: 1 }, feedback: "Misleading investors. Report active users." }
 
   - id: case-rent
     picture: case-rent
@@ -82,9 +83,9 @@ scenes:
     body: "Your co-founder wants to rent office space from their parents at market rate."
     next: case-bank
     choices:
-      - { id: fine, label: "Fine", feedback: "a conflict of interest that's fine if declared and approved." }
-      - { id: disclose, label: "Disclose it", effects: { health: 1 }, feedback: "a conflict of interest that's fine if declared and approved." }
-      - { id: red-flag, label: "Red flag", feedback: "a conflict of interest that's fine if declared and approved." }
+      - { id: fine, label: "Fine", feedback: "A conflict of interest that's fine if declared and approved." }
+      - { id: disclose, label: "Disclose", effects: { health: 1 }, feedback: "A conflict of interest that's fine if declared and approved." }
+      - { id: red-flag, label: "Red flag", feedback: "A conflict of interest that's fine if declared and approved." }
 
   - id: case-bank
     picture: case-bank
@@ -93,9 +94,9 @@ scenes:
     body: "Your CEO is the only person with access to the company bank account."
     next: case-speed-up
     choices:
-      - { id: fine, label: "Fine", feedback: "no separation of duties." }
-      - { id: disclose, label: "Disclose it", feedback: "no separation of duties." }
-      - { id: red-flag, label: "Red flag", effects: { health: 1 }, feedback: "no separation of duties." }
+      - { id: fine, label: "Fine", feedback: "No separation of duties." }
+      - { id: disclose, label: "Disclose", feedback: "No separation of duties." }
+      - { id: red-flag, label: "Red flag", effects: { health: 1 }, feedback: "No separation of duties." }
 
   - id: case-speed-up
     picture: case-speed-up
@@ -104,9 +105,9 @@ scenes:
     body: "A founder pays a \"speed-up fee\" to get a permit faster."
     next: end
     choices:
-      - { id: fine, label: "Fine", feedback: "a facilitation payment, illegal in Ireland and the UK." }
-      - { id: disclose, label: "Disclose it", feedback: "a facilitation payment, illegal in Ireland and the UK." }
-      - { id: red-flag, label: "Red flag", effects: { health: 1 }, feedback: "a facilitation payment, illegal in Ireland and the UK." }
+      - { id: fine, label: "Fine", feedback: "A facilitation payment, illegal in Ireland and the UK." }
+      - { id: disclose, label: "Disclose", feedback: "A facilitation payment, illegal in Ireland and the UK." }
+      - { id: red-flag, label: "Red flag", effects: { health: 1 }, feedback: "A facilitation payment, illegal in Ireland and the UK." }
 
 endings:
   - id: complete

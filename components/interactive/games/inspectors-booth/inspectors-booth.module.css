@@ -123,35 +123,6 @@
   line-height: 1.55;
 }
 
-.inspected {
-  text-decoration-color: #9c3c2c;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 3px;
-  background: #fff0ae;
-}
-
-.inspectBlock { padding-top: 12px; border-top: 1px solid #d5cbe6; }
-.inspectLabel {
-  margin-bottom: 8px !important;
-  color: #494064 !important;
-  font: 12px/1.4 var(--font-pixel-stack, "Courier New", monospace);
-}
-
-.inspectChoices { display: flex; flex-wrap: wrap; gap: 7px; }
-.inspectButton,
-.inspectSelected {
-  min-width: 54px;
-  min-height: 44px;
-  padding: 7px 10px;
-  border: 2px solid #7862b4;
-  background: #f2effa;
-  color: #30254c !important;
-  font: 700 11px/1.3 var(--font-pixel-stack, "Courier New", monospace) !important;
-  cursor: pointer;
-}
-
-.inspectSelected { border-color: #a44c34; background: #ffe7b0; box-shadow: inset 0 -3px 0 #d9a64a; }
-
 .stampChoices {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

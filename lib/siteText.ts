@@ -67,7 +67,6 @@ const pathPageSchema = z.object({
     title: s,
     heading: s,
     intro: s,
-    note: s,
     last_score: s,
     start: s,
     progress: s,
@@ -84,10 +83,9 @@ const pathPageSchema = z.object({
     hide: s,
     empty: s,
   }),
-  additional_resources: z.object({ title: s, stories_title: s, empty: s }),
+  additional_resources: z.object({ title: s, stories_title: s, reading_title: s, empty: s }),
   sources: z.object({ title: s, empty: s }),
   credit: s,
-  ai_use: s,
   draft_tag: s,
 });
 
@@ -104,7 +102,6 @@ const topicPageSchema = z.object({
   next: s,
   to_finish: s,
   written_by: s,
-  ai_use: s,
   empty: s,
 });
 

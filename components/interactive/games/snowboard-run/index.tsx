@@ -556,7 +556,6 @@ export default function SnowboardRun({ game, onComplete }: { game: CustomGame; o
         </div>
       )}
 
-      <p className={s.foot}>No sound. Keyboard, tap or sliders: every control works on its own.</p>
     </section>
   );
 }
