@@ -46,7 +46,7 @@ Have a think about these before you start. You'll come back to them at the end.
 1. An app could save nurses an hour a day, but it fails one time in a hundred. Would you launch it?
 2. Would you let a hospital share your health records with a tech company, without asking you first, if it might save lives?
 3. You're the only developer at a charity, so you control who can see everything. Who's keeping an eye on you?
-4. Wikipedia is free to use. Who pays for it, and what happens if they stop?
+4. Wikipedia is free to use. Who pays for it? What happens if they stop?
 
 <!-- 2. Overview, 3. Imagine yourself, 4. Choose a topic and 5. Quiz: see world.yaml. -->
 
@@ -93,8 +93,13 @@ Optional: anything else worth reading or watching, e.g. a short list of links:
 - [The Lean Startup, Eric Ries](https://theleanstartup.com/): why to test demand early.
 -->
 
-- [The way we think about charity is dead wrong, Dan Pallotta (TED, 2013)](https://www.ted.com/talks/dan_pallotta_the_way_we_think_about_charity_is_dead_wrong): why judging charities by how little they spend, not by what they achieve, holds them back.
-- [Principles for Digital Development](https://digitalprinciples.org/): nine principles used by NGOs and funders for building technology with and for the people it serves, from designing for inclusion to people-first data practices.
-- [The Wheel](https://www.wheel.ie/): Ireland's national association of charities and community groups, with a jobs board, training and guidance on running a not-for-profit.
+```figure
+kind: cards
+columns: 3
+cards:
+  - { symbol: play, title: "[The way we think about charity is dead wrong](https://www.ted.com/talks/dan_pallotta_the_way_we_think_about_charity_is_dead_wrong)", text: "Dan Pallotta (TED, 2013): why judging charities by how little they spend, not by what they achieve, holds them back." }
+  - { symbol: clipboard, title: "[Principles for Digital Development](https://digitalprinciples.org/)", text: "Nine principles NGOs (non-governmental organisations) and funders use to build technology with and for the people it serves, from designing for inclusion to people-first data practices." }
+  - { symbol: talk, title: "[The Wheel](https://www.wheel.ie/)", text: "Ireland's national association of charities and community groups, with a jobs board, training and guidance on running a not-for-profit." }
+```
 
 <!-- 8. Sources: see world.yaml (sources:). Cite them in world.yaml text as [1], [2], ... -->

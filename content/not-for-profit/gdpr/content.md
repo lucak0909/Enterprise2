@@ -15,15 +15,15 @@ alt: "Pixel art: a charity worker in a violet hoodie stands in a depot between s
 
 ## Introduction
 
-Not-for-profits are not exempt from GDPR, and they often hold the most sensitive data there is: health records, sexuality, details about children and people at risk. Yet they are usually small teams with no Data Protection Officer and no legal team.
+Not-for-profits are not exempt from GDPR. They often hold the most sensitive data there is: health records, sexuality, details about children and people at risk. Yet they are usually small teams with no Data Protection Officer and no legal team.
 
-Research centres face the same law from a different angle. A university lab or publicly funded research centre may hold interview recordings, health data or large datasets about thousands of people, and it shares that data with collaborators, funders and other institutions.
+Research centres face the same law from a different angle. A university lab or publicly funded research centre may hold interview recordings, health data or large datasets about thousands of people. It shares that data with collaborators, funders and other institutions.
 
 This means that for an engineer working in either, GDPR becomes a requirement for every part of the infrastructure: the schema, the forms, the email tool, the backups, the logs and the research data pipeline.
 
-The Ethics section covers *why* privacy matters, including data minimisation and privacy by design. The Startup path's Data Protection topic covers the GDPR basics. This topic covers what is *different* about not-for-profits and research centres, and what the law makes you build.
+The Ethics section covers *why* privacy matters, including data minimisation and privacy by design. The Startup path's Data Protection topic covers the GDPR basics. This topic covers what is *different* about not-for-profits and research centres and what the law makes you build.
 
-**By the end of this section, you should be able to** recognise the GDPR risks that are specific to charities and research centres, explain what each one means for a system's design, and judge whether a feature request can ship as written.
+**By the end of this section, you should be able to** recognise the GDPR risks that are specific to charities and research centres, explain what each one means for a system's design and judge whether a feature request can ship as written.
 
 ## Key Concepts
 
@@ -35,17 +35,17 @@ The Ethics section covers *why* privacy matters, including data minimisation and
 
 ### 2. Consent and donors
 
-- Consent must be provable, and withdrawing it must be as easy as giving it ([Art. 7][gdpr]).
+- Consent must be provable. Withdrawing it must be as easy as giving it ([Art. 7][gdpr]).
 - Email and SMS marketing generally need prior consent ([S.I. 336/2011][eprivacy]). Postal fundraising to existing supporters can rely on *legitimate interests* instead, but people can always object to direct marketing ([Art. 21][gdpr]).
 - Donor data is a known risk area. In 2016, the UK regulator fined the RSPCA and the British Heart Foundation for secretly "wealth screening" supporters to estimate how much more they could be persuaded to give ([Civil Society][rspca]).
 
 ### 3. People's rights
 
-- People can ask to see, correct or delete their data, or to stop marketing, and most of the time, you have **one month** to respond.
+- People can ask to see, correct or delete their data, or to stop marketing. Most of the time, you have **one month** to respond.
 
 ### 4. Third-party tools and volunteers
 
-- Your email platform and CRM are processors. You stay responsible for them and need a contract with each.
+- Your email platform and CRM (customer relationship management system, the database of supporters) are processors: companies that handle personal data on your behalf. You stay responsible for them and need a contract with each.
 
 ### 5. Security and breaches
 
@@ -54,24 +54,24 @@ The Ethics section covers *why* privacy matters, including data minimisation and
 
 ### 6. Research centres
 
-Research has its own rules under GDPR. Some are more flexible, and some are stricter:
+Research has its own rules under GDPR. Some are more flexible and some are stricter:
 
-- **More flexible.** Data collected for one purpose can be reused for research ([Art. 5(1)(b)][gdpr]), kept longer ([Art. 5(1)(e)][gdpr]), and in some cases exempted from the right to erasure where deletion would seriously impair the research ([Art. 17(3)(d)][gdpr]).
+- **More flexible.** Data collected for one purpose can be reused for research ([Art. 5(1)(b)][gdpr]), kept longer ([Art. 5(1)(e)][gdpr]) and in some cases exempted from the right to erasure where deletion would seriously impair the research ([Art. 17(3)(d)][gdpr]).
 - **The condition.** That flexibility only applies with "appropriate safeguards", such as pseudonymisation and data minimisation ([Art. 89][gdpr]).
 - **Stricter in Ireland.** Under the Health Research Regulations 2018, explicit consent is the default for using identifiable data in health research. The only alternative is a consent declaration from a national committee, granted only when getting consent is not possible and the public interest clearly outweighs it ([HRB][hrb]).
 - **Before you collect.** High-risk processing, such as large-scale health data, needs a Data Protection Impact Assessment before it starts ([Art. 35][gdpr]). Research centres usually also need approval from a research ethics committee.
 
 ```figure
 kind: cards
-title: "In software:"
+title: "In software"
 columns: 3
 cards:
-  - { symbol: heart, title: "1. Special category data and vulnerable people", text: "separate, role-restricted storage and age checks on sign-up." }
-  - { symbol: postit-approval, title: "2. Consent and donors", text: "a consent record (who, when, which wording, which channel), not an `opted_in` column." }
-  - { symbol: user, title: "3. People's rights", text: "a full data export, deletion that reaches every tool, and a \"do not contact\" list." }
-  - { symbol: servers, title: "4. Third-party tools and volunteers", text: "a list of every tool that touches personal data, and approved tools that are easy enough that volunteers don't need workarounds." }
-  - { symbol: shield, title: "5. Security and breaches", text: "encryption, access control and audit logs, so you can answer the regulator's first question: *whose data was affected?*" }
-  - { symbol: cipher-lock, title: "6. Research centres", text: "a pseudonymisation step with the re-identification key stored separately; consent records that track exactly which studies a participant agreed to; and synthetic or pseudonymised data for development and testing, never real participant records." }
+  - { symbol: heart, title: "1. Special category data and vulnerable people", text: "Separate, role-restricted storage and age checks on sign-up." }
+  - { symbol: postit-approval, title: "2. Consent and donors", text: "A consent record (who, when, which wording, which channel), not an `opted_in` column." }
+  - { symbol: user, title: "3. People's rights", text: "A full data export, deletion that reaches every tool and a \"do not contact\" list." }
+  - { symbol: servers, title: "4. Third-party tools and volunteers", text: "A list of every tool that touches personal data. Approved tools easy enough that volunteers don't need workarounds." }
+  - { symbol: shield, title: "5. Security and breaches", text: "Encryption, access control and audit logs, so you can answer the regulator's first question: *whose data was affected?*" }
+  - { symbol: cipher-lock, title: "6. Research centres", text: "A pseudonymisation step with the re-identification key stored separately. Consent records that track exactly which studies a participant agreed to. Synthetic or pseudonymised data for development and testing, never real participant records." }
 ```
 
 ## Case Study
@@ -90,11 +90,11 @@ Mermaids, a UK charity supporting transgender children, set up an internal email
 
 In 2015, the Royal Free NHS Foundation Trust in London gave Google DeepMind 1.6 million partial patient records to test *Streams*, an app to detect acute kidney injury. In 2017 the UK regulator ruled that the trust had broken data protection law ([Inside Privacy][royal-free]):
 
-- It was not persuaded that 1.6 million records were **necessary and proportionate** just to test an app.
+- It was not persuaded that 1.6 million records were **necessary and proportionate** only to test an app.
 - Patients were **not told** their data was being used this way.
 - There was no fine. The trust had to commit to changes, including a proper privacy impact assessment and an independent audit.
 
-The app had a genuine health purpose. The failure was in the engineering process: real patient data was used for testing, and the risk assessment came too late.
+The app had a genuine health purpose. The failure was in the engineering process: real patient data was used for testing and the risk assessment came too late.
 
 ### Which controls would have prevented these failures?
 
@@ -106,21 +106,36 @@ rows:
   - { not: "Public-by-default settings (Mermaids)", but: "Private by default, checked by a second person" }
   - { not: "Unnoticed for three years (Mermaids)", but: "Regular review of what each tool exposes" }
   - { not: "Sensitive data in group email (Mermaids)", but: "Kept in an encrypted, access-controlled system" }
-  - { not: "Real patient records used for testing (Royal Free)", but: "Synthetic or pseudonymised test data, and a DPIA before any real data is shared" }
+  - { not: "Real patient records used for testing (Royal Free)", but: "Synthetic or pseudonymised test data and a DPIA before any real data is shared" }
   - { not: "Patients not told (Royal Free)", but: "A clear privacy notice before the data is used for a new purpose" }
 ```
 
-**What these cases have in common:** none of the organisations set out to cause harm. Each failure came from a default, a shortcut or a step done too late. Those are exactly the decisions an engineer makes.
+```figure
+kind: cards
+columns: 2
+cards:
+  - { symbol: notebook, title: "What these cases have in common", text: "None of the organisations set out to cause harm. Each failure came from a default, a shortcut or a step done too late. Those are exactly the decisions an engineer makes." }
+```
 
-## Exercise
+## Practice
 
-### Ship It or Block It
+<!-- interactive: ship-it-or-block-it -->
 
-You play the only engineer at a small Irish charity. Feature requests and pull requests arrive one at a time, and for each one you decide whether to **Ship** it, **Block** it or **Fix** it. Every request touches one of the Key Concepts above. Once all the requests are done, a journalist reviews what you shipped and publishes a story about the charity. That story is your final rating.
+```figure
+kind: cards
+title: "Ask these at code review"
+columns: 3
+cards:
+  - { symbol: heart, title: "Sensitive?", text: "Is this sensitive data? Who can see it?" }
+  - { symbol: postit-approval, title: "Agreed?", text: "Can we prove the person agreed to this?" }
+  - { symbol: user, title: "Rights?", text: "Could we export, correct or delete it if someone asked?" }
+  - { symbol: servers, title: "Tools?", text: "Which third-party tool does it end up in?" }
+  - { symbol: shield, title: "Breach?", text: "If it leaked, would we know whose data it was?" }
+```
 
 ### After you play
 
-Imagine you move from the charity to a university research centre. Its team asks you to build a dashboard for a mental health study, and to speed things up by developing it against a copy of the live participant data.
+Imagine you move from the charity to a university research centre. Its team asks you to build a dashboard for a mental health study. To speed things up, they want you to develop it against a copy of the live participant data.
 
 1. What would you say to the request to use live data?
 2. What would need to exist before any real participant data reaches your system?
@@ -128,9 +143,29 @@ Imagine you move from the charity to a university research centre. Its team asks
 <details>
 <summary><strong>Click to reveal one reasoned approach</strong></summary>
 
-Develop against synthetic or pseudonymised data instead. The Royal Free case shows that a good purpose does not make it necessary or proportionate to use real records for testing. Before real data arrives, the study should have ethics approval, a DPIA, and explicit consent from participants that covers this use, as the Health Research Regulations require for health research in Ireland.
+Develop against synthetic or pseudonymised data instead. The Royal Free case shows that a good purpose does not make it necessary or proportionate to use real records for testing. Before real data arrives, the study should have ethics approval, a DPIA and explicit consent from participants that covers this use, as the Health Research Regulations require for health research in Ireland.
 
 </details>
+
+```figure
+kind: cards
+title: "Talk it through"
+columns: 3
+cards:
+  - { symbol: flag, title: "1. Your headline", text: "Which headline did you get? Which request decided it?" }
+  - { symbol: spanner, title: "2. Your fixes", text: "Which request did you block that you could have fixed instead?" }
+  - { symbol: talk, title: "3. With a partner", text: "Compare your answers about the live participant data with a partner. Where did you disagree?" }
+```
+
+<!-- The Exercise and the game were merged into this Practice section (see CLAUDE.md). The
+     game's intro sets the scenario, so the page no longer introduces it. The original
+     Exercise intro and Interactive Element notes, kept for the team:
+
+## Exercise
+
+### Ship It or Block It
+
+You play the only engineer at a small Irish charity. Feature requests and pull requests arrive one at a time, and for each one you decide whether to **Ship** it, **Block** it or **Fix** it. Every request touches one of the Key Concepts above. Once all the requests are done, a journalist reviews what you shipped and publishes a story about the charity. That story is your final rating.
 
 ## Interactive Element (optional)
 
@@ -152,12 +187,18 @@ At the end, a news outlet "finds the code" and publishes a headline based on the
 - Most failures come from defaults and small decisions, like one wrong setting, not from deliberate wrongdoing.
 - "Fix" is often a better answer than "Block": features can usually be built in a way that complies.
 - The public judges a charity or research centre on how it treats people's data, and that trust is hard to win back.
+-->
 
 ## Additional Resources
 
-- [GDPR full text][gdpr]: the regulation itself. Articles 5, 9, 17, 28, 32 and 89 are the most relevant to this topic.
-- [Health Research Board: Health Research Regulations 2018][hrb]: the Irish rules on consent for health research, written for researchers.
-- [DPC: Breach notification][dpc-breach]: what to do, and by when, if personal data is exposed.
+```figure
+kind: cards
+columns: 3
+cards:
+  - { symbol: notebook, title: "[GDPR full text](https://eur-lex.europa.eu/eli/reg/2016/679/oj)", text: "The regulation itself. Articles 5, 9, 17, 28, 32 and 89 are the most relevant to this topic." }
+  - { symbol: books, title: "[Health Research Board: Health Research Regulations 2018](https://www.hrb.ie/funding/gdpr-guidance-for-researchers/health-research-regulations-2018/)", text: "The Irish rules on consent for health research, written for researchers." }
+  - { symbol: warn, title: "[DPC: Breach notification](https://www.dataprotection.ie/organisations/know-your-obligations/breach-notification)", text: "What to do and by when if personal data is exposed." }
+```
 
 **Sources:**
 

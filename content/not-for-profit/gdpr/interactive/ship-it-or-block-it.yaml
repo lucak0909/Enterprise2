@@ -8,7 +8,7 @@ device: parcel-depot
 draft_by: "claude (requests, explanations and headlines drafted from the spec in content.md)"
 intro:
   - "You're the only engineer at a small Irish charity that supports young people. Five requests arrive, one at a time. Each touches one of the Key Concepts above."
-  - "For each one: Ship it, Block it, or Fix it. Then a journalist looks at what you shipped."
+  - "For each one: Ship it, Block it or Fix it. Then a journalist looks at what you shipped."
 startLabel: "Open the first request"
 start: r1
 
@@ -27,7 +27,7 @@ scenes:
     choices:
       - { id: r1-ship, label: "Ship it", effects: { trust: -1 }, set: [leak-health], feedback: "Special category data about children, visible to every volunteer, with no explicit consent and no parental consent for under-16s." }
       - { id: r1-block, label: "Block it", feedback: "Safe, but youth workers lose information they need to match young people to the right group. Blocking isn't free either." }
-      - { id: r1-fix, label: "Fix it: separate, role-restricted storage, explicit consent, and a parent's consent for under-16s", effects: { trust: 1 }, feedback: "The feature ships, built the way the law requires. “Fix” is often a better answer than “Block”." }
+      - { id: r1-fix, label: "Fix it: separate, role-restricted storage, explicit consent and a parent's consent for under-16s", effects: { trust: 1 }, feedback: "The feature ships, built the way the law requires. “Fix” is often a better answer than “Block”." }
 
   - id: r2
     stage: "Request 2 of 5 · Consent"
@@ -35,7 +35,7 @@ scenes:
     body: "“Can you import everyone from last year's fun-run sign-ups into Mailchimp and send them the fundraising newsletter?”"
     next: r3
     choices:
-      - { id: r2-fix, label: "Fix it: only email people with a recorded marketing consent, and add an unticked opt-in to future sign-ups", effects: { trust: 1 }, feedback: "Marketing email needs prior consent you can prove: who, when, what wording, which channel." }
+      - { id: r2-fix, label: "Fix it: only email people with a recorded marketing consent and add an unticked opt-in to future sign-ups", effects: { trust: 1 }, feedback: "Marketing email needs prior consent you can prove: who, when, what wording, which channel." }
       - { id: r2-ship, label: "Ship it", effects: { trust: -1 }, set: [spam], feedback: "Nobody agreed to marketing when they signed up for a fun run. That's unsolicited marketing under the ePrivacy rules." }
       - { id: r2-block, label: "Block it", feedback: "Legal, but you've left the fundraising team with nothing. A consent-based list is a better answer than no list." }
 
@@ -47,7 +47,7 @@ scenes:
     choices:
       - { id: r3-ship, label: "Ship it (delete the CRM row)", feedback: "Their data is still in Mailchimp, the volunteer spreadsheet and the backups. Deletion has to reach every tool." }
       - { id: r3-block, label: "Block it: we're too busy this month", effects: { trust: -1 }, set: [ignored-request], feedback: "You usually have one month to respond. Ignoring the request is a breach of their rights." }
-      - { id: r3-fix, label: "Fix it: delete across every tool on our processor list, add them to the do-not-contact list, and reply within a month", effects: { trust: 1 }, feedback: "This is why you keep a list of every tool that touches personal data." }
+      - { id: r3-fix, label: "Fix it: delete across every tool on our processor list, add them to the do-not-contact list and reply within a month", effects: { trust: 1 }, feedback: "This is why you keep a list of every tool that touches personal data." }
 
   - id: r4
     stage: "Request 4 of 5 · Third-party tools"
@@ -56,7 +56,7 @@ scenes:
     next: r5
     choices:
       - { id: r4-block, label: "Block it", effects: { trust: 1 }, feedback: "Reasonable: sensitive answers going to an unknown processor with no contract." }
-      - { id: r4-fix, label: "Fix it: only with a signed processing agreement and EU hosting; otherwise build the form ourselves", effects: { trust: 1 }, feedback: "You stay responsible for processors. No contract, no data." }
+      - { id: r4-fix, label: "Fix it: only with a signed processing agreement and EU hosting. Otherwise build the form ourselves", effects: { trust: 1 }, feedback: "You stay responsible for processors. No contract, no data." }
       - { id: r4-ship, label: "Ship it", effects: { trust: -1 }, set: [vendor-leak], feedback: "Possible health data going to a processor you have no contract with and never assessed." }
 
   - id: r5
@@ -66,7 +66,7 @@ scenes:
     next: end
     choices:
       - { id: r5-ship, label: "Ship it", effects: { trust: -2 }, set: [public-folder], feedback: "This is the Mermaids mistake: one public-by-default setting, and sensitive notes are a link-share away from Google." }
-      - { id: r5-fix, label: "Fix it: share with named accounts only, require two-factor sign-in, and turn on access logs", effects: { trust: 1 }, feedback: "Security that matches the risk, and volunteers can still get in." }
+      - { id: r5-fix, label: "Fix it: share with named accounts only, require two-factor sign-in and turn on access logs", effects: { trust: 1 }, feedback: "Security that matches the risk and volunteers can still get in." }
       - { id: r5-block, label: "Block it", feedback: "Safe, but volunteers will start emailing case notes to themselves instead. Unworkable security gets bypassed." }
 
 endings:
@@ -77,11 +77,11 @@ endings:
   - id: exposed-health
     title: "“Charity exposes young people's health details to volunteers”"
     when: { flag: leak-health }
-    text: "Sensitive details about children were visible to every volunteer. Parents are asking what else is stored, and who can see it."
+    text: "Sensitive details about children were visible to every volunteer. Parents are asking what else is stored and who can see it."
   - id: praised
     title: "“Small charity praised for protecting young people's data”"
     when: { meter: trust, gte: 4 }
-    text: "You shipped features in a way the law allows, said no when you had to, and kept the trust that a charity runs on."
+    text: "You shipped features in a way the law allows, said no when you had to and kept the trust that a charity runs on."
   - id: mixed
     title: "“Charity's data practices ‘a work in progress’, say supporters”"
     text: "No disaster, but some requests went out without the safeguards they needed. Look at the explanations above for the ones to revisit."
