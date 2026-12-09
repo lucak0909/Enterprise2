@@ -3,7 +3,7 @@ title: "Path title here, e.g. Becoming a Founder"
 path: not-for-profit # founder | startup | mnc | not-for-profit
 author: "Your name (Path Lead)"
 status: draft # draft | review | final
-ai_use: "none" # declare any AI use here, or "none"
+ai_use: "Claude drafted the overview, quiz, reflection questions and additional resources; edited by the path lead." # declare any AI use here, or "none"
 ---
 
 <!--
@@ -92,5 +92,9 @@ Optional: anything else worth reading or watching, e.g. a short list of links:
 
 - [The Lean Startup, Eric Ries](https://theleanstartup.com/): why to test demand early.
 -->
+
+- [The way we think about charity is dead wrong, Dan Pallotta (TED, 2013)](https://www.ted.com/talks/dan_pallotta_the_way_we_think_about_charity_is_dead_wrong): why judging charities by how little they spend, not by what they achieve, holds them back.
+- [Principles for Digital Development](https://digitalprinciples.org/): nine principles used by NGOs and funders for building technology with and for the people it serves, from designing for inclusion to people-first data practices.
+- [The Wheel](https://www.wheel.ie/): Ireland's national association of charities and community groups, with a jobs board, training and guidance on running a not-for-profit.
 
 <!-- 8. Sources: see world.yaml (sources:). Cite them in world.yaml text as [1], [2], ... -->

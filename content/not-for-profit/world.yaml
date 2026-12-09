@@ -24,7 +24,7 @@ imagine:
 - Whose needs come first? How do you keep patient data safe on a charity budget? And how do you prove
   the software is making a difference?
 racer_profile:
-  photo: PLACEHOLDER
+  photo: /people/fionn-mowlds.jpg
   name: Fionn Mowlds
   role: 1st year ISE student, Kidscope.ie
   quote: "Honestly, the best part is how good it feels. Kidscope runs free check-ups for young children in Cork, and I know the website I built is helping parents find the clinic, use the resources and get their kids seen. No amount of money gives you that feeling. When I close my laptop, I know what I made is helping someone, and that's what keeps me coming back."
@@ -51,7 +51,7 @@ checkpoint_icons:
   topic: economics-and-sustainability
   colour: "#E5322D" # a flag at the Palais des Nations
 fit_check:
-  basis: They are based on the four dimensions of public service motivation [4].
+  basis: They are based on the four dimensions of public service motivation [1].
   questions:
   - q: 'A problem in your community makes you:'
     options:
@@ -115,15 +115,8 @@ fit_check:
     text: Mission-first work may not be your path right now, and that is fine. Try the Zurich or Dublin
       paths.
 sources:
-- 'Charities Regulator, Annual Report 2025: 11,466 registered charities at the end of 2025 (via Law Society
-  Gazette, July 2026).'
-- 'Charities Regulator, 2023 figures: an estimated 281,250 people employed in the charity sector, almost
-  one in eight workers (via Law Society Gazette, July 2024).'
-- CERN, Ireland becomes an Associate Member State of CERN (22 October 2025); RTÉ News on eligibility for
-  staff positions and fellowships. home.cern
-- Perry (1996), Measuring public service motivation, Journal of Public Administration Research and Theory
-  6(1).
-draft_by: claude
+- 'Perry, J.L. (1996) Measuring public service motivation: an assessment of construct reliability and
+  validity, Journal of Public Administration Research and Theory 6(1), 5-22. doi:10.1093/oxfordjournals.jpart.a024303'
 suggested_pre_reading:
   note: Suggestions only, NOT rendered. Path lead copies what they want into home.md under "## Pre-reading
     Questions".
