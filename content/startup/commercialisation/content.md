@@ -72,7 +72,7 @@ key:
   - { tone: blue, title: "Early Majority", value: "34%", x: [38, 53], text: "Need uptime, docs and single sign-on. They buy what already works for companies like theirs." }
   - { tone: violet, title: "Late Majority", value: "34%", x: [53, 68], text: "Need it to be the safe, standard choice. Easy setup, clear pricing and support when something breaks." }
   - { tone: grey, title: "Laggards", value: "16%", x: [68, 99], text: "Switch only when their old tool stops working. They need an easy import from it and very little to learn." }
-caption: "The groups come from Everett Rogers. Each one buys for different reasons. Geoffrey Moore found the biggest gap sits between the Early Adopters and the Early Majority. He called it the **chasm**. Early Adopters will put up with a rough product to get ahead. The Early Majority want a product that already works for people like them. Many startups win the first group and stall at the chasm."
+caption: "The groups come from Everett Rogers. Each one buys for different reasons. Geoffrey Moore found the biggest gap sits between the Early Adopters and the Early Majority. He called it the **chasm**."
 ```
 
 ```figure
