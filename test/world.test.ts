@@ -187,10 +187,10 @@ describe("checkpoints", () => {
     expect(last?.title).toBe("Corruption & Governance");
   });
 
-  it("shows the to-be-confirmed icon for a topic nobody has written yet", () => {
+  it("links the startup path's fourth checkpoint to the intellectual property topic", () => {
     const last = getCheckpoints("startup").checkpoints[3];
-    expect(last?.isPlaceholder).toBe(true);
-    expect(last?.icon).toBe("/pixel/icons/dublin/tbc.svg");
+    expect(last?.isPlaceholder).toBe(false);
+    expect(last?.icon).toBe("/pixel/icons/dublin/shield.svg");
   });
 
   it("keeps every topic folder reachable", () => {
