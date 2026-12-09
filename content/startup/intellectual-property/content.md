@@ -114,24 +114,10 @@ cards:
   - { symbol: talk, title: "3. With a partner", text: "Compare your notebook with a partner's. Which answer did you disagree on?" }
 ```
 
-### Week 1: what do I need to establish?
-
-Ask your placement supervisor to show you where the team keeps its guidance and who to contact for each decision. In a small start-up, the same person may handle several of these.
-
-```figure
-kind: cards
-columns: 2
-cards:
-  - { symbol: thought, title: "A possible invention", text: "Who should you tell confidentially? Where should you record the idea and each person’s contribution?" }
-  - { symbol: parcel, title: "Code or material you want to bring in", text: "Who approves a dependency, a code snippet or a side project? Where do you record the licence or permission?" }
-  - { symbol: eye, title: "Something you want to share", text: "Who clears demos, screenshots, blog posts or placement reports? Which channels and tools are approved for sharing code, customer data or internal documents?" }
-  - { symbol: warn, title: "An accidental disclosure", text: "Who should you contact straight away if you send a file to the wrong person or publish something by mistake?" }
-caption: "Keep the contact names and links in your onboarding notes so you can find them before your first pull request, demo or placement report."
-```
-
 <!-- The Exercise and the game were merged into this Put it into Practice section (see CLAUDE.md).
      The interview's scenario, questions, answers and feedback now live in the game
-     (interactive/on-the-record.yaml). The Week 1 list stays on the page above.
+     (interactive/on-the-record.yaml). The Week 1 list was taken off the page; the
+     original is kept below.
      The page's original diagrams, replaced by the figures above:
      ![I have a product. What might I protect?](/startup/intellectual-property/ip-protection.png)
      ![European patent checks.](/startup/intellectual-property/patent-criteria.png)
@@ -199,3 +185,15 @@ cards:
   - { symbol: books, title: "[European Patent Office guidance on computer programs](https://www.epo.org/en/legal/guidelines-epc/2026/g_ii_3_6.html)", text: "How European patent examiners decide when software counts as a technical invention." }
   - { symbol: flag, title: "[Intellectual Property Office of Ireland trade mark search](https://ipoi.gov.ie/en/ip-search-tools/trademark-search)", text: "Search the Irish register for trade marks like your product name before you use it." }
 ```
+
+## References
+
+- European Patent Office (2020) *European Patent Convention*. Articles used on this page: [Article 52](https://www.epo.org/en/legal/epc/2020/a52.html) (patentable inventions), [Article 54](https://www.epo.org/en/legal/epc/2020/a54.html) (novelty), [Article 56](https://www.epo.org/en/legal/epc/2020/a56.html) (inventive step), [Article 57](https://www.epo.org/en/legal/epc/2020/a57.html) (industrial application), [Article 60](https://www.epo.org/en/legal/epc/2020/a60.html) (right to a patent), [Article 62](https://www.epo.org/en/legal/epc/2020/a62.html) (right to be named as inventor) and [Article 83](https://www.epo.org/en/legal/epc/2020/a83.html) (disclosure of the invention).
+- European Patent Office (2026) *Guidelines for Examination*, G-II, 3.6: Programs for computers. https://www.epo.org/en/legal/guidelines-epc/2026/g_ii_3_6.html
+- Free Software Foundation (n.d.) *Frequently Asked Questions about the GNU Licenses*. https://www.gnu.org/licenses/gpl-faq.html
+- Free Software Foundation (2007) *GNU Affero General Public License*, version 3, section 13. https://www.gnu.org/licenses/agpl-3.0.en.html#section13
+- Intellectual Property Office of Ireland (n.d.) *Trade mark search*. https://ipoi.gov.ie/en/ip-search-tools/trademark-search
+- Ireland (1992) *Patents Act 1992*, section 16. https://www.irishstatutebook.ie/eli/1992/act/1/section/16/enacted/en/html
+- Ireland (2000) *Copyright and Related Rights Act 2000*, [section 23](https://www.irishstatutebook.ie/eli/2000/act/28/section/23/enacted/en/html) (ownership of work made in employment) and [section 120](https://www.irishstatutebook.ie/eli/2000/act/28/section/120/enacted/en/html) (assignment of copyright).
+- WIPO (n.d.) *IP strategy checklist for small businesses*. https://www.wipo.int/en/web/business/checklist
+- WIPO (n.d.) *Intellectual property for start-ups* (guide). https://www.wipo.int/publications/en/details.jsp?id=4545
