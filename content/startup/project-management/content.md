@@ -15,15 +15,15 @@ alt: "Pixel art: a red kart on the starting grid under five red start lights, to
 
 ## Introduction
 
-In a big company there's usually a project manager who owns the plan, and a roadmap that sets the
+In a big company there's usually a project manager who owns the plan and a roadmap that sets the
 dates. In a startup with five people, that person doesn't exist. The founders decide what the
-company needs, and the engineers end up deciding how much of it gets built and in what order.
-You'll be scoping features, turning down ideas that are good but not urgent, and telling the
+company needs and the engineers end up deciding how much of it gets built and in what order.
+You'll be scoping features, turning down ideas that are good but not urgent and telling the
 founders when something won't fit in the time available. That is project management, even if it
 never appears in your job title.
 
 The other big difference is the deadline. At a startup, the date that matters most is the day the
-money runs out, and every week the team spends on something brings that date closer.
+money runs out. Every week the team spends on something brings that date closer.
 
 The MNC path's Project Management topic already covers the iron triangle, agile and why estimates
 go wrong, so this page doesn't repeat them. It looks at what changes when the team is small and
@@ -46,7 +46,7 @@ half the question. The other half is whether it's worth that much of the company
 
 Basecamp's Shape Up method (Singer, 2019) turns the usual planning question around. Normally you
 design a feature and then estimate how long it will take. In Shape Up you first decide how much time
-the feature is worth, which Singer calls the **appetite**, and then design a version that fits
+the feature is worth, which Singer calls the **appetite**, then design a version that fits
 inside it. In his words, "An appetite is completely different from an estimate."
 
 ```figure
@@ -57,10 +57,10 @@ alt: "A loop of track. Shape feeds into the betting table on the left. From ther
 layout: below
 key:
   - { tone: amber, title: "Shape", text: "Rough solution + appetite: 2 or 6 weeks" }
-  - { tone: violet, title: "Betting table", text: "Which pitches get this cycle? **bet**, or **not this time**" }
-  - { tone: grey, title: "Pitch is dropped", text: "*no backlog to rot in*" }
-  - { tone: green, title: "Build cycle", text: "6 weeks, no interruptions. *scope flexes, date doesn't*" }
-  - { tone: amber, title: "Shipped by week 6?", text: "**yes**, or **no: circuit breaker**: not finished = not extended" }
+  - { tone: violet, title: "Betting table", text: "Which pitches get this cycle? **Bet** or **not this time**" }
+  - { tone: grey, title: "Pitch is dropped", text: "*No backlog to rot in*" }
+  - { tone: green, title: "Build cycle", text: "6 weeks, no interruptions. *Scope flexes, date doesn't.*" }
+  - { tone: amber, title: "Shipped by week 6?", text: "**Yes** or **no**. No trips the circuit breaker: not finished = not extended" }
   - { tone: blue, title: "Cool-down", text: "2 weeks: bugs, debt, shape next pitches" }
 ```
 
@@ -73,13 +73,13 @@ The main parts of the method are:
 kind: cards
 columns: 3
 cards:
-  - { symbol: calendar, title: "Work happens in six-week cycles.", text: "After each one there are two weeks of cool-down for fixing bugs, paying off small bits of debt and preparing the next pitches." }
-  - { symbol: coins, title: "At the betting table", text: "the founders pick which pitches get the next cycle. Pitches that aren't picked are dropped rather than left sitting in a backlog." }
-  - { symbol: trip-switch, title: "The circuit breaker", text: "if a project isn't finished by the end of its cycle, it doesn't automatically get more time. When time is running out, the team cuts scope rather than quality." }
+  - { symbol: calendar, title: "Six-week cycles", text: "Work happens in six-week cycles. After each one there are two weeks of cool-down for fixing bugs, paying off small bits of debt and preparing the next pitches." }
+  - { symbol: coins, title: "The betting table", text: "The founders pick which pitches get the next cycle. Pitches that aren't picked are dropped rather than left sitting in a backlog." }
+  - { symbol: trip-switch, title: "The circuit breaker", text: "If a project isn't finished by the end of its cycle, it doesn't automatically get more time. When time is running out, the team cuts scope rather than quality." }
 ```
 
 You don't need to run Shape Up exactly the way Basecamp does. The useful part for a startup is the
-attitude behind it: keep the date and the quality fixed, and treat scope as the thing you can change.
+attitude behind it. Keep the date and the quality fixed. Treat scope as the thing you can change.
 
 ### 3. Prioritise with numbers, then question the numbers
 
@@ -116,17 +116,17 @@ things get finished. Little's Law from queueing theory (Little, 1961) shows why:
 
 Take a team of 3 with 9 tickets in progress, finishing 3 tickets a week. On average each ticket
 takes 3 weeks from start to finish. If the team limits itself to 3 tickets in progress, one each,
-and finishes at the same rate, the average drops to 1 week. Nobody is working any harder; they've
-just stopped switching between tasks.
+and finishes at the same rate, the average drops to 1 week. Nobody is working any harder. They've
+stopped switching between tasks.
 
 Finishing small pieces of work also means releasing small changes often. Google's DORA research has
-found that speed and stability go together: teams that deploy more often also tend to have fewer
+found that speed and stability go together. Teams that deploy more often also tend to have fewer
 failures, not more (DORA, n.d.). For a startup, shipping quickly and shipping safely aren't
 competing goals.
 
 ### 5. Technical debt is a loan, so take it on purpose
 
-Ward Cunningham (1992) compared shortcuts in code to borrowing money. You get speed now, and you pay
+Ward Cunningham (1992) compared shortcuts in code to borrowing money. You get speed now and you pay
 interest later every time the messy code slows you down. Startups often should borrow, because
 launching a month earlier can be the difference between finding customers and running out of money.
 What matters is the kind of debt you take on. Martin Fowler (2009) splits it along two axes:
@@ -148,9 +148,9 @@ caption: "Across: Inadvertent → Deliberate. Up: Reckless → Prudent."
 > bottom-right (reckless + deliberate) red, the other two grey. Each example is a sticky note.
 
 Prudent, deliberate debt is the kind worth taking. You know you're cutting a corner, you've decided
-that launching sooner is worth fixing it later, and you've noted how you'll fix it. Reckless,
+that launching sooner is worth fixing it later and you've noted how you'll fix it. Reckless,
 deliberate debt, like rushing something in because there's "no time for design", usually costs more
-than it saved, and sooner than you'd expect.
+than it saved. It also comes due sooner than you'd expect.
 
 One simple habit helps: keep a short debt register. For each shortcut you take on purpose, write
 down what it is and what should trigger fixing it, for example "replace the hard-coded pricing table
@@ -162,29 +162,30 @@ something that catches you out six months later.
 ### Instagram: eight weeks, three features, one server
 
 In 2010 Kevin Systrom and Mike Krieger were working on Burbn, a location check-in app with a lot of
-features. They decided to focus on just one of them, photo sharing, and the way they went about it
-lines up closely with the ideas on this page.
+features. They decided to focus on one of them, photo sharing. The way they went about it lines up
+closely with the ideas on this page.
 
 ```figure
 kind: cards
 columns: 3
 cards:
-  - { symbol: snip-scope, title: "They fixed the time and cut the scope.", text: "Over about eight weeks they stripped Burbn back to photos, comments and likes (Markowitz, 2012), and launched it as Instagram on 6 October 2010." }
+  - { symbol: snip-scope, title: "They fixed the time and cut the scope.", text: "Over about eight weeks they stripped Burbn back to photos, comments and likes (Markowitz, 2012) and launched it as Instagram on 6 October 2010." }
   - { symbol: spanner, title: "They did the simple thing first.", text: "With two engineers and nobody working on operations full time, they picked the most important problem each time and went with the simplest fix, instead of trying to plan for every future need (Krieger, 2015)." }
-  - { symbol: servers, title: "They took on debt knowingly and paid it back.", text: "On launch day 25,000 people signed up, ten times what Systrom had guessed, and everything ran on a single rented server in Los Angeles. When their hosting company said it would take four days to add a second server, they moved to Amazon Web Services instead. For months afterwards, server alerts at 3 a.m. were normal (Krieger, 2015)." }
+  - { symbol: servers, title: "They took on debt knowingly and paid it back.", text: "On launch day 25,000 people signed up, ten times what Systrom had guessed. Everything ran on a single rented server in Los Angeles. When their hosting company said it would take four days to add a second server, they moved to Amazon Web Services instead. For months afterwards, server alerts at 3 a.m. were normal (Krieger, 2015)." }
 ```
 
 When Facebook bought Instagram for $1 billion in April 2012, the company had 13 employees
 (TechCrunch, 2012; Business Insider, 2020).
 
-The lesson isn't that Instagram had a better plan than everyone else. They chose a very small
-scope, shipped it on a fixed timeline, accepted shortcuts they knew about, and fixed them as they
-grew.
+```figure
+kind: cards
+columns: 2
+cards:
+  - { symbol: notebook, title: "Lesson", text: "Instagram didn't have a better plan than everyone else. They chose a very small scope, shipped it on a fixed timeline, accepted shortcuts they knew about and fixed them as they grew." }
+  - { symbol: talk, title: "Discuss", text: "At what point would running everything on one server have stopped being a sensible shortcut and become a reckless one?" }
+```
 
-**Discuss:** at what point would running everything on one server have stopped being a sensible
-shortcut and become a reckless one?
-
-## Practice
+## Put it into Practice
 
 <!-- interactive: six-week-bet -->
 
@@ -262,14 +263,15 @@ progress and cuts scope instead of extending.
 
 ## Additional Resources
 
-- [Shape Up](https://basecamp.com/shapeup), Ryan Singer: the whole book, free online. Start with
-  "Set Boundaries" (appetite) and "The Betting Table".
-- [RICE: Simple prioritization for product managers](https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/),
-  Intercom: the original RICE post, with worked examples.
-- [Technical Debt Quadrant](https://martinfowler.com/bliki/TechnicalDebtQuadrant.html), Martin
-  Fowler: a short read on the idea behind concept 5.
-- [Five Years of Building Instagram](https://medium.com/backchannel/war-stories-3696d00207ff), Mike
-  Krieger: the case study in the co-founder's own words.
+```figure
+kind: cards
+columns: 2
+cards:
+  - { symbol: notebook, title: "[Shape Up](https://basecamp.com/shapeup)", text: "Ryan Singer: the whole book, free online. Start with \"Set Boundaries\" (appetite) and \"The Betting Table\"." }
+  - { symbol: target, title: "[RICE: Simple prioritization for product managers](https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/)", text: "Intercom: the original RICE post, with worked examples." }
+  - { symbol: thought, title: "[Technical Debt Quadrant](https://martinfowler.com/bliki/TechnicalDebtQuadrant.html)", text: "Martin Fowler: a short read on the idea behind concept 5." }
+  - { symbol: servers, title: "[Five Years of Building Instagram](https://medium.com/backchannel/war-stories-3696d00207ff)", text: "Mike Krieger: the case study in the co-founder's own words." }
+```
 
 ## References
 

@@ -1,5 +1,6 @@
 # The Detective's Pinboard. Andy's exercise and his "Who controls the audit log?" decisions, on a corkboard.
-# Every line of text here is copied from content.md, except `intro`, which Claude drafted (draft_by).
+# Every line of text here is copied from content.md (edited to the house style), except `intro`,
+# which Claude drafted (draft_by).
 # Button labels and marks live in the component and are listed in the pull request.
 id: who-controls-the-audit-log
 title: "Who controls the audit log?"
@@ -10,7 +11,7 @@ data:
   intro: "Five tenders, a corkboard and some red string. Pin any flags that apply to each card, then check the board."
   board:
     sample: "A sample from a public tender dataset:"
-    ask: "Which tenders would you flag, and why?"
+    ask: "Which tenders would you flag? Why?"
     explain: "For each flag, give **one innocent explanation**."
     rule_ask: "Write a rule (pseudo-code, SQL or Python) that flags tenders automatically."
     columns:
@@ -42,7 +43,7 @@ data:
           if t.bid_days < 7:            flags.append("short bidding period")
           if t.amendment_pct > 25:      flags.append("large amendment")
           return flags
-    verdict: "A flag is a **reason to look**, not proof; send it to a human."
+    verdict: "A flag is a **reason to look**, not proof. Send it to a human."
   system:
     scenario: "**Scenario.** Your MNC is building a grants-approval platform for a government department. Applications are scored automatically."
     decisions:
@@ -53,14 +54,14 @@ data:
           - { id: B, text: "Build it with a written reason, a second approver and a log the official can't edit." }
           - { id: C, text: "Refuse any override." }
         answer: B
-        feedback: "**B.** A ban pushes exceptions into email; an unchecked override is hidden discretion. **Two people plus a permanent record** makes it auditable."
+        feedback: "**B.** A ban pushes exceptions into email. An unchecked override is hidden discretion. **Two people plus a permanent record** makes it auditable."
       - id: fingerprint
         ask: "**Decision 2. The client wants fingerprint-only identity checks, with no other way to apply.**"
         options:
-          - { id: A, text: "Ship it; biometrics stop fraud." }
+          - { id: A, text: "Ship it. Biometrics stop fraud." }
           - { id: B, text: "Ship it with a staffed fallback, an appeal route and monitoring of false rejections." }
         answer: B
-        feedback: "**B.** See Key Concept 6: 1.5–2 million legitimate people were locked out in India."
+        feedback: "**B.** In India, a biometric reform locked out 1.5 to 2 million legitimate people (Key Concept 6 on this page)."
   end:
     ask: "Before shipping a system that handles money, permits or contracts, ask (Gillanders, 2026):"
     questions:

@@ -151,7 +151,7 @@ function enableChecklists(root: HTMLElement, pageKey: string): () => void {
  * heading keeps it a plain list (it marks the list `data-checklist="off"`).
  */
 function enableQuestLog(root: HTMLElement, pageKey: string): () => void {
-  const exercise = Array.from(root.querySelectorAll("h2")).find((h) => /^(exercise|practice)/i.test(h.textContent?.trim() ?? ""));
+  const exercise = Array.from(root.querySelectorAll("h2")).find((h) => /^(exercise|practi[cs]e|put it into practi[cs]e)/i.test(h.textContent?.trim() ?? ""));
   if (!exercise) return () => {};
   let list: HTMLOListElement | null = null;
   for (let el = exercise.nextElementSibling; el && el.tagName !== "H2"; el = el.nextElementSibling) {

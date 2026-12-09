@@ -76,7 +76,7 @@ cards:
      https://www.bloomberg.com/news/articles/2014-09-09/snapchat-settles-reggie-brown-suit-credits-him-with-original-idea
      https://techcrunch.com/2017/02/02/snapchat-reggie-brown/-->
 
-## Practice
+## Put it into Practice
 
 <!-- interactive: founders-agreement -->
 

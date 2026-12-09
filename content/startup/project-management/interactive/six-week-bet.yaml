@@ -7,7 +7,7 @@ title: "The Six-Week Bet"
 draft_by: "claude (built from the spec and the FarmLink exercise in content.md)"
 intro:
   - "You're one of three engineers at FarmLink, an Irish agritech startup with an app that lets dairy farmers log milk yields. The next six-week cycle is a six-lap race and your team's 18 person-weeks are the fuel."
-  - "Shape one idea in the cool-down, load your plan at the betting table, then deal with whatever each lap throws at you. Bad calls don't end the race. They cost runway, value or tech debt, and the podium shows which laps to drive differently."
+  - "Shape one idea in the cool-down, load your plan at the betting table, then deal with whatever each lap throws at you. Bad calls don't end the race. They cost runway, value or tech debt. The podium shows which laps to drive differently."
 startLabel: "Start the cool-down"
 device: six-lap-grand-prix
 start: cooldown
@@ -42,17 +42,17 @@ scenes:
         label: "Let the CTO run a one-day spike on the Rust rewrite"
         set: [scoutedE]
         say: "OK, it doesn't build on the farm tablets. Yet."
-        feedback: "The CTO's verdict, at 6pm. Confidence in the rewrite drops from 50% to 25%, so its RICE score falls from 7.5 to 3.75. One day of work, and you now have a kind, evidence-based way to say not now."
+        feedback: "The CTO's verdict, at 6pm. Confidence in the rewrite drops from 50% to 25%, so its RICE score falls from 7.5 to 3.75. One day of work and you now have a kind, evidence-based way to say not now."
       - id: scout-none
         label: "Skip it and go straight to the betting table"
-        feedback: "You'll be betting on guesses. That's fine for small, certain projects, and risky for big, uncertain ones."
+        feedback: "You'll be betting on guesses. That's fine for small, certain projects but risky for big, uncertain ones."
 
   # ---------------- Betting table ----------------
   - id: table
     stage: "The betting table · 18 person-weeks"
     title: "Load the plan"
     body:
-      - "Six pitches, 18 person-weeks. Tap a pitch to put it on the plan. Pitches that no longer fit disappear, and at most four can fit. Anything you don't pick is dropped, not queued."
+      - "Six pitches, 18 person-weeks. Tap a pitch to put it on the plan. Pitches that no longer fit disappear. At most four can fit. Anything you don't pick is dropped, not queued."
       - "RICE = Reach × Impact × Confidence ÷ Effort. Value only counts if the project ships."
     pick: 4
     skip:
@@ -77,13 +77,13 @@ scenes:
         requires: { all: [{ notFlag: scoutedA }, { meter: capacity, gte: 8 }] }
         effects: { capacity: -8, value: 80 }
         set: [planA]
-        feedback: "400 × 2 × 80% ÷ 8 = 80. A solid bet, and the biggest project on this plan."
+        feedback: "400 × 2 × 80% ÷ 8 = 80. A solid bet and the biggest project on this plan."
       - id: plan-a-scouted
         label: "Offline mode, now you know it's about 200 farms · 8 person-weeks · RICE 40"
         requires: { all: [{ flag: scoutedA }, { meter: capacity, gte: 8 }] }
         effects: { capacity: -8, value: 40 }
         set: [planA]
-        feedback: "200 × 2 × 80% ÷ 8 = 40. You know it's half as useful as it looked and you're building it anyway. That can be the right call; just make sure it's a choice."
+        feedback: "200 × 2 × 80% ÷ 8 = 40. You know it's half as useful as it looked and you're building it anyway. That can be the right call. Make sure it's a choice."
       - id: plan-b
         label: "Automatic yield upload to the farmer's co-op (50% confidence) · 12 person-weeks · RICE 75"
         requires: { all: [{ notFlag: scoutedB }, { meter: capacity, gte: 12 }] }
@@ -107,7 +107,7 @@ scenes:
         requires: { all: [{ flag: scoutedE }, { meter: capacity, gte: 15 }] }
         effects: { capacity: -15, value: 3.75 }
         set: [planE]
-        feedback: "900 × 0.25 × 25% ÷ 15 = 3.75. You ran the spike, it failed, and you're betting the cycle on it anyway?"
+        feedback: "900 × 0.25 × 25% ÷ 15 = 3.75. You ran the spike, it failed and you're betting the cycle on it anyway?"
       - id: plan-f
         label: "Herd-health alerts (your biggest customer is asking) · 5 person-weeks · RICE 72"
         requires: { meter: capacity, gte: 5 }
@@ -149,7 +149,7 @@ scenes:
         label: "Fine: take two weeks from the biggest project on the plan"
         effects: { debt: 1 }
         set: [rustSideQuest]
-        feedback: "Unplanned work doesn't get free time. It takes it from the plan. Your biggest project is now two weeks behind, and there's a half-finished rewrite sitting in a branch."
+        feedback: "Unplanned work doesn't get free time. It takes it from the plan. Your biggest project is now two weeks behind. There's a half-finished rewrite sitting in a branch."
       - id: cto-pitch
         label: "Ask the CTO to shape it into a pitch for the next betting table"
         set: [ctoPitch]
@@ -164,7 +164,7 @@ scenes:
     title: "Your biggest customer calls"
     quote:
       who: "Your biggest customer, a group of 40 dairy farms"
-      text: "We need herd-health alerts this cycle, or we're moving to your competitor."
+      text: "We need herd-health alerts this cycle or we're moving to your competitor."
     next:
       - { when: { all: [{ flag: planD }, { notFlag: wipHigh }] }, to: lap4-quiet }
       - { when: { flag: planD }, to: lap4-late }
@@ -173,7 +173,7 @@ scenes:
       - id: f-planned
         label: "Tell them it's already on the plan"
         requires: { flag: planF }
-        feedback: "Planned before they asked. RICE scored herd-health alerts low on reach, and you looked past the score."
+        feedback: "Planned before they asked. RICE scored herd-health alerts low on reach and you looked past the score."
       - id: f-squeeze
         label: "Use your spare person-weeks to fit herd-health alerts in"
         requires: { all: [{ notFlag: planF }, { meter: capacity, gte: 5 }] }
@@ -186,7 +186,7 @@ scenes:
         effects: { capacity: 3, value: 72 }
         set: [planF, swappedA]
         unset: [planA]
-        feedback: "You keep the customer and free three person-weeks. Changing the plan mid-cycle is fine when the facts change; just do it on purpose, not by drift."
+        feedback: "You keep the customer and free three person-weeks. Changing the plan mid-cycle is fine when the facts change. Do it on purpose, not by drift."
         also:
           - { when: { flag: scoutedA }, effects: { value: -40 } }
           - { when: { notFlag: scoutedA }, effects: { value: -80 } }
@@ -238,7 +238,7 @@ scenes:
       - id: late-hotfix-forget
         label: "Hot-fix it tonight and move on"
         effects: { debt: 2, runway: -1 }
-        feedback: "Reckless debt: the hot-fix works until it doesn't, and nobody wrote down why it's there. (The lost week of runway is the two cancellations.)"
+        feedback: "Reckless debt: the hot-fix works until it doesn't and nobody wrote down why it's there. (The lost week of runway is the two cancellations.)"
       - id: late-finish
         label: "Stop everything and finish the proper fix"
         effects: { runway: -1 }
@@ -262,7 +262,7 @@ scenes:
       - id: bug-hotfix-forget
         label: "Hot-fix it tonight and move on"
         effects: { debt: 2, runway: -1 }
-        feedback: "Reckless debt: the hot-fix works until it doesn't, and nobody wrote down why it's there. (The lost week of runway is the two cancellations.)"
+        feedback: "Reckless debt: the hot-fix works until it doesn't and nobody wrote down why it's there. (The lost week of runway is the two cancellations.)"
       - id: bug-fix-properly
         label: "Stop everything and fix it properly"
         effects: { runway: -1 }
@@ -274,7 +274,7 @@ scenes:
     stage: "Lap 5 of 6 · Week 5"
     title: "The big one is running long"
     body:
-      - "Your biggest project needs about two more person-weeks than the cycle has left. Estimates are almost always wrong in this direction, and anything that took time away from it earlier makes it worse."
+      - "Your biggest project needs about two more person-weeks than the cycle has left. Estimates are almost always wrong in this direction. Anything that took time away from it earlier makes it worse."
       - "One week to go. What do you do?"
     next:
       - { when: { flag: pushedOn }, to: lap6-breaker }
@@ -317,7 +317,7 @@ scenes:
         label: "Extend into the next cycle"
         effects: { runway: -2 }
         set: [extended]
-        feedback: "Two more weeks of runway, and the next cycle starts already behind. “Just two more weeks” is how six-week projects turn into six-month projects."
+        feedback: "That's two more weeks of runway. The next cycle starts already behind. “Just two more weeks” is how six-week projects turn into six-month projects."
 
       - id: cut-at-line
         label: "Cut scope and cross the line"
@@ -372,12 +372,12 @@ scorecard:
       - { grade: "C", text: "You extended. The circuit breaker exists for exactly this moment." }
   - skill: "Prioritise with numbers, then question them"
     grades:
-      - { grade: "A", when: { all: [{ flag: planD }, { notFlag: planE }, { notFlag: rustSideQuest }, { not: { all: [{ flag: planB }, { notFlag: scoutedB }] } }] }, text: "The sync fix first, no rewrite, and no big bet on a guess." }
+      - { grade: "A", when: { all: [{ flag: planD }, { notFlag: planE }, { notFlag: rustSideQuest }, { not: { all: [{ flag: planB }, { notFlag: scoutedB }] } }] }, text: "The sync fix first, no rewrite and no big bet on a guess." }
       - { grade: "B", when: { flag: planD }, text: "You fixed the sync bug, but either let the rewrite in or bet twelve person-weeks on something you hadn't shaped." }
       - { grade: "C", text: "The highest-scoring item on the board, the sync fix, never made it onto your plan." }
   - skill: "Finish things: limit work in progress"
     grades:
-      - { grade: "A", when: { all: [{ notFlag: wipHigh }, { notFlag: rustSideQuest }] }, text: "One project per engineer, and nothing unplanned snuck in." }
+      - { grade: "A", when: { all: [{ notFlag: wipHigh }, { notFlag: rustSideQuest }] }, text: "One project per engineer and nothing unplanned snuck in." }
       - { grade: "B", when: { notFlag: wipHigh }, text: "You capped work in progress, then let the CTO's side project take time from the plan." }
       - { grade: "C", text: "Everything started at once, so everything finished late, including the fix that would have prevented lap 4." }
   - skill: "Technical debt is a loan"

@@ -17,11 +17,11 @@ what:
   312,000 people, around 11% of all employment [1]. Zurich is home to Google''s largest engineering office
   outside the US [2].'
 imagine:
-- It's June 2027. You've just finished ISE, and you've accepted a graduate offer at a big tech company.
+- It's June 2027. You've just finished ISE and you've accepted a graduate offer at a big tech company.
   Week one is laptops, security training and a 40-page onboarding doc.
 - Your first ticket is a one-line change to a service that handles 80,000 requests a second. It needs
   two code reviews, a design sign-off and a staged rollout across three regions.
-- How do you get noticed in a team of 30? Who decides what you work on? And what do you do when your manager
+- How do you get noticed in a team of 30? Who decides what you work on? What do you do when your manager
   asks you to ship something that you think hurts users?
 racer_profile:
   photo: PLACEHOLDER
@@ -75,7 +75,7 @@ fit_check:
       points: 1
     - label: Look for the exit
       points: 0
-  - q: How important is a predictable salary and benefits?
+  - q: How important are a predictable salary and benefits?
     options:
     - label: Very
       points: 2

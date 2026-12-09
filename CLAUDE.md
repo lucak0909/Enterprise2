@@ -98,9 +98,10 @@ collected on one page, `/about` ("Sources and AI use"), linked in the site foote
 Authors still fill in `ai_use` in their frontmatter, because that page reads it. Don't add an
 AI-use line back to a page.
 
-### Practice: one section for the exercise and the game
+### Put it into Practice: one section for the exercise and the game
 
-Every topic page has one `## Practice` section in place of the separate "Exercise" and
+Every topic page has one `## Put it into Practice` section (the lap bar shortens it to
+"Practice") in place of the separate "Exercise" and
 "Interactive Element" sections, because the two asked much the same thing. In it:
 
 1. The game, placed with `<!-- interactive: <id> -->`. The game is the exercise: its intro sets

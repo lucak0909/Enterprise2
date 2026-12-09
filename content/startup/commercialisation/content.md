@@ -17,7 +17,7 @@ alt: "Pixel art: an empty desk with two monitors of code in a dark room. Through
 caption: "The bugs that kill startups aren't in your code. They're in the gap between what you built and what anyone will pay for."
 ```
 
-**There's no sales team yet. There's you.** As a founding engineer in a startup, you'll both ship the product *and* help prove anyone wants it. That matters, because your equity is only worth something if the company finds a market. In a study of 101 failed startups, the top killer (42%) wasn't bad code, it was "no market need" ([Fortune](https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/)). Without a market, even perfect code is dead code: it might compile and pass every test but nothing will ever call it.
+**There's no sales team yet. There's you.** As a founding engineer in a startup, you'll both ship the product *and* help prove anyone wants it. That matters, because your equity is only worth something if the company finds a market. The top reason startups fail isn't bad code. It's "no market need" ([Fortune](https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/)). Without a market, even perfect code is dead code. It might compile and pass every test, but nothing will ever call it.
 
 ```figure
 kind: art
@@ -54,9 +54,9 @@ back: "No fit? Pivot: throw code away, fast"
 
 > **You are the experiment engine.** In a trial of 116 startups, teams that tested hypotheses like scientists performed better ([Camuffo et al., 2020](https://pubsonline.informs.org/doi/10.1287/mnsc.2018.3249)). Treat every feature like a pull request against reality: ship it small, log everything and let the data review it.
 
-### Who are you building for, and who's next?
+### Who are you building for and who's next?
 
-Your backlog is a market decision in disguise. Every sprint, you're choosing *which customers* your code serves. These two models tell you who to build for now, and what engineering it'll take to win the next group.
+Your backlog is a market decision in disguise. Every sprint, you're choosing *which customers* your code serves. These two models tell you who to build for now and what engineering it'll take to win the next group.
 
 ```figure
 kind: art
@@ -79,10 +79,10 @@ layout: below
 key:
   - { tone: green, title: "Innovators", value: "2.5%" }
   - { tone: amber, title: "Early adopters", value: "13.5%", text: "Want speed and access to you" }
-  - { tone: blue, title: "Early majority", value: "34%", text: "Need uptime, docs, SSO" }
+  - { tone: blue, title: "Early majority", value: "34%", text: "Need uptime, docs, single sign-on" }
   - { tone: violet, title: "Late majority", value: "34%" }
   - { tone: grey, title: "Laggards", value: "16%" }
-caption: "The groups are Rogers' and the gap, the **chasm**, is Moore's."
+caption: "The groups come from Everett Rogers. The gap between them, the **chasm**, comes from Geoffrey Moore."
 ```
 
 ```figure
@@ -91,7 +91,7 @@ title: "Getting across the chasm"
 columns: 3
 cards:
   - { symbol: bolt, title: "Before: early adopters", text: "They want speed and access to you. Rough edges, hacky fixes and a direct line to the engineer are fine." }
-  - { symbol: bridge, title: "Crossing the chasm", text: "The founders sell the vision; you build the reliability that lets a cautious buyer say yes." }
+  - { symbol: bridge, title: "Crossing the chasm", text: "The founders sell the vision. You build the reliability that lets a cautious buyer say yes." }
   - { symbol: shield, title: "After: early majority", text: "They want a *whole product*: uptime, docs, integrations, security, single sign-on, data export." }
 ```
 
@@ -112,7 +112,7 @@ verdict: "4 of 5 checks passed. Merge blocked."
 text: "Users love it, but nobody else can see it, so word of mouth never starts."
 ```
 
-> **Try it:** run the pipeline on your current project or your company's product. Which check would fail today, and what's the smallest thing you could ship this week to turn it green?
+> **Try it:** run the pipeline on your current project or your company's product. Which check would fail today? What's the smallest thing you could ship this week to turn it green?
 
 ## Your new job: researcher, interviewer, experimenter
 
@@ -121,7 +121,7 @@ At a small startup, nobody hands you a spec. There's no product manager or resea
 ```figure
 kind: signals
 title: "Signals come in, decisions go out"
-left: "Who, and what they tell you"
+left: "Who and what they tell you"
 right: "What you give back"
 you: "Turn signals into decisions and shipped code"
 rows:
@@ -159,11 +159,11 @@ left: "Instead of"
 right: "Ask"
 rows:
   - { not: "“Would you use a feature that does X?”", but: "“When did this last happen? What did you do?”" }
-  - { not: "“Do you like our dashboard?”", but: "“What did you try before us, and why did you switch?”" }
+  - { not: "“Do you like our dashboard?”", but: "“What did you try before us? Why did you switch?”" }
   - { not: "“We'll add export, sound good?”", but: "“Why do you want that?”" }
 ```
 
-> **Debugging metaphor.** A feature request is a bug report with the stack trace missing. Keep asking "why?" until you find the root cause; often the fix is different from what they asked for.
+> **Debugging metaphor.** A feature request is a bug report with the stack trace missing. Keep asking "why?" until you find the root cause. Often the fix is different from what they asked for.
 
 After each call, spend two minutes on an **empathy map**, a design-thinking tool for capturing a customer's world on one page:
 
@@ -196,18 +196,38 @@ steps:
 
 One founder's lesson, in *Forbes*: "shipping fast, listening early and iterating often beats perfection" ([Forbes Tech Council, 2025](https://www.forbes.com/councils/forbestechcouncil/2025/08/08/what-20-successful-tech-founders-learned-from-startup-mistakes/)).
 
-## Play it: the SlotBook Simulator
-
-Put this page into practice. You're the founding engineer at a gym-booking startup with one support ticket and 20 days until the founders' planning meeting. Research the problem, build and test a fix, then pitch it, and watch every choice move your runway, evidence and founder trust.
+## Put it into Practice
 
 <!-- interactive: slotbook -->
 
-## Go deeper
+```figure
+kind: cards
+title: "Talk it through"
+columns: 3
+cards:
+  - { symbol: flag, title: "1. Your evidence", text: "Which rung of the validation ladder did you reach before you pitched?" }
+  - { symbol: calendar, title: "2. Your days", text: "Which choice cost you the most days? What would you do instead next time?" }
+  - { symbol: talk, title: "3. With a partner", text: "Compare your pitch with a partner's. Which one would the founders back?" }
+```
 
-- [The Product-Minded Software Engineer](https://blog.pragmaticengineer.com/the-product-minded-engineer/), Gergely Orosz
-- [Do Things That Don't Scale](https://paulgraham.com/ds.html), Paul Graham
-- [Why the Lean Start-Up Changes Everything](https://hbr.org/2013/05/why-the-lean-start-up-changes-everything), Steve Blank, *HBR*
-- [TechIreland](https://techireland.org/): look up a startup's funding and team before your interview
+<!-- The SlotBook Simulator is this page's exercise (see CLAUDE.md, "Practice"). Its intro sets
+     the scenario, so the page no longer introduces it. The old lead-in, kept for the team:
+     "Put this page into practice. You're the founding engineer at a gym-booking startup with
+     one support ticket and 20 days until the founders' planning meeting. Research the problem,
+     build and test a fix, then pitch it, and watch every choice move your runway, evidence and
+     founder trust." -->
+
+## Additional Resources
+
+```figure
+kind: cards
+columns: 2
+cards:
+  - { symbol: thought, title: "[The Product-Minded Software Engineer](https://blog.pragmaticengineer.com/the-product-minded-engineer/)", text: "Gergely Orosz." }
+  - { symbol: thought, title: "[Do Things That Don't Scale](https://paulgraham.com/ds.html)", text: "Paul Graham." }
+  - { symbol: notebook, title: "[Why the Lean Start-Up Changes Everything](https://hbr.org/2013/05/why-the-lean-start-up-changes-everything)", text: "Steve Blank, *Harvard Business Review*." }
+  - { symbol: books, title: "[TechIreland](https://techireland.org/)", text: "Look up a startup's funding and team before your interview." }
+```
 
 ## References
 

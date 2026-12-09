@@ -6,7 +6,7 @@ id: hosting-dilemma
 title: "Activity 2: The Healthcare Hosting Dilemma"
 draft_by: "claude (cloud and on-premises scenarios and all feedback drafted from the outline in content.md)"
 intro:
-  - "Make a deployment decision for a fictional hospital pre-assessment system. Each option comes with a complication, and you decide how to respond."
+  - "Make a deployment decision for a fictional hospital pre-assessment system. Each option comes with a complication and you decide how to respond."
   - "There's no universally safest hosting option. The challenge is to recognise the trade-offs and pick safeguards that make your choice responsible."
 startLabel: "Choose hosting"
 start: hosting
@@ -16,7 +16,7 @@ scenes:
     title: "Where will the pre-assessment system run?"
     choices:
       - { id: cloud, label: "Managed cloud hosting", feedback: "Patching, backups and scaling are handled for you, but you depend on the provider and your contract with them.", next: cloud-issue }
-      - { id: onprem, label: "Private, on-premises hosting", feedback: "Full control of where the data lives, and full responsibility for patching, backups and recovery.", next: onprem-issue }
+      - { id: onprem, label: "Private, on-premises hosting", feedback: "Full control of where the data lives and full responsibility for patching, backups and recovery.", next: onprem-issue }
       - { id: offline, label: "An offline-first app", feedback: "Keeps working when the network doesn't, but data now lives on many devices and has to sync.", next: offline-issue }
 
   - id: cloud-issue
@@ -26,8 +26,8 @@ scenes:
     next: end
     choices:
       - { id: cloud-wait, label: "Wait for the provider to fix it", feedback: "Availability is a safety issue in healthcare. A clinic shouldn't depend on one provider's recovery time." }
-      - { id: cloud-move, label: "Move the system to another region straight away", feedback: "Fast, but have you checked where patient data is now stored, and whether the contract allows it? Data location is a legal question, not just a technical one." }
-      - { id: cloud-fallback, label: "Switch to the agreed paper fallback, then enter and verify the forms when the system is back", feedback: "Good: a tested continuity plan keeps care going, and verifying the re-entered forms protects accuracy." }
+      - { id: cloud-move, label: "Move the system to another region straight away", feedback: "Fast, but have you checked where patient data is now stored? Does the contract allow it? Data location is a legal question, not only a technical one." }
+      - { id: cloud-fallback, label: "Switch to the agreed paper fallback, then enter and verify the forms when the system is back", feedback: "Good. A tested continuity plan keeps care going. Verifying the re-entered forms protects accuracy." }
 
   - id: onprem-issue
     stage: "Complication"
@@ -37,7 +37,7 @@ scenes:
     choices:
       - { id: onprem-now, label: "Apply the patch now, untested", feedback: "Closes the hole, but an untested patch on an unfamiliar server could take the system down mid-clinic." }
       - { id: onprem-wait, label: "Wait until they're back", feedback: "Two weeks exposed to a known vulnerability. The HSE ransomware attack is a reminder of the cost." }
-      - { id: onprem-plan, label: "Escalate to IT, apply it in a planned maintenance window with a backup, and write a runbook so one person isn't a single point of failure", feedback: "Good: on-premises only stays safe if it's maintained, documented and recoverable." }
+      - { id: onprem-plan, label: "Escalate to IT, apply it in a planned maintenance window with a backup and write a runbook so one person isn't a single point of failure", feedback: "Good. On-premises only stays safe if it's maintained, documented and recoverable." }
 
   - id: offline-issue
     stage: "Complication"
@@ -47,7 +47,7 @@ scenes:
     choices:
       - { id: offline-overwrite, label: "Silently keep the latest version", feedback: "The newest edit isn't always the right one. An allergy recorded on the other device could quietly disappear." }
       - { id: offline-ignore, label: "Ignore the conflict and keep both", feedback: "Now clinicians don't know which version to trust." }
-      - { id: offline-flag, label: "Flag the conflict for an authorised person to review", feedback: "Good: protecting the accuracy of clinical information matters alongside confidentiality and availability." }
+      - { id: offline-flag, label: "Flag the conflict for an authorised person to review", feedback: "Good. Protecting the accuracy of clinical information matters alongside confidentiality and availability." }
 
 endings:
   - id: done

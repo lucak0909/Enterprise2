@@ -14,14 +14,14 @@ what:
 - These groups often exist for a mission, not for profit. They depend on donors' trust and hold some of
   the most sensitive data there is, usually with tiny teams and tight budgets. Here, the engineer often
   has to decide who can see a patient's record, whether a feature is legal to ship, who signs off on a
-  payment, and how to keep a free service running and show that it helps. This path looks at what it
-  means to do good work, and to do it responsibly.
+  payment and how to keep a free service running and show that it helps. This path looks at what it
+  means to do good work and to do it responsibly.
 imagine:
-- It's June 2027. You've just finished ISE, and you've joined a three-person tech team at a health charity.
+- It's June 2027. You've just finished ISE and you've joined a three-person tech team at a health charity.
   Your app helps nurses book home visits for patients at risk.
-- The data is as sensitive as it gets, there's no security team, and next year's budget depends on a grant
-  report due in March. A big donor wants a new feature; the nurses want the old one to stop crashing.
-- Whose needs come first? How do you keep patient data safe on a charity budget? And how do you prove
+- The data is as sensitive as it gets, there's no security team and next year's budget depends on a grant
+  report due in March. A big donor wants a new feature. The nurses want the old one to stop crashing.
+- Whose needs come first? How do you keep patient data safe on a charity budget? How do you prove
   the software is making a difference?
 racer_profile:
   photo: /people/fionn-mowlds.jpg
@@ -108,11 +108,11 @@ fit_check:
       the Ethics topic.'
   - min: 40
     title: Partial match
-    text: You care about impact but also about pay and pace. A mission-driven company, or research after
-      a few years in industry, could fit.
+    text: You care about impact but also about pay and pace. A mission-driven company could fit, or research
+      after a few years in industry.
   - min: 0
     title: Not your best match right now
-    text: Mission-first work may not be your path right now, and that is fine. Try the Zurich or Dublin
+    text: Mission-first work may not be your path right now and that is fine. Try the Zurich or Dublin
       paths.
 sources:
 - 'Perry, J.L. (1996) Measuring public service motivation: an assessment of construct reliability and

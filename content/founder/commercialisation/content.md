@@ -132,7 +132,7 @@ cards:
      https://www.smartcompany.com.au/startupsmart/analysis/startups-fail-founders-capital/
      New Frontiers TUS 2026 call (€15,000): https://tus.submit.com//show/87 -->
 
-## Practice
+## Put it into Practice
 
 <!-- interactive: customer-interview -->
 

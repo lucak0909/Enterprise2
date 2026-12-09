@@ -6,7 +6,8 @@ id: spot-the-mistake
 title: "Spot the Data Protection Mistake"
 draft_by: "claude (screens 4–6 and explanations drafted from the spec in content.md)"
 intro:
-  - "Six screens and snippets from a startup's codebase. For each one, decide: is this a data protection problem, or is it fine?"
+  - "You're the first engineer at a startup building a mobile app that tracks people's daily habits (sleep, exercise and mood) to give personalised recommendations. Launch is next week."
+  - "Before it ships, you review six screens and snippets from the codebase. For each one, decide: is it a data protection problem or is it fine?"
 startLabel: "Start"
 device: ghost-hunt
 start: s1
@@ -26,7 +27,7 @@ scenes:
       [ Sign up ]
     next: s2
     choices:
-      - { id: s1-bad, label: "Data protection problem", effects: { score: 1 }, feedback: "Right. Consent has to be an active opt-in. A pre-ticked box isn't consent, and it's one of the most common things regulators fine." }
+      - { id: s1-bad, label: "Data protection problem", effects: { score: 1 }, feedback: "Right. Consent has to be an active opt-in. A pre-ticked box isn't consent. It's one of the most common things regulators fine." }
       - { id: s1-ok, label: "Looks fine", feedback: "Not quite. The box is ticked for the user. Consent must be a clear, active choice, so the box should start unticked." }
 
   - id: s2
@@ -41,7 +42,7 @@ scenes:
 
   - id: s3
     stage: "3 of 6 · Analytics call"
-    title: "A step-counter app's analytics"
+    title: "The step-counter analytics"
     code: |
       analytics.track("daily_steps", {
         fullName: user.fullName,
@@ -51,7 +52,7 @@ scenes:
       })
     next: s4
     choices:
-      - { id: s3-bad, label: "Data protection problem", effects: { score: 1 }, feedback: "Right. A step counter doesn't need a full name or a precise location in its analytics. Data minimisation: send an anonymous ID and the step count." }
+      - { id: s3-bad, label: "Data protection problem", effects: { score: 1 }, feedback: "Right. A step counter doesn't need a full name or a precise location in its analytics. Data minimisation means sending an anonymous ID and the step count. Your app's sleep and mood logs are health data too, a \"special category\" under GDPR with stricter rules." }
       - { id: s3-ok, label: "Looks fine", feedback: "Not quite. Full name plus GPS to five decimal places shows where someone lives and walks, sent to a third party, for a feature that only needs a number." }
 
   - id: s4
@@ -79,7 +80,7 @@ scenes:
     next: s6
     choices:
       - { id: s5-ok, label: "Looks fine", feedback: "Not quite. A soft-delete flag isn't erasure. The right to erasure means the data actually goes, including in third-party tools, within a month." }
-      - { id: s5-bad, label: "Data protection problem", effects: { score: 1 }, feedback: "Right. Keeping everything “just in case” breaks storage limitation and the right to erasure. Build real deletion early; retrofitting it is expensive." }
+      - { id: s5-bad, label: "Data protection problem", effects: { score: 1 }, feedback: "Right. Keeping everything “just in case” breaks storage limitation and the right to erasure. Build real deletion early. Adding it later is expensive." }
 
   - id: s6
     stage: "6 of 6 · Crash reporting"
@@ -93,7 +94,7 @@ scenes:
     next: end
     choices:
       - { id: s6-bad, label: "Data protection problem", feedback: "This one's fine. Personal data is switched off by default and scrubbed before it leaves your servers. That's privacy by design." }
-      - { id: s6-ok, label: "Looks fine", effects: { score: 1 }, feedback: "Right. Default PII off, plus a scrubber. You still need the vendor on your processor list, but this is privacy by design." }
+      - { id: s6-ok, label: "Looks fine", effects: { score: 1 }, feedback: "Right. Personal data is off by default, plus a scrubber. You still need the vendor on your processor list, but this is privacy by design." }
 
 endings:
   - id: sharp
@@ -103,7 +104,7 @@ endings:
   - id: good
     title: "Good instincts"
     when: { meter: score, gte: 4 }
-    text: "Most of them right. Look back at the ones you missed: they're the ones that slip through code review."
+    text: "Most of them right. Look back at the ones you missed. They're the ones that slip through code review."
   - id: review
     title: "Worth another read"
     text: "Several of these would have shipped. Re-read Key Concepts above, then play again."

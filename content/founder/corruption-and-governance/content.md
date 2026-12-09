@@ -80,7 +80,7 @@ cards:
      US DOJ press releases (Nov 2023 conviction, Mar 2024 sentencing);
      Reuters / New York Times coverage, Nov 2022. Verify figures before final. -->
 
-## Practice
+## Put it into Practice
 
 <!-- interactive: red-flag-or-fine -->
 

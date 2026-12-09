@@ -96,7 +96,7 @@ The exact same split is playing out in AI today:
 
 ---
 
-## Practice
+## Put it into Practice
 
 ### Cap Table Dilution & Runway Modeling
 

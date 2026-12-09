@@ -44,7 +44,7 @@ scenes:
       - id: diet
         label: "Dietary requirements"
         should: { any: [{ flag: catering }, { flag: nurse }, { flag: doctor }] }
-        feedback: "Essential for meal safety, and useful for clinical staff."
+        feedback: "Essential for meal safety and useful for clinical staff."
       - id: mobility
         label: "Mobility needs"
         should: { any: [{ flag: nurse }, { flag: doctor }] }
@@ -56,7 +56,7 @@ scenes:
       - id: medications
         label: "Current medications"
         should: { any: [{ flag: nurse }, { flag: doctor }] }
-        feedback: "Needed to treat the patient safely; not needed to serve a meal or visit."
+        feedback: "Needed to treat the patient safely. Not needed to serve a meal or visit."
       - id: next-of-kin
         label: "Next-of-kin contact details"
         should: { any: [{ flag: nurse }, { flag: doctor }] }
@@ -74,4 +74,4 @@ endings:
     title: "Need to know"
     text:
       - "A more convenient interface isn't a better one unless it protects the people whose information it shows."
-      - "In a real system these rules would be agreed with the hospital's clinical and information-governance leads, and the tablet would also need protection when unattended."
+      - "In a real system these rules would be agreed with the hospital's clinical and information-governance leads. The tablet would also need protection when unattended."

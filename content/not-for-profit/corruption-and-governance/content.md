@@ -15,9 +15,9 @@ alt: "Pixel art: a small harbour on a lake at dusk, with a fountain's tall jet i
 
 ## Introduction
 
-**What governance and corruption mean.** *Governance* is how an organisation is directed and held to account: who makes decisions, and who checks them. *Corruption* is "the abuse of entrusted power for private gain" ([Transparency International][ti]). The two are linked. Weak governance is usually what lets corruption happen, and what keeps it hidden.
+**What governance and corruption mean.** *Governance* is how an organisation is directed and held to account: who makes decisions and who checks them. *Corruption* is "the abuse of entrusted power for private gain" ([Transparency International][ti]). The two are linked. Weak governance is usually what lets corruption happen and what keeps it hidden.
 
-**Why not-for-profits are different.** A company has owners watching the money. A not-for-profit has none. Donors and funders give on trust, and the people it serves rarely have a say in how it is run. Oversight therefore has to come from the board, internal controls and the regulator.
+**Why not-for-profits are different.** A company has owners watching the money. A not-for-profit has none. Donors and funders give on trust. The people it serves rarely have a say in how it is run. Oversight therefore has to come from the board, internal controls and the regulator.
 
 When that oversight fails, the damage spreads beyond one organisation. In 2013 it emerged that the Central Remedial Clinic, a Dublin charity, had used donations to top up senior salaries. Its public collections that year fell from over €400,000 to €190,000 ([UK Fundraising][crc]).
 
@@ -48,21 +48,21 @@ Six ideas from charity governance, anti-corruption law and fraud prevention expl
 ### Conflicts of interest
 
 - A conflict arises when a personal interest could influence a decision you make for the charity. For example, a trustee's company bids for the charity's IT contract.
-- The Charities Regulator says conflicts are not the problem in themselves; failing to manage them is ([Charities Regulator][cr-coi]).
-- **In software:** a conflicts register, and checks that flag a supplier whose bank details or address match a staff member's or trustee's.
+- The Charities Regulator says conflicts are not the problem in themselves. Failing to manage them is ([Charities Regulator][cr-coi]).
+- **In software:** a conflicts register and checks that flag a supplier whose bank details or address match a staff member's or trustee's.
 
 ### Bribery and the Criminal Justice (Corruption Offences) Act 2018
 
-- **Bribery** means offering, giving, asking for or accepting a gift or advantage to influence how someone does their job. In a not-for-profit, it could be a supplier offering the person choosing a new donor database a free trip or a "consultancy fee", or a staff member taking cash to move someone up a housing list.
-- The [Criminal Justice (Corruption Offences) Act 2018][cjcoa] is Ireland's main law on bribery and corruption. It covers the private sector as well as public officials, and its explanatory memorandum says it is meant to reach voluntary bodies such as charities ([Legal 500][l500]).
-- It works both ways. *Active corruption* is offering or giving a bribe; *passive corruption* is asking for or accepting one. Most offences carry up to 10 years in prison and an unlimited fine ([gov.ie][govie-cjcoa]).
+- **Bribery** means offering, giving, asking for or accepting a gift or advantage to influence how someone does their job. In a not-for-profit, it could be a supplier offering the person choosing a new donor database a free trip or a "consultancy fee". Or a staff member could take cash to move someone up a housing list.
+- The [Criminal Justice (Corruption Offences) Act 2018][cjcoa] is Ireland's main law on bribery and corruption. It covers the private sector as well as public officials. Its explanatory memorandum says it is meant to reach voluntary bodies such as charities ([Legal 500][l500]).
+- It works both ways. *Active corruption* is offering or giving a bribe. *Passive corruption* is asking for or accepting one. Most offences carry up to 10 years in prison and an unlimited fine ([gov.ie][govie-cjcoa]).
 - **The organisation can be guilty too.** Under section 18, a body corporate, such as a charity set up as a company, can be convicted if anyone acting on its behalf commits a corruption offence. Its only defence is to prove it took all reasonable steps and exercised all due diligence to prevent the offence ([gov.ie][govie-cjcoa]).
-- **It happens in tech.** A Twitter manager took bribes from Saudi officials in exchange for private details of the kingdom's critics, and was jailed for 42 months ([US DOJ][doj-twitter]). At AT&T, a fraudster paid call-centre staff more than $1 million in bribes to unlock phones, and later to install malware on the company's network ([The Record][record-att]). Engineers hold exactly this kind of access; in a not-for-profit, it could be records about vulnerable service users or donors.
+- **It happens in tech.** A Twitter manager took bribes from Saudi officials in exchange for private details of the kingdom's critics and was jailed for 42 months ([US DOJ][doj-twitter]). At AT&T, a fraudster paid call-centre staff more than $1 million in bribes to unlock phones, and later to install malware on the company's network ([The Record][record-att]). Engineers hold exactly this kind of access. In a not-for-profit, it could be records about vulnerable service users or donors.
 
 ### Segregation of duties
 
 - No one person should control a transaction from start to finish, for example by requesting, approving and paying the same invoice.
-- **In software:** approval workflows that block self-approval, and role-based access so no single account can do everything.
+- **In software:** approval workflows that block self-approval and role-based access so no single account can do everything.
 
 ### The fraud triangle
 
@@ -74,20 +74,18 @@ art: fraud-triangle-corners
 alt: "Pixel art: a triangle with a round plate at each corner. At the top, an amber plate with an iron weight pressing down; bottom left, a blue plate with an open padlock; bottom right, a violet plate with a thought bubble. A grey point sits in the middle, where the three meet."
 layout: side
 key:
-  - { tone: amber, title: "Pressure", text: "a financial need or target" }
-  - { tone: blue, title: "Opportunity", text: "a weakness that makes fraud possible" }
-  - { tone: violet, title: "Rationalisation", text: "an excuse" }
+  - { tone: amber, title: "Pressure", text: "A financial need or target" }
+  - { tone: blue, title: "Opportunity", text: "A weakness that makes fraud possible" }
+  - { tone: violet, title: "Rationalisation", text: "An excuse" }
   - { tone: grey, title: "Fraud" }
 ```
 
-[The fraud triangle: fraud needs pressure (a financial need or target), opportunity (a weakness that makes fraud possible) and rationalisation (an excuse), all at once.](/diagrams/fraud-triangle.svg)
-
-Opportunity is the easiest of the three to control ([AGA][aga]), and many of those controls are built into software.
+Opportunity is the easiest of the three to control ([AGA][aga]). Many of those controls are built into software.
 
 ### Whistleblowing
 
 - Tips are the most common way fraud is detected. They uncovered 43% of the cases in the Association of Certified Fraud Examiners' 2024 global study ([ACFE][acfe]).
-- In Ireland, organisations with 50 or more employees must have internal channels for reporting wrongdoing, and the law protects workers who use them ([WRC][wrc]).
+- In Ireland, organisations with 50 or more employees must have internal channels for reporting wrongdoing. The law protects workers who use them ([WRC][wrc]).
 - **In software:** a reporting tool that keeps the reporter's identity confidential, including from IT admins.
 
 ## Case Study
@@ -96,7 +94,7 @@ Opportunity is the easiest of the three to control ([AGA][aga]), and many of tho
 
 Console was a suicide bereavement charity founded by Paul Kelly in 2002. It was funded in part by the HSE. An HSE audit of its 2012 to 2014 finances found serious governance failures.
 
-**Before you read on:** Console had 20 charity credit cards. Can you guess how many were held by the founder's family, and what share of all card spending went through them?
+**Before you read on:** Console had 20 charity credit cards. Can you guess how many were held by the founder's family?
 
 <!-- Interactive idea: let the reader type or pick a guess before the audit findings are revealed (11 of 20 cards; 63% of card spending). -->
 
@@ -115,7 +113,12 @@ cards:
 
 Console went into liquidation in July 2016, a few weeks after RTÉ broadcast the audit findings ([RTÉ][rte-video]).
 
-**Watch:** [Console: The inside story of a con that shook the nation][rte-video] (RTÉ Prime Time, 2024). The investigation began in 2012 with a phone call from a member of the public, and it took about four years to gather the evidence. It is a reminder that tips are how most fraud comes to light.
+```figure
+kind: cards
+columns: 2
+cards:
+  - { symbol: play, title: "Watch", text: "[Console: The inside story of a con that shook the nation](https://www.rte.ie/news/primetime/2024/0222/1433824-console-inside-story/) (RTÉ Prime Time, 2024). The investigation began in 2012 with a phone call from a member of the public. It took about four years to gather the evidence. It is a reminder that tips are how most fraud comes to light." }
+```
 
 <!-- Interactive idea: embed "Console: The inside story of a con that shook the nation" if RTÉ allows embedding; otherwise show a link card. -->
 
@@ -123,31 +126,49 @@ Console went into liquidation in July 2016, a few weeks after RTÉ broadcast the
 
 | Failure at Console | Governance concept | Control that would have helped |
 | --- | --- | --- |
-| One person in control | Trustee oversight | Board-approved roles; system access granted by role and reviewed by the board |
+| One person in control | Trustee oversight | Board-approved roles, with system access granted by role and reviewed by the board |
 | Payments to family with no approval | Conflicts of interest | Payments to related parties sent to the board for approval |
-| Family cards, 63% of spending | Segregation of duties | Card limits; statements checked by someone other than the cardholder |
+| Family cards, 63% of spending | Segregation of duties | Card limits and statements checked by someone other than the cardholder |
 | Undocumented cash | Segregation of duties | Receipt required before a withdrawal is reconciled |
 | Policy apparently created just before the audit | Accountability and transparency | Document version history that the author cannot edit |
 
-## Exercise
+## Put it into Practice
+
+<!-- interactive: protect-the-charity -->
+
+```figure
+kind: cards
+title: "Talk it through"
+columns: 3
+cards:
+  - { symbol: shield, title: "1. Your controls", text: "Which control did you leave out? Which incident got through because of it?" }
+  - { symbol: founders, title: "2. A small team", text: "Which of your controls would be hardest to set up in a charity of five people?" }
+  - { symbol: talk, title: "3. With a partner", text: "Compare your harbour with a partner's. Who spent their points better?" }
+```
+
+<!-- The Exercise and the game were merged into this Practice section (see CLAUDE.md). The
+     game's intro sets the scenario, so the page no longer introduces it. The old lead-in,
+     kept for the team: "You are the only software engineer at a small charity, with 10 points
+     to spend on controls for the year. Pick your controls, then watch the year play out and
+     see which incidents they catch." -->
 
 ### Quick check
 
-Four questions, about two minutes. Pick an answer to see if you're right.
+Pick an answer to see if you're right.
 
 **1. A software vendor bidding for a charity's new donor database offers the charity's IT lead a free trip to a conference abroad if she recommends their product. Under the Criminal Justice (Corruption Offences) Act 2018, which is true?**
 
 - a) The Act doesn't apply, because it only covers bribes to public officials
-- b) Both people commit an offence, and the vendor's company can be liable too
+- b) Both people commit an offence and the vendor's company can be liable too
 - c) It's allowed if the IT lead declares the trip once the contract is signed
 - d) Only the vendor's rep commits an offence, because he made the offer
 
 <details>
 <summary>Show answer</summary>
 
-**Answer: b)** Both people commit an offence, and the vendor's company can be liable too.
+**Answer: b)** Both people commit an offence and the vendor's company can be liable too.
 
-The Act covers the private sector and charities, not just public officials. Offering a bribe and accepting one are both offences, and under section 18 a company can be liable for what someone does on its behalf.
+The Act covers the private sector and charities, not only public officials. Offering a bribe and accepting one are both offences. Under section 18 a company can be liable for what someone does on its behalf.
 
 </details>
 
@@ -163,7 +184,7 @@ The Act covers the private sector and charities, not just public officials. Offe
 
 **Answer: d)** Requiring two people to approve payments over €2,000.
 
-A second approver removes the chance to act alone, which is the opportunity. The wellbeing programme and the pay rise address pressure; ethics training addresses rationalisation.
+A second approver removes the chance to act alone, which is the opportunity. The wellbeing programme and the pay rise address pressure. Ethics training addresses rationalisation.
 
 </details>
 
@@ -179,11 +200,11 @@ A second approver removes the chance to act alone, which is the opportunity. The
 
 **Answer: c)** There is no segregation of duties: one person controls a payment from start to finish.
 
-The risk exists before anything goes wrong. In the Charity Commission's study, missing controls were the main enabler in 19 of 20 insider fraud cases, and too much trust in one person was the most common factor in its survey.
+The risk exists before anything goes wrong. In the Charity Commission's study, missing controls were the main enabler in 19 of 20 insider fraud cases. Too much trust in one person was the most common factor in its survey.
 
 </details>
 
-**4. A Twitter manager took bribes from Saudi officials, and AT&T call-centre staff took more than $1 million in bribes from a fraudster. What were they being paid for?**
+**4. A Twitter manager took bribes from Saudi officials. AT&T call-centre staff took more than $1 million in bribes from a fraudster. What were they being paid for?**
 
 - a) Their access to systems and data
 - b) Their seniority in the company
@@ -199,18 +220,17 @@ The bribes paid for what their logins let them do: look up private user details,
 
 </details>
 
-## Play it: Protect the charity
-
-You are the only software engineer at a small charity, with 10 points to spend on controls for the year. Pick your controls, then watch the year play out and see which incidents they catch.
-
-<!-- interactive: protect-the-charity -->
-
 ## Additional Resources
 
-- [Charities Governance Code][code]: the standards Irish charities must meet, with a checklist.
-- [Focus on insider fraud in charities][cc-insider]: the Charity Commission's research on how and why insider fraud happens.
-- [Red Flags in Public Procurement][ocp]: how to detect corruption risks in data, with indicators you can build into software.
-- [Criminal Justice (Corruption Offences) Act 2018][cjcoa]: the full text of Ireland's anti-corruption law, on the Irish Statute Book.
+```figure
+kind: cards
+columns: 2
+cards:
+  - { symbol: clipboard, title: "[Charities Governance Code](https://www.charitiesregulator.ie/en/information-for-charities/charities-governance-code)", text: "The standards Irish charities must meet, with a checklist." }
+  - { symbol: books, title: "[Focus on insider fraud in charities](https://www.gov.uk/government/publications/focus-on-insider-fraud-in-charities/focus-on-insider-fraud-research-report)", text: "The Charity Commission's research on how and why insider fraud happens." }
+  - { symbol: flag, title: "[Red Flags in Public Procurement](https://open-contracting.org/redflags)", text: "How to detect corruption risks in data, with indicators you can build into software." }
+  - { symbol: scales, title: "[Criminal Justice (Corruption Offences) Act 2018](https://www.irishstatutebook.ie/eli/2018/act/9/enacted/en)", text: "The full text of Ireland's anti-corruption law, on the Irish Statute Book." }
+```
 
 
 **Sources:**

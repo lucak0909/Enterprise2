@@ -11,17 +11,17 @@ world:
   weather: rain
 what:
 - 'Joining a startup means being one of the first ten or twenty people at a young company. You won''t
-  own the idea, but you will own big pieces of the product: there''s no platform team, no legal team down
-  the hall, and your code reaches customers this week.'
+  own the idea, but you will own big pieces of the product. There''s no platform team, no legal team down
+  the hall and your code reaches customers this week.'
 - Researchers call these people joiners. They share founders' appetite for risk and freedom, but don't
   want to be the one in charge [1]. Pay is often part salary, part share options, and Ireland has a tax
   scheme built for exactly that [2].
 imagine:
-- 'It''s June 2027. You''ve just finished ISE, and a 12-person fintech in Dogpatch Labs has offered you
-  a job: a bit less salary than the big companies, plus share options.'
+- 'It''s June 2027. You''ve just finished ISE and a 12-person fintech in Dogpatch Labs has offered you
+  a job. It pays a bit less than the big companies, but it comes with share options.'
 - On day one you're given the payments service and told the customer demo is on Thursday. There's no onboarding
   doc. The CTO sits two desks away and also does support.
-- What do you ship first? Who do you ask? And what are those options actually worth?
+- What do you ship first? Who do you ask? What are those options actually worth?
 racer_profile:
   photo: PLACEHOLDER
   name: PLACEHOLDER
@@ -43,8 +43,9 @@ checkpoint_icons:
   title: Project management
   topic: project-management
   colour: "#C56C4A" # Georgian brick
-- icon: shield
+- icon: battery
   title: Intellectual property
+  game: On the Record
   topic: intellectual-property
   colour: "#FF5A4A" # the Poolbeg chimney light
 fit_check:
@@ -102,8 +103,8 @@ fit_check:
   results:
   - min: 70
     title: Strong match
-    text: 'You answered like a classic joiner: comfortable with risk and mess, and happy to build alongside
-      a founder rather than be one.'
+    text: You answered like a classic joiner. You're comfortable with risk and mess and happy to build
+      alongside a founder rather than be one.
   - min: 40
     title: Partial match
     text: Some startup instincts, some pull towards structure. A scale-up of 100 to 300 people might be

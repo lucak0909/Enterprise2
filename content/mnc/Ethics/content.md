@@ -18,9 +18,9 @@ alt: "Pixel art: an engineer at a desk beside a monitor showing a small support 
 
 Imagine you are a software engineer working for a large company. Your team is about to launch a new feature, but during testing you notice that it works badly for some users. Your manager says there is no time to fix it before release. What do you do?
 
-This is an ethical decision. **Ethics** is about thinking carefully about what is right and fair, and how our decisions affect other people. In software, it means asking more than “Does the code work?” We also need to ask, “Who might this hurt?” and “What can we do about it?”
+This is an ethical decision. **Ethics** is about thinking carefully about what is right and fair and how our decisions affect other people. In software, it means asking more than “Does the code work?” We also need to ask, “Who might this hurt?” and “What can we do about it?”
 
-A multinational company, or **MNC**, operates in more than one country. Its products may be used by millions of people with different languages, backgrounds and needs. A mistake can affect many people, and a feature that works well in one place may cause problems in another.
+A multinational company, or **MNC**, operates in more than one country. Its products may be used by millions of people with different languages, backgrounds and needs. A mistake can affect many people. A feature that works well in one place may cause problems in another.
 
 As an engineer, you might not make the final decision. But you can test for problems, explain the risks, suggest changes and speak up when something does not feel right. The [IEEE/ACM Software Engineering Code of Ethics](https://www.computer.org/education/code-of-ethics) encourages engineers to consider the public interest and the quality of their work.
 
@@ -105,12 +105,14 @@ cards:
   - { symbol: user, title: "Who was affected?", text: "People who saw the messages, especially those targeted by them, as well as the team behind the product and people who lost trust in it." }
   - { symbol: warn, title: "What was the ethical problem?", text: "The chatbot could spread harmful content in public. The company wanted to try a new technology, but it also had a responsibility to consider how people could misuse it and how others might be hurt." }
   - { symbol: books, title: "What could a team learn from this?", text: "Before launching a public chatbot, engineers could test it with abusive messages, limit the first release to a small group and prepare a way to monitor or pause it. After release, they could investigate harmful outputs and improve the system. These steps could reduce risk, though none can guarantee that every harmful response will be prevented." }
-  - { symbol: thought, title: "Think about it:", text: "If you saw the chatbot repeat a hateful message during testing, what would you tell your team lead? Would you feel comfortable launching it? Why?" }
+  - { symbol: thought, title: "Think about it", text: "If you saw the chatbot repeat a hateful message during testing, what would you tell your team lead? Would you feel comfortable launching it? Why?" }
 ```
 
 ---
 
-## Exercise: The launch deadline
+## Put it into Practice
+
+### The launch deadline
 
 You work for a fictional MNC that makes a voice-controlled customer service app. During testing, your team finds that the app often misunderstands users with some accents. These users may struggle to get help.
 
@@ -137,7 +139,23 @@ On the facts given, delaying the affected voice feature is a reasonable choice u
 
 </details>
 
----
+### Choose your next step
+
+<!-- interactive: choose-your-next-step -->
+
+```figure
+kind: cards
+title: "Talk it through"
+columns: 3
+cards:
+  - { symbol: heart, title: "1. Your bot", text: "How did your bot do on launch day? Which decision would you change?" }
+  - { symbol: inbox, title: "2. Your channel", text: "Who would you go to at your own company if a lead ignored a risk you'd raised?" }
+  - { symbol: talk, title: "3. With a partner", text: "Compare your answers to the launch deadline with a partner. Where did you disagree?" }
+```
+
+<!-- The Exercise and the game were merged into this Practice section (see CLAUDE.md). The
+     game asks a different question from the launch-deadline exercise, so the worked exercise
+     stays first, then the game. The original Interactive Element, kept for the team:
 
 ## Interactive Element: Choose your next step
 
@@ -186,17 +204,18 @@ B. No. Test more cases, agree who will monitor the chatbot and prepare a way to 
 ### Idea for the web team
 
 Turn the scenario into a short decision activity. Show one question at a time, let the reader select an answer and then show the feedback above. At the end, display a short reminder: **record the risk, speak up, and keep checking after launch**.
+-->
 
 ## Before you ship: a quick checklist
 
 Copy these questions into a project ticket or discuss them at a team meeting:
 
-- [ ] **People:** Who benefits, and who could be harmed or left out?
+- [ ] **People:** Who benefits? Who could be harmed or left out?
 - [ ] **Fairness:** Have we tested with different users and relevant languages?
-- [ ] **Privacy:** Do we need the information we collect, and is it protected?
+- [ ] **Privacy:** Do we need the information we collect? Is it protected?
 - [ ] **Honesty:** Do users understand what the feature does and its limits?
 - [ ] **Responsibility:** Who will respond if something goes wrong?
-- [ ] **After launch:** How will we spot problems, and can we pause the feature?
+- [ ] **After launch:** How will we spot problems? Can we pause the feature?
 
 **Final reflection:** Think of an app you use or have built. Pick one question from the checklist. What is one change that could make that app safer or fairer?
 
@@ -204,13 +223,14 @@ Copy these questions into a project ticket or discuss them at a team meeting:
 
 ## Additional Resources
 
-- [IEEE/ACM Software Engineering Code of Ethics](https://www.computer.org/education/code-of-ethics) — principles to help engineers make responsible decisions.
-- [Microsoft: Learning from Tay's introduction](https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/) — Microsoft's explanation of the chatbot case.
-- [NIST AI Risk Management Framework](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/) — a guide to identifying and managing risks in AI systems.
-
-## Declaration of Generative AI and AI-assisted technologies in the writing process
-
-ChatGPT was used to assist with drafting and improving the structure and wording of this section. The content was refined and reviewed by the author.
+```figure
+kind: cards
+columns: 3
+cards:
+  - { symbol: scales, title: "[IEEE/ACM Software Engineering Code of Ethics](https://www.computer.org/education/code-of-ethics)", text: "Principles to help engineers make responsible decisions." }
+  - { symbol: thought, title: "[Microsoft: Learning from Tay's introduction](https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/)", text: "Microsoft's explanation of the chatbot case." }
+  - { symbol: shield, title: "[NIST AI Risk Management Framework](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)", text: "A guide to identifying and managing risks in AI systems." }
+```
 
 ## References
 
