@@ -92,6 +92,8 @@ The bedside tablet made me think about **who should see information**. GyneConne
 
 ## Practice
 
+<!-- no checklist -->
+
 ### The Busy-Ward Authentication Dilemma
 
 **Scenario (fictional):** Your team is testing a bedside application. A hospital manager asks you to remove the sign-in step because staff say it slows them down during busy shifts. You understand the frustration: delays can interfere with work. But the tablet may be visible to people who are not authorised to see private patient information.

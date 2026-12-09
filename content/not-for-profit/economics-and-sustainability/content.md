@@ -19,8 +19,6 @@ At twenty to five on Friday, Mae looks up the local advice desk on a library com
 
 In this example, a small not-for-profit called CivicCode runs the directory. Anyone can use it for free. On Friday its figures will show that someone searched for the desk and found an address. The librarian is the one who can tell the team where that search nearly sent Mae.
 
-[Play Last Bus to the Advice Desk](/not-for-profit/economics-and-sustainability/last-bus)
-
 In Ireland, **not-for-profit** is a broad description, while **charity** is a regulated status. A registered charity must have an eligible charitable purpose and provide public benefit. A community technology group can be not-for-profit without automatically being a registered charity (Charities Regulator n.d.-b, p.7).
 
 CivicCode still has a hosting bill and developers to pay. It can earn a surplus and put that money back into the service. Deciding where to spend it means working out what went wrong for people like Mae.
@@ -41,12 +39,12 @@ Three ideas are often confused:
 kind: cards
 columns: 3
 cards:
-  - { symbol: target, title: "Mission", text: "the social outcome the organisation exists to create." }
-  - { symbol: scales, title: "Legal and governance structure", text: "who controls the organisation and what may happen to its assets or surplus." }
-  - { symbol: notebook, title: "Software licence", text: "the permissions users have to run, inspect, modify and redistribute code." }
+  - { symbol: target, title: "Mission", text: "The social outcome the organisation exists to create." }
+  - { symbol: scales, title: "Legal and governance structure", text: "Who controls the organisation and what may happen to its assets or surplus." }
+  - { symbol: notebook, title: "Software licence", text: "The permissions users have to run, inspect, modify and redistribute code." }
 ```
 
-A charity can build closed-source software, and a profit-seeking company can publish open-source software. The Open Source Initiative's definition concerns distribution rights, not whether the developer is a charity. Engineers should therefore avoid treating "open source", "free to use" and "not-for-profit" as synonyms (Open Source Initiative 2007).
+A charity can build closed-source software. A profit-seeking company can publish open-source software. The Open Source Initiative's definition concerns distribution rights, not whether the developer is a charity. Engineers should therefore avoid treating "open source", "free to use" and "not-for-profit" as synonyms (Open Source Initiative 2007).
 
 ### 2. Where does the money come from?
 
@@ -63,7 +61,7 @@ cards:
   - { symbol: bars, title: "Endowment or investment income", text: "Supports long-term resilience", label: "Economic risk", more: "Takes time and capital to build and still carries risk" }
 ```
 
-Depending on one grant or one major donor creates **concentration risk**. If that funder leaves, the software may lose maintenance, security updates or hosting even when users still depend on it. Diversification is not automatically safer, however: research indicates that its effect depends on the organisation's overall income and the particular mix of revenue sources (Guan et al. 2021). Teams should model the reliability, restrictions and full cost of each source rather than simply counting how many sources they have.
+Depending on one grant or one major donor creates **concentration risk**. If that funder leaves, the software may lose maintenance, security updates or hosting even when users still depend on it. Diversification is not automatically safer, however. Research indicates that its effect depends on the organisation's overall income and the particular mix of revenue sources (Guan et al. 2021). Teams should model the reliability, restrictions and full cost of each source rather than simply counting how many sources they have.
 
 ### 3. Restricted money is not the same as available cash
 
@@ -72,10 +70,10 @@ A funder may give €30,000 specifically for Irish-language localisation or an a
 ```figure
 kind: cards
 columns: 2
-caption: "The Charities Regulator distinguishes **restricted funds**, which must be used in the specified way, from **unrestricted funds**, which can support day-to-day operations and other activities within the organisation's purpose (Charities Regulator n.d.-a, p.5)."
+caption: "The two kinds of funds, as the Charities Regulator defines them (Charities Regulator n.d.-a, p.5)."
 cards:
-  - { symbol: ring-fence, title: "Restricted funds", text: "must be used in the specified way" }
-  - { symbol: coins, title: "Unrestricted funds", text: "can support day-to-day operations and other activities within the organisation's purpose" }
+  - { symbol: ring-fence, title: "Restricted funds", text: "Must be used in the specified way." }
+  - { symbol: coins, title: "Unrestricted funds", text: "Can support day-to-day operations and other activities within the organisation's purpose." }
 ```
 
 Suppose the database needs replacing the week the grant arrives. The bank balance looks healthy. The first question for the developer is how much of that balance can actually pay for the migration.
@@ -90,10 +88,10 @@ Useful measures include:
 kind: cards
 columns: 2
 cards:
-  - { symbol: scales, title: "Annual surplus or deficit", text: "total income minus total expenditure." }
-  - { symbol: till, title: "Monthly net burn", text: "monthly expenditure minus monthly income when expenditure is higher." }
-  - { symbol: calendar, title: "Runway", text: "unrestricted cash available divided by monthly net burn." }
-  - { symbol: reserve-tank, title: "Months of reserves", text: "unrestricted reserves divided by average monthly unrestricted expenditure." }
+  - { symbol: scales, title: "Annual surplus or deficit", text: "Total income minus total expenditure." }
+  - { symbol: till, title: "Monthly net burn", text: "Monthly expenditure minus monthly income, when expenditure is higher." }
+  - { symbol: calendar, title: "Runway", text: "Unrestricted cash available divided by monthly net burn." }
+  - { symbol: reserve-tank, title: "Months of reserves", text: "Unrestricted reserves divided by average monthly unrestricted expenditure." }
 ```
 
 Holding no reserve makes a service vulnerable. Holding an unnecessarily large reserve without explaining why can also be inconsistent with using resources for the mission. The board should agree a reserve policy based on risks such as grant gaps, security incidents, supplier price increases and essential maintenance (Charities Regulator n.d.-a, pp.7-10).
@@ -126,7 +124,7 @@ A student opens Wikipedia to check a claim, follows a citation and closes the ta
 
 The Wikimedia Foundation supports Wikipedia and other Wikimedia projects. Readers can use Wikipedia without a subscription. Much of the money that keeps it running comes from small donations by individual donors (Wikimedia Foundation n.d.).
 
-For its 2024–25 financial year, the Board approved a balanced plan with **US$188.75 million in revenue and US$188.75 million in expenditure**. Planned expenditure included **US$145.04 million for programme activity**, **US$21.43 million for fundraising**, and **US$22.28 million for general and administrative costs** (Wikimedia Foundation Board of Trustees 2024).
+For its 2024–25 financial year, the Board approved a balanced plan with **US$188.75 million in revenue and US$188.75 million in expenditure**. Planned expenditure included **US$145.04 million for programme activity**, **US$21.43 million for fundraising** and **US$22.28 million for general and administrative costs** (Wikimedia Foundation Board of Trustees 2024).
 
 Take the US$21.43 million for fundraising. Asking readers for donations and processing their payments both cost money. A cut to that line would make the budget look leaner, but how much income would the Foundation then have for the following year?
 
@@ -134,15 +132,15 @@ Engineers face a smaller version of that decision when they choose how to host a
 
 ---
 
-## Exercise
+## Practice
 
 ### Build a sustainable budget for CivicCode
 
 **CivicCode** maintains a free web service that helps people find local support services. It expects the following income next year:
 
-* €50,000 in unrestricted donations;
-* €30,000 from a grant restricted to accessibility and Irish-language localisation;
-* €20,000 from training and support services.
+* €50,000 in unrestricted donations
+* €30,000 from a grant restricted to accessibility and Irish-language localisation
+* €20,000 from training and support services
 
 It begins the year with €20,000 in unrestricted reserves. Allocate the **€100,000 income** while meeting these minimum commitments:
 
@@ -155,7 +153,7 @@ It begins the year with €20,000 in unrestricted reserves. Allocate the **€10
 
 Answer these questions:
 
-1. Mae wants directions she can trust before boarding the bus. The board wants enough in reserve to keep the directory online next winter. Where will you put the final €5,000, and whose experience would you check before deciding?
+1. Mae wants directions she can trust before boarding the bus. The board wants enough in reserve to keep the directory online next winter. Where will you put the final €5,000? Whose experience would you check before deciding?
 2. What happens if unrestricted donations fall by 20%?
 3. Would you accept a €25,000 commercial contract that requires two months of developer time but does not directly serve CivicCode's users?
 4. Which three measures would show whether your budget created public benefit?
@@ -171,27 +169,47 @@ If donations fall by 20%, income falls by €10,000. The planned €5,000 surplu
 
 Before saying yes to the €25,000, ask the developer what would slip by two months. Then work out how much the contract leaves after wages and support. Is that enough to justify the wait for residents?
 
-For three measures, try the share of referrals that reach an open desk, the share of screen-reader users who can find the opening hours in a task test, and the cost per completed referral.
+For three measures, try the share of referrals that reach an open desk, the share of screen-reader users who can find the opening hours in a task test and the cost per completed referral.
 
 </details>
 
----
+### Mission and Runway Simulator
 
-## Play Last Bus to the Advice Desk
+<!-- interactive: mission-runway -->
+
+### Last Bus to the Advice Desk
 
 [Take the Friday shift at CivicCode](/not-for-profit/economics-and-sustainability/last-bus)
 
-If you’re playing in a group, try different opening moves. One person rings the desk with Mae and someone else updates the directory. Compare notes at closing time. Who would you ring on Monday to find out how your decision worked out?
+If you're playing in a group, try different opening moves. One person rings the desk with Mae and someone else updates the directory. Compare notes at closing time.
 
----
+```figure
+kind: cards
+title: "Talk it through"
+columns: 3
+cards:
+  - { symbol: reserve-tank, title: "1. Your reserve", text: "Where did you put the final €5,000? Would the simulator's year change your mind?" }
+  - { symbol: tickets, title: "2. Your Friday", text: "Which opening move did you make for Mae? What would you try instead?" }
+  - { symbol: phone, title: "3. On Monday", text: "Who would you ring on Monday to find out how your decision worked out?" }
+```
+
+<!-- The Exercise and the games were merged into this Practice section (see CLAUDE.md). The
+     simulators can't ask the budget questions, so the worked exercise comes first, then the
+     games, then "Talk it through" (as on founder/finance-valuation). The intro's own link to
+     Last Bus was removed, because it's here. -->
 
 ## Additional Resources
 
-* [Charities Regulator — What is a Charity?](https://www.charitiesregulator.ie/media/eqvh32ky/what-is-a-charity-rev-001.pdf): explains charitable purpose, public benefit and the Irish Charity Test.
-* [Charities Regulator — Guidance on Charity Reserves](https://www.charitiesregulator.ie/media/1919/guidance-on-charity-reserves-final.pdf): distinguishes restricted funds, unrestricted funds and reserves and explains why reserve policies matter.
-* [Wikimedia Foundation — Key Reports](https://wikimediafoundation.org/who-we-are/reports/): annual, financial and transparency reporting from a large technology nonprofit.
-* [Wikimedia Foundation — 2024–25 Annual Plan and Budget resolution](https://foundation.wikimedia.org/wiki/Resolution:Approving_the_Wikimedia_Foundation_2024-2025_Annual_Plan_and_Budget): the source for the case-study budget figures.
-* [Open Source Initiative — The Open Source Definition](https://opensource.org/osd): clarifies that open source describes licence and distribution conditions, not an organisation's profit status.
+```figure
+kind: cards
+columns: 3
+cards:
+  - { symbol: scales, title: "[Charities Regulator: What is a Charity?](https://www.charitiesregulator.ie/media/eqvh32ky/what-is-a-charity-rev-001.pdf)", text: "Explains charitable purpose, public benefit and the Irish Charity Test." }
+  - { symbol: reserve-tank, title: "[Charities Regulator: Guidance on Charity Reserves](https://www.charitiesregulator.ie/media/1919/guidance-on-charity-reserves-final.pdf)", text: "Distinguishes restricted funds, unrestricted funds and reserves and explains why reserve policies matter." }
+  - { symbol: books, title: "[Wikimedia Foundation: Key Reports](https://wikimediafoundation.org/who-we-are/reports/)", text: "Annual, financial and transparency reporting from a large technology nonprofit." }
+  - { symbol: coins, title: "[Wikimedia Foundation: 2024 to 2025 Annual Plan and Budget](https://foundation.wikimedia.org/wiki/Resolution:Approving_the_Wikimedia_Foundation_2024-2025_Annual_Plan_and_Budget)", text: "The source for the case-study budget figures." }
+  - { symbol: notebook, title: "[Open Source Initiative: The Open Source Definition](https://opensource.org/osd)", text: "Clarifies that open source describes licence and distribution conditions, not an organisation's profit status." }
+```
 
 ### References
 
