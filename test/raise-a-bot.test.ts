@@ -3,7 +3,7 @@ import { getInteractives } from "../lib/content";
 import { choose, newGame } from "../lib/game/engine";
 import type { DecisionGame } from "../lib/game/schema";
 
-const game = getInteractives("mnc", "Ethics").find((g) => g.id === "choose-your-next-step") as DecisionGame;
+const game = getInteractives("mnc", "ethics").find((g) => g.id === "choose-your-next-step") as DecisionGame;
 const play = (...ids: string[]) => ids.reduce((s, id) => choose(game, s, id), newGame(game));
 
 describe("Raise a Bot", () => {

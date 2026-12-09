@@ -1,7 +1,7 @@
 """Screenshots a page at desktop and phone width, and reports console errors and sideways scroll.
 
-    python scripts/check-page.py /mnc/Ethics            the whole page
-    python scripts/check-page.py /mnc/Ethics .my-game   only that element
+    python scripts/check-page.py /mnc/ethics            the whole page
+    python scripts/check-page.py /mnc/ethics .my-game   only that element
 
 Needs the site running (npm run dev) and: pip install playwright
 It uses your installed Chrome, or run: python -m playwright install chromium

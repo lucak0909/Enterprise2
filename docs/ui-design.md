@@ -57,7 +57,7 @@ checkpoint_icons:           # the four checkpoints, in race order
   - icon: shield            # contract, shop, chart, scales, lock, shield, planner, heart, sprout, tbc
     title: Ethics           # used only while the topic is still a placeholder
     game: Choose Your Next Step  # the planned game's name (not shown on the topic button)
-    topic: Ethics           # the topic FOLDER name this checkpoint opens
+    topic: ethics           # the topic FOLDER name this checkpoint opens
     colour: "#5FA59C"       # the topic's card and tab colour, taken from the city banner (say which landmark in a comment)
 fit_check:
   basis: Six quick questions, based on [1].
@@ -343,7 +343,7 @@ These come from the writers' files, which the UI deliberately leaves as they are
    commercialisation, finance, corruption). Give each topic its own number.
 2. **Startup commercialisation is non-standard.** It has no Introduction, Case Study or Exercise
    headings, so the lap bar and quest log have less to work with.
-3. **No numbered list in the Exercise** for `mnc/topic-1`, so it gets no quest-log
+3. **No numbered list in the Exercise** for `mnc/project-management`, so it gets no quest-log
    checklist.
 4. **Games named but not built.** mnc "Choose Your Next Step" and the not-for-profit governance quiz
    have no game YAML yet. The prompt for building the second one ("Protect the charity") is in a

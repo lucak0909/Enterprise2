@@ -23,7 +23,7 @@ const week = (...moves: Move[]) => [...moves, ...Array<Move>(DAYS - moves.length
 
 describe("Too Many Cooks", () => {
   it("has its words in the topic's YAML, and they fit the schema", () => {
-    const file = path.join(process.cwd(), "content", "mnc", "topic-1", "interactive", "too-many-cooks.yaml");
+    const file = path.join(process.cwd(), "content", "mnc", "project-management", "interactive", "too-many-cooks.yaml");
     const game = YAML.parse(fs.readFileSync(file, "utf8"));
     expect(game.device).toBe("too-many-cooks");
     expect(game.draft_by).toBe("claude");

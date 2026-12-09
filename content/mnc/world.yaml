@@ -32,7 +32,7 @@ racer_profile:
 checkpoint_icons:
 - icon: planner
   title: Project management
-  topic: topic-1
+  topic: project-management
   colour: "#FFD98A" # lit Old Town windows
 - icon: shield
   title: Data protection and compliance
@@ -45,7 +45,7 @@ checkpoint_icons:
 - icon: heart
   title: Ethics
   game: Choose Your Next Step
-  topic: Ethics
+  topic: ethics
   colour: "#D2BE98" # Grossmünster sandstone
 fit_check:
   basis: 'They flip the founder traits: research finds managers score differently from entrepreneurs on

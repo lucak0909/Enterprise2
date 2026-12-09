@@ -5,9 +5,9 @@ Read `docs/topic-page-guide.md` first. It has the rules, the skills to use and t
 | | |
 |---|---|
 | World | Zurich (multinational) |
-| Page | `/mnc/topic-1` |
+| Page | `/mnc/project-management` |
 | Author | Peter |
-| Files | `content/mnc/topic-1/` |
+| Files | `content/mnc/project-management/` |
 | Game | `too-many-cooks` (own rules) |
 
 ## What the player should learn
