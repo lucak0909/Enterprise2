@@ -153,3 +153,85 @@ export function caughtCount(picks: readonly ControlId[]): number {
 export function isPerfect(picks: readonly ControlId[]): boolean {
   return caughtCount(picks) === INCIDENTS.length && cost(picks) === cost(CHEAPEST_FULL);
 }
+
+// ---------- Words on the game's screens ----------
+// The first ones came from the old checklist game (ProtectTheCharityGame.tsx). Harbour Tower Defence
+// (components/interactive/games/harbour-defence) reads all of them from here.
+
+export const INTRO = `You are the only software engineer at Harbour Light, a fictional Dublin charity with 30 staff. The board gives you ${BUDGET} points to spend on controls for the coming year. They cost 18 in total, so choose carefully.`;
+
+export const pointsWord = (n: number) => `${n} ${n === 1 ? "point" : "points"}`;
+
+/** Why a control can't be bought. */
+export const cantAfford = (c: Control, left: number) => `Can't afford: costs ${c.cost}, you have ${left} left.`;
+
+export const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
+/** What the player hears about one incident, caught or not. */
+export function incidentLine(r: IncidentResult): string {
+  if (!r.caughtWith) return `Would have been caught by: ${lowerFirst(r.incident.caughtBy)}.`;
+  const name = lowerFirst(r.caughtWith.name);
+  // "a colleague using the reporting channel" is already a person, not one of "your" controls.
+  return name.startsWith("a ") ? `Caught by ${name}.` : `Caught by your ${name}.`;
+}
+
+/** The verdict on a whole year. */
+export function scoreMessage(picks: readonly ControlId[]): string {
+  const caught = caughtCount(picks);
+  const total = INCIDENTS.length;
+  if (isPerfect(picks)) return "A clean year. Three small controls did all the work.";
+  if (caught === total) return `You caught everything, but spent ${cost(picks)} points doing it.`;
+  if (caught >= 3) return `${total - caught === 1 ? "One incident" : "Two incidents"} got through. Look at which controls would have caught them.`;
+  return "Most of the year's incidents went unnoticed. Look at which controls would have caught them.";
+}
+
+export const cheapestLine = () => `The cheapest way to catch all five is ${CHEAPEST_FULL_NAMES}: ${cost(CHEAPEST_FULL)} points.`;
+
+// ---------- Harbour Tower Defence: the harbour (drafted by Claude) ----------
+
+/** The building that stands for each control on the pier. */
+export const BUILDINGS: Record<ControlId, string> = {
+  "two-person-approval": "A gate with two keyholes",
+  "card-statement-check": "A clerk's kiosk",
+  "conflicts-register": "A harbour office with a big ledger",
+  "gifts-log": "A customs table",
+  "reporting-channel": "A signal bell",
+  "bank-detail-check": "A scanner arch",
+  "donor-data-access": "A vault",
+  "external-audit": "A lighthouse that only lights up after the year ends",
+};
+
+/**
+ * The plots along the pier, from the harbour wall out to open water. Boats come in from the open
+ * water, so the first building a boat passes that can catch it is the one playYear names.
+ */
+export const PIER: readonly ControlId[] = [
+  "reporting-channel",
+  "conflicts-register",
+  "gifts-log",
+  "donor-data-access",
+  "card-statement-check",
+  "two-person-approval",
+  "bank-detail-check",
+  "external-audit",
+];
+
+/** The first of the player's buildings a boat passes, coming in from open water, that catches it. */
+export function firstOnPier(picks: readonly ControlId[], incident: Incident): ControlId | undefined {
+  const catchers = new Set(incident.catchers.map((c) => c.control));
+  return [...PIER].reverse().find((id) => picks.includes(id) && catchers.has(id));
+}
+
+/** One ordinary boat per incident, in the same order. */
+export const BOATS = [
+  { sprite: "cruiser", name: "a green cabin cruiser" },
+  { sprite: "launch", name: "a white motor launch" },
+  { sprite: "rowing", name: "a rowing boat with an outboard" },
+  { sprite: "fishing", name: "a red fishing boat" },
+  { sprite: "sailboat", name: "a sailing dinghy" },
+] as const;
+
+export const BUILD_HINT = "Pick a plot to build it. Pick it again to remove it and get the points back.";
+export const SLIPPED = "It slipped past the pier into the harbour.";
+export const LIGHTHOUSE_ON = "The lighthouse comes on, too late.";
+export const NO_LIGHTHOUSE = "No lighthouse on the pier this year.";
