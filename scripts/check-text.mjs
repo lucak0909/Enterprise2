@@ -1,6 +1,6 @@
 // Checks that restyling a page kept every word its author wrote.
 //
-//   npm run check:text -- content/mnc/Ethics
+//   npm run check:text -- content/mnc/ethics
 //
 // Compares the topic's content.md and game YAML with main. Every piece of the old text (a sentence, a
 // list item, a table cell) must still be there, in the page or its figures. Markup may change; words

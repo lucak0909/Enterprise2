@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-/** The words for Too Many Cooks, from content/mnc/topic-1/interactive/too-many-cooks.yaml. The numbers are in logic.ts. */
+/** The words for Too Many Cooks, from content/mnc/project-management/interactive/too-many-cooks.yaml. The numbers are in logic.ts. */
 
 const move = z
   .object({ id: z.enum(["cut", "add", "date", "rush", "cook"]), label: z.string(), see: z.string(), cost: z.string() })

@@ -16,11 +16,10 @@ alt: "Pixel art: a monitor at night showing an audit log, line after line of tim
 
 ## Introduction
 
-**Corruption** is "the abuse of public power for private gain" (World Bank, 1997). It shows up as:
+**Corruption** is "the abuse of public power for private gain" (World Bank, 1997). It shows up in many different forms, some of which include:
 
 ```figure
 kind: cards
-title: "Form and what it looks like"
 columns: 2
 cards:
   - { symbol: coins, title: "Bribery or extortion", text: "A permit officer asks for an unofficial payment" }

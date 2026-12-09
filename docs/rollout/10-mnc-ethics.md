@@ -5,9 +5,9 @@ Read `docs/topic-page-guide.md` first. It has the rules, the skills to use and t
 | | |
 |---|---|
 | World | Zurich (multinational) |
-| Page | `/mnc/Ethics` |
+| Page | `/mnc/ethics` |
 | Author | Sreejita |
-| Files | `content/mnc/Ethics/` |
+| Files | `content/mnc/ethics/` |
 | Game | `raise-a-bot` (story) |
 
 ## What the player should learn
