@@ -84,6 +84,8 @@ cards:
 
 ### Trim the sign-up form
 
+<!-- no checklist -->
+
 A music streaming MNC's free sign-up form asks for:
 
 ```ts

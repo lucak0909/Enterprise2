@@ -114,6 +114,8 @@ cards:
 
 ### The launch deadline
 
+<!-- no checklist -->
+
 You work for a fictional MNC that makes a voice-controlled customer service app. During testing, your team finds that the app often misunderstands users with some accents. These users may struggle to get help.
 
 The app is due to launch in several countries next week. Your manager wants to release it on time and fix any problems later.
