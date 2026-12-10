@@ -232,7 +232,7 @@ columns: 3
 cards:
   - { symbol: gauge, title: "[Corruption Perceptions Index](https://www.transparency.org/en/cpi)", text: "Country scores to check before entering a market." }
   - { symbol: flag, title: "[Red Flags in Public Procurement](https://www.open-contracting.org/resources/red-flags-in-public-procurement-a-guide-to-using-data-to-detect-and-mitigate-risks/)", text: "Detecting risk from tender data." }
-  - { symbol: scales, title: "[A Resource Guide to the FCPA](https://www.justice.gov/criminal/criminal-fraud/fcpa-resource-guide)", text: "How regulators judge internal controls." }
+  - { symbol: play, title: "[Meet global corruption's hidden players](https://www.ted.com/talks/charmian_gooch_meet_global_corruption_s_hidden_players)", text: "A TED talk by a co-founder of Global Witness. She follows a president's son's mansions and sports cars back to the anonymous companies that hid the money." }
 ```
 
 ## References
