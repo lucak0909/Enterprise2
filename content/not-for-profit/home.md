@@ -1,7 +1,7 @@
 ---
-title: "Path title here, e.g. Becoming a Founder"
+title: "Joining a not-for-profit or research group"
 path: not-for-profit # founder | startup | mnc | not-for-profit
-author: "Your name (Path Lead)"
+author: "Hugh Feehan (Path Lead)"
 status: draft # draft | review | final
 ai_use: "Claude drafted the overview, quiz, reflection questions and additional resources; edited by the path lead." # declare any AI use here, or "none"
 ---
