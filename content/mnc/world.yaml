@@ -24,11 +24,11 @@ imagine:
 - How do you get noticed in a team of 30? Who decides what you work on? What do you do when your manager
   asks you to ship something that you think hurts users?
 racer_profile:
-  photo: PLACEHOLDER
-  name: PLACEHOLDER
-  role: software engineer, [Company]
-  quote: 'PLACEHOLDER: what helped you most in your first year at a large company?'
-  consent: Written consent needed before publishing (brief rule).
+  photo: /people/mark-langtry.jpg
+  name: Mark Langtry
+  role: Software engineer, Analog Devices
+  quote: "Working in an MNC is great as you get to meet and work with many different people in different fields with different expertise. You learn a lot about how the company operates as a whole and how your own work feeds into the company's overall goals and visions. There are also lots of resources available to help you develop your career and work more effectively."
+  consent: Mark Langtry gave consent to use his name, photo and quote.
 checkpoint_icons:
 - icon: planner
   title: Project management
