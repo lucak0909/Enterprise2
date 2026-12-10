@@ -113,12 +113,9 @@ fit_check:
     title: Not your best match right now
     text: Early startups may feel too chaotic right now. Try the Zurich path.
 sources:
-- Roach & Sauermann (2015), Founder or joiner? The role of preferences and context in shaping different
-  entrepreneurial interests, Management Science 61(9), 2160–2184.
-- 'Revenue, Key Employee Engagement Programme (KEEP): gains on exercising qualifying options are not subject
-  to income tax, USC or PRSI. revenue.ie'
-- Dogpatch Labs, About (chq Building, Dublin Docklands); Ireland’s largest startup hub at 40,000 sq ft.
-  dogpatchlabs.com
+- 'M. Roach and H. Sauermann, "Founder or joiner? The role of preferences and context in shaping different entrepreneurial interests," Management Science, vol. 61, no. 9, pp. 2160–2184, 2015, doi: 10.1287/mnsc.2014.2100.'
+- 'Revenue, "Key Employee Engagement Programme (KEEP)," revenue.ie'
+- 'Dogpatch Labs, "About," dogpatchlabs.com'
 draft_by: claude
 suggested_pre_reading:
   note: Suggestions only, NOT rendered. Path lead copies what they want into home.md under "## Pre-reading

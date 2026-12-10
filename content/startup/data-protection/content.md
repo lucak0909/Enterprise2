@@ -33,16 +33,16 @@ data?" is now a standard due-diligence question and a vague answer is a red flag
 ## Key Concepts
 
 **Personal data is broader than you think.** Under GDPR (the EU's General Data Protection
-Regulation) and similar laws like the UK GDPR and California's privacy laws (CCPA/CPRA),
+Regulation) and similar laws like the UK GDPR and California's privacy laws (CCPA/CPRA) [1],
 personal data isn't only names and emails. It's anything that can identify a person,
-directly or indirectly. That includes an IP address, a device ID, a behavioural analytics
+directly or indirectly [2, Art. 4(1)]. That includes an IP address [3], a device ID, a behavioural analytics
 trail and even a hashed user ID if it can be linked back to someone. Most startups collect
 far more of this than they realise, often by default, through analytics and crash-reporting
 SDKs.
 
 **Privacy by design.** This is the core engineering principle. Privacy isn't a feature you
-bolt on before launch. It's a default you build in from the first schema. In practice this
-means:
+bolt on before launch. It's a default you build in from the first schema [2, Art. 25]. In practice this
+means [2, Art. 5]:
 
 ```figure
 kind: cards
@@ -53,10 +53,10 @@ cards:
   - { symbol: calendar, title: "Storage limits", text: "Delete or anonymise data once it's no longer needed, rather than keeping everything forever \"in case\"." }
 ```
 
-**Legal basis and consent.** You need a lawful reason to process personal data. Consent is
+**Legal basis and consent.** You need a lawful reason to process personal data [2, Art. 6]. Consent is
 one, but not the only one. Others include "necessary to perform the contract" and
 "legitimate interest". When you do rely on consent, it has to be a genuine opt-in.
-Pre-ticked boxes and checkboxes buried in a 40-page terms of service don't count. This is
+Pre-ticked boxes and checkboxes buried in a 40-page terms of service don't count [2, Recital 32], [4]. This is
 one of the most common things regulators fine companies for.
 
 **Engineering responsibilities in practice:**
@@ -65,15 +65,15 @@ one of the most common things regulators fine companies for.
 kind: cards
 columns: 3
 cards:
-  - { symbol: cipher-lock, title: "Encrypt personal data", text: "In transit (TLS, the encryption behind https) and at rest." }
+  - { symbol: cipher-lock, title: "Encrypt personal data", text: "In transit (TLS, the encryption behind https) and at rest [2, Art. 32]." }
   - { symbol: access-key, title: "Keep access controls tight", text: "Not every engineer needs production database access to the full users table." }
   - { symbol: scrub-log, title: "Scrub personal data from logs", text: "A stack trace with a user's email and password reset token in it is a breach waiting to happen." }
-  - { symbol: parcel, title: "Know what your vendors do with the data you send them", text: "Analytics, crash reporting and email providers all count. You're still responsible for the data once it leaves your servers. GDPR calls these vendors \"processors\"." }
-  - { symbol: erase-bin, title: "Build a way to delete a user's data on request", text: "The \"right to erasure\" isn't optional. Adding deletion later to a system that assumes data is permanent is expensive." }
+  - { symbol: parcel, title: "Know what your vendors do with the data you send them", text: "Analytics, crash reporting and email providers all count. You're still responsible for the data once it leaves your servers. GDPR calls these vendors \"processors\" [2, Art. 28]." }
+  - { symbol: erase-bin, title: "Build a way to delete a user's data on request", text: "The \"right to erasure\" isn't optional [2, Art. 17]. Adding deletion later to a system that assumes data is permanent is expensive." }
 ```
 
 **Do you need a Data Protection Officer?** Formally, only if you process data at scale or process sensitive
-categories (such as health or biometrics) as a core activity. Most early-stage startups
+categories (such as health or biometrics) as a core activity [2, Art. 37]. Most early-stage startups
 don't hit that threshold. But *someone* on the team should own privacy decisions, even
 informally, because "nobody owns it" is how mistakes happen.
 
@@ -92,7 +92,7 @@ same as "we have a lawful basis to collect and reuse it". Under GDPR it isn't. N
 a way for a person to find out they were in the database or ask to be removed.
 
 The consequences were severe and fast once regulators caught up. Data protection
-authorities in the UK, Italy, France, Greece and elsewhere fined Clearview. The penalties in
+authorities in the UK [5], Italy [6], France [7], Greece [8] and elsewhere fined Clearview. The penalties in
 the UK and Italy alone ran to millions of pounds and euros. Clearview was ordered to delete
 data and stop processing EU and UK residents' data. It also faced ongoing lawsuits in the
 US. For a startup, an order to delete your core dataset can end the company. It's not a
@@ -164,11 +164,11 @@ cards:
 
 ## References
 
-- California Attorney General (n.d.) *California Consumer Privacy Act (CCPA)*. https://oag.ca.gov/privacy/ccpa
-- CNIL (2022) 'Facial recognition: 20 million euros penalty against Clearview AI'. https://www.cnil.fr/en/facial-recognition-20-million-euros-penalty-against-clearview-ai
-- Court of Justice of the European Union (2016) *Breyer v Bundesrepublik Deutschland*, Case C-582/14 (an IP address can be personal data). https://curia.europa.eu/juris/liste.jsf?num=C-582/14
-- Court of Justice of the European Union (2019) *Planet49*, Case C-673/17 (a pre-ticked box is not valid consent). https://curia.europa.eu/juris/liste.jsf?num=C-673/17
-- European Data Protection Board (2022) 'Facial recognition: Italian SA fines Clearview AI EUR 20 million'. https://www.edpb.europa.eu/news/national-news/2022/facial-recognition-italian-sa-fines-clearview-ai-eur-20-million_en
-- European Data Protection Board (2022) 'Hellenic DPA fines Clearview AI 20 million euros'. https://www.edpb.europa.eu/news/national-news/2022/hellenic-dpa-fines-clearview-ai-20-million-euros_en
-- European Union (2016) *General Data Protection Regulation*, Regulation (EU) 2016/679. https://eur-lex.europa.eu/eli/reg/2016/679/oj. Articles used on this page: [Article 4](https://gdpr-info.eu/art-4-gdpr/) (personal data), [Article 5](https://gdpr-info.eu/art-5-gdpr/) (data minimisation, purpose and storage limits), [Article 6](https://gdpr-info.eu/art-6-gdpr/) (lawful basis), [Article 17](https://gdpr-info.eu/art-17-gdpr/) (right to erasure), [Article 25](https://gdpr-info.eu/art-25-gdpr/) (data protection by design and by default), [Article 28](https://gdpr-info.eu/art-28-gdpr/) (processors), [Article 32](https://gdpr-info.eu/art-32-gdpr/) (security), [Article 37](https://gdpr-info.eu/art-37-gdpr/) (when you need a Data Protection Officer) and [Recital 32](https://gdpr-info.eu/recitals/no-32/) (pre-ticked boxes are not consent).
-- Information Commissioner's Office (2022) *Monetary Penalty Notice: Clearview AI Inc.* (£7,552,800). https://ico.org.uk/media2/migrated/4020436/clearview-ai-inc-mpn-20220518.pdf
+1. State of California Department of Justice, Office of the Attorney General, "[California Consumer Privacy Act (CCPA)](https://oag.ca.gov/privacy/ccpa)."
+2. European Parliament and Council of the European Union, "[Regulation (EU) 2016/679 (General Data Protection Regulation)](https://eur-lex.europa.eu/eli/reg/2016/679/oj)," *Official Journal of the European Union*, vol. L119, pp. 1–88, May 2016.
+3. Court of Justice of the European Union, [*Breyer v Bundesrepublik Deutschland*](https://curia.europa.eu/juris/liste.jsf?num=C-582/14), Case C-582/14, 2016.
+4. Court of Justice of the European Union, [*Planet49*](https://curia.europa.eu/juris/liste.jsf?num=C-673/17), Case C-673/17, 2019.
+5. Information Commissioner's Office, "[Monetary penalty notice: Clearview AI Inc.](https://ico.org.uk/media2/migrated/4020436/clearview-ai-inc-mpn-20220518.pdf)," May 2022.
+6. European Data Protection Board, "[Facial recognition: Italian SA fines Clearview AI EUR 20 million](https://www.edpb.europa.eu/news/national-news/2022/facial-recognition-italian-sa-fines-clearview-ai-eur-20-million_en)," 2022.
+7. CNIL, "[Facial recognition: 20 million euros penalty against Clearview AI](https://www.cnil.fr/en/facial-recognition-20-million-euros-penalty-against-clearview-ai)," 2022.
+8. European Data Protection Board, "[Hellenic DPA fines Clearview AI 20 million euros](https://www.edpb.europa.eu/news/national-news/2022/hellenic-dpa-fines-clearview-ai-20-million-euros_en)," 2022.

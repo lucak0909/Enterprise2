@@ -17,7 +17,7 @@ alt: "Pixel art: an empty desk with two monitors of code in a dark room. Through
 caption: "The bugs that kill startups aren't in your code. They're in the gap between what you built and what anyone will pay for."
 ```
 
-**There's no sales team yet. There's you.** As a founding engineer in a startup, you'll both ship the product *and* help prove anyone wants it. That matters, because your equity is only worth something if the company finds a market. The top reason startups fail isn't bad code. It's that there is "no market need". 42% of 101 failed startups gave this reason ([Fortune](https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/)). Without a market, even perfect code is dead code. It might compile and pass every test, but no user will ever call it.
+**There's no sales team yet. There's you.** As a founding engineer in a startup, you'll both ship the product *and* help prove anyone wants it. That matters, because your equity is only worth something if the company finds a market. The top reason startups fail isn't bad code. It's that there is "no market need". 42% of 101 failed startups gave this reason [1]. Without a market, even perfect code is dead code. It might compile and pass every test, but no user will ever call it.
 
 ## Key concepts: where you fit in
 
@@ -41,7 +41,7 @@ phases:
 back: "No fit? Pivot."
 ```
 
-> **You are your company's experiment engine.** In a trial of 116 startups, teams that followed an almost scientific method to test hypotheses performed better ([Camuffo et al., 2020](https://pubsonline.informs.org/doi/10.1287/mnsc.2018.3249)). Treat every feature like a pull request against reality. Ship it small, log everything and let the data review it.
+> **You are your company's experiment engine.** In a trial of 116 startups, teams that followed an almost scientific method to test hypotheses performed better [2]. Treat every feature like a pull request against reality. Ship it small, log everything and let the data review it.
 
 ### Who are you building for and who's next?
 
@@ -72,7 +72,7 @@ key:
   - { tone: blue, title: "Early Majority", value: "34%", x: [38, 53], text: "Need uptime, docs and single sign-on. They buy what already works for companies like theirs." }
   - { tone: violet, title: "Late Majority", value: "34%", x: [53, 68], text: "Need it to be the safe, standard choice. Easy setup, clear pricing and support when something breaks." }
   - { tone: grey, title: "Laggards", value: "16%", x: [68, 99], text: "Switch only when their old tool stops working. They need an easy import from it and very little to learn." }
-caption: "The groups come from Everett Rogers. Each one buys for different reasons. Geoffrey Moore found the biggest gap sits between the Early Adopters and the Early Majority. He called it the **chasm**."
+caption: "The groups come from Everett Rogers [3]. Each one buys for different reasons. Geoffrey Moore found the biggest gap sits between the Early Adopters and the Early Majority. He called it the **chasm** [4]."
 ```
 
 ```figure
@@ -87,7 +87,7 @@ cards:
 
 ### Why some products spread and others don't
 
-Sociologist Everett Rogers found five factors that decide how fast a new technology spreads (*Diffusion of Innovations*, 1962). Every one of them is something you build. Think of them as checks that have to pass before your product can "merge" into people's lives.
+Sociologist Everett Rogers found five factors that decide how fast a new technology spreads [3]. Every one of them is something you build. Think of them as checks that have to pass before your product can "merge" into people's lives.
 
 ```figure
 kind: checks
@@ -135,7 +135,7 @@ cards:
 
 ### 2. Talk to customers without fooling yourself
 
-People are polite, so they'll say your idea is great. Rob Fitzpatrick's book *The Mom Test* gives three rules for questions even your mum can't lie to you about ([summary](https://mtlynch.io/book-reports/the-mom-test/)):
+People are polite, so they'll say your idea is great. Rob Fitzpatrick's book *The Mom Test* gives three rules for questions even your mum can't lie to you about [5]:
 
 1. Talk about their life, not your idea.
 2. Ask about specific things that happened in the past, not opinions about the future.
@@ -182,7 +182,7 @@ steps:
   - { symbol: flag, title: "Feature flag", text: "Ship real code to 10% of users. Check if they use the product more than everyone else" }
 ```
 
-One founder's lesson, in *Forbes*: "shipping fast, listening early and iterating often beats perfection" ([Forbes Tech Council, 2025](https://www.forbes.com/councils/forbestechcouncil/2025/08/08/what-20-successful-tech-founders-learned-from-startup-mistakes/)).
+One founder's lesson, in *Forbes*: "shipping fast, listening early and iterating often beats perfection" [6].
 
 ## Put it into Practice
 
@@ -219,9 +219,9 @@ cards:
 
 ## References
 
-- Camuffo, A., Cordova, A., Gambardella, A. and Spina, C. (2020) 'A Scientific Approach to Entrepreneurial Decision Making: Evidence from a Randomized Control Trial', *Management Science*, 66(2), pp. 564–586. https://doi.org/10.1287/mnsc.2018.3249
-- Fitzpatrick, R. (2013) *The Mom Test*. Summary: https://mtlynch.io/book-reports/the-mom-test/
-- Forbes Technology Council (2025) 'What 20 Successful Tech Founders Learned From Startup Mistakes', *Forbes*. https://www.forbes.com/councils/forbestechcouncil/2025/08/08/what-20-successful-tech-founders-learned-from-startup-mistakes/
-- Griffith, E. (2014) 'Why startups fail, according to their founders', *Fortune*. https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/
-- Moore, G. A. (1991) *Crossing the Chasm*. HarperBusiness.
-- Rogers, E. M. (1962) *Diffusion of Innovations*. Free Press.
+1. E. Griffith, "[Why startups fail, according to their founders](https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/)," *Fortune*, Sep. 25, 2014.
+2. A. Camuffo, A. Cordova, A. Gambardella and C. Spina, "[A scientific approach to entrepreneurial decision making: evidence from a randomized control trial](https://doi.org/10.1287/mnsc.2018.3249)," *Management Science*, vol. 66, no. 2, pp. 564–586, 2020.
+3. E. M. Rogers, *Diffusion of Innovations*. New York, NY, USA: Free Press, 1962.
+4. G. A. Moore, *Crossing the Chasm*. New York, NY, USA: HarperBusiness, 1991.
+5. R. Fitzpatrick, *The Mom Test*. 2013. [Summary](https://mtlynch.io/book-reports/the-mom-test/).
+6. Forbes Technology Council, "[What 20 successful tech founders learned from startup mistakes](https://www.forbes.com/councils/forbestechcouncil/2025/08/08/what-20-successful-tech-founders-learned-from-startup-mistakes/)," *Forbes*, Aug. 8, 2025.

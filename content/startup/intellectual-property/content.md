@@ -25,7 +25,7 @@ Ask three questions when you bring something into a product or share it outside 
 
 ### What is IP?
 
-One product can involve several kinds of intellectual property (IP). For a battery diagnostics product, copyright can protect original code and documentation. A patent may protect a qualifying technical invention. A trade mark may protect the product name. A commercially valuable calibration process may qualify as a trade secret if the company takes reasonable steps to keep it confidential. [WIPO guide to IP for start-ups](https://www.wipo.int/publications/en/details.jsp?id=4545)
+One product can involve several kinds of intellectual property (IP). For a battery diagnostics product, copyright can protect original code and documentation. A patent may protect a qualifying technical invention. A trade mark may protect the product name. A commercially valuable calibration process may qualify as a trade secret if the company takes reasonable steps to keep it confidential [1].
 
 ```figure
 kind: cards
@@ -48,11 +48,11 @@ kind: cards
 title: "European patent checks"
 columns: 3
 cards:
-  - { symbol: bolt, title: "1. Eligible subject matter", text: "Does it qualify as a technical invention? For software, it needs a further technical effect (a real-world technical result beyond running on a computer). Controlling how a battery is charged is an example of a technical purpose. [European Patent Convention, Article 52](https://www.epo.org/en/legal/epc/2020/a52.html) · [EPO guidance on computer programs](https://www.epo.org/en/legal/guidelines-epc/2026/g_ii_3_6.html)" }
-  - { symbol: books, title: "2. Novelty", text: "Was the same claimed method already disclosed? An earlier paper or patent publication describing the full method could defeat novelty. [Article 54](https://www.epo.org/en/legal/epc/2020/a54.html)" }
-  - { symbol: thought, title: "3. Inventive step", text: "Would the method have been obvious to a skilled person given what was already known? A method can be new and still be obvious if it follows from a routine change a battery engineer would have made. [Article 56](https://www.epo.org/en/legal/epc/2020/a56.html)" }
-  - { symbol: spanner, title: "4. Industrial applicability", text: "Can the invention be made or used in an industry? A method that can be used to test battery packs is one example. [Article 57](https://www.epo.org/en/legal/epc/2020/a57.html)" }
-  - { symbol: notebook, title: "5. Sufficient disclosure", text: "Does the application explain the method clearly and completely enough for a skilled person to carry it out? For the battery method, that might mean explaining the measurements and how they are used. [Article 83](https://www.epo.org/en/legal/epc/2020/a83.html)" }
+  - { symbol: bolt, title: "1. Eligible subject matter", text: "Does it qualify as a technical invention? For software, it needs a further technical effect (a real-world technical result beyond running on a computer). Controlling how a battery is charged is an example of a technical purpose [2, Art. 52], [3]." }
+  - { symbol: books, title: "2. Novelty", text: "Was the same claimed method already disclosed? An earlier paper or patent publication describing the full method could defeat novelty [2, Art. 54]." }
+  - { symbol: thought, title: "3. Inventive step", text: "Would the method have been obvious to a skilled person given what was already known? A method can be new and still be obvious if it follows from a routine change a battery engineer would have made [2, Art. 56]." }
+  - { symbol: spanner, title: "4. Industrial applicability", text: "Can the invention be made or used in an industry? A method that can be used to test battery packs is one example [2, Art. 57]." }
+  - { symbol: notebook, title: "5. Sufficient disclosure", text: "Does the application explain the method clearly and completely enough for a skilled person to carry it out? For the battery method, that might mean explaining the measurements and how they are used [2, Art. 83]." }
 caption: "The invention needs a yes to all five checks. A no at any step means it can't be patented."
 ```
 
@@ -73,17 +73,17 @@ phases:
 #### Before you bring in your own work
 
 - **Check what you can bring with you.** Before merging a side project, university project or pre-employment prototype, check who has rights to it and agree in writing what the company can use.
-- **Check your employment agreement.** In Ireland, an employer generally owns copyright in work created in the course of employment, subject to any agreement to the contrary. Aoife’s case below shows how to clarify rights to an existing prototype and later improvements. [Irish Copyright and Related Rights Act, section 23](https://www.irishstatutebook.ie/eli/2000/act/28/section/23/enacted/en/html)
+- **Check your employment agreement.** In Ireland, an employer generally owns copyright in work created in the course of employment, subject to any agreement to the contrary. Aoife’s case below shows how to clarify rights to an existing prototype and later improvements [4, s. 23].
 
 #### Before you add someone else’s work
 
-- **Freelance work.** Check whether the company has a licence for the intended use or a signed written assignment transferring copyright. A freelancer generally owns their copyright initially. [Irish Copyright and Related Rights Act, section 23](https://www.irishstatutebook.ie/eli/2000/act/28/section/23/enacted/en/html) · [Section 120](https://www.irishstatutebook.ie/eli/2000/act/28/section/120/enacted/en/html)
-- **Libraries and other third-party material.** Record the version and licence, including for indirect dependencies. Check the terms against how you plan to deliver the product. Shipping an installer and running a hosted service can trigger different obligations. Apply the same check to copied snippets, datasets and commercial SDKs. [GNU GPL FAQ](https://www.gnu.org/licenses/gpl-faq.html) · [GNU AGPL, section 13](https://www.gnu.org/licenses/agpl-3.0.en.html#section13)
+- **Freelance work.** Check whether the company has a licence for the intended use or a signed written assignment transferring copyright. A freelancer generally owns their copyright initially [4, ss. 23, 120].
+- **Libraries and other third-party material.** Record the version and licence, including for indirect dependencies. Check the terms against how you plan to deliver the product. Shipping an installer and running a hosted service can trigger different obligations. Apply the same check to copied snippets, datasets and commercial SDKs [5], [6, s. 13].
 
 #### Before you share anything externally
 
-- **Technical details.** Raise potentially patentable work with the team before a public demo, article or repository release. Public disclosure before filing can affect novelty. Keep confidential files in approved systems and check what the team has cleared for sharing. [European Patent Convention, Article 54](https://www.epo.org/en/legal/epc/2020/a54.html) · [WIPO IP strategy checklist](https://www.wipo.int/en/web/business/checklist)
-- **Customer data and branding.** Check the customer agreement and your team’s data protection process before reusing customer material. Before putting a product name in public materials, check for similar trade marks covering relevant goods or services. [Startup Data Protection chapter](/startup/data-protection) · [Intellectual Property Office of Ireland trade mark search](https://ipoi.gov.ie/en/ip-search-tools/trademark-search)
+- **Technical details.** Raise potentially patentable work with the team before a public demo, article or repository release. Public disclosure before filing can affect novelty. Keep confidential files in approved systems and check what the team has cleared for sharing [2, Art. 54], [7].
+- **Customer data and branding.** Check the customer agreement and your team’s data protection process before reusing customer material. Before putting a product name in public materials, check for similar trade marks covering relevant goods or services [8]. See the [Startup Data Protection chapter](/startup/data-protection).
 
 ## Case Study
 
@@ -95,9 +95,9 @@ Aoife built a battery calibration prototype before joining a start-up. She think
 kind: cards
 columns: 3
 cards:
-  - { symbol: calendar, title: "1. Record what existed before the job", text: "Aoife keeps dated notes and version history for the original prototype and records who contributed to the later improvement. Those records help establish the timeline and contributions. Who can apply for the patent depends on the law and on her agreements. [Irish Patents Act, section 16](https://www.irishstatutebook.ie/eli/1992/act/1/section/16/enacted/en/html) · [European Patent Convention, Article 60](https://www.epo.org/en/legal/epc/2020/a60.html)" }
+  - { symbol: calendar, title: "1. Record what existed before the job", text: "Aoife keeps dated notes and version history for the original prototype and records who contributed to the later improvement. Those records help establish the timeline and contributions. Who can apply for the patent depends on the law and on her agreements [9, s. 16], [2, Art. 60]." }
   - { symbol: scales, title: "2. Check the agreement before integrating the prototype", text: "Aoife reviews the IP and invention disclosure clauses. She asks for written confirmation of how the pre-existing prototype will be treated. It should say what the company can use and who would have rights to improvements made at work. If ownership is unclear or the company asks for an assignment (a written transfer of ownership), she gets independent advice from a patent attorney before signing or filing." }
-  - { symbol: cipher-lock, title: "3. Raise the invention confidentially", text: "Aoife follows the agreed disclosure process. She documents the contribution she believes is new and lets the patent attorney assess prior art (anything already public that describes the same idea), who counts as an inventor and who is entitled to apply. An inventor can be named on a patent application even when someone else is entitled to apply for or own the patent. [European Patent Convention, Article 60](https://www.epo.org/en/legal/epc/2020/a60.html) · [Article 62](https://www.epo.org/en/legal/epc/2020/a62.html)" }
+  - { symbol: cipher-lock, title: "3. Raise the invention confidentially", text: "Aoife follows the agreed disclosure process. She documents the contribution she believes is new and lets the patent attorney assess prior art (anything already public that describes the same idea), who counts as an inventor and who is entitled to apply. An inventor can be named on a patent application even when someone else is entitled to apply for or own the patent [2, Arts. 60, 62]." }
 ```
 
 ## Put it into Practice
@@ -161,7 +161,7 @@ The crop includes two labelled markers from the internal calibration run.
 1. **B.** Describe the outcome a reader cares about. The measurement sequence could reveal how the invention works, even if the reporter puts it in their own words.
 2. **C.** A private email, confidentiality label or expiring link gives you limited control over what happens next. Check what the team has approved and whether any confidentiality terms are in place before sharing technical material.
 3. **A.** You can discuss the published use case. Technical confidentiality still leaves plenty to say about who the product helps and what it does for them.
-4. **B.** The labelled markers show when the prototype takes its calibration measurements. That timing reveals part of the method the team is keeping confidential. Check what the image communicates before approving it for publication. [European Patent Convention, Article 54](https://www.epo.org/en/legal/epc/2020/a54.html)
+4. **B.** The labelled markers show when the prototype takes its calibration measurements. That timing reveals part of the method the team is keeping confidential. Check what the image communicates before approving it for publication [2, Art. 54].
 
 ### Week 1 — What do I need to establish?
 
@@ -188,12 +188,12 @@ cards:
 
 ## References
 
-- European Patent Office (2020) *European Patent Convention*. Articles used on this page: [Article 52](https://www.epo.org/en/legal/epc/2020/a52.html) (patentable inventions), [Article 54](https://www.epo.org/en/legal/epc/2020/a54.html) (novelty), [Article 56](https://www.epo.org/en/legal/epc/2020/a56.html) (inventive step), [Article 57](https://www.epo.org/en/legal/epc/2020/a57.html) (industrial application), [Article 60](https://www.epo.org/en/legal/epc/2020/a60.html) (right to a patent), [Article 62](https://www.epo.org/en/legal/epc/2020/a62.html) (right to be named as inventor) and [Article 83](https://www.epo.org/en/legal/epc/2020/a83.html) (disclosure of the invention).
-- European Patent Office (2026) *Guidelines for Examination*, G-II, 3.6: Programs for computers. https://www.epo.org/en/legal/guidelines-epc/2026/g_ii_3_6.html
-- Free Software Foundation (n.d.) *Frequently Asked Questions about the GNU Licenses*. https://www.gnu.org/licenses/gpl-faq.html
-- Free Software Foundation (2007) *GNU Affero General Public License*, version 3, section 13. https://www.gnu.org/licenses/agpl-3.0.en.html#section13
-- Intellectual Property Office of Ireland (n.d.) *Trade mark search*. https://ipoi.gov.ie/en/ip-search-tools/trademark-search
-- Ireland (1992) *Patents Act 1992*, section 16. https://www.irishstatutebook.ie/eli/1992/act/1/section/16/enacted/en/html
-- Ireland (2000) *Copyright and Related Rights Act 2000*, [section 23](https://www.irishstatutebook.ie/eli/2000/act/28/section/23/enacted/en/html) (ownership of work made in employment) and [section 120](https://www.irishstatutebook.ie/eli/2000/act/28/section/120/enacted/en/html) (assignment of copyright).
-- WIPO (n.d.) *IP strategy checklist for small businesses*. https://www.wipo.int/en/web/business/checklist
-- WIPO (n.d.) *Intellectual property for start-ups* (guide). https://www.wipo.int/publications/en/details.jsp?id=4545
+1. World Intellectual Property Organization, *[Intellectual Property for Start-ups](https://www.wipo.int/publications/en/details.jsp?id=4545)*.
+2. European Patent Office, *[European Patent Convention](https://www.epo.org/en/legal/epc/2020/index.html)*, 17th ed., 2020.
+3. European Patent Office, "[Programs for computers](https://www.epo.org/en/legal/guidelines-epc/2026/g_ii_3_6.html)," *Guidelines for Examination in the European Patent Office*, G-II, 3.6, 2026.
+4. [*Copyright and Related Rights Act 2000*](https://www.irishstatutebook.ie/eli/2000/act/28/enacted/en/html), No. 28 of 2000 (Ireland).
+5. Free Software Foundation, "[Frequently asked questions about the GNU licenses](https://www.gnu.org/licenses/gpl-faq.html)."
+6. Free Software Foundation, "[GNU Affero General Public License](https://www.gnu.org/licenses/agpl-3.0.en.html)," version 3, 2007.
+7. World Intellectual Property Organization, "[IP strategy checklist for small businesses](https://www.wipo.int/en/web/business/checklist)."
+8. Intellectual Property Office of Ireland, "[Trade mark search](https://ipoi.gov.ie/en/ip-search-tools/trademark-search)."
+9. [*Patents Act 1992*](https://www.irishstatutebook.ie/eli/1992/act/1/enacted/en/html), No. 1 of 1992 (Ireland).

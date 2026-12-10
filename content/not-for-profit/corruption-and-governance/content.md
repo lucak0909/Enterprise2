@@ -15,49 +15,49 @@ alt: "Pixel art: a small harbour on a lake at dusk, with a fountain's tall jet i
 
 ## Introduction
 
-**What governance and corruption mean.** *Governance* is how an organisation is directed and held to account: who makes decisions and who checks them. *Corruption* is "the abuse of entrusted power for private gain" ([Transparency International][ti]). The two are linked. Weak governance is usually what lets corruption happen and what keeps it hidden.
+**What governance and corruption mean.** *Governance* is how an organisation is directed and held to account: who makes decisions and who checks them. *Corruption* is "the abuse of entrusted power for private gain" [1]. The two are linked. Weak governance is usually what lets corruption happen and what keeps it hidden.
 
 **Why not-for-profits are different.** A company has owners watching the money. A not-for-profit has none. Donors and funders give on trust. The people it serves rarely have a say in how it is run. Oversight therefore has to come from the board, internal controls and the regulator.
 
-When that oversight fails, the damage spreads beyond one organisation. In 2013 it emerged that the Central Remedial Clinic, a Dublin charity, had used donations to top up senior salaries. Its public collections that year fell from over €400,000 to €190,000 ([UK Fundraising][crc]).
+When that oversight fails, the damage spreads beyond one organisation. In 2013 it emerged that the Central Remedial Clinic, a Dublin charity, had used donations to top up senior salaries. Its public collections that year fell from over €400,000 to €190,000 [2].
 
 **Why it matters to you.** Many of these controls now live in the systems engineers build and run: donation platforms, donor databases, finance tools and case records about the people the organisation helps. Those systems decide who can approve a payment, who can edit a record and what gets logged. In a small team, the engineer may also be the person who decides who gets access to what. If you build those systems, you are part of the organisation's governance, whether or not anyone tells you so.
 
-**The scale in Ireland.** In 2025, the Charities Regulator received 681 concerns about the country's 11,466 registered charities, up 38% on 2024 ([Irish Examiner][ie-2025], [Law Society Gazette][lsg-2026]). Governance was the most common type of concern ([QIDN][qidn]).
+**The scale in Ireland.** In 2025, the Charities Regulator received 681 concerns about the country's 11,466 registered charities, up 38% on 2024 [3], [4]. Governance was the most common type of concern [5].
 
 ## Key Concepts
 
 ### Why are not-for-profits vulnerable to corruption?
 
-One of the biggest threats to not-for-profits is *insider fraud*, committed by someone inside the organisation: a trustee, an employee or a volunteer. A 2018 study of insider fraud in charities by the Charity Commission for England and Wales found ([Charity Commission][cc-insider]):
+One of the biggest threats to not-for-profits is *insider fraud*, committed by someone inside the organisation: a trustee, an employee or a volunteer. A 2018 study of insider fraud in charities by the Charity Commission for England and Wales found [6]:
 
 - **Missing controls** were the main enabler in 19 of 20 cases examined.
 - **Too much trust** in one person, or a lack of challenge and oversight, enabled nearly 70% of frauds in its survey.
 - **Small teams** make it hard to separate duties. Typical failures were a single signatory on the bank account and bank statements nobody reconciled.
 - **Insiders at every level** were responsible: employees in 43% of cases, trustees in 33% and volunteers in 10%.
 
-Ireland's Charities Regulator sees the same pattern of one individual taking excessive control of a charity ([Law Society Gazette][lsg-2026]).
+Ireland's Charities Regulator sees the same pattern of one individual taking excessive control of a charity [4].
 
 Six ideas from charity governance, anti-corruption law and fraud prevention explain most of what goes wrong, including in the case study.
 
 ### Trustee oversight
 
 - The board of trustees is legally responsible for overseeing the CEO and protecting the charity's assets.
-- Irish charities must follow the [Charities Governance Code][code]. Its six principles include *behaving with integrity*, *exercising control* and *being accountable and transparent*. A charity that does not meet one of the Code's standards must explain why.
+- Irish charities must follow the [Charities Governance Code][code] [7]. Its six principles include *behaving with integrity*, *exercising control* and *being accountable and transparent*. A charity that does not meet one of the Code's standards must explain why.
 
 ### Conflicts of interest
 
 - A conflict arises when a personal interest could influence a decision you make for the charity. For example, a trustee's company bids for the charity's IT contract.
-- The Charities Regulator says conflicts are not the problem in themselves. Failing to manage them is ([Charities Regulator][cr-coi]).
+- The Charities Regulator says conflicts are not the problem in themselves. Failing to manage them is [8].
 - **In software:** a conflicts register and checks that flag a supplier whose bank details or address match a staff member's or trustee's.
 
 ### Bribery and the Criminal Justice (Corruption Offences) Act 2018
 
 - **Bribery** means offering, giving, asking for or accepting a gift or advantage to influence how someone does their job. In a not-for-profit, it could be a supplier offering the person choosing a new donor database a free trip or a "consultancy fee". Or a staff member could take cash to move someone up a housing list.
-- The [Criminal Justice (Corruption Offences) Act 2018][cjcoa] is Ireland's main law on bribery and corruption. It covers the private sector as well as public officials. Its explanatory memorandum says it is meant to reach voluntary bodies such as charities ([Legal 500][l500]).
-- It works both ways. *Active corruption* is offering or giving a bribe. *Passive corruption* is asking for or accepting one. Most offences carry up to 10 years in prison and an unlimited fine ([gov.ie][govie-cjcoa]).
-- **The organisation can be guilty too.** Under section 18, a body corporate, such as a charity set up as a company, can be convicted if anyone acting on its behalf commits a corruption offence. Its only defence is to prove it took all reasonable steps and exercised all due diligence to prevent the offence ([gov.ie][govie-cjcoa]).
-- **It happens in tech.** A Twitter manager took bribes from Saudi officials in exchange for private details of the kingdom's critics and was jailed for 42 months ([US DOJ][doj-twitter]). At AT&T, a fraudster paid call-centre staff more than $1 million in bribes to unlock phones, and later to install malware on the company's network ([The Record][record-att]). Engineers hold exactly this kind of access. In a not-for-profit, it could be records about vulnerable service users or donors.
+- The [Criminal Justice (Corruption Offences) Act 2018][cjcoa] [9] is Ireland's main law on bribery and corruption. It covers the private sector as well as public officials. Its explanatory memorandum says it is meant to reach voluntary bodies such as charities [10].
+- It works both ways. *Active corruption* is offering or giving a bribe. *Passive corruption* is asking for or accepting one. Most offences carry up to 10 years in prison and an unlimited fine [11].
+- **The organisation can be guilty too.** Under section 18, a body corporate, such as a charity set up as a company, can be convicted if anyone acting on its behalf commits a corruption offence. Its only defence is to prove it took all reasonable steps and exercised all due diligence to prevent the offence [11].
+- **It happens in tech.** A Twitter manager took bribes from Saudi officials in exchange for private details of the kingdom's critics and was jailed for 42 months [12]. At AT&T, a fraudster paid call-centre staff more than $1 million in bribes to unlock phones, and later to install malware on the company's network [13]. Engineers hold exactly this kind of access. In a not-for-profit, it could be records about vulnerable service users or donors.
 
 ### Segregation of duties
 
@@ -80,12 +80,12 @@ key:
   - { tone: grey, title: "Fraud" }
 ```
 
-Opportunity is the easiest of the three to control ([AGA][aga]). Many of those controls are built into software.
+Opportunity is the easiest of the three to control [14]. Many of those controls are built into software.
 
 ### Whistleblowing
 
-- Tips are the most common way fraud is detected. They uncovered 43% of the cases in the Association of Certified Fraud Examiners' 2024 global study ([ACFE][acfe]).
-- In Ireland, organisations with 50 or more employees must have internal channels for reporting wrongdoing. The law protects workers who use them ([WRC][wrc]).
+- Tips are the most common way fraud is detected. They uncovered 43% of the cases in the Association of Certified Fraud Examiners' 2024 global study [15].
+- In Ireland, organisations with 50 or more employees must have internal channels for reporting wrongdoing. The law protects workers who use them [16].
 - **In software:** a reporting tool that keeps the reporter's identity confidential, including from IT admins.
 
 ## Case Study
@@ -98,7 +98,7 @@ Console was a suicide bereavement charity founded by Paul Kelly in 2002. It was 
 
 <!-- Interactive idea: let the reader type or pick a guess before the audit findings are revealed (11 of 20 cards; 63% of card spending). -->
 
-**What the audit found** ([RTÉ][rte-audit]):
+**What the audit found** [17]:
 
 ```figure
 kind: cards
@@ -111,13 +111,13 @@ cards:
   - { symbol: clipboard, title: "Records", text: "A clothing-allowance policy dated 2010 appeared to have been created only hours before it was emailed to the auditors." }
 ```
 
-Console went into liquidation in July 2016, a few weeks after RTÉ broadcast the audit findings ([RTÉ][rte-video]).
+Console went into liquidation in July 2016, a few weeks after RTÉ broadcast the audit findings [18].
 
 ```figure
 kind: cards
 columns: 2
 cards:
-  - { symbol: play, title: "Watch", text: "[Console: The inside story of a con that shook the nation](https://www.rte.ie/news/primetime/2024/0222/1433824-console-inside-story/) (RTÉ Prime Time, 2024). The investigation began in 2012 with a phone call from a member of the public. It took about four years to gather the evidence. It is a reminder that tips are how most fraud comes to light." }
+  - { symbol: play, title: "Watch", text: "[Console: The inside story of a con that shook the nation](https://www.rte.ie/news/primetime/2024/0222/1433824-console-inside-story/) [18]. The investigation began in 2012 with a phone call from a member of the public. It took about four years to gather the evidence. It is a reminder that tips are how most fraud comes to light." }
 ```
 
 <!-- Interactive idea: embed "Console: The inside story of a con that shook the nation" if RTÉ allows embedding; otherwise show a link card. -->
@@ -233,26 +233,26 @@ cards:
 ```
 
 
-**Sources:**
+## References
 
-- [Transparency International: What is corruption?][ti]
-- [UK Fundraising: Central Remedial Clinic donations fall][crc]
-- [Irish Examiner: Charities Regulator received 681 complaints][ie-2025]
-- [Law Society Gazette: Governance issues linger at some charities][lsg-2026]
-- [QIDN: Charities Regulator 2025 annual report][qidn]
-- [Charity Commission: Focus on insider fraud in charities][cc-insider]
-- [Charities Regulator: Charities Governance Code][code]
-- [Charities Regulator: Guide to managing conflicts of interest][cr-coi]
-- [Irish Statute Book: Criminal Justice (Corruption Offences) Act 2018][cjcoa]
-- [Legal 500: Anti-corruption legislation passed][l500]
-- [gov.ie: Commencement of the Criminal Justice (Corruption Offences) Act 2018][govie-cjcoa]
-- [US DOJ: Former Twitter employee sentenced to 42 months][doj-twitter]
-- [The Record: Man who bribed AT&T employees to install malware gets 12 years][record-att]
-- [AGA: The fraud triangle][aga]
-- [ACFE: Occupational Fraud 2024, A Report to the Nations][acfe]
-- [WRC: Obligations under the Protected Disclosures (Amendment) Act 2022][wrc]
-- [RTÉ: Interim report raises concerns over Console][rte-audit]
-- [RTÉ Prime Time: Console, the inside story of a con that shook the nation][rte-video]
+1. Transparency International, "[What is corruption?][ti]"
+2. UK Fundraising, "[Irish charity controversy reduces income by 50 percent][crc]," Jun. 26, 2014.
+3. Irish Examiner, "[Charities Regulator received 681 complaints about charities operating in Ireland last year][ie-2025]," Jul. 20, 2026.
+4. Law Society Gazette, "[Governance issues linger at some charities][lsg-2026]," Jul. 2026.
+5. QIDN, "[Charities Regulator's annual report highlights pattern of trustees not in control of their charity][qidn]."
+6. Charity Commission for England and Wales, "[Focus on insider fraud: research report][cc-insider]," Apr. 26, 2018.
+7. Charities Regulator, "[Charities Governance Code][code]."
+8. Charities Regulator, "[Charities Regulator launches guide to help charity trustees manage conflicts of interest][cr-coi]," May 2018.
+9. [*Criminal Justice (Corruption Offences) Act 2018*][cjcoa], No. 9 of 2018 (Ireland).
+10. Legal 500, "[Anti-corruption legislation passed][l500]," Jun. 19, 2018.
+11. Department of Justice, "[Minister Flanagan announces commencement of Criminal Justice (Corruption Offences) Act 2018][govie-cjcoa]," gov.ie, Jul. 30, 2018.
+12. U.S. Department of Justice, "[Former Twitter employee sentenced to 42 months in federal prison for acting as a foreign agent][doj-twitter]," press release, Dec. 2022.
+13. The Record, "[Man who bribed AT&T employees to install malware on the company's network gets 12 years in prison][record-att]," Dec. 13, 2022.
+14. Association of Government Accountants, "[The fraud triangle][aga]."
+15. Association of Certified Fraud Examiners, "[Occupational fraud 2024: a report to the nations][acfe]," 2024.
+16. Workplace Relations Commission, "[Important information for employers about new obligations under the Protected Disclosures (Amendment) Act 2022][wrc]."
+17. RTÉ News, "[Interim report raises concerns over Console][rte-audit]," Jun. 28, 2016.
+18. RTÉ Prime Time, "[Console: the inside story of a con that shook the nation][rte-video]," Feb. 22, 2024.
 
 <!-- Reference link definitions used throughout the page. -->
 
