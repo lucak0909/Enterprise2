@@ -136,6 +136,8 @@ Engineers face a smaller version of that decision when they choose how to host a
 
 ### Build a sustainable budget for CivicCode
 
+<!-- no checklist -->
+
 **CivicCode** maintains a free web service that helps people find local support services. It expects the following income next year:
 
 * €50,000 in unrestricted donations
