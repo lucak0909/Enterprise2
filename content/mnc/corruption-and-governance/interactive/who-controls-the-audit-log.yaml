@@ -1,69 +1,76 @@
-# The Detective's Pinboard. Andy's exercise and his "Who controls the audit log?" decisions, on a corkboard.
-# Every line of text here is copied from content.md (edited to the house style), except `intro`,
-# which Claude drafted (draft_by).
-# Button labels and marks live in the component and are listed in the pull request.
+# The Detective's Pinboard: Andy's exercise and his "Who controls the audit log?" decisions, on a corkboard.
+# One tender at a time (Clear it or Flag it, by the checker's three rules shown up front), then the
+# Kestrel pattern, then the two system decisions. The exercise was reworked for the game (December 2026):
+# Claude drafted the intro, the tender notes, tender F (a near miss, so not every tender is a flag), the
+# pattern decision and the linking lines. Andy's tenders A to E, rule and two decisions are kept.
 id: who-controls-the-audit-log
 title: "Who controls the audit log?"
 device: detectives-pinboard
 draft_by: claude
 data:
-  # Drafted: the two lines that set the scene, from the page brief.
-  intro: "Five tenders, a corkboard and some red string. Pin any flags that apply to each card, then check the board."
-  board:
-    sample: "A sample from a public tender dataset:"
-    ask: "Which tenders would you flag? Why?"
-    explain: "For each flag, give **one innocent explanation**."
-    rule_ask: "Write a rule (pseudo-code, SQL or Python) that flags tenders automatically."
+  intro:
+    - "Your company runs the online tendering platform for a government department. **A tender is a public contract that companies bid for**. You're building the platform's red-flag checker."
+    - "Six tenders come in. For each one, decide: **Clear it** or **Flag it**. A flag isn't an accusation. It means a person should take a look."
+  tenders:
+    rules_title: "The checker flags a tender if it has any of these"
     columns:
       bidders: "Bidders"
-      period: "Bidding period"
+      period: "Time to bid"
       winner: "Winner"
-      amendment: "Amendments after award"
-    # The thresholds in Andy's rule: exactly 1 bidder, under 7 days, over 25%.
+      amendment: "Price change after signing"
+    # The checker's thresholds: exactly 1 bidder, under 7 days, over 25%.
     rule:
       single_bidder: 1
       short_days: 7
       large_pct: 25
     flags:
-      - { id: single, label: "single bidder" }
-      - { id: short, label: "short bidding period" }
-      - { id: large, label: "large amendment" }
-    tenders:
-      - { id: A, bidders: 6, period: "30 days", winner: "NorthGrid Ltd", amendment: "+3%" }
-      - { id: B, bidders: 1, period: "4 days", winner: "Kestrel Systems", amendment: "+0%", found: "single bidder, very short period.", innocent: "a genuine emergency." }
-      - { id: C, bidders: 5, period: "28 days", winner: "Kestrel Systems", amendment: "+62%", found: "+62% amendment.", innocent: "requirements changed." }
-      - { id: D, bidders: 1, period: "35 days", winner: "MedScan GmbH", amendment: "+2%", found: "single bidder only.", innocent: "specialist work. A weak flag." }
-      - { id: E, bidders: 2, period: "3 days", winner: "Kestrel Systems", amendment: "+41%", found: "short period, large amendment.", innocent: "Kestrel is the best supplier." }
-    source: "Based on the Open Contracting Partnership's *Red Flags* guide (2024):"
-    pattern: "**Pattern:** Kestrel wins 3 of 5. **Several flags on one supplier** justifies a closer look."
+      - { id: single, label: "Only one bidder" }
+      - { id: short, label: "Under 7 days to bid" }
+      - { id: large, label: "Price up over 25% after signing" }
+    list:
+      - { id: A, bidders: 6, period: "30 days", winner: "NorthGrid Ltd", amendment: "+3%", note: "Six bidders, a month to bid and a small price change. Nothing here needs a second look." }
+      - { id: B, bidders: 1, period: "4 days", winner: "Kestrel Systems", amendment: "+0%", note: "It could be innocent. A genuine emergency can explain a rushed tender with one bidder." }
+      - { id: C, bidders: 5, period: "28 days", winner: "Kestrel Systems", amendment: "+62%", note: "It could be innocent. The requirements may have changed after signing." }
+      - { id: D, bidders: 1, period: "35 days", winner: "MedScan GmbH", amendment: "+2%", note: "It could be innocent. Specialist work may have only one supplier. On its own, this is a weak flag." }
+      - { id: E, bidders: 2, period: "3 days", winner: "Kestrel Systems", amendment: "+41%", note: "It could be innocent. Kestrel may be the best supplier." }
+      - { id: F, bidders: 2, period: "8 days", winner: "Halden Data AG", amendment: "+20%", note: "Close, but every number is inside the limits. The checker only flags what its rules say." }
     code: |
       def red_flags(t):
           flags = []
-          if t.bidders == 1:            flags.append("single bidder")
-          if t.bid_days < 7:            flags.append("short bidding period")
-          if t.amendment_pct > 25:      flags.append("large amendment")
+          if t.bidders == 1:            flags.append("only one bidder")
+          if t.bid_days < 7:            flags.append("under 7 days to bid")
+          if t.amendment_pct > 25:      flags.append("price up over 25%")
           return flags
-    verdict: "A flag is a **reason to look**, not proof. Send it to a human."
+  pattern:
+    id: pattern
+    ask: "Kestrel Systems won B, C and E. However, the checker raised a flag on all three. What do you do?"
+    options:
+      - { id: A, text: "Report Kestrel for bribery." }
+      - { id: B, text: "Drop it. Each flag has an innocent explanation." }
+      - { id: C, text: "Send Kestrel's three tenders to a person to check." }
+    answer: C
+    feedback: "**C.** One flag proves nothing. Several flags on one supplier are a reason to look closer. A person can check what the data can't. Reporting Kestrel accuses them with no evidence. Dropping it ignores the pattern."
   system:
-    scenario: "**Scenario.** Your MNC is building a grants-approval platform for a government department. Applications are scored automatically."
+    scenario: "Next, the same department asks you to build its grants platform. Applications are scored automatically. Like your checker, it only works if nobody can quietly change the record."
     decisions:
       - id: override
-        ask: "**Decision 1. A senior official wants an \"admin override\" to approve applications below the threshold.**"
+        ask: "A senior official wants an \"admin override\" to approve applications that scored below the pass mark."
         options:
           - { id: A, text: "Build it as requested." }
           - { id: B, text: "Build it with a written reason, a second approver and a log the official can't edit." }
           - { id: C, text: "Refuse any override." }
         answer: B
-        feedback: "**B.** A ban pushes exceptions into email. An unchecked override is hidden discretion. **Two people plus a permanent record** makes it auditable."
+        feedback: "**B.** Refusing any override pushes exceptions into email, where nobody sees them. An unchecked override lets one person change results in secret. **Two people plus a permanent record** make every override checkable."
       - id: fingerprint
-        ask: "**Decision 2. The client wants fingerprint-only identity checks, with no other way to apply.**"
+        ask: "The client wants fingerprint-only identity checks, with no other way to apply."
         options:
           - { id: A, text: "Ship it. Biometrics stop fraud." }
           - { id: B, text: "Ship it with a staffed fallback, an appeal route and monitoring of false rejections." }
         answer: B
-        feedback: "**B.** In India, a biometric reform locked out 1.5 to 2 million legitimate people (Key Concept 6 on this page)."
+        feedback: "**B.** Fingerprint checks wrongly reject some real people. In India, a biometric reform locked out 1.5 to 2 million legitimate people (Key Concept 6 on this page). A fallback and an appeal route let them still apply."
   end:
-    ask: "Before shipping a system that handles money, permits or contracts, ask (Gillanders, 2026):"
+    verdict: "A flag is a **reason to look**, not proof. Kestrel's file goes to a person. Nobody has been found guilty."
+    ask: "Four questions to ask before shipping a system that handles money, permits or contracts (Gillanders, 2026)"
     questions:
       - "Who can edit the eligibility rules?"
       - "Who can override a rejected application?"

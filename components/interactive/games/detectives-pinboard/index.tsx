@@ -1,29 +1,24 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, type ReactNode } from "react";
 import type { CustomGame } from "@/lib/game/schema";
 import type { DeviceProps } from "../../InteractiveView";
-import type { Decision, FlagId, PinboardData, Tender } from "./data";
-import { allTicked, flagged, marks, part, reduce, sameWinner, score, start, type Action, type Mark, type State } from "./logic";
+import type { Decision, PinboardData, Tender } from "./data";
+import { part, reduce, redFlags, rightCall, sameWinner, score, start, type Action, type Call, type Plan, type State } from "./logic";
 import s from "./detectives-pinboard.module.css";
 
 /**
- * The Detective's Pinboard: five tenders on a corkboard. Pin the red flags, check the board, follow the
- * red string, turn the cards over for the innocent explanations, then decide how the system should work.
+ * The Detective's Pinboard: six tenders, one at a time. Clear it or flag it by the checker's three rules,
+ * shown up front. The checked cards go up on the corkboard, the red string joins the supplier that keeps
+ * winning, and the player decides what to do about it, then how the system should work.
  * Nobody is found guilty: the game ends by passing the file to a person.
  */
 
 const ART = "/pixel/games/detectives-pinboard";
-const PARTS = ["The board", "The system", "The file"] as const;
+const PARTS = ["Tenders", "The pattern", "The system", "The file"] as const;
+const CALL_LABEL: Record<Call, string> = { clear: "Clear it", flag: "Flag it" };
 
-const MARK_TEXT: Record<Mark, string> = {
-  "pinned-right": "Right",
-  "pinned-wrong": "Not a flag here",
-  missed: "Missed",
-  clear: "",
-};
-
-/** **bold** and *italics*, the only markup the page's text uses here. */
+/** **bold** and *italics*, the only markup the text uses here. */
 function Rich({ text }: { text: string }) {
   const parts = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
   return (
@@ -109,107 +104,152 @@ function RedString({ board, ids, show }: { board: HTMLDivElement | null; ids: st
   );
 }
 
-// ---------- a case card ----------
+// ---------- the board: one small card per tender ----------
 
-function CaseCard({
-  tender,
-  data,
-  state,
-  cardMarks,
-  turned,
-  kestrel,
-  dispatch,
-}: {
-  tender: Tender;
-  data: PinboardData;
-  state: State;
-  cardMarks: Record<FlagId, Mark> | undefined;
-  turned: boolean;
-  kestrel: boolean;
-  dispatch: (a: Action) => void;
-}) {
-  const { columns, flags } = data.board;
-  const open = state.stage.at === "board";
-  const pins = state.pins[tender.id] ?? [];
-  const checked = !open;
+function BoardCard({ tender, data, state, current, onString }: { tender: Tender; data: PinboardData; state: State; current: boolean; onString: boolean }) {
+  const { rule, flags } = data.tenders;
+  const call = state.calls[tender.id];
+  const found = redFlags(tender, rule);
+  const right = call === rightCall(tender, rule);
+  const status = call ? (found.length ? "flagged" : "clear") : current ? "current" : "waiting";
+
   return (
-    <li className={s.slot} data-card={tender.id} data-turned={turned || undefined} data-string={(checked && kestrel) || undefined}>
+    <li className={s.slot} data-card={tender.id} data-status={status} data-string={onString || undefined}>
       <Pin className={s.cardPin} />
-      <div className={s.flipper}>
-        <article className={`${s.card} ${s.front}`} aria-labelledby={`tender-${tender.id}`} inert={turned || undefined}>
-          <h4 className={s.cardTitle} id={`tender-${tender.id}`}>
-            <span className={s.letter}>{tender.id}</span> <span className={s.cardKind}>Tender</span>
-          </h4>
-          <dl className={s.facts}>
-            <div>
-              <dt>{columns.bidders}</dt>
-              <dd>{tender.bidders}</dd>
-            </div>
-            <div>
-              <dt>{columns.period}</dt>
-              <dd>{tender.period}</dd>
-            </div>
-            <div>
-              <dt>{columns.winner}</dt>
-              <dd>{tender.winner}</dd>
-            </div>
-            <div>
-              <dt>{columns.amendment}</dt>
-              <dd>{tender.amendment}</dd>
-            </div>
-          </dl>
-          <fieldset className={s.flags} disabled={!open}>
-            <legend className={s.flagsLegend}>Pin the flags that apply to tender {tender.id}</legend>
-            {flags.map((f) => {
-              const on = pins.includes(f.id);
-              const mark = cardMarks?.[f.id];
-              return (
-                <label key={f.id} className={s.flag} data-on={on || undefined} data-mark={checked ? mark : undefined}>
-                  <input
-                    type="checkbox"
-                    className={s.flagBox}
-                    checked={on}
-                    onChange={() => dispatch({ type: "pin", tender: tender.id, flag: f.id })}
-                  />
-                  <span className={s.flagPin} aria-hidden="true">
-                    {on ? <Pin /> : null}
-                  </span>
-                  <span className={s.flagLabel}>{f.label}</span>
-                  {checked && mark && MARK_TEXT[mark] ? <span className={s.mark}>{MARK_TEXT[mark]}</span> : null}
-                </label>
-              );
-            })}
-          </fieldset>
-        </article>
-        {tender.found ? (
-          <article className={`${s.card} ${s.back}`} aria-labelledby={`tender-${tender.id}-back`} inert={!turned || undefined}>
-            <h4 className={s.cardTitle} id={`tender-${tender.id}-back`}>
-              <span className={s.letter}>{tender.id}</span> <span className={s.cardKind}>{tender.winner}</span>
-            </h4>
-            <p className={s.found}>
-              <Rich text={tender.found} />
+      <article className={s.card} aria-label={`Tender ${tender.id}`}>
+        <p className={s.cardTitle}>
+          <span className={s.letter}>{tender.id}</span>
+          <span className={s.cardKind}>{call ? tender.winner : current ? "On your desk" : "Waiting"}</span>
+        </p>
+        {call ? (
+          <>
+            <p className={s.result}>
+              {found.length ? (
+                <>
+                  <strong>Flagged:</strong> {found.map((f) => flags.find((x) => x.id === f)?.label).join(". ")}.
+                </>
+              ) : (
+                <strong>Clear</strong>
+              )}
             </p>
-            <p className={s.innocent}>
-              <em>Innocent:</em> {tender.innocent}
+            <p className={s.yourCall} data-right={right || undefined}>
+              You said {CALL_LABEL[call]}: {right ? "right" : "not quite"}
             </p>
-          </article>
+          </>
         ) : null}
-      </div>
+      </article>
     </li>
   );
 }
 
-function DecisionResult({ decision, chose }: { decision: Decision; chose: string }) {
+// ---------- the panel ----------
+
+function Facts({ tender, data }: { tender: Tender; data: PinboardData }) {
+  const { columns } = data.tenders;
+  return (
+    <dl className={s.facts}>
+      <div>
+        <dt>{columns.bidders}</dt>
+        <dd>{tender.bidders}</dd>
+      </div>
+      <div>
+        <dt>{columns.period}</dt>
+        <dd>{tender.period}</dd>
+      </div>
+      <div>
+        <dt>{columns.winner}</dt>
+        <dd>{tender.winner}</dd>
+      </div>
+      <div>
+        <dt>{columns.amendment}</dt>
+        <dd>{tender.amendment}</dd>
+      </div>
+    </dl>
+  );
+}
+
+function RulesKey({ data }: { data: PinboardData }) {
+  const { rules_title, flags, code } = data.tenders;
+  return (
+    <div className={s.rules}>
+      <p className={s.rulesTitle}>{rules_title}</p>
+      <ul className={s.rulesList}>
+        {flags.map((f) => (
+          <li key={f.id}>
+            <span className={s.rulesFlag} aria-hidden="true" />
+            {f.label}
+          </li>
+        ))}
+      </ul>
+      <details className={s.codeDetails}>
+        <summary>See the rule in code</summary>
+        {/* Focusable so the code can be scrolled sideways by keyboard on a phone. */}
+        <pre className={s.code} tabIndex={0} role="region" aria-label="The rule, in Python">
+          <code>{code.trimEnd()}</code>
+        </pre>
+      </details>
+    </div>
+  );
+}
+
+function TenderFeedback({ tender, data, call }: { tender: Tender; data: PinboardData; call: Call }) {
+  const { rule, flags } = data.tenders;
+  const found = redFlags(tender, rule);
+  const right = call === rightCall(tender, rule);
+  return (
+    <div className={s.feedback}>
+      <p className={s.verdictLine} data-right={right || undefined}>
+        {right ? "Right." : "Not quite."} {found.length ? "The checker flags this one." : "The checker clears this one."}
+      </p>
+      {found.length ? (
+        <ul className={s.foundList}>
+          {found.map((f) => (
+            <li key={f}>{flags.find((x) => x.id === f)?.label}</li>
+          ))}
+        </ul>
+      ) : null}
+      <p>
+        <Rich text={tender.note} />
+      </p>
+    </div>
+  );
+}
+
+function DecisionCard({ decision, chose, dispatch }: { decision: Decision; chose: string | undefined; dispatch: (a: Action) => void }) {
   const option = decision.options.find((o) => o.id === chose);
   return (
-    <div className={s.result}>
-      <p className={s.youChose}>
-        You chose {chose}
-        {option ? `: ${option.text}` : "."}
-      </p>
-      <p>
-        <Rich text={decision.feedback} />
-      </p>
+    <div className={s.paper}>
+      <Pin className={s.cardPin} />
+      <ul className={s.options} aria-label="Options">
+        {decision.options.map((o) => (
+          <li key={o.id}>
+            <button
+              type="button"
+              className={s.option}
+              aria-pressed={chose === o.id}
+              disabled={!!chose}
+              data-answer={chose && o.id === decision.answer ? true : undefined}
+              onClick={() => dispatch({ type: "choose", decision: decision.id, option: o.id })}
+            >
+              <span className={s.optionId}>{o.id}</span>
+              <span>{o.text}</span>
+              {chose === o.id ? <span className={s.optionTag}>Your pick</span> : null}
+              {chose && o.id === decision.answer ? <span className={s.optionTag}>Suggested answer</span> : null}
+            </button>
+          </li>
+        ))}
+      </ul>
+      {chose ? (
+        <div className={s.feedback}>
+          <p className={s.youChose}>
+            You chose {chose}
+            {option ? `: ${option.text}` : "."}
+          </p>
+          <p>
+            <Rich text={decision.feedback} />
+          </p>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -218,22 +258,19 @@ function DecisionResult({ decision, chose }: { decision: Decision; chose: string
 
 export default function DetectivesPinboard({ game, onComplete }: DeviceProps<CustomGame>) {
   const data = game.data as unknown as PinboardData;
-  const { board, system, end } = data;
-  const decisions = system.decisions;
-  const [state, dispatch] = useReducer((st: State, a: Action) => reduce(st, a, decisions), end.questions.length, start);
+  const plan: Plan = useMemo(() => ({ tenders: data.tenders.list, decisions: [data.pattern, ...data.system.decisions] }), [data]);
+  const [state, dispatch] = useReducer((st: State, a: Action) => reduce(st, a, plan), undefined, start);
 
-  // A callback ref, so the string re-measures when the board comes back after the decisions.
+  // A callback ref, so the string measures the board once it is on the page.
   const [boardEl, setBoardEl] = useState<HTMLDivElement | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const rootRef = useRef<HTMLElement>(null);
 
-  const at = state.stage.at;
-  const stageKey = at === "decision" ? `decision-${state.stage.index}` : at;
-  const checkedMarks = useMemo(() => marks(board.tenders, state.pins, board.rule), [board, state.pins]);
-  const result = useMemo(() => score(board.tenders, state.pins, board.rule), [board, state.pins]);
-  const kestrel = useMemo(() => sameWinner(board.tenders), [board]);
-  const turnable = useMemo(() => new Set(flagged(board.tenders, board.rule)), [board]);
+  const { stage } = state;
+  const stageKey = `${stage.at}-${"index" in stage ? stage.index : ""}`;
+  const kestrel = useMemo(() => sameWinner(data.tenders.list), [data]);
   const kestrelIds = useMemo(() => kestrel?.ids ?? [], [kestrel]);
+  const stringShown = stage.at !== "tender";
+  const result = score(state, plan, data.tenders.rule);
 
   // After each step, put focus on the new heading so keyboard and screen-reader users start there.
   const first = useRef(true);
@@ -242,42 +279,134 @@ export default function DetectivesPinboard({ game, onComplete }: DeviceProps<Cus
       first.current = false;
       return;
     }
-    headingRef.current?.focus({ preventScroll: true });
-    const top = rootRef.current?.getBoundingClientRect().top ?? 0;
-    if (top < 0) rootRef.current?.scrollIntoView({ block: "start", behavior: "auto" });
+    const h = headingRef.current;
+    h?.focus({ preventScroll: true });
+    const top = h?.getBoundingClientRect().top ?? 0;
+    if (top < 0 || top > window.innerHeight * 0.6) h?.scrollIntoView({ block: "start", behavior: "auto" });
   }, [stageKey]);
 
-  const fileIt = useCallback(() => {
-    if (!allTicked(state)) return;
-    dispatch({ type: "file" });
-    onComplete();
-  }, [state, onComplete]);
-
-  const showBoard = at !== "decision";
-  const turned = (id: string) => (at === "flipped" || at === "end" || at === "filed") && turnable.has(id);
-  const current = at === "decision" ? decisions[state.stage.index] : undefined;
-
   let heading: ReactNode;
+  let body: ReactNode;
   let status = "";
-  if (at === "board") heading = board.ask;
-  else if (at === "checked") {
-    heading = "Board checked";
-    status = `${result.right} of ${result.total} calls right.`;
-  } else if (at === "flipped") heading = <Rich text={board.explain} />;
-  else if (at === "decision" && current) {
-    heading = <Rich text={current.ask} />;
-    const chose = state.choices[current.id];
-    if (chose) status = `You chose ${chose}. Suggested answer: ${current.answer}.`;
-  } else if (at === "end") heading = end.ask;
-  else heading = "File sent for review";
 
+  if (stage.at === "tender") {
+    const t = plan.tenders[stage.index]!;
+    const call = state.calls[t.id];
+    const last = stage.index + 1 === plan.tenders.length;
+    heading = `Tender ${t.id} (${stage.index + 1} of ${plan.tenders.length})`;
+    if (call) status = `${call === rightCall(t, data.tenders.rule) ? "Right" : "Not quite"}. The checker ${redFlags(t, data.tenders.rule).length ? "flags" : "clears"} tender ${t.id}.`;
+    body = (
+      <>
+        {stage.index === 0 && !call ? (
+          <div className={s.intro}>
+            {data.intro.map((p) => (
+              <p key={p}>
+                <Rich text={p} />
+              </p>
+            ))}
+          </div>
+        ) : null}
+        <RulesKey data={data} />
+        <div className={s.paper}>
+          <Pin className={s.cardPin} />
+          <Facts tender={t} data={data} />
+          <div className={s.calls} role="group" aria-label={`Your call on tender ${t.id}`}>
+            {(["clear", "flag"] as const).map((c) => (
+              <button
+                key={c}
+                type="button"
+                className={s.callButton}
+                data-call={c}
+                aria-pressed={call === c}
+                disabled={!!call}
+                onClick={() => dispatch({ type: "call", tender: t.id, call: c })}
+              >
+                {CALL_LABEL[c]}
+              </button>
+            ))}
+          </div>
+          {call ? <TenderFeedback tender={t} data={data} call={call} /> : null}
+        </div>
+        <div className={s.actions}>
+          <button type="button" className={s.button} disabled={!call} onClick={() => dispatch({ type: "next" })}>
+            {last ? "Look at the pattern" : "Next tender"}
+          </button>
+        </div>
+      </>
+    );
+  } else if (stage.at === "decision") {
+    const d = plan.decisions[stage.index]!;
+    const chose = state.choices[d.id];
+    const isPattern = stage.index === 0;
+    const last = stage.index + 1 === plan.decisions.length;
+    heading = <Rich text={d.ask} />;
+    if (chose) status = `You chose ${chose}. Suggested answer: ${d.answer}.`;
+    body = (
+      <>
+        {stage.index === 1 ? (
+          <p className={s.scenario}>
+            <Rich text={data.system.scenario} />
+          </p>
+        ) : null}
+        {isPattern ? (
+          <p className={s.pattern}>
+            <span className={s.stringKey} aria-hidden="true" />
+            <span>The red string on the board joins the tenders {kestrel?.winner ?? "one supplier"} won.</span>
+          </p>
+        ) : null}
+        <DecisionCard decision={d} chose={chose} dispatch={dispatch} />
+        <div className={s.actions}>
+          <button type="button" className={s.button} disabled={!chose} onClick={() => {
+              dispatch({ type: "next" });
+              // The game counts as played once the file is closed.
+              if (last) onComplete();
+            }}>
+            {isPattern ? "Next: build the system" : last ? "Close the file" : "Next decision"}
+          </button>
+        </div>
+      </>
+    );
+  } else {
+    heading = "File sent for review";
+    body = (
+      <>
+        <p className={s.score}>
+          {result.tenders} of {result.tenderTotal} tenders right. {result.decisions} of {result.decisionTotal} decisions match the suggested answer.
+        </p>
+        <div className={s.file}>
+          <div className={s.folder}>
+            <img className="pixelated" src={`${ART}/folder.png`} width={216} height={144} alt="" />
+            <span className={s.stamp}>For review</span>
+          </div>
+          <p className={s.verdict}>
+            <Rich text={data.end.verdict} />
+          </p>
+        </div>
+        <div className={s.questions}>
+          <p className={s.questionsTitle}>{data.end.ask}</p>
+          <ol className={s.questionList}>
+            {data.end.questions.map((q) => (
+              <li key={q}>{q}</li>
+            ))}
+          </ol>
+        </div>
+        <div className={s.actions}>
+          <button type="button" className={`${s.button} ${s.quiet}`} onClick={() => dispatch({ type: "reset" })}>
+            Play again
+          </button>
+        </div>
+      </>
+    );
+  }
+
+  const at = part(stage);
   return (
-    <section className={s.game} ref={rootRef} aria-label={game.title}>
+    <section className={s.game} aria-label={game.title}>
       <header className={s.head}>
         <h3 className={s.title}>{game.title}</h3>
         <ol className={s.parts} aria-label="Progress">
           {PARTS.map((p, i) => (
-            <li key={p} aria-current={part(state.stage) === i ? "step" : undefined} data-done={part(state.stage) > i || at === "filed" || undefined}>
+            <li key={p} aria-current={at === i ? "step" : undefined} data-done={at > i || undefined}>
               {p}
             </li>
           ))}
@@ -288,190 +417,27 @@ export default function DetectivesPinboard({ game, onComplete }: DeviceProps<Cus
         <img className="pixelated" src={`${ART}/desk.png`} width={160} height={56} alt="A desk at night: rain on a window over Zurich's rooftops, a stack of papers, a coffee cup and a desk lamp." />
       </div>
 
-      {at === "board" ? (
-        <div className={s.intro}>
-          <p>{data.intro}</p>
-          <p className={s.sample}>{board.sample}</p>
-        </div>
-      ) : null}
-
-      {showBoard ? (
-        <div className={s.board} ref={setBoardEl}>
-          <ul className={s.cards} aria-label="Tenders on the board">
-            {board.tenders.map((t) => (
-              <CaseCard
-                key={t.id}
-                tender={t}
-                data={data}
-                state={state}
-                cardMarks={checkedMarks[t.id]}
-                turned={turned(t.id)}
-                kestrel={kestrelIds.includes(t.id)}
-                dispatch={dispatch}
-              />
-            ))}
-          </ul>
-          {at === "end" || at === "filed" ? (
-            <ul className={s.decided} aria-label="Decisions on the board">
-              {decisions.map((d) => (
-                <li key={d.id} className={s.slot}>
-                  <Pin className={s.cardPin} />
-                  <article className={s.card}>
-                    <p className={s.decisionAsk}>
-                      <Rich text={d.ask} />
-                    </p>
-                    <p className={s.found}>
-                      You chose {state.choices[d.id] ?? "–"}. Suggested answer: {d.answer}.
-                    </p>
-                  </article>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          <RedString board={boardEl} ids={kestrelIds} show={at !== "board"} />
-        </div>
-      ) : null}
+      <div className={s.board} ref={setBoardEl}>
+        <ul className={s.cards} aria-label="Tenders on the board">
+          {plan.tenders.map((t, i) => (
+            <BoardCard
+              key={t.id}
+              tender={t}
+              data={data}
+              state={state}
+              current={stage.at === "tender" && stage.index === i}
+              onString={stringShown && kestrelIds.includes(t.id)}
+            />
+          ))}
+        </ul>
+        <RedString board={boardEl} ids={kestrelIds} show={stringShown} />
+      </div>
 
       <div className={s.panel}>
         <h3 className={s.panelHeading} ref={headingRef} tabIndex={-1}>
           {heading}
         </h3>
-
-        {at === "board" ? (
-          <>
-            <p className={s.hint}>Pin any flags on any card. Nothing is marked until you check the board.</p>
-            <div className={s.actions}>
-              <button type="button" className={s.button} onClick={() => dispatch({ type: "check" })}>
-                Check the board
-              </button>
-            </div>
-          </>
-        ) : null}
-
-        {at === "checked" ? (
-          <>
-            <p className={s.score}>
-              {result.right} of {result.total} calls right.
-            </p>
-            <p>
-              <Rich text={board.source} />
-            </p>
-            <p className={s.pattern}>
-              <span className={s.stringKey} aria-hidden="true" />
-              <span>
-                <Rich text={board.pattern} />
-              </span>
-            </p>
-            <p className={s.ruleAsk}>{board.rule_ask}</p>
-            {/* Focusable so the code can be scrolled sideways by keyboard on a phone. */}
-            <pre className={s.code} tabIndex={0} role="region" aria-label="The rule, in Python">
-
-              <code>{board.code.trimEnd()}</code>
-            </pre>
-            <div className={s.actions}>
-              <button type="button" className={s.button} onClick={() => dispatch({ type: "flip" })}>
-                Turn the flagged cards over
-              </button>
-            </div>
-          </>
-        ) : null}
-
-        {at === "flipped" ? (
-          <>
-            <p className={s.verdict}>
-              <Rich text={board.verdict} />
-            </p>
-            <div className={s.actions}>
-              <button type="button" className={s.button} onClick={() => dispatch({ type: "next" })}>
-                Pin the next case
-              </button>
-            </div>
-          </>
-        ) : null}
-
-        {at === "decision" && current ? (
-          <>
-            <p className={s.scenario}>
-              <Rich text={system.scenario} />
-            </p>
-            <div className={s.decisionCard}>
-              <Pin className={s.cardPin} />
-              <ul className={s.options} aria-label="Options">
-                {current.options.map((o) => {
-                  const chose = state.choices[current.id];
-                  return (
-                    <li key={o.id}>
-                      <button
-                        type="button"
-                        className={s.option}
-                        aria-pressed={chose === o.id}
-                        disabled={!!chose}
-                        data-answer={chose && o.id === current.answer ? true : undefined}
-                        onClick={() => dispatch({ type: "choose", decision: current.id, option: o.id })}
-                      >
-                        <span className={s.optionId}>{o.id}</span>
-                        <span>{o.text}</span>
-                        {chose === o.id ? <span className={s.optionTag}>Your pick</span> : null}
-                        {chose && o.id === current.answer ? <span className={s.optionTag}>Suggested answer</span> : null}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-              {state.choices[current.id] ? <DecisionResult decision={current} chose={state.choices[current.id]!} /> : null}
-            </div>
-            <div className={s.actions}>
-              <button type="button" className={s.button} disabled={!state.choices[current.id]} onClick={() => dispatch({ type: "next" })}>
-                {state.stage.at === "decision" && state.stage.index + 1 < decisions.length ? "Next case" : "Close the case"}
-              </button>
-            </div>
-          </>
-        ) : null}
-
-        {at === "end" || at === "filed" ? (
-          <>
-            <ul className={s.checklist} aria-label="Before shipping">
-              {end.questions.map((q, i) => (
-                <li key={q}>
-                  <label className={s.check}>
-                    <input type="checkbox" checked={state.ticks[i] ?? false} disabled={at === "filed"} onChange={() => dispatch({ type: "tick", index: i })} />
-                    <span>{q}</span>
-                  </label>
-                </li>
-              ))}
-            </ul>
-            <div className={s.file}>
-              <div className={s.folder} data-filed={at === "filed" || undefined}>
-                <img className="pixelated" src={`${ART}/folder.png`} width={216} height={144} alt="" />
-                {at === "filed" ? <span className={s.stamp}>For review</span> : null}
-              </div>
-              <div className={s.fileText}>
-                <p className={s.verdict}>
-                  <Rich text={board.verdict} />
-                </p>
-                {at === "end" ? (
-                  <>
-                    <p className={s.hint} id="file-hint">
-                      {allTicked(state) ? "Ready to send." : "Tick all four questions to send the file."}
-                    </p>
-                    <div className={s.actions}>
-                      <button type="button" className={s.button} aria-describedby="file-hint" disabled={!allTicked(state)} onClick={fileIt}>
-                        Send the file for review
-                      </button>
-                    </div>
-                  </>
-                ) : (
-                  <div className={s.actions}>
-                    <button type="button" className={`${s.button} ${s.quiet}`} onClick={() => dispatch({ type: "reset" })}>
-                      Play again
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-          </>
-        ) : null}
-
+        {body}
         <p className="sr-only" role="status" aria-live="polite">
           {status}
         </p>
