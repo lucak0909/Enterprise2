@@ -40,23 +40,25 @@ You probably won't be offered a bribe. You're more likely to **build the system*
 
 ### 1. "Grease" or "sand" in the wheels?
 
-Some argue a bribe "greases the wheels" where regulation is slow. Others say corruption is **sand in the wheels**, adding cost and uncertainty and destroying trust [2]. The evidence mostly supports **sand**. More corrupt countries grow more slowly because they attract less investment [3]. For Ugandan firms, **bribes slowed growth more than taxes did** [4].
+Some argue a bribe "greases the wheels" where regulation is slow. Others say corruption is sand in the wheels, adding cost and uncertainty and destroying trust [2]. The evidence mostly supports sand. More corrupt countries grow more slowly because they attract less investment [3]. A study of Ugandan firms found that bribes held back growth more than taxes did [4].
 
-**For you:** a "facilitation payment" to speed up a data-centre permit isn't a shortcut. It's a recurring cost with legal risk (see Concept 4).
+**In practice:** your company needs a permit to open a new data centre abroad. A local agent offers to speed it up with a "facilitation payment" (a small bribe for a routine step). That isn't a shortcut. Once paid, it's expected every time. It can also break the law at home (see Concept 4).
 
 ### 2. Political connections have a price
 
-* When rumours spread that Indonesia's President Suharto was ill, connected firms' share prices fell further than others'. For the best-connected firms, roughly **a quarter** of their value came from their ties to the regime [5].
-* After South Korea's 2007 election, state firms run by the president's network gave more contracts to firms in the same network. Those contracts **performed worse and were renegotiated upward more often** [6].
+* When rumours spread that Indonesia's President Suharto was ill, the share prices of firms with ties to him dropped more than other firms' prices did. For the best-connected firms, around a quarter of their value came from those ties [5].
+* After South Korea's 2007 election, state firms run by people in the president's network handed more contracts to firms in that same network. These contracts delivered worse results and were more often renegotiated upward [6].
 
-**For you:** contracts won through connections mean worse software at a higher price.
+**In practice:** a ministry gives its new tax system to a supplier whose owner is a friend of the minister. Another bid was better. The ministry gets worse software at a higher price. The price keeps rising after the contract is signed.
 
 ### 3. Corruption costs lives
 
-* Over a 30-year period, **83%** of deaths from building collapses in earthquakes happened in countries more corrupt than their income would predict [7].
-* Politically connected Chinese firms had **2 to 3 times** the worker death rate of firms without those ties [8].
+A bribe often buys a way past a safety check, such as a building inspection or a factory visit. The cost shows up in death rates.
 
-**For you:** a safety check someone can quietly override is as dangerous in software as in a building inspection.
+* Over a 30-year period, 83% of deaths from building collapses in earthquakes happened in countries more corrupt than their income would predict [7].
+* Politically connected Chinese firms had 2 to 3 times the worker death rate of firms without those ties [8].
+
+**In practice:** a hospital's software blocks any drug dose above a safe limit. If an administrator can quietly switch that check off, it fails the same way a bought building inspection does. That's why Concept 6 asks who can override a check.
 
 ### 4. The law follows MNCs across borders
 
@@ -68,7 +70,7 @@ An MNC can be prosecuted at home for a bribe paid abroad:
 | **UK Bribery Act 2010** [10, s. 7] | A company is guilty if it **fails to prevent** bribery, unless it had "adequate procedures" |
 | **Ireland: Criminal Justice (Corruption Offences) Act 2018** [11, s. 18] | A company is liable for staff or agents' corruption, unless it took **all reasonable steps and exercised all due diligence** |
 
-The company must **prove it had working controls**. Most of those are software: approval flows, segregation of duties, audit logs and vendor checks.
+The company must **prove it had working controls**. Most of those are software. They include approval flows, segregation of duties (no one person can both make and approve a payment), audit logs and vendor checks.
 
 ### 5. What actually reduces corruption
 
@@ -89,7 +91,7 @@ cards:
 
 ### 6. Technology helps, but only if you design it carefully
 
-Digital systems remove bargaining at the desk but create new risks, such as an administrator quietly changing the record. India's biometric smartcards made welfare payments **faster and less corrupt** [13]. But another biometric reform cut off **1.5 to 2 million legitimate beneficiaries** at some point [14]. **Fallbacks and appeals are part of the design.**
+Digital systems remove bargaining at the desk but create new risks, such as an administrator quietly changing the record. India's biometric smartcards made welfare payments **faster and less corrupt** [13]. But when the state of Jharkhand made people pass a fingerprint check to collect their food rations, **1.5 to 2 million people** who were entitled to them were cut off, at least for a while [14]. **Fallbacks and appeals are part of the design.**
 
 Before shipping a system that handles money, permits or contracts, ask [2]:
 
@@ -121,7 +123,7 @@ cards:
 kind: cards
 columns: 2
 cards:
-  - { symbol: notebook, title: "Lesson", text: "Each of these is a **failed governance control**: vendor onboarding, invoice matching and audit trails. At MNC scale, corruption runs through systems. The same systems, designed well, are how it gets caught." }
+  - { symbol: notebook, title: "Lesson", text: "Each of these is a **failed governance control**. The controls that failed were vendor onboarding, invoice matching and audit trails. At MNC scale, corruption runs through systems. The same systems, designed well, are how it gets caught." }
 ```
 
 ---
