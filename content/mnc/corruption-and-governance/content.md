@@ -135,15 +135,17 @@ kind: cards
 title: "Talk it through"
 columns: 3
 cards:
-  - { symbol: flag, title: "1. Your flags", text: "Which tender did you flag that has an innocent explanation?" }
-  - { symbol: snip-scope, title: "2. Your rule", text: "What would your flagging rule miss?" }
-  - { symbol: talk, title: "3. With a partner", text: "Compare your two platform decisions with a partner's. Where did you disagree?" }
+  - { symbol: flag, title: "1. Your flags", text: "Which flag do you think is the weakest evidence? Why?" }
+  - { symbol: snip-scope, title: "2. The checker", text: "The checker has three rules. What kind of bribe would pass all three?" }
+  - { symbol: talk, title: "3. With a partner", text: "Compare your three decisions with a partner's. Where did you disagree?" }
 ```
 
 <!-- The Exercise and the game were merged into this Practice section (see CLAUDE.md). The
      exercise's tenders and the two decisions now live in the game
-     (interactive/who-controls-the-audit-log.yaml). The original Exercise and Interactive
-     Element, kept for the team:
+     (interactive/who-controls-the-audit-log.yaml). In December 2026 the game was reworked to be
+     simpler: one tender at a time (Clear it or Flag it, with the three rules shown first), a
+     near-miss tender F, a decision about the Kestrel pattern, then the two system decisions.
+     The original Exercise and Interactive Element, kept for the team:
 
 ## Exercise
 

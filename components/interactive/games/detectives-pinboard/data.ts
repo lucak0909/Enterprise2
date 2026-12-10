@@ -8,14 +8,13 @@ const tender = z
   .object({
     id: z.string(),
     bidders: z.number().int().positive(),
-    /** As written in the table, e.g. "30 days". */
+    /** As shown on the card, e.g. "30 days". */
     period: z.string().regex(/^\d+ days?$/),
     winner: z.string(),
-    /** As written in the table, e.g. "+62%". */
+    /** As shown on the card, e.g. "+62%". */
     amendment: z.string().regex(/^[+-]?\d+(\.\d+)?%$/),
-    /** The suggested answer's reading of a flagged tender, and its innocent explanation. */
-    found: z.string().optional(),
-    innocent: z.string().optional(),
+    /** Shown after the player decides: an innocent explanation for a flag, or why a clear tender is clear. */
+    note: z.string(),
   })
   .strict();
 
@@ -28,30 +27,30 @@ const decision = z
 
 export const schema = z
   .object({
-    intro: z.string(),
-    board: z
+    /** One or two short paragraphs, shown above the first tender. */
+    intro: z.array(z.string()).min(1),
+    tenders: z
       .object({
-        sample: z.string(),
-        ask: z.string(),
-        explain: z.string(),
-        rule_ask: z.string(),
+        /** Heading over the rules key, e.g. "Your checker flags a tender with:". */
+        rules_title: z.string(),
         columns: z.object({ bidders: z.string(), period: z.string(), winner: z.string(), amendment: z.string() }).strict(),
+        /** The checker's thresholds: exactly this many bidders, under this many days, over this percentage. */
         rule: z.object({ single_bidder: z.number(), short_days: z.number(), large_pct: z.number() }).strict(),
         flags: z.array(flag).length(3),
-        tenders: z.array(tender).min(2),
-        source: z.string(),
-        pattern: z.string(),
+        list: z.array(tender).min(2),
+        /** The rule in code, behind a "See it in code" link. */
         code: z.string(),
-        verdict: z.string(),
       })
       .strict(),
+    /** The decision about the supplier that won several flagged tenders. */
+    pattern: decision,
     system: z.object({ scenario: z.string(), decisions: z.array(decision).min(1) }).strict(),
-    end: z.object({ ask: z.string(), questions: z.array(z.string()).min(1) }).strict(),
+    end: z.object({ verdict: z.string(), ask: z.string(), questions: z.array(z.string()).min(1) }).strict(),
   })
   .strict();
 
 export type PinboardData = z.infer<typeof schema>;
-export type Tender = PinboardData["board"]["tenders"][number];
+export type Tender = PinboardData["tenders"]["list"][number];
 export type FlagId = z.infer<typeof flag>["id"];
-export type Rule = PinboardData["board"]["rule"];
-export type Decision = PinboardData["system"]["decisions"][number];
+export type Rule = PinboardData["tenders"]["rule"];
+export type Decision = PinboardData["pattern"];

@@ -17,29 +17,24 @@ make that possible.
 
 ## The game
 
-You're an engineer with five tenders, a corkboard and some red string. It isn't built yet: make
-`interactive/who-controls-the-audit-log.yaml` (`device: detectives-pinboard`, with `data`), titled "Who
-controls the audit log?", from Andy's exercise and interactive notes.
+Reworked in December 2026, because the first version (pin flags on all five cards, then check the board)
+was confusing. It now runs one step at a time. `interactive/who-controls-the-audit-log.yaml`
+(`device: detectives-pinboard`, with `data`), titled "Who controls the audit log?".
 
-**Part 1: the board.** Five case cards, A to E, each with its row from the table.
+**Part 1: the tenders.** The intro explains what a tender is. The checker's three rules are on screen
+for every tender: only one bidder, under 7 days to bid, price up over 25% after signing. Six tenders
+come one at a time, and the player picks **Clear it** or **Flag it**. The feedback names the rule that
+applies and gives an innocent explanation. Tender F is a near miss, so not every tender is a flag. The
+answers are A clear, B C D E flagged, F clear. Each checked card goes up on the corkboard.
 
-1. Open a card and pin any flags that apply: **single bidder**, **short bidding period**, **large
-   amendment**. The thresholds are in Andy's code: 1 bidder, under 7 days, over 25%.
-2. "Check the board" marks each pin. The answers are A none, B single bidder and short period, C large
-   amendment, D single bidder, E short period and large amendment.
-3. Red string joins cards with the same winner. Kestrel Systems lights up across B, C and E: the pattern.
-4. Each flagged card flips over to show Andy's innocent explanation. Then his line: a flag is a reason to
-   look, not proof; send it to a human.
+**Part 2: the pattern.** Red string joins Kestrel Systems' tenders B, C and E. The player decides what
+to do: report Kestrel, drop it, or send the three tenders to a person (the suggested answer).
 
-**Part 2: the system.** Two decision cards are pinned next: the admin override, and fingerprint-only checks.
-Use his options and feedback word for word.
+**Part 3: the system.** Andy's two decisions: the admin override and fingerprint-only checks.
 
-**The end:** his four questions from Key Concept 6 as a checklist, and the finished board.
+**The end:** the score, the file stamped "For review" and Key Concept 6's four questions as a list.
 
 Nobody is found guilty. The player ends by passing the file to a person, not by making an arrest.
-
-Pinning is picking from a list on the card, so it works by keyboard and tap. Draw the string with SVG
-between the cards. On a phone, stack the cards in one column and run the string down the side.
 
 **Draw:** corkboard, paper cards, pins, a desk lamp, a coffee cup, a folder stamped for review, and a window on
 Zurich in the rain.
