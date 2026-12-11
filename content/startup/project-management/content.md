@@ -50,18 +50,19 @@ the feature is worth, which Singer calls the **appetite**, then design a version
 inside it. In his words, "An appetite is completely different from an estimate."
 
 ```figure
-kind: art
+kind: road
 title: "Bets, not backlogs"
-art: bets-loop
-alt: "A loop of track. Shape feeds into the betting table on the left. From there a side road drops into a bin, and the loop carries on over the top, the build cycle, lit green. On the right is a chequered flag for week 6. From the flag the loop runs down to the cool-down garage at the bottom, and a red arrow cuts straight there too. From the cool-down the loop goes back to the betting table."
-layout: below
-key:
-  - { tone: amber, title: "Shape", text: "Rough solution + appetite: 2 or 6 weeks" }
-  - { tone: violet, title: "Betting table", text: "Which pitches get this cycle? **Bet** or **not this time**" }
-  - { tone: grey, title: "Pitch is dropped", text: "*No backlog to rot in*" }
-  - { tone: green, title: "Build cycle", text: "6 weeks, no interruptions. *Scope flexes, date doesn't.*" }
-  - { tone: amber, title: "Shipped by week 6?", text: "**Yes** or **no**. No trips the circuit breaker: not finished = not extended" }
-  - { tone: blue, title: "Cool-down", text: "2 weeks: bugs, debt, shape next pitches" }
+phases:
+  - title: "One cycle"
+    under: "8 weeks: 6 to build, 2 to cool down"
+    tone: green
+    steps:
+      - { symbol: notebook, title: "Shape", text: "Rough solution + appetite: 2 or 6 weeks" }
+      - { symbol: coins, title: "Betting table", text: "Which pitches get this cycle? **Bet** or **not this time**. A pitch that isn't picked is dropped. *No backlog to rot in.*" }
+      - { symbol: calendar, title: "Build", text: "6 weeks, no interruptions. *Scope flexes, date doesn't.*", focus: true }
+      - { symbol: trip-switch, title: "Shipped by week 6?", text: "**Yes:** it ships. **No:** the circuit breaker trips. Not finished = not extended." }
+      - { symbol: spanner, title: "Cool-down", text: "2 weeks: bugs, debt, shape the next pitches" }
+back: "Next cycle: back to Shape"
 ```
 
 > **Final edit:** a loop titled *"Bets, not backlogs"*. "Build cycle" is highlighted. The

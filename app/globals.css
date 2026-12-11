@@ -2213,10 +2213,10 @@ a.author-tag svg { flex: none; }
     #3a3846;
 }
 
-/* Back along the road from "Market fit?" (the last third) to "Problem" (the first). */
+/* Back along the first phase, from the middle of its last step to the middle of its first. */
 .road .road-back {
   position: relative;
-  margin: 0 calc(100% / 6 - 4px);
+  margin: 0 calc(100% / (2 * var(--first-steps, 3)) - 4px);
   height: 44px;
   border: 8px solid #ff8a7a;
   border-top: 0;

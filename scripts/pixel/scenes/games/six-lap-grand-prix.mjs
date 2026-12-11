@@ -544,73 +544,6 @@ function gridTrailer() {
   return c;
 }
 
-/** Shape Up as a circuit: Shape, the betting table, the build cycle, the week-6 check and the cool-down. */
-function betsLoop() {
-  const W = 320, H = 128;
-  const c = new Canvas(W, H);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) c.set(x, y, band(["#0E0A26", "#140E30", "#1A1440"], 1 - y / H, x, y, 0.4));
-  const TONE = { amber: "#F6C46A", violet: "#8A78D8", green: "#3DF5A0", blue: "#5C92D8", grey: "#8A84B4", red: "#FF4F6A" };
-  // The loop of track: an oval from the betting table round to the cool-down and back.
-  const cx = 186, cy = 66, rx = 104, ry = 44;
-  const onOval = (t) => [cx + rx * Math.cos(t), cy + ry * Math.sin(t)];
-  for (let i = 0; i < 2000; i++) {
-    const t = (i / 2000) * Math.PI * 2;
-    const [x, y] = onOval(t);
-    // build cycle: the top straight (t from 1.25π to 1.75π) is lit green, the rest of the loop is tarmac
-    const build = t > Math.PI * 1.2 && t < Math.PI * 1.8;
-    for (let k = -4; k <= 4; k++) {
-      const col = Math.abs(k) === 4 ? (build ? "#1FA070" : "#3A3470") : build ? (k === 0 ? "#B0FFD8" : "#2FC48A") : k === 0 && i % 40 < 20 ? "#5E5A86" : "#2A2458";
-      c.set(x, y + k, col);
-    }
-  }
-  // arrows of travel (clockwise) as small chevrons along the loop
-  const chevron = (x, y, dx, col) => { for (let j = -3; j <= 3; j++) c.set(x - dx * Math.abs(j), y + j, col); };
-  // station markers
-  const station = (x, y, tone, draw) => {
-    box(c, x - 13, y - 13, 26, 26, ["#0B0820", "#1E1844", "#2A2458", "#3A3470"]);
-    c.rect(x - 13, y - 13, 26, 2, TONE[tone]);
-    draw(x, y);
-  };
-  // Betting table (left of the loop): a table with chips
-  station(82, 66, "violet", (x, y) => {
-    c.rect(x - 9, y - 1, 18, 3, WOOD[2]); c.rect(x - 9, y - 1, 18, 1, WOOD[3]);
-    c.rect(x - 7, y + 2, 2, 7, WOOD[1]); c.rect(x + 5, y + 2, 2, 7, WOOD[1]);
-    [[-5, "#8A78D8"], [0, "#F6C46A"], [5, "#3DF5A0"]].forEach(([dx, col]) => { c.rect(x + dx - 2, y - 5, 4, 4, col); c.rect(x + dx - 2, y - 3, 4, 1, "#0B0820"); });
-  });
-  // Shape (feeds the betting table from the far left): a sheet with a sketch
-  station(22, 66, "amber", (x, y) => {
-    box(c, x - 7, y - 8, 14, 17, PAPER.slice(0).reverse().slice(0, 1).concat(["#B8B2D8", "#FFFDF7", "#FFFFFF"]));
-    c.line(x - 4, y + 3, x - 1, y - 3, "#C47A22"); c.line(x - 1, y - 3, x + 4, y + 2, "#C47A22"); c.rect(x - 4, y + 5, 8, 1, "#4E4A7A");
-  });
-  for (let x = 36; x < 68; x++) c.set(x, 66, x % 4 < 2 ? TONE.amber : "#6A5A40");
-  chevron(66, 66, 1, TONE.amber);
-  // Build cycle (top straight): a flag on a pole for the six weeks, focus
-  station(186, 22, "green", (x, y) => {
-    for (let i = 0; i < 6; i++) { c.rect(x - 9 + i * 3, y - 4, 2, 10, i % 2 ? "#2FC48A" : "#B0FFD8"); }
-    c.rect(x - 10, y + 7, 20, 1, "#3DF5A0");
-  });
-  // Shipped by week 6? (right of the loop): the chequered flag
-  station(290, 66, "amber", (x, y) => { c.rect(x - 6, y - 8, 1, 17, STEEL[3]); chequer(c, x - 5, y - 8, 12, 8, 2); });
-  // Cool-down (bottom of the loop): a garage
-  station(186, 110, "blue", (x, y) => {
-    c.rect(x - 9, y - 6, 18, 14, "#3D79C4"); for (let j = -4; j < 8; j += 2) c.rect(x - 8, y + j, 16, 1, "#1E2A5E");
-    c.rect(x - 10, y - 8, 20, 2, "#7CC0F0");
-  });
-  // Pitch is dropped: a side exit from the betting table into a bin, grey
-  for (let y = 80; y < 104; y++) c.set(82, y, y % 4 < 2 ? TONE.grey : "#4A4670");
-  chevron(82, 103, 0, TONE.grey);
-  box(c, 74, 108, 16, 14, ["#140E30", "#4A4670", "#6A6494", "#8A84B4"]);
-  c.rect(72, 106, 20, 2, "#8A84B4");
-  // The circuit breaker: a red arrow cutting straight from the week-6 flag down to the cool-down
-  c.line(277, 78, 202, 108, TONE.red);
-  c.line(277, 79, 202, 109, TONE.red);
-  for (let j = 0; j < 6; j++) { c.set(202 + j, 108 - j, TONE.red); c.rect(202 + j, 108, 1, 2, TONE.red); }
-  // direction chevrons on the loop
-  chevron(136, 22, 1, "#FFFDF7");
-  chevron(140, 110, -1, "#FFFDF7");
-  return c;
-}
-
 export const SPRITES = {
   garage: () => garage().px,
   "icon-phone": () => outline(iconPhone()).px,
@@ -639,7 +572,6 @@ export const SPRITES = {
 
 export const FIGURES = {
   "grid-trailer": () => gridTrailer().px,
-  "bets-loop": () => betsLoop().px,
 };
 
 // Unused helpers kept out of the bundle.

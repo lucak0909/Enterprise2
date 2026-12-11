@@ -135,6 +135,8 @@ cards:
 
 ### After you play
 
+<!-- no checklist -->
+
 Imagine you move from the charity to a university research centre. Its team asks you to build a dashboard for a mental health study. To speed things up, they want you to develop it against a copy of the live participant data.
 
 1. What would you say to the request to use live data?

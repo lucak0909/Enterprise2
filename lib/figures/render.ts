@@ -144,7 +144,7 @@ function body(f: Figure): Child[] {
       return [
         h(
           "div.road",
-          { style: `--cols: ${f.phases.map((p) => `${p.steps.length}fr`).join(" ")}` },
+          { style: `--cols: ${f.phases.map((p) => `${p.steps.length}fr`).join(" ")}; --first-steps: ${f.phases[0]?.steps.length ?? 3}` },
           ...f.phases.map((p, i) =>
             h(
               `div.road-phase.tone-${p.tone}`,
