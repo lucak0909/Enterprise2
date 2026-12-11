@@ -177,6 +177,20 @@ cards:
   - { symbol: notebook, title: "The key takeaway", text: "Building software that makes someone's job easier is valuable. Building software that people can trust, and that stays safe when real-world conditions are messy, is just as important." }
 ```
 
+## Additional Resources
+
+<!-- Drafted by Claude (the page had no resource links). Waleed: check the picks and wording. -->
+
+```figure
+kind: cards
+columns: 2
+cards:
+  - { symbol: clipboard, title: "[Data Ethics Framework (UK Government)](https://www.gov.uk/government/publications/data-ethics-framework)", text: "Questions a team works through when planning a data project, from purpose to accountability." }
+  - { symbol: user, title: "[Introduction to Web Accessibility (W3C)](https://www.w3.org/WAI/fundamentals/accessibility-intro/)", text: "What accessibility means, who it helps and where to start." }
+  - { symbol: servers, title: "[Cloud security guidance (NCSC)](https://www.ncsc.gov.uk/collection/cloud)", text: "How to judge whether a cloud service can protect your data." }
+  - { symbol: heart, title: "[Ethics and governance of AI for health (WHO)](https://www.who.int/publications/i/item/9789240029200)", text: "Six principles for using AI safely in healthcare." }
+```
+
 ## References
 
 1. Association for Computing Machinery, "[ACM Code of Ethics and Professional Conduct](https://www.acm.org/code-of-ethics)," 2018.

@@ -23,11 +23,12 @@ imagine:
   doc. The CTO sits two desks away and also does support.
 - What do you ship first? Who do you ask? What are those options actually worth?
 racer_profile:
-  photo: PLACEHOLDER
-  name: PLACEHOLDER
-  role: engineer, [Startup]
-  quote: 'PLACEHOLDER: what do you wish you had known before joining an early-stage startup?'
+  photo: /people/ciaran-lynch.png
+  name: Ciaran Lynch
+  role: Founding engineer, Dezzi Inc
+  quote: "It's a very different kind of environment. You cover a much broader scope, with bigger responsibilities and much more independence. This comes with less oversight and fewer people to fall back on, so it helps to have confidence in yourself. At the end of the day, you have the freedom to solve a problem your way while working with people who respect you and see you as an equal."
   consent: Written consent needed before publishing (brief rule).
+  linkedin: https://www.linkedin.com/in/ciaran-lynch-2b952232a/
 checkpoint_icons:
 - icon: shop
   title: Commercialisation for founding engineers
