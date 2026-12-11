@@ -146,9 +146,9 @@ billion with no one checking the founder."*
 kind: cards
 columns: 3
 cards:
-  - { symbol: ear, title: "[Transparency International Ireland](https://www.transparency.ie)", text: "Anti-corruption guidance and the Speak Up helpline." }
-  - { symbol: scales, title: "[Criminal Justice (Corruption Offences) Act 2018](https://www.irishstatutebook.ie/eli/2018/act/9/enacted/en/html)", text: "The Act itself, on the Irish Statute Book." }
-  - { symbol: briefcase, title: "[Corporate Enforcement Authority (Ireland)](https://cea.gov.ie)", text: "Guidance on directors' duties." }
-  - { symbol: warn, title: "[Bribery Act 2010 guidance](https://www.gov.uk/government/publications/bribery-act-2010-guidance)", text: "UK Ministry of Justice guidance on \"adequate procedures\"." }
-  - { symbol: books, title: "[Institute of Directors Ireland](https://www.iodireland.ie)", text: "Governance resources for small companies." }
+  - { symbol: ear, title: "[Transparency International Ireland](https://www.transparency.ie)", text: "Anti-corruption guidance and the Speak Up helpline.", cite: 'Transparency International Ireland, "Transparency International Ireland." Accessed: Nov. 16, 2026. [Online]. Available: [https://www.transparency.ie](https://www.transparency.ie)' }
+  - { symbol: scales, title: "[Criminal Justice (Corruption Offences) Act 2018](https://www.irishstatutebook.ie/eli/2018/act/9/enacted/en/html)", text: "The Act itself, on the Irish Statute Book.", cite: '*Criminal Justice (Corruption Offences) Act 2018*, No. 9 of 2018 (Ireland). Accessed: Nov. 16, 2026. [Online]. Available: [https://www.irishstatutebook.ie/eli/2018/act/9/enacted/en/html](https://www.irishstatutebook.ie/eli/2018/act/9/enacted/en/html)' }
+  - { symbol: briefcase, title: "[Corporate Enforcement Authority (Ireland)](https://cea.gov.ie)", text: "Guidance on directors' duties.", cite: 'Corporate Enforcement Authority, "Corporate Enforcement Authority (Ireland)." Accessed: Nov. 13, 2026. [Online]. Available: [https://cea.gov.ie](https://cea.gov.ie)' }
+  - { symbol: warn, title: "[Bribery Act 2010 guidance](https://www.gov.uk/government/publications/bribery-act-2010-guidance)", text: "UK Ministry of Justice guidance on \"adequate procedures\".", cite: 'U.K. Ministry of Justice, "The Bribery Act 2010: Guidance," Ministry of Justice, London, U.K., Mar. 2011. Accessed: Nov. 16, 2026. [Online]. Available: [https://www.gov.uk/government/publications/bribery-act-2010-guidance](https://www.gov.uk/government/publications/bribery-act-2010-guidance)' }
+  - { symbol: books, title: "[Institute of Directors Ireland](https://www.iodireland.ie)", text: "Governance resources for small companies.", cite: 'Institute of Directors Ireland, "Institute of Directors Ireland." Accessed: Nov. 18, 2026. [Online]. Available: [https://www.iodireland.ie](https://www.iodireland.ie)' }
 ```

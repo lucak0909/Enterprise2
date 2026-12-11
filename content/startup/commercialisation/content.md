@@ -211,17 +211,17 @@ cards:
 kind: cards
 columns: 2
 cards:
-  - { symbol: thought, title: "[The Product-Minded Software Engineer](https://blog.pragmaticengineer.com/the-product-minded-engineer/)", text: "Gergely Orosz." }
-  - { symbol: thought, title: "[Do Things That Don't Scale](https://paulgraham.com/ds.html)", text: "Paul Graham." }
-  - { symbol: notebook, title: "[Why the Lean Start-Up Changes Everything](https://hbr.org/2013/05/why-the-lean-start-up-changes-everything)", text: "Steve Blank, *Harvard Business Review*." }
-  - { symbol: books, title: "[TechIreland](https://techireland.org/)", text: "Look up a startup's funding and team before your interview." }
+  - { symbol: thought, title: "[The Product-Minded Software Engineer](https://blog.pragmaticengineer.com/the-product-minded-engineer/)", text: "Gergely Orosz.", cite: 'G. Orosz, "The product-minded software engineer," *The Pragmatic Engineer*, 2019. Accessed: Nov. 16, 2026. [Online]. Available: [https://blog.pragmaticengineer.com/the-product-minded-engineer/](https://blog.pragmaticengineer.com/the-product-minded-engineer/)' }
+  - { symbol: thought, title: "[Do Things That Don't Scale](https://paulgraham.com/ds.html)", text: "Paul Graham.", cite: 'P. Graham, "Do things that don''t scale," Jul. 2013. Accessed: Nov. 15, 2026. [Online]. Available: [https://paulgraham.com/ds.html](https://paulgraham.com/ds.html)' }
+  - { symbol: notebook, title: "[Why the Lean Start-Up Changes Everything](https://hbr.org/2013/05/why-the-lean-start-up-changes-everything)", text: "Steve Blank, *Harvard Business Review*.", cite: 'S. Blank, "Why the lean start-up changes everything," *Harvard Business Review*, vol. 91, no. 5, pp. 63–72, May 2013. Accessed: Nov. 16, 2026. [Online]. Available: [https://hbr.org/2013/05/why-the-lean-start-up-changes-everything](https://hbr.org/2013/05/why-the-lean-start-up-changes-everything)' }
+  - { symbol: books, title: "[TechIreland](https://techireland.org/)", text: "Look up a startup's funding and team before your interview.", cite: 'TechIreland, "TechIreland." Accessed: Nov. 18, 2026. [Online]. Available: [https://techireland.org/](https://techireland.org/)' }
 ```
 
 ## References
 
-1. E. Griffith, "[Why startups fail, according to their founders](https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/)," *Fortune*, Sep. 25, 2014.
-2. A. Camuffo, A. Cordova, A. Gambardella and C. Spina, "[A scientific approach to entrepreneurial decision making: evidence from a randomized control trial](https://doi.org/10.1287/mnsc.2018.3249)," *Management Science*, vol. 66, no. 2, pp. 564–586, 2020.
+1. E. Griffith, "Why startups fail, according to their founders," *Fortune*, Sep. 25, 2014. Accessed: Nov. 10, 2026. [Online]. Available: <https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/>
+2. A. Camuffo, A. Cordova, A. Gambardella, and C. Spina, "A scientific approach to entrepreneurial decision making: Evidence from a randomized control trial," *Management Science*, vol. 66, no. 2, pp. 564–586, 2020, doi: [10.1287/mnsc.2018.3249](https://doi.org/10.1287/mnsc.2018.3249).
 3. E. M. Rogers, *Diffusion of Innovations*. New York, NY, USA: Free Press, 1962.
 4. G. A. Moore, *Crossing the Chasm*. New York, NY, USA: HarperBusiness, 1991.
-5. R. Fitzpatrick, *The Mom Test*. 2013. [Summary](https://mtlynch.io/book-reports/the-mom-test/).
-6. Forbes Technology Council, "[What 20 successful tech founders learned from startup mistakes](https://www.forbes.com/councils/forbestechcouncil/2025/08/08/what-20-successful-tech-founders-learned-from-startup-mistakes/)," *Forbes*, Aug. 8, 2025.
+5. R. Fitzpatrick, *The Mom Test: How to Talk to Customers and Learn If Your Business Is a Good Idea When Everyone Is Lying to You*. Scotts Valley, CA, USA: CreateSpace, 2013.
+6. Forbes Technology Council, "What 20 successful tech founders learned from startup mistakes," *Forbes*, Aug. 8, 2025. Accessed: Nov. 18, 2026. [Online]. Available: <https://www.forbes.com/councils/forbestechcouncil/2025/08/08/what-20-successful-tech-founders-learned-from-startup-mistakes/>

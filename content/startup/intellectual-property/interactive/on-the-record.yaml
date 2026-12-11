@@ -101,19 +101,19 @@ scenes:
         picture: cafe-leak
         set: [method-out, chart-out]
         say: "Using the chart crop (two labelled markers)."
-        feedback: "The code isn’t the only thing that shows the method. The labelled markers show when the prototype takes its calibration measurements. That timing reveals part of the method the team is keeping confidential. Check what the image communicates before approving it for publication. [European Patent Convention, Article 54](https://www.epo.org/en/legal/epc/2020/a54.html)"
+        feedback: "The code isn’t the only thing that shows the method. The labelled markers show when the prototype takes its calibration measurements. That timing reveals part of the method the team is keeping confidential. Check what the image communicates before approving it for publication (European Patent Convention, Art. 54)."
       - id: q4-b
         label: "Offer the approved screenshot or ask the team to review a replacement before the magazine uses it."
         picture: cafe-safe
         effects: { good: 1 }
         say: "Use the approved screenshot. Any other image: the team reviews it first."
-        feedback: "Right. The labelled markers show when the prototype takes its calibration measurements. That timing reveals part of the method the team is keeping confidential. Check what the image communicates before approving it for publication. [European Patent Convention, Article 54](https://www.epo.org/en/legal/epc/2020/a54.html)"
+        feedback: "Right. The labelled markers show when the prototype takes its calibration measurements. That timing reveals part of the method the team is keeping confidential. Check what the image communicates before approving it for publication (European Patent Convention, Art. 54)."
       - id: q4-c
         label: "Approve the crop if they remove the company logo and credit it as an illustration."
         picture: cafe-leak
         set: [method-out, chart-out]
         say: "Chart crop OK without the logo. Credit: illustration."
-        feedback: "Taking the logo off doesn’t take the markers off. The labelled markers show when the prototype takes its calibration measurements. That timing reveals part of the method the team is keeping confidential. Check what the image communicates before approving it for publication. [European Patent Convention, Article 54](https://www.epo.org/en/legal/epc/2020/a54.html)"
+        feedback: "Taking the logo off doesn’t take the markers off. The labelled markers show when the prototype takes its calibration measurements. That timing reveals part of the method the team is keeping confidential. Check what the image communicates before approving it for publication (European Patent Convention, Art. 54)."
 
 endings:
   - id: method-out
@@ -121,7 +121,7 @@ endings:
     when: { flag: method-out }
     text:
       - "The article explains how the calibration works. It’s public now. The team hasn’t filed."
-      - "Public disclosure before filing can affect novelty. Tell the team straight away. [European Patent Convention, Article 54](https://www.epo.org/en/legal/epc/2020/a54.html)"
+      - "Public disclosure before filing can affect novelty. Tell the team straight away (European Patent Convention, Art. 54)."
   - id: file-out
     title: "“Dublin start-up helps technicians find weak batteries”"
     when: { flag: file-out }

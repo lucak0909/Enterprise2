@@ -154,23 +154,23 @@ what you had in mind.
 kind: cards
 columns: 3
 cards:
-  - { symbol: books, title: "[The Scrum Guide](https://scrumguides.org/scrum-guide.html)", text: "The official, 13-page definition of Scrum." }
+  - { symbol: books, title: "[The Scrum Guide](https://scrumguides.org/scrum-guide.html)", text: "The official, 13-page definition of Scrum.", cite: 'K. Schwaber and J. Sutherland, "The Scrum guide," Nov. 2020. Accessed: Nov. 12, 2026. [Online]. Available: [https://scrumguides.org/scrum-guide.html](https://scrumguides.org/scrum-guide.html)' }
   - { symbol: clipboard, title: "[Manifesto for Agile Software Development](https://agilemanifesto.org/)", text: "The four values and twelve principles." }
   - { symbol: scales, title: "[GAO-14-694: HealthCare.gov](https://www.gao.gov/products/gao-14-694)", text: "The full report behind the case study." }
   - { symbol: thought, title: "[Spotify's Failed #SquadGoals](https://www.jeremiahlee.com/posts/failed-squad-goals/)", text: "Why copying another company's org chart doesn't work." }
-  - { symbol: notebook, title: "*The Mythical Man-Month*", text: "Frederick Brooks (1975). Recommended by John Savage." }
+  - { symbol: notebook, title: "*The Mythical Man-Month*", text: "Frederick Brooks (1975). Recommended by John Savage.", cite: 'F. P. Brooks, Jr., *The Mythical Man-Month: Essays on Software Engineering*. Reading, MA, USA: Addison-Wesley, 1975.' }
 ```
 
 ## References
 
-1. W. W. Royce, "[Managing the development of large software systems](https://www.praxisframework.org/files/royce1970.pdf)," in *Proc. IEEE WESCON*, 1970, pp. 1–9.
-2. K. Beck et al., "[Manifesto for Agile Software Development](https://agilemanifesto.org/)," 2001.
-3. Scaled Agile, "[Planning Interval](https://framework.scaledagile.com/planning-interval)," *SAFe Framework*.
-4. H. Kniberg and A. Ivarsson, "[Scaling Agile @ Spotify with tribes, squads, chapters & guilds](https://blog.crisp.se/wp-content/uploads/2012/11/SpotifyScaling.pdf)," Crisp, 2012.
-5. J. Lee, "[Spotify's failed #SquadGoals](https://www.jeremiahlee.com/posts/failed-squad-goals/)," 2020.
-6. D. Kahneman and A. Tversky, "Intuitive prediction: biases and corrective procedures," *TIMS Studies in Management Science*, vol. 12, pp. 313–327, 1979.
+1. W. W. Royce, "Managing the development of large software systems," in *Proc. IEEE WESCON*, Los Angeles, CA, USA, Aug. 1970, pp. 1–9. Accessed: Nov. 16, 2026. [Online]. Available: <https://www.praxisframework.org/files/royce1970.pdf>
+2. K. Beck et al., "Manifesto for Agile Software Development," 2001. Accessed: Nov. 15, 2026. [Online]. Available: <https://agilemanifesto.org/>
+3. Scaled Agile, Inc., "Planning interval," *SAFe Framework*. Accessed: Nov. 18, 2026. [Online]. Available: <https://framework.scaledagile.com/planning-interval>
+4. H. Kniberg and A. Ivarsson, "Scaling Agile @ Spotify with tribes, squads, chapters & guilds," Crisp, Stockholm, Sweden, 2012. Accessed: Nov. 16, 2026. [Online]. Available: <https://blog.crisp.se/wp-content/uploads/2012/11/SpotifyScaling.pdf>
+5. J. Lee, "Spotify's failed #SquadGoals," 2020. Accessed: Nov. 17, 2026. [Online]. Available: <https://www.jeremiahlee.com/posts/failed-squad-goals/>
+6. D. Kahneman and A. Tversky, "Intuitive prediction: Biases and corrective procedures," *TIMS Studies in Management Science*, vol. 12, pp. 313–327, 1979.
 7. B. W. Boehm, *Software Engineering Economics*. Englewood Cliffs, NJ, USA: Prentice-Hall, 1981.
 8. S. McConnell, *Software Estimation: Demystifying the Black Art*. Redmond, WA, USA: Microsoft Press, 2006.
-9. F. P. Brooks, *The Mythical Man-Month: Essays on Software Engineering*. Reading, MA, USA: Addison-Wesley, 1975.
-10. U.S. Department of Health and Human Services, Office of Inspector General, "[HealthCare.gov: CMS management of the federal marketplace: an OIG case study](https://oig.hhs.gov/oei/reports/oei-06-14-00350.pdf)," OEI-06-14-00350, Feb. 2016.
-11. U.S. Government Accountability Office, "[Healthcare.gov: ineffective planning and oversight practices underscore the need for improved contract management](https://www.gao.gov/products/gao-14-694)," GAO-14-694, Jul. 2014.
+9. F. P. Brooks, Jr., *The Mythical Man-Month: Essays on Software Engineering*. Reading, MA, USA: Addison-Wesley, 1975.
+10. U.S. Department of Health and Human Services, Office of Inspector General, "HealthCare.gov: CMS management of the federal marketplace: An OIG case study," HHS OIG, Washington, DC, USA, Rep. OEI-06-14-00350, Feb. 2016. Accessed: Nov. 14, 2026. [Online]. Available: <https://oig.hhs.gov/oei/reports/oei-06-14-00350.pdf>
+11. U.S. Government Accountability Office, "Healthcare.gov: Ineffective planning and oversight practices underscore the need for improved contract management," GAO, Washington, DC, USA, Rep. GAO-14-694, Jul. 2014. Accessed: Nov. 18, 2026. [Online]. Available: <https://www.gao.gov/products/gao-14-694>

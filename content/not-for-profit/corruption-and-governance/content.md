@@ -228,51 +228,33 @@ columns: 2
 cards:
   - { symbol: clipboard, title: "[Charities Governance Code](https://www.charitiesregulator.ie/en/information-for-charities/charities-governance-code)", text: "The standards Irish charities must meet, with a checklist." }
   - { symbol: books, title: "[Focus on insider fraud in charities](https://www.gov.uk/government/publications/focus-on-insider-fraud-in-charities/focus-on-insider-fraud-research-report)", text: "The Charity Commission's research on how and why insider fraud happens." }
-  - { symbol: flag, title: "[Red Flags in Public Procurement](https://open-contracting.org/redflags)", text: "How to detect corruption risks in data, with indicators you can build into software." }
+  - { symbol: flag, title: "[Red Flags in Public Procurement](https://open-contracting.org/redflags)", text: "How to detect corruption risks in data, with indicators you can build into software.", cite: 'Open Contracting Partnership, "Red flags in public procurement: A guide to using data to detect and mitigate risks," Open Contracting Partnership, 2024. Accessed: Nov. 9, 2026. [Online]. Available: [https://open-contracting.org/redflags](https://open-contracting.org/redflags)' }
   - { symbol: scales, title: "[Criminal Justice (Corruption Offences) Act 2018](https://www.irishstatutebook.ie/eli/2018/act/9/enacted/en)", text: "The full text of Ireland's anti-corruption law, on the Irish Statute Book." }
 ```
 
 
 ## References
 
-1. Transparency International, "[What is corruption?][ti]"
-2. UK Fundraising, "[Irish charity controversy reduces income by 50 percent][crc]," Jun. 26, 2014.
-3. Irish Examiner, "[Charities Regulator received 681 complaints about charities operating in Ireland last year][ie-2025]," Jul. 20, 2026.
-4. Law Society Gazette, "[Governance issues linger at some charities][lsg-2026]," Jul. 2026.
-5. QIDN, "[Charities Regulator's annual report highlights pattern of trustees not in control of their charity][qidn]."
-6. Charity Commission for England and Wales, "[Focus on insider fraud: research report][cc-insider]," Apr. 26, 2018.
-7. Charities Regulator, "[Charities Governance Code][code]."
-8. Charities Regulator, "[Charities Regulator launches guide to help charity trustees manage conflicts of interest][cr-coi]," May 2018.
-9. [*Criminal Justice (Corruption Offences) Act 2018*][cjcoa], No. 9 of 2018 (Ireland).
-10. Legal 500, "[Anti-corruption legislation passed][l500]," Jun. 19, 2018.
-11. Department of Justice, "[Minister Flanagan announces commencement of Criminal Justice (Corruption Offences) Act 2018][govie-cjcoa]," gov.ie, Jul. 30, 2018.
-12. U.S. Department of Justice, "[Former Twitter employee sentenced to 42 months in federal prison for acting as a foreign agent][doj-twitter]," press release, Dec. 2022.
-13. The Record, "[Man who bribed AT&T employees to install malware on the company's network gets 12 years in prison][record-att]," Dec. 13, 2022.
-14. Association of Government Accountants, "[The fraud triangle][aga]."
-15. Association of Certified Fraud Examiners, "[Occupational fraud 2024: a report to the nations][acfe]," 2024.
-16. Workplace Relations Commission, "[Important information for employers about new obligations under the Protected Disclosures (Amendment) Act 2022][wrc]."
-17. RTÉ News, "[Interim report raises concerns over Console][rte-audit]," Jun. 28, 2016.
-18. RTÉ Prime Time, "[Console: the inside story of a con that shook the nation][rte-video]," Feb. 22, 2024.
+1. Transparency International, "What is corruption?" Accessed: Nov. 15, 2026. [Online]. Available: <https://www.transparency.org/en/what-is-corruption>
+2. "Irish charity controversy reduces income by 50 percent," *UK Fundraising*, Jun. 26, 2014. Accessed: Nov. 18, 2026. [Online]. Available: <https://fundraising.co.uk/?p=205309>
+3. "Charities Regulator received 681 complaints about charities operating in Ireland last year," *Irish Examiner*, Jul. 20, 2026. Accessed: Nov. 12, 2026. [Online]. Available: <https://www.irishexaminer.com/news/arid-41882842.html>
+4. "Governance issues linger at some charities," *Law Society Gazette*, Jul. 2026. Accessed: Nov. 18, 2026. [Online]. Available: <https://production.lawsociety.ie/gazette/top-stories/2026/july/governance-issues-linger-at-some-charities/>
+5. "Charities Regulator's annual report highlights pattern of trustees not in control of their charity," *QIDN*. Accessed: Nov. 18, 2026. [Online]. Available: <https://qidn.ie/?p=3095>
+6. Charity Commission for England and Wales, "Focus on insider fraud: Research report," Charity Commission, London, U.K., Apr. 26, 2018. Accessed: Nov. 18, 2026. [Online]. Available: <https://www.gov.uk/government/publications/focus-on-insider-fraud-in-charities/focus-on-insider-fraud-research-report>
+7. Charities Regulator, *Charities Governance Code*. Dublin, Ireland: Charities Regulator, 2018. Accessed: Nov. 11, 2026. [Online]. Available: <https://www.charitiesregulator.ie/en/information-for-charities/charities-governance-code>
+8. Charities Regulator, "Charities Regulator launches guide to help charity trustees manage conflicts of interest," press release, May 2018. Accessed: Nov. 17, 2026. [Online]. Available: <https://www.charitiesregulator.ie/ga/faisn%C3%A9is-don-phobal/%C3%A1r-nuacht/2018/may/charities-regulator-launches-guide-to-help-charity-trustees-manage-conflicts-of-interest>
+9. *Criminal Justice (Corruption Offences) Act 2018*, No. 9 of 2018 (Ireland). Accessed: Nov. 16, 2026. [Online]. Available: <https://www.irishstatutebook.ie/eli/2018/act/9/enacted/en>
+10. "Anti-corruption legislation passed," *Legal 500*, Jun. 19, 2018. Accessed: Nov. 18, 2026. [Online]. Available: <https://www.legal500.com/intelligence/ireland/criminal-law/anti-corruption-legislation-passed>
+11. Department of Justice (Ireland), "Minister Flanagan announces commencement of Criminal Justice (Corruption Offences) Act 2018," press release, Jul. 30, 2018. Accessed: Nov. 14, 2026. [Online]. Available: <https://www.gov.ie/en/department-of-justice-home-affairs-and-migration/press-releases/minister-flanagan-announces-commencement-of-criminal-justice-corruption-offences-act-2018/>
+12. U.S. Department of Justice, "Former Twitter employee sentenced to 42 months in federal prison for acting as a foreign agent," press release, Dec. 2022. Accessed: Nov. 15, 2026. [Online]. Available: <https://www.justice.gov/opa/pr/former-twitter-employee-sentenced-42-months-federal-prison-acting-foreign-agent>
+13. "Man who bribed AT&T employees to install malware on the company's network gets 12 years in prison," *The Record*, Dec. 13, 2022. Accessed: Nov. 18, 2026. [Online]. Available: <https://therecord.media/man-who-bribed-att-employees-to-install-malware-on-the-companys-network-gets-12-years-in-prison/>
+14. Association of Government Accountants, "The fraud triangle." Accessed: Nov. 12, 2026. [Online]. Available: <https://www.agacgfm.org/resource/the-fraud-triangle/>
+15. Association of Certified Fraud Examiners, "Occupational fraud 2024: A report to the nations," ACFE, Austin, TX, USA, 2024. Accessed: Nov. 15, 2026. [Online]. Available: <https://legacy.acfe.com/report-to-the-nations/2024/>
+16. Workplace Relations Commission, "Important information for employers about new obligations under the Protected Disclosures (Amendment) Act 2022." Accessed: Nov. 16, 2026. [Online]. Available: <https://workplacerelations.ie/en/what_you_should_know/employer-obligations/protection-of-whistleblowers/new-obligations-under-the-protected-disclosures-amendment-act-2022/>
+17. "Interim report raises concerns over Console," *RTÉ News*, Jun. 28, 2016. Accessed: Nov. 13, 2026. [Online]. Available: <https://www.rte.ie/news/2016/0628/798832-console-investigations>
+18. RTÉ Prime Time, *Console: The Inside Story of a Con That Shook the Nation*. (Feb. 22, 2024). Accessed: Nov. 9, 2026. [Online Video]. Available: <https://www.rte.ie/news/primetime/2024/0222/1433824-console-inside-story/>
 
-<!-- Reference link definitions used throughout the page. -->
 
-[ti]: https://www.transparency.org/en/what-is-corruption
-[crc]: https://fundraising.co.uk/?p=205309
-[ie-2025]: https://www.irishexaminer.com/news/arid-41882842.html
-[lsg-2026]: https://production.lawsociety.ie/gazette/top-stories/2026/july/governance-issues-linger-at-some-charities/
-[qidn]: https://qidn.ie/?p=3095
-[cc-insider]: https://www.gov.uk/government/publications/focus-on-insider-fraud-in-charities/focus-on-insider-fraud-research-report
 [code]: https://www.charitiesregulator.ie/en/information-for-charities/charities-governance-code
-[cr-coi]: https://www.charitiesregulator.ie/ga/faisnéis-don-phobal/ár-nuacht/2018/may/charities-regulator-launches-guide-to-help-charity-trustees-manage-conflicts-of-interest
 [cjcoa]: https://www.irishstatutebook.ie/eli/2018/act/9/enacted/en
-[l500]: https://www.legal500.com/intelligence/ireland/criminal-law/anti-corruption-legislation-passed
-[govie-cjcoa]: https://www.gov.ie/en/department-of-justice-home-affairs-and-migration/press-releases/minister-flanagan-announces-commencement-of-criminal-justice-corruption-offences-act-2018/
-[doj-twitter]: https://www.justice.gov/opa/pr/former-twitter-employee-sentenced-42-months-federal-prison-acting-foreign-agent
-[record-att]: https://therecord.media/man-who-bribed-att-employees-to-install-malware-on-the-companys-network-gets-12-years-in-prison/
-[aga]: https://www.agacgfm.org/resource/the-fraud-triangle/
-[acfe]: https://legacy.acfe.com/report-to-the-nations/2024/
-[wrc]: https://workplacerelations.ie/en/what_you_should_know/employer-obligations/protection-of-whistleblowers/new-obligations-under-the-protected-disclosures-amendment-act-2022/
-[rte-audit]: https://www.rte.ie/news/2016/0628/798832-console-investigations
-[rte-video]: https://www.rte.ie/news/primetime/2024/0222/1433824-console-inside-story/
-[ocp]: https://open-contracting.org/redflags
  

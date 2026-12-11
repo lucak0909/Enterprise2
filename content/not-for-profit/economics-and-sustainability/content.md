@@ -213,12 +213,12 @@ cards:
   - { symbol: notebook, title: "[Open Source Initiative: The Open Source Definition](https://opensource.org/osd)", text: "Clarifies that open source describes licence and distribution conditions, not an organisation's profit status." }
 ```
 
-### References
+## References
 
-1. Charities Regulator, "[What is a charity?](https://www.charitiesregulator.ie/media/eqvh32ky/what-is-a-charity-rev-001.pdf)"
-2. Open Source Initiative, "[The Open Source Definition](https://opensource.org/osd)," version 1.9, 2007.
-3. S. Guan, S. Tian and G. Deng, "[Revenue diversification or revenue concentration? Impact on financial health of social enterprises](https://doi.org/10.1080/14719037.2020.1865439)," *Public Management Review*, vol. 23, no. 5, pp. 754–774, 2021.
-4. Charities Regulator, "[Guidance on charity reserves](https://www.charitiesregulator.ie/media/1919/guidance-on-charity-reserves-final.pdf)."
-5. S. Klein, S. Schneider and P. Spieth, "[How to stay on the road? A business model perspective on mission drift in social purpose organizations](https://doi.org/10.1016/j.jbusres.2020.01.053)," *Journal of Business Research*, vol. 125, pp. 658–671, 2021.
-6. Wikimedia Foundation, "[Key reports](https://wikimediafoundation.org/who-we-are/reports/)."
-7. Wikimedia Foundation Board of Trustees, "[Resolution: Approving the Wikimedia Foundation 2024–2025 Annual Plan and Budget](https://foundation.wikimedia.org/wiki/Resolution:Approving_the_Wikimedia_Foundation_2024-2025_Annual_Plan_and_Budget)," Jun. 20, 2024.
+1. Charities Regulator, "What is a charity?" Accessed: Nov. 15, 2026. [Online]. Available: <https://www.charitiesregulator.ie/media/eqvh32ky/what-is-a-charity-rev-001.pdf>
+2. Open Source Initiative, "The open source definition," version 1.9, 2007. Accessed: Nov. 18, 2026. [Online]. Available: <https://opensource.org/osd>
+3. S. Guan, S. Tian, and G. Deng, "Revenue diversification or revenue concentration? Impact on financial health of social enterprises," *Public Management Review*, vol. 23, no. 5, pp. 754–774, 2021, doi: [10.1080/14719037.2020.1865439](https://doi.org/10.1080/14719037.2020.1865439).
+4. Charities Regulator, "Guidance on charity reserves," Charities Regulator, Dublin, Ireland. Accessed: Nov. 17, 2026. [Online]. Available: <https://www.charitiesregulator.ie/media/1919/guidance-on-charity-reserves-final.pdf>
+5. S. Klein, S. Schneider, and P. Spieth, "How to stay on the road? A business model perspective on mission drift in social purpose organizations," *Journal of Business Research*, vol. 125, pp. 658–671, 2021, doi: [10.1016/j.jbusres.2020.01.053](https://doi.org/10.1016/j.jbusres.2020.01.053).
+6. Wikimedia Foundation, "Key reports." Accessed: Nov. 15, 2026. [Online]. Available: <https://wikimediafoundation.org/who-we-are/reports/>
+7. Wikimedia Foundation Board of Trustees, "Resolution: Approving the Wikimedia Foundation 2024–2025 annual plan and budget," Jun. 20, 2024. Accessed: Nov. 17, 2026. [Online]. Available: <https://foundation.wikimedia.org/wiki/Resolution:Approving_the_Wikimedia_Foundation_2024-2025_Annual_Plan_and_Budget>

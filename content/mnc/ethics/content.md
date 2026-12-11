@@ -231,12 +231,12 @@ columns: 3
 cards:
   - { symbol: scales, title: "[IEEE/ACM Software Engineering Code of Ethics](https://www.computer.org/education/code-of-ethics)", text: "Principles to help engineers make responsible decisions." }
   - { symbol: thought, title: "[Microsoft: Learning from Tay's introduction](https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/)", text: "Microsoft's explanation of the chatbot case." }
-  - { symbol: shield, title: "[NIST AI Risk Management Framework](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)", text: "A guide to identifying and managing risks in AI systems." }
+  - { symbol: shield, title: "[NIST AI Risk Management Framework](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)", text: "A guide to identifying and managing risks in AI systems.", cite: 'National Institute of Standards and Technology, "AI risk management framework: Core functions," NIST AI Resource Center, 2023. Accessed: Nov. 16, 2026. [Online]. Available: [https://airc.nist.gov/airmf-resources/airmf/5-sec-core/](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)' }
 ```
 
 ## References
 
-1. IEEE Computer Society and Association for Computing Machinery, [*Software Engineering Code of Ethics and Professional Practice*](https://www.computer.org/education/code-of-ethics).
-2. P. Lee, "[Learning from Tay's introduction](https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/)," *Official Microsoft Blog*, Mar. 25, 2016.
+1. IEEE Computer Society and Association for Computing Machinery, *Software Engineering Code of Ethics and Professional Practice*, version 5.2, 1999. Accessed: Nov. 18, 2026. [Online]. Available: <https://www.computer.org/education/code-of-ethics>
+2. P. Lee, "Learning from Tay's introduction," *Official Microsoft Blog*, Mar. 25, 2016. Accessed: Nov. 15, 2026. [Online]. Available: <https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/>
 
 <!-- Further reading, not cited on the page, so it is in Additional Resources only: National Institute of Standards and Technology (2023) AI Risk Management Framework: Core functions, https://airc.nist.gov/airmf-resources/airmf/5-sec-core/ -->

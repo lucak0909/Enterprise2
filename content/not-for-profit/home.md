@@ -97,9 +97,9 @@ Optional: anything else worth reading or watching, e.g. a short list of links:
 kind: cards
 columns: 3
 cards:
-  - { symbol: play, title: "[The way we think about charity is dead wrong](https://www.ted.com/talks/dan_pallotta_the_way_we_think_about_charity_is_dead_wrong)", text: "Dan Pallotta (TED, 2013): why judging charities by how little they spend, not by what they achieve, holds them back." }
-  - { symbol: clipboard, title: "[Principles for Digital Development](https://digitalprinciples.org/)", text: "Nine principles NGOs (non-governmental organisations) and funders use to build technology with and for the people it serves, from designing for inclusion to people-first data practices." }
-  - { symbol: talk, title: "[The Wheel](https://www.wheel.ie/)", text: "Ireland's national association of charities and community groups, with a jobs board, training and guidance on running a not-for-profit." }
+  - { symbol: play, title: "[The way we think about charity is dead wrong](https://www.ted.com/talks/dan_pallotta_the_way_we_think_about_charity_is_dead_wrong)", text: "Dan Pallotta (TED, 2013): why judging charities by how little they spend, not by what they achieve, holds them back.", cite: 'D. Pallotta, *The Way We Think About Charity Is Dead Wrong*. (2013). TED. Accessed: Dec. 5, 2026. [Online Video]. Available: [https://www.ted.com/talks/dan_pallotta_the_way_we_think_about_charity_is_dead_wrong](https://www.ted.com/talks/dan_pallotta_the_way_we_think_about_charity_is_dead_wrong)' }
+  - { symbol: clipboard, title: "[Principles for Digital Development](https://digitalprinciples.org/)", text: "Nine principles NGOs (non-governmental organisations) and funders use to build technology with and for the people it serves, from designing for inclusion to people-first data practices.", cite: '"Principles for digital development." Accessed: Dec. 8, 2026. [Online]. Available: [https://digitalprinciples.org/](https://digitalprinciples.org/)' }
+  - { symbol: talk, title: "[The Wheel](https://www.wheel.ie/)", text: "Ireland's national association of charities and community groups, with a jobs board, training and guidance on running a not-for-profit.", cite: 'The Wheel, "The Wheel." Accessed: Dec. 2, 2026. [Online]. Available: [https://www.wheel.ie/](https://www.wheel.ie/)' }
 ```
 
 <!-- 8. Sources: see world.yaml (sources:). Cite them in world.yaml text as [1], [2], ... -->

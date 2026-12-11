@@ -68,7 +68,7 @@ kind: cards
 columns: 2
 cards:
   - { symbol: notebook, title: "Lesson", text: "Draft a one-page agreement signed at the start. This should cover equity, vesting and IP. In Snapchat's case this would have made ownership far clearer and likely avoided a long, costly lawsuit." }
-  - { symbol: play, title: "Watch", text: "[How Much Equity to Give Your Cofounder — Michael Seibel, Y Combinator](https://www.youtube.com/watch?v=9NhEBVPlJs4) (~9 min). Why near-equal splits are usually right, and why vesting with a cliff is your main safety net if a co-founder leaves." }
+  - { symbol: play, title: "Watch", text: "[How Much Equity to Give Your Cofounder — Michael Seibel, Y Combinator](https://www.youtube.com/watch?v=9NhEBVPlJs4) (~9 min). Why near-equal splits are usually right, and why vesting with a cliff is your main safety net if a co-founder leaves.", cite: 'M. Seibel, *How Much Equity to Give Your Cofounder*. Y Combinator. Accessed: Nov. 13, 2026. [Online Video]. Available: [https://www.youtube.com/watch?v=9NhEBVPlJs4](https://www.youtube.com/watch?v=9NhEBVPlJs4)' }
 ```
 
 <!-- Sources: TechCrunch (Feb & Jul 2013, Feb 2017), Bloomberg (Sep 2014), CNBC (Feb 2017).
@@ -159,9 +159,9 @@ Ending line: *"Snapchat settled for $157.5M because none of this was signed."*
 kind: cards
 columns: 3
 cards:
-  - { symbol: books, title: "[Y Combinator Startup Library](https://www.ycombinator.com/library)", text: "Co-founder and equity guides." }
-  - { symbol: notebook, title: "*The Founder's Dilemmas*", text: "Noam Wasserman (Princeton University Press, 2012)." }
-  - { symbol: calendar, title: "[Carta](https://carta.com/learn/)", text: "Guide to vesting schedules and cliffs." }
-  - { symbol: talk, title: "[Local Enterprise Office (Ireland)](https://www.localenterprise.ie)", text: "Free advice for early-stage founders." }
-  - { symbol: briefcase, title: "[Companies Registration Office (CRO)](https://cro.ie)", text: "Registering an Irish company." }
+  - { symbol: books, title: "[Y Combinator Startup Library](https://www.ycombinator.com/library)", text: "Co-founder and equity guides.", cite: 'Y Combinator, "Startup library." Accessed: Nov. 11, 2026. [Online]. Available: [https://www.ycombinator.com/library](https://www.ycombinator.com/library)' }
+  - { symbol: notebook, title: "*The Founder's Dilemmas*", text: "Noam Wasserman (Princeton University Press, 2012).", cite: 'N. Wasserman, *The Founder''s Dilemmas: Anticipating and Avoiding the Pitfalls That Can Sink a Startup*. Princeton, NJ, USA: Princeton Univ. Press, 2012.' }
+  - { symbol: calendar, title: "[Carta](https://carta.com/learn/)", text: "Guide to vesting schedules and cliffs.", cite: 'Carta, "Carta learn." Accessed: Nov. 9, 2026. [Online]. Available: [https://carta.com/learn/](https://carta.com/learn/)' }
+  - { symbol: talk, title: "[Local Enterprise Office (Ireland)](https://www.localenterprise.ie)", text: "Free advice for early-stage founders.", cite: 'Local Enterprise Office, "Local Enterprise Office (Ireland)." Accessed: Nov. 17, 2026. [Online]. Available: [https://www.localenterprise.ie](https://www.localenterprise.ie)' }
+  - { symbol: briefcase, title: "[Companies Registration Office (CRO)](https://cro.ie)", text: "Registering an Irish company.", cite: 'Companies Registration Office, "Companies Registration Office (CRO)." Accessed: Nov. 13, 2026. [Online]. Available: [https://cro.ie](https://cro.ie)' }
 ```

@@ -36,6 +36,23 @@ describe("source collector", () => {
     expect(list.join("")).not.toContain("opens in a new tab</a> (");
   });
 
+  it("lists a card with a cite by its cite, wherever the card is", async () => {
+    const page = [
+      "## Case Study",
+      "",
+      "```figure",
+      "kind: cards",
+      "cards:",
+      "  - { symbol: play, title: Watch, text: \"[A talk](https://youtu.be/x)\", cite: 'A. Speaker, *A Talk*. Accessed: Nov. 9, 2026. [Online Video]. Available: [https://youtu.be/x](https://youtu.be/x)' }",
+      "```",
+    ].join("\n");
+    const { html } = await renderMarkdown(page);
+    const entries = new SourceCollector().addPage(html).entries();
+    expect(entries).toHaveLength(1);
+    expect(entries[0]?.kind).toBe("resources");
+    expect(entries[0]?.html).toContain("A. Speaker, <em>A Talk</em>.");
+  });
+
   it("treats a DOI the same however it is linked", () => {
     expect(urlKey("https://pubsonline.informs.org/doi/10.1287/mnsc.2018.3249")).toBe(urlKey("https://doi.org/10.1287/MNSC.2018.3249/"));
     expect(urlKey("https://www.a.com/b/#c")).toBe(urlKey("http://a.com/b"));

@@ -204,22 +204,12 @@ cards:
 
 ## References
 
-1. European Parliament and Council of the European Union, "[Regulation (EU) 2016/679 (General Data Protection Regulation)][gdpr]," *Official Journal of the European Union*, vol. L119, pp. 1–88, May 2016.
-2. [*Data Protection Act 2018*][dpa-31], No. 7 of 2018 (Ireland).
-3. [*European Communities (Electronic Communications Networks and Services) (Privacy and Electronic Communications) Regulations 2011*][eprivacy], S.I. No. 336 of 2011 (Ireland).
-4. Civil Society, "[ICO fines RSPCA and British Heart Foundation after Daily Mail exposé][rspca]," 2016.
-5. Data Protection Commission, "[Breach notification][dpc-breach]."
-6. Health Research Board, "[Health Research Regulations 2018][hrb]."
-7. Charity Times, "[ICO fines charity £25,000 for failing to keep hundreds of users' data safe][mermaids-ct]," 2023.
-8. Data Protection Commission, "[Inquiry into MOVE (Men Overcoming Violence) Ireland][move-dpc]."
-9. Inside Privacy, "[ICO rules UK hospital-DeepMind trial failed to comply with UK data protection law][royal-free]," Jul. 4, 2017.
-
-[gdpr]: https://eur-lex.europa.eu/eli/reg/2016/679/oj
-[dpa-31]: https://www.irishstatutebook.ie/eli/2018/act/7/section/31/enacted/en/html
-[eprivacy]: https://www.irishstatutebook.ie/eli/2011/si/336/made/en/print
-[rspca]: https://civilsociety.co.uk/news/ico-fines-rspca-and-british-heart-foundation-after-daily-mail-expose.html
-[dpc-breach]: https://www.dataprotection.ie/organisations/know-your-obligations/breach-notification
-[hrb]: https://www.hrb.ie/funding/gdpr-guidance-for-researchers/health-research-regulations-2018/
-[mermaids-ct]: https://www.charitytimes.com/ct/ICO-fines-charity-25000-for-failing-to-keep-hundreds-of-users-data-safe.php
-[move-dpc]: https://dataprotection.ie/en/dpc-guidance/decisions/inquiry-move-men-overcoming-violence-ireland
-[royal-free]: https://www.insideprivacy.com/health-privacy/uk-hospital-deepmind-trial-failed-to-comply-with-uk-data-protection-law/
+1. European Parliament and Council of the European Union, *Regulation (EU) 2016/679 (General Data Protection Regulation)*, Official Journal of the European Union, vol. L 119, pp. 1–88, May 4, 2016. Accessed: Nov. 15, 2026. [Online]. Available: <https://eur-lex.europa.eu/eli/reg/2016/679/oj>
+2. *Data Protection Act 2018*, No. 7 of 2018 (Ireland). Accessed: Nov. 17, 2026. [Online]. Available: <https://www.irishstatutebook.ie/eli/2018/act/7/section/31/enacted/en/html>
+3. *European Communities (Electronic Communications Networks and Services) (Privacy and Electronic Communications) Regulations 2011*, S.I. No. 336 of 2011 (Ireland). Accessed: Nov. 15, 2026. [Online]. Available: <https://www.irishstatutebook.ie/eli/2011/si/336/made/en/print>
+4. "ICO fines RSPCA and British Heart Foundation after Daily Mail exposé," *Civil Society*, 2016. Accessed: Nov. 12, 2026. [Online]. Available: <https://civilsociety.co.uk/news/ico-fines-rspca-and-british-heart-foundation-after-daily-mail-expose.html>
+5. Data Protection Commission, "Breach notification." Accessed: Nov. 17, 2026. [Online]. Available: <https://www.dataprotection.ie/organisations/know-your-obligations/breach-notification>
+6. Health Research Board, "Health Research Regulations 2018." Accessed: Nov. 17, 2026. [Online]. Available: <https://www.hrb.ie/funding/gdpr-guidance-for-researchers/health-research-regulations-2018/>
+7. "ICO fines charity £25,000 for failing to keep hundreds of users' data safe," *Charity Times*, 2023. Accessed: Nov. 18, 2026. [Online]. Available: <https://www.charitytimes.com/ct/ICO-fines-charity-25000-for-failing-to-keep-hundreds-of-users-data-safe.php>
+8. Data Protection Commission, "Inquiry into MOVE (Men Overcoming Violence) Ireland." Accessed: Nov. 12, 2026. [Online]. Available: <https://dataprotection.ie/en/dpc-guidance/decisions/inquiry-move-men-overcoming-violence-ireland>
+9. "ICO rules UK hospital-DeepMind trial failed to comply with UK data protection law," *Inside Privacy*, Jul. 4, 2017. Accessed: Nov. 12, 2026. [Online]. Available: <https://www.insideprivacy.com/health-privacy/uk-hospital-deepmind-trial-failed-to-comply-with-uk-data-protection-law/>

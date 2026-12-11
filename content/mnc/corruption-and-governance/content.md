@@ -232,27 +232,27 @@ One decision at a time, ending with Key Concept 6's four questions as a checklis
 kind: cards
 columns: 3
 cards:
-  - { symbol: gauge, title: "[Corruption Perceptions Index](https://www.transparency.org/en/cpi)", text: "Country scores to check before entering a market." }
-  - { symbol: flag, title: "[Red Flags in Public Procurement](https://www.open-contracting.org/resources/red-flags-in-public-procurement-a-guide-to-using-data-to-detect-and-mitigate-risks/)", text: "Detecting risk from tender data." }
-  - { symbol: play, title: "[Meet global corruption's hidden players](https://www.ted.com/talks/charmian_gooch_meet_global_corruption_s_hidden_players)", text: "A TED talk by a co-founder of Global Witness. She follows a president's son's mansions and sports cars back to the anonymous companies that hid the money." }
+  - { symbol: gauge, title: "[Corruption Perceptions Index](https://www.transparency.org/en/cpi)", text: "Country scores to check before entering a market.", cite: 'Transparency International, "Corruption perceptions index." Accessed: Nov. 13, 2026. [Online]. Available: [https://www.transparency.org/en/cpi](https://www.transparency.org/en/cpi)' }
+  - { symbol: flag, title: "[Red Flags in Public Procurement](https://www.open-contracting.org/resources/red-flags-in-public-procurement-a-guide-to-using-data-to-detect-and-mitigate-risks/)", text: "Detecting risk from tender data.", cite: 'Open Contracting Partnership, "Red flags in public procurement: A guide to using data to detect and mitigate risks," Open Contracting Partnership, 2024. Accessed: Nov. 15, 2026. [Online]. Available: [https://www.open-contracting.org/resources/red-flags-in-public-procurement-a-guide-to-using-data-to-detect-and-mitigate-risks/](https://www.open-contracting.org/resources/red-flags-in-public-procurement-a-guide-to-using-data-to-detect-and-mitigate-risks/)' }
+  - { symbol: play, title: "[Meet global corruption's hidden players](https://www.ted.com/talks/charmian_gooch_meet_global_corruption_s_hidden_players)", text: "A TED talk by a co-founder of Global Witness. She follows a president's son's mansions and sports cars back to the anonymous companies that hid the money.", cite: 'C. Gooch, *Meet Global Corruption''s Hidden Players*. (2013). TED. Accessed: Nov. 13, 2026. [Online Video]. Available: [https://www.ted.com/talks/charmian_gooch_meet_global_corruption_s_hidden_players](https://www.ted.com/talks/charmian_gooch_meet_global_corruption_s_hidden_players)' }
 ```
 
 ## References
 
 1. World Bank, *Helping Countries Combat Corruption: The Role of the World Bank*. Washington, DC, USA: World Bank, 1997.
-2. R. Gillanders, "Corruption: why it matters, what we can do about it," masterclass slides, Enterprise II, Immersive Software Engineering, University of Limerick, 2026.
-3. P. Mauro, "[Corruption and growth](https://doi.org/10.2307/2946696)," *Quarterly Journal of Economics*, vol. 110, no. 3, pp. 681–712, 1995.
-4. R. Fisman and J. Svensson, "[Are corruption and taxation really harmful to growth? Firm level evidence](https://doi.org/10.1016/j.jdeveco.2005.09.009)," *Journal of Development Economics*, vol. 83, no. 1, pp. 63–75, 2007.
-5. R. Fisman, "[Estimating the value of political connections](https://doi.org/10.1257/aer.91.4.1095)," *American Economic Review*, vol. 91, no. 4, pp. 1095–1102, 2001.
-6. D. Schoenherr, "[Political connections and allocative distortions](https://doi.org/10.1111/jofi.12751)," *Journal of Finance*, vol. 74, no. 2, pp. 543–586, 2019.
-7. N. Ambraseys and R. Bilham, "[Corruption kills](https://doi.org/10.1038/469153a)," *Nature*, vol. 469, pp. 153–155, 2011.
-8. R. Fisman and Y. Wang, "[The mortality cost of political connections](https://doi.org/10.1093/restud/rdv020)," *Review of Economic Studies*, vol. 82, no. 4, pp. 1346–1382, 2015.
-9. [*Foreign Corrupt Practices Act of 1977*](https://www.justice.gov/criminal/criminal-fraud/foreign-corrupt-practices-act), 15 U.S.C. §§ 78dd-1 et seq. and § 78m(b).
-10. [*Bribery Act 2010*](https://www.legislation.gov.uk/ukpga/2010/23), c. 23 (UK).
-11. [*Criminal Justice (Corruption Offences) Act 2018*](https://www.irishstatutebook.ie/eli/2018/act/9/enacted/en/html), No. 9 of 2018 (Ireland).
-12. B. A. Olken, "[Monitoring corruption: evidence from a field experiment in Indonesia](https://doi.org/10.1086/517935)," *Journal of Political Economy*, vol. 115, no. 2, pp. 200–249, 2007.
-13. K. Muralidharan, P. Niehaus and S. Sukhtankar, "[Building state capacity: evidence from biometric smartcards in India](https://doi.org/10.1257/aer.20141346)," *American Economic Review*, vol. 106, no. 10, pp. 2895–2929, 2016.
-14. K. Muralidharan, P. Niehaus and S. Sukhtankar, "[Identity verification standards in welfare programs: experimental evidence from India](https://doi.org/10.1162/rest_a_01296)," *Review of Economics and Statistics*, vol. 107, no. 2, pp. 372–392, 2025.
-15. U.S. Securities and Exchange Commission, "[SEC charges Siemens AG for engaging in worldwide bribery](https://www.sec.gov/newsroom/press-releases/2008-294-sec-charges-siemens-ag-engaging-worldwide-bribery)," press release 2008-294, Dec. 15, 2008.
+2. R. Gillanders, "Corruption: Why it matters, what we can do about it," presented at the Enterprise II Masterclass, Immersive Software Engineering, Univ. of Limerick, Limerick, Ireland, 2026.
+3. P. Mauro, "Corruption and growth," *Quarterly Journal of Economics*, vol. 110, no. 3, pp. 681–712, 1995, doi: [10.2307/2946696](https://doi.org/10.2307/2946696).
+4. R. Fisman and J. Svensson, "Are corruption and taxation really harmful to growth? Firm level evidence," *Journal of Development Economics*, vol. 83, no. 1, pp. 63–75, 2007, doi: [10.1016/j.jdeveco.2005.09.009](https://doi.org/10.1016/j.jdeveco.2005.09.009).
+5. R. Fisman, "Estimating the value of political connections," *American Economic Review*, vol. 91, no. 4, pp. 1095–1102, 2001, doi: [10.1257/aer.91.4.1095](https://doi.org/10.1257/aer.91.4.1095).
+6. D. Schoenherr, "Political connections and allocative distortions," *Journal of Finance*, vol. 74, no. 2, pp. 543–586, 2019, doi: [10.1111/jofi.12751](https://doi.org/10.1111/jofi.12751).
+7. N. Ambraseys and R. Bilham, "Corruption kills," *Nature*, vol. 469, pp. 153–155, 2011, doi: [10.1038/469153a](https://doi.org/10.1038/469153a).
+8. R. Fisman and Y. Wang, "The mortality cost of political connections," *Review of Economic Studies*, vol. 82, no. 4, pp. 1346–1382, 2015, doi: [10.1093/restud/rdv020](https://doi.org/10.1093/restud/rdv020).
+9. *Foreign Corrupt Practices Act of 1977*, 15 U.S.C. §§ 78dd-1 et seq. and § 78m(b) (USA). Accessed: Nov. 18, 2026. [Online]. Available: <https://www.justice.gov/criminal/criminal-fraud/foreign-corrupt-practices-act>
+10. *Bribery Act 2010*, c. 23 (UK). Accessed: Nov. 17, 2026. [Online]. Available: <https://www.legislation.gov.uk/ukpga/2010/23>
+11. *Criminal Justice (Corruption Offences) Act 2018*, No. 9 of 2018 (Ireland). Accessed: Nov. 16, 2026. [Online]. Available: <https://www.irishstatutebook.ie/eli/2018/act/9/enacted/en/html>
+12. B. A. Olken, "Monitoring corruption: Evidence from a field experiment in Indonesia," *Journal of Political Economy*, vol. 115, no. 2, pp. 200–249, 2007, doi: [10.1086/517935](https://doi.org/10.1086/517935).
+13. K. Muralidharan, P. Niehaus, and S. Sukhtankar, "Building state capacity: Evidence from biometric smartcards in India," *American Economic Review*, vol. 106, no. 10, pp. 2895–2929, 2016, doi: [10.1257/aer.20141346](https://doi.org/10.1257/aer.20141346).
+14. K. Muralidharan, P. Niehaus, and S. Sukhtankar, "Identity verification standards in welfare programs: Experimental evidence from India," *Review of Economics and Statistics*, vol. 107, no. 2, pp. 372–392, 2025, doi: [10.1162/rest_a_01296](https://doi.org/10.1162/rest_a_01296).
+15. U.S. Securities and Exchange Commission, "SEC charges Siemens AG for engaging in worldwide bribery," press release 2008-294, Dec. 15, 2008. Accessed: Nov. 16, 2026. [Online]. Available: <https://www.sec.gov/newsroom/press-releases/2008-294-sec-charges-siemens-ag-engaging-worldwide-bribery>
 
 <!-- Cited only in the old exercise kept in the Practice comment, and linked in Additional Resources: Open Contracting Partnership (2024) Red flags in public procurement: a guide to using data to detect and mitigate risks. -->

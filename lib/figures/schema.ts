@@ -73,7 +73,17 @@ const cards = base.extend({
   columns: z.number().int().min(2).max(5).default(2),
   cards: z
     .array(
-      z.object({ symbol: z.string(), title: z.string(), text: z.string(), label: z.string().optional(), more: z.string().optional() }).strict(),
+      z
+        .object({
+          symbol: z.string(),
+          title: z.string(),
+          text: z.string(),
+          label: z.string().optional(),
+          more: z.string().optional(),
+          /** The card's source as an IEEE reference, for the sources list on /about. Not shown on the card. */
+          cite: z.string().optional(),
+        })
+        .strict(),
     )
     .min(1),
 });

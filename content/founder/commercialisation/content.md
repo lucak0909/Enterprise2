@@ -118,7 +118,7 @@ kind: cards
 columns: 2
 cards:
   - { symbol: notebook, title: "Lesson", text: "Find a small group of people with a real problem and win them over one at a time." }
-  - { symbol: play, title: "Watch", text: "[How to Talk to Users (Eric Migicovsky, Y Combinator)](https://www.youtube.com/watch?v=MT4Ig2uqjTc) (~32 min). A practical script for interviewing users that draws on *The Mom Test*, plus the 40% check for product-market fit." }
+  - { symbol: play, title: "Watch", text: "[How to Talk to Users (Eric Migicovsky, Y Combinator)](https://www.youtube.com/watch?v=MT4Ig2uqjTc) (~32 min). A practical script for interviewing users that draws on *The Mom Test*, plus the 40% check for product-market fit.", cite: 'E. Migicovsky, *How to Talk to Users*. Y Combinator. Accessed: Nov. 16, 2026. [Online Video]. Available: [https://www.youtube.com/watch?v=MT4Ig2uqjTc](https://www.youtube.com/watch?v=MT4Ig2uqjTc)' }
 ```
 
 <!-- Sources:
@@ -206,10 +206,10 @@ the card style from the Founders' Agreement Stress Test (Contract Negotiations t
 kind: cards
 columns: 3
 cards:
-  - { symbol: notebook, title: "*The Mom Test*", text: "Rob Fitzpatrick (2013): how to talk to customers without being lied to." }
-  - { symbol: thought, title: "[Do Things That Don't Scale](https://paulgraham.com/ds.html)", text: "Paul Graham (2013)." }
-  - { symbol: notebook, title: "*The Four Steps to the Epiphany*", text: "Steve Blank (2005): where customer development started." }
-  - { symbol: books, title: "[Y Combinator Startup Library](https://www.ycombinator.com/library)", text: "PMF, pricing and sales guides." }
-  - { symbol: coins, title: "[Enterprise Ireland](https://www.enterprise-ireland.com)", text: "New Frontiers and Pre-Seed Start Fund." }
-  - { symbol: proto, title: "[Knowledge Transfer Ireland](https://www.enterprise-ireland.com/en/kti)", text: "Commercialising university research." }
+  - { symbol: notebook, title: "*The Mom Test*", text: "Rob Fitzpatrick (2013): how to talk to customers without being lied to.", cite: 'R. Fitzpatrick, *The Mom Test: How to Talk to Customers and Learn If Your Business Is a Good Idea When Everyone Is Lying to You*. Scotts Valley, CA, USA: CreateSpace, 2013.' }
+  - { symbol: thought, title: "[Do Things That Don't Scale](https://paulgraham.com/ds.html)", text: "Paul Graham (2013).", cite: 'P. Graham, "Do things that don''t scale," Jul. 2013. Accessed: Nov. 14, 2026. [Online]. Available: [https://paulgraham.com/ds.html](https://paulgraham.com/ds.html)' }
+  - { symbol: notebook, title: "*The Four Steps to the Epiphany*", text: "Steve Blank (2005): where customer development started.", cite: 'S. G. Blank, *The Four Steps to the Epiphany*. Foster City, CA, USA: Cafepress.com, 2005.' }
+  - { symbol: books, title: "[Y Combinator Startup Library](https://www.ycombinator.com/library)", text: "PMF, pricing and sales guides.", cite: 'Y Combinator, "Startup library." Accessed: Nov. 16, 2026. [Online]. Available: [https://www.ycombinator.com/library](https://www.ycombinator.com/library)' }
+  - { symbol: coins, title: "[Enterprise Ireland](https://www.enterprise-ireland.com)", text: "New Frontiers and Pre-Seed Start Fund.", cite: 'Enterprise Ireland, "Enterprise Ireland." Accessed: Nov. 18, 2026. [Online]. Available: [https://www.enterprise-ireland.com](https://www.enterprise-ireland.com)' }
+  - { symbol: proto, title: "[Knowledge Transfer Ireland](https://www.enterprise-ireland.com/en/kti)", text: "Commercialising university research.", cite: 'Enterprise Ireland, "Knowledge Transfer Ireland." Accessed: Nov. 11, 2026. [Online]. Available: [https://www.enterprise-ireland.com/en/kti](https://www.enterprise-ireland.com/en/kti)' }
 ```

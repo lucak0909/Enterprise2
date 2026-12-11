@@ -179,9 +179,9 @@ cards:
 
 ## References
 
-1. Association for Computing Machinery, "[ACM Code of Ethics and Professional Conduct](https://www.acm.org/code-of-ethics)," 2018.
-2. Data Protection Commission, "[Data protection by design and by default](https://www.dataprotection.ie/en/organisations/know-your-obligations/data-protection-design-and-default)."
-3. Data Protection Commission, "[Data security guidance](https://www.dataprotection.ie/en/organisations/know-your-obligations/data-security-guidance)."
-4. European Parliament and Council of the European Union, "[Regulation (EU) 2016/679 (General Data Protection Regulation)](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng)," *Official Journal of the European Union*, vol. L119, pp. 1–88, May 2016.
-5. World Wide Web Consortium, "[Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/)," W3C Recommendation, Oct. 5, 2023.
-6. Health Service Executive, "[Conti cyber attack on the HSE: independent post incident review](https://about.hse.ie/publications/conti-cyber-attack-on-the-hse-independent-post-incident-review/)," 2021.
+1. Association for Computing Machinery, "ACM code of ethics and professional conduct," 2018. Accessed: Nov. 16, 2026. [Online]. Available: <https://www.acm.org/code-of-ethics>
+2. Data Protection Commission, "Data protection by design and by default." Accessed: Nov. 12, 2026. [Online]. Available: <https://www.dataprotection.ie/en/organisations/know-your-obligations/data-protection-design-and-default>
+3. Data Protection Commission, "Data security guidance." Accessed: Nov. 10, 2026. [Online]. Available: <https://www.dataprotection.ie/en/organisations/know-your-obligations/data-security-guidance>
+4. European Parliament and Council of the European Union, *Regulation (EU) 2016/679 (General Data Protection Regulation)*, Official Journal of the European Union, vol. L 119, pp. 1–88, May 4, 2016. Accessed: Nov. 17, 2026. [Online]. Available: <https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng>
+5. World Wide Web Consortium, "Web content accessibility guidelines (WCAG) 2.2," W3C Recommendation, Oct. 5, 2023. Accessed: Nov. 13, 2026. [Online]. Available: <https://www.w3.org/TR/WCAG22/>
+6. Health Service Executive, "Conti cyber attack on the HSE: Independent post incident review," Health Service Executive, Dublin, Ireland, Dec. 2021. Accessed: Nov. 11, 2026. [Online]. Available: <https://about.hse.ie/publications/conti-cyber-attack-on-the-hse-independent-post-incident-review/>

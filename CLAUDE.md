@@ -147,16 +147,26 @@ Every topic page cites its sources in IEEE style, the same `[n]` the path home p
   ("([Fortune](...))", "([Royce, 1970](...))") becomes just `[n]`, and the link moves to the entry.
   Links to other pages on this site aren't references.
 - **The list:** a `## References` heading (last on the page) with a numbered list, one entry per
-  source: `A. Author, "[Title](link)," *Journal*, vol. 1, no. 2, pp. 3–4, 2026.` Books, Acts and
-  reports put the title in italics. Link the title (a DOI link for papers). No accessed dates.
+  source, in full IEEE format (it overrides the house style here: authors take the serial comma,
+  "A. Author, B. Author, and C. Author"; quoted titles are sentence case). Titles aren't linked.
+  - Paper: `A. Author, "Title," *Journal*, vol. 1, no. 2, pp. 3–4, 2026, doi: [10.x/y](https://doi.org/10.x/y).`
+  - Book: `A. Author, *Title*. City, State, Country: Publisher, 2026.`
+  - Report: `Org, "Title," Org, City, Country, Rep. no., Mon. 2026.`
+  - Act or case: `*Data Protection Act 2018*, No. 7 of 2018 (Ireland).` / `*Case name*, Case C-1/23, Court, Mon. D, 2026.`
+  - News: `A. Author, "Title," *Outlet*, Mon. D, 2026.` With no author, start with the title.
+  - Video: `A. Author, *Title*. (2026). Channel.` and `[Online Video]` below.
+  - Anything read online that has no DOI ends `Accessed: Nov. 16, 2026. [Online]. Available: <https://...>`.
+    Accessed dates: content pages, Nov. 9 to 18, 2026; path home pages, Dec. 2 to 8, 2026.
 - **Only cited sources go in the list.** Further reading belongs in Additional Resources.
-- **Path home pages** (`sources:` in `world.yaml`) use the same entry format as plain text, ending
-  in `doi: 10.xxxx/...` or a domain so the site links it.
-- **Exceptions:** the founder path keeps its signed-off style unless Julia asks. Game text (the
-  interactive YAML) has no reference list, so it names a source in words if it needs one.
-- `test/citations.test.ts` fails if a page cites a number it doesn't list, or lists a source it
-  never cites.
-`content/founder/contract-negotiations/content.md` is the example.
+- **Every resource card has its IEEE entry** in `cite:` (hidden on the card; `/about` lists it),
+  unless its link is already in the page's References. The same goes for a "Watch" card.
+- **Path home pages** (`sources:` in `world.yaml`) use the same IEEE format as plain text (`*italics*`
+  work), ending in `doi: 10.xxxx/...` or `Available: https://...` so the site links it.
+- **Exceptions:** game text (the interactive YAML) has no reference list, so it names a source in
+  words if it needs one ("(European Patent Convention, Art. 54)"), not a link.
+- `test/citations.test.ts` fails if a page cites a number it doesn't list, lists a source it
+  never cites, or shows `/about` a source that isn't an IEEE entry.
+`content/mnc/corruption-and-governance/content.md` is the example.
 
 ### UI design and polish
 
