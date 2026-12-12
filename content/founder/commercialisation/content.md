@@ -75,7 +75,7 @@ cards:
   - symbol: gauge
     title: "3. Product-market fit (PMF)."
     text: >-
-      This is when people want your product without you having to push it on them. They keep using it, come back and tell their friends about it. A common way to check is the **Sean Ellis test**: ask users how they'd feel if they couldn't use your product anymore. If more than 40% say they'd be "very disappointed" that's a strong sign you're there. Sign-ups are nice to look at but whether people actually stay is what matters.
+      This is when people want your product without you having to push it on them. They keep using it, come back and tell their friends about it. A common way to check is the **Sean Ellis test**: ask users how they'd feel if they couldn't use your product anymore. If more than 40% say they'd be "very disappointed" that's a strong sign you're there [4]. Sign-ups are nice to look at but whether people actually stay is what matters.
   - symbol: till
     title: "4. Business model and pricing."
     text: >-
@@ -96,21 +96,21 @@ cards:
 ## Case Study
 
 **Stripe (2010 to now).** Patrick and John Collison grew up in Dromineer in Co.
-Tipperary and went to secondary school in Castletroy College in Limerick. Back in 2010,
+Tipperary [5] and went to secondary school in Castletroy College in Limerick [6]. Back in 2010,
 taking payments online meant weeks of paperwork with banks and integrations that were a
 pain to set up. Stripe picked a very specific beachhead, **developers**. It made
 accepting payments a matter of a few lines of code.
 
 Getting the first users was done completely by hand. Y Combinator calls what they did a
-**"Collison installation"** [4]. Most founders would say "we'll send you a link". The
+**"Collison installation"** [7]. Most founders would say "we'll send you a link". The
 brothers would ask for the person's laptop and set Stripe up for them there and then. It
 didn't scale at all, but it got people actually using Stripe and gave the brothers a
 direct line for feedback. In 2025 alone, businesses on Stripe took **$1.9 trillion** in
-payments from their customers [5].
+payments from their customers [8].
 
 *In contrast:* Quibi raised **$1.75 billion** before it launched in April 2020. About six months
-later it announced it was shutting down, because not enough people would pay for it [6].
-Its own founders admitted the idea might not have been strong enough. They scaled up
+later it announced it was shutting down, because not enough people would pay for it [9].
+Its own founders admitted the idea might not have been strong enough [10]. They scaled up
 before they'd checked that anyone actually wanted it.
 
 ```figure
@@ -118,12 +118,10 @@ kind: cards
 columns: 2
 cards:
   - { symbol: notebook, title: "Lesson", text: "Find a small group of people with a real problem and win them over one at a time." }
-  - { symbol: play, title: "Watch", text: "[How to Talk to Users (Eric Migicovsky, Y Combinator)](https://www.youtube.com/watch?v=MT4Ig2uqjTc) (~32 min). A practical script for interviewing users that draws on *The Mom Test*, plus the 40% check for product-market fit [7]." }
+  - { symbol: play, title: "Watch", text: "[How to Talk to Users (Eric Migicovsky, Y Combinator)](https://www.youtube.com/watch?v=MT4Ig2uqjTc) (~32 min). A practical script for interviewing users that draws on *The Mom Test*, plus the 40% check for product-market fit [11]." }
 ```
 
-<!-- Not yet cited (no source link): the Collisons' background (Irish Times; Wikipedia) and
-     Quibi's founders admitting the idea may not have been strong enough.
-     For the optional New Frontiers note above: New Frontiers TUS 2026 call (€15,000): https://tus.submit.com//show/87 -->
+<!-- For the optional New Frontiers note above: New Frontiers TUS 2026 call (€15,000): https://tus.submit.com//show/87 -->
 
 ## Put it into Practice
 
@@ -212,7 +210,11 @@ cards:
 1. E. Griffith, "Why startups fail, according to their founders," *Fortune*, Sep. 25, 2014. Accessed: Nov. 16, 2026. [Online]. Available: <https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/>
 2. S. Palmer-Derrien, "Startup founders give 12 reasons they think ventures fail. Here's why they actually do," *SmartCompany*, Aug. 2021. Accessed: Nov. 17, 2026. [Online]. Available: <https://www.smartcompany.com.au/startupsmart/analysis/startups-fail-founders-capital/>
 3. R. Fitzpatrick, *The Mom Test: How to Talk to Customers and Learn If Your Business Is a Good Idea When Everyone Is Lying to You*. Scotts Valley, CA, USA: CreateSpace, 2013.
-4. P. Graham, "Do things that don't scale," Jul. 2013. Accessed: Nov. 12, 2026. [Online]. Available: <https://paulgraham.com/ds.html>
-5. Stripe, "Stripe publishes 2025 annual letter and announces tender offer to provide liquidity to current and former employees," press release, Feb. 24, 2026. Accessed: Nov. 17, 2026. [Online]. Available: <https://stripe.com/newsroom/news/stripe-2025-update>
-6. A. García-Hodges, "Quibi is shutting down just months after launching," *NBC News*, Oct. 21, 2020. Accessed: Nov. 17, 2026. [Online]. Available: <https://www.nbcnews.com/news/all/quibi-shutting-down-just-months-after-launching-n1244215>
-7. E. Migicovsky, *How to Talk to Users*. Y Combinator. Accessed: Nov. 12, 2026. [Online Video]. Available: <https://www.youtube.com/watch?v=MT4Ig2uqjTc>
+4. R. Vohra, "How Superhuman built an engine to find product market fit," *First Round Review*, Nov. 12, 2018. Accessed: Nov. 16, 2026. [Online]. Available: <https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit>
+5. A. Vance, "How two brothers turned seven lines of code into a $9.2 billion startup," *Bloomberg Businessweek*, Aug. 1, 2017. Accessed: Nov. 18, 2026. [Online]. Available: <https://www.bloomberg.com/news/features/2017-08-01/how-two-brothers-turned-seven-lines-of-code-into-a-9-2-billion-startup>
+6. "Maths project wins Young Scientist," *RTÉ News*, Jan. 9, 2004. Accessed: Nov. 14, 2026. [Online]. Available: <https://www.rte.ie/news/2004/0109/scientist.html>
+7. P. Graham, "Do things that don't scale," Jul. 2013. Accessed: Nov. 12, 2026. [Online]. Available: <https://paulgraham.com/ds.html>
+8. Stripe, "Stripe publishes 2025 annual letter and announces tender offer to provide liquidity to current and former employees," press release, Feb. 24, 2026. Accessed: Nov. 17, 2026. [Online]. Available: <https://stripe.com/newsroom/news/stripe-2025-update>
+9. A. García-Hodges, "Quibi is shutting down just months after launching," *NBC News*, Oct. 21, 2020. Accessed: Nov. 17, 2026. [Online]. Available: <https://www.nbcnews.com/news/all/quibi-shutting-down-just-months-after-launching-n1244215>
+10. J. Katzenberg and M. Whitman, "An open letter from Quibi," *Medium*, Oct. 21, 2020. Accessed: Nov. 18, 2026. [Online]. Available: <https://quibi-hq.medium.com/an-open-letter-from-quibi-8af6b415377f>
+11. E. Migicovsky, *How to Talk to Users*. Y Combinator. Accessed: Nov. 12, 2026. [Online Video]. Available: <https://www.youtube.com/watch?v=MT4Ig2uqjTc>
