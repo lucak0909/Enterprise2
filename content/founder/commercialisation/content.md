@@ -34,9 +34,9 @@ actually matters is "will anyone pay for it?". Commercialisation is pretty much 
 between having a working prototype and having customers who keep paying you for it.
 This is exactly where a lot of technically strong startups quietly die. When CB Insights
 went through 101 startup post-mortems in 2014, the most common reason founders gave for the
-failure was **no market need** (42%). That basically means they built something nobody
+failure was **no market need** (42%) [1]. That basically means they built something nobody
 wanted. Their 2021 update still had a lack of market need near the top of causes of failure
-at 35%, just behind running out of cash. This section
+at 35%, just behind running out of cash [2]. This section
 covers how to test demand before you sink months into building, how to tell if you've
 actually found product-market fit and how to get your first few customers in the door.
 
@@ -67,7 +67,7 @@ cards:
   - symbol: talk
     title: "1. Problem before product."
     text: >-
-      Start with a problem that a specific group of people already faces, not a cool bit of tech you're trying to find a use for. The way you check this is with **customer discovery** interviews. Use *The Mom Test* as a guide. The idea is simple enough: listen a lot more than you talk and ask about their experiences, not your idea. If someone says "that sounds great!" they're just being nice to you. It isn't evidence.
+      Start with a problem that a specific group of people already faces, not a cool bit of tech you're trying to find a use for. The way you check this is with **customer discovery** interviews. Use *The Mom Test* as a guide [3]. The idea is simple enough: listen a lot more than you talk and ask about their experiences, not your idea. If someone says "that sounds great!" they're just being nice to you. It isn't evidence.
   - symbol: proto
     title: "2. Minimum viable product (MVP)."
     text: >-
@@ -102,14 +102,14 @@ pain to set up. Stripe picked a very specific beachhead, **developers**. It made
 accepting payments a matter of a few lines of code.
 
 Getting the first users was done completely by hand. Y Combinator calls what they did a
-**"Collison installation"**. Most founders would say "we'll send you a link". The
+**"Collison installation"** [4]. Most founders would say "we'll send you a link". The
 brothers would ask for the person's laptop and set Stripe up for them there and then. It
 didn't scale at all, but it got people actually using Stripe and gave the brothers a
 direct line for feedback. In 2025 alone, businesses on Stripe took **$1.9 trillion** in
-payments from their customers.
+payments from their customers [5].
 
 *In contrast:* Quibi raised **$1.75 billion** before it launched in April 2020. About six months
-later it announced it was shutting down, because not enough people would pay for it.
+later it announced it was shutting down, because not enough people would pay for it [6].
 Its own founders admitted the idea might not have been strong enough. They scaled up
 before they'd checked that anyone actually wanted it.
 
@@ -118,19 +118,12 @@ kind: cards
 columns: 2
 cards:
   - { symbol: notebook, title: "Lesson", text: "Find a small group of people with a real problem and win them over one at a time." }
-  - { symbol: play, title: "Watch", text: "[How to Talk to Users (Eric Migicovsky, Y Combinator)](https://www.youtube.com/watch?v=MT4Ig2uqjTc) (~32 min). A practical script for interviewing users that draws on *The Mom Test*, plus the 40% check for product-market fit.", cite: 'E. Migicovsky, *How to Talk to Users*. Y Combinator. Accessed: Nov. 16, 2026. [Online Video]. Available: [https://www.youtube.com/watch?v=MT4Ig2uqjTc](https://www.youtube.com/watch?v=MT4Ig2uqjTc)' }
+  - { symbol: play, title: "Watch", text: "[How to Talk to Users (Eric Migicovsky, Y Combinator)](https://www.youtube.com/watch?v=MT4Ig2uqjTc) (~32 min). A practical script for interviewing users that draws on *The Mom Test*, plus the 40% check for product-market fit [7]." }
 ```
 
-<!-- Sources:
-     Paul Graham, "Do Things That Don't Scale" (Jul 2013): https://paulgraham.com/ds.html
-     Stripe 2025 annual letter press release (Feb 2026): https://stripe.com/newsroom/news/stripe-2025-update
-     Collison background: Irish Times; Wikipedia (Patrick Collison, John Collison)
-     Quibi: NBC News / AP / Fortune (Oct 2020): https://www.nbcnews.com/news/all/quibi-shutting-down-just-months-after-launching-n1244215
-     CB Insights 42% figure (101 post-mortems, 2014): reported by Fortune, Sep 2014
-     https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders
-     CB Insights 2021 update (111 post-mortems, 38% cash / 35% no market need):
-     https://www.smartcompany.com.au/startupsmart/analysis/startups-fail-founders-capital/
-     New Frontiers TUS 2026 call (€15,000): https://tus.submit.com//show/87 -->
+<!-- Not yet cited (no source link): the Collisons' background (Irish Times; Wikipedia) and
+     Quibi's founders admitting the idea may not have been strong enough.
+     For the optional New Frontiers note above: New Frontiers TUS 2026 call (€15,000): https://tus.submit.com//show/87 -->
 
 ## Put it into Practice
 
@@ -213,3 +206,13 @@ cards:
   - { symbol: coins, title: "[Enterprise Ireland](https://www.enterprise-ireland.com)", text: "New Frontiers and Pre-Seed Start Fund.", cite: 'Enterprise Ireland, "Enterprise Ireland." Accessed: Nov. 18, 2026. [Online]. Available: [https://www.enterprise-ireland.com](https://www.enterprise-ireland.com)' }
   - { symbol: proto, title: "[Knowledge Transfer Ireland](https://www.enterprise-ireland.com/en/kti)", text: "Commercialising university research.", cite: 'Enterprise Ireland, "Knowledge Transfer Ireland." Accessed: Nov. 11, 2026. [Online]. Available: [https://www.enterprise-ireland.com/en/kti](https://www.enterprise-ireland.com/en/kti)' }
 ```
+
+## References
+
+1. E. Griffith, "Why startups fail, according to their founders," *Fortune*, Sep. 25, 2014. Accessed: Nov. 16, 2026. [Online]. Available: <https://fortune.com/2014/09/25/why-startups-fail-according-to-their-founders/>
+2. S. Palmer-Derrien, "Startup founders give 12 reasons they think ventures fail. Here's why they actually do," *SmartCompany*, Aug. 2021. Accessed: Nov. 17, 2026. [Online]. Available: <https://www.smartcompany.com.au/startupsmart/analysis/startups-fail-founders-capital/>
+3. R. Fitzpatrick, *The Mom Test: How to Talk to Customers and Learn If Your Business Is a Good Idea When Everyone Is Lying to You*. Scotts Valley, CA, USA: CreateSpace, 2013.
+4. P. Graham, "Do things that don't scale," Jul. 2013. Accessed: Nov. 12, 2026. [Online]. Available: <https://paulgraham.com/ds.html>
+5. Stripe, "Stripe publishes 2025 annual letter and announces tender offer to provide liquidity to current and former employees," press release, Feb. 24, 2026. Accessed: Nov. 17, 2026. [Online]. Available: <https://stripe.com/newsroom/news/stripe-2025-update>
+6. A. García-Hodges, "Quibi is shutting down just months after launching," *NBC News*, Oct. 21, 2020. Accessed: Nov. 17, 2026. [Online]. Available: <https://www.nbcnews.com/news/all/quibi-shutting-down-just-months-after-launching-n1244215>
+7. E. Migicovsky, *How to Talk to Users*. Y Combinator. Accessed: Nov. 12, 2026. [Online Video]. Available: <https://www.youtube.com/watch?v=MT4Ig2uqjTc>

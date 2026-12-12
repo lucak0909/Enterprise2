@@ -56,11 +56,11 @@ phases:
     text: ""
     tone: amber
     steps:
-      - { symbol: talk, title: "April 2011", text: "Stanford student Reggie Brown pitched Evan Spiegel the idea for a disappearing-photo app. Spiegel brought in Bobby Murphy to code it." }
-      - { symbol: door, title: "Four months later", text: "Brown says there was a verbal deal; the others denied it. Brown was locked out." }
-      - { symbol: scales, title: "He sued in 2013", text: "claiming he was a co-founder owed equity" }
-      - { symbol: briefcase, title: "2014", text: "Snapchat settled, crediting him with the original idea" }
-      - { symbol: coins, title: "Snap's 2017 IPO filing", text: "revealed the payout: $157.5 million", focus: "the payout" }
+      - { symbol: talk, title: "April 2011", text: "Stanford student Reggie Brown pitched Evan Spiegel the idea for a disappearing-photo app. Spiegel brought in Bobby Murphy to code it [1]." }
+      - { symbol: door, title: "Four months later", text: "Brown says there was a verbal deal; the others denied it. Brown was locked out [1]." }
+      - { symbol: scales, title: "He sued in 2013", text: "claiming he was a co-founder owed equity [1]" }
+      - { symbol: briefcase, title: "2014", text: "Snapchat settled, crediting him with the original idea [2]" }
+      - { symbol: coins, title: "Snap's 2017 IPO filing", text: "revealed the payout: $157.5 million [3]", focus: "the payout" }
 ```
 
 ```figure
@@ -68,13 +68,8 @@ kind: cards
 columns: 2
 cards:
   - { symbol: notebook, title: "Lesson", text: "Draft a one-page agreement signed at the start. This should cover equity, vesting and IP. In Snapchat's case this would have made ownership far clearer and likely avoided a long, costly lawsuit." }
-  - { symbol: play, title: "Watch", text: "[How Much Equity to Give Your Cofounder — Michael Seibel, Y Combinator](https://www.youtube.com/watch?v=9NhEBVPlJs4) (~9 min). Why near-equal splits are usually right, and why vesting with a cliff is your main safety net if a co-founder leaves.", cite: 'M. Seibel, *How Much Equity to Give Your Cofounder*. Y Combinator. Accessed: Nov. 13, 2026. [Online Video]. Available: [https://www.youtube.com/watch?v=9NhEBVPlJs4](https://www.youtube.com/watch?v=9NhEBVPlJs4)' }
+  - { symbol: play, title: "Watch", text: "[How Much Equity to Give Your Cofounder — Michael Seibel, Y Combinator](https://www.youtube.com/watch?v=9NhEBVPlJs4) (~9 min). Why near-equal splits are usually right, and why vesting with a cliff is your main safety net if a co-founder leaves [4]." }
 ```
-
-<!-- Sources: TechCrunch (Feb & Jul 2013, Feb 2017), Bloomberg (Sep 2014), CNBC (Feb 2017).
-     https://techcrunch.com/2013/07/31/spiegel-murphy-say-alleged-snapchat-co-founder-never-had-equity
-     https://www.bloomberg.com/news/articles/2014-09-09/snapchat-settles-reggie-brown-suit-credits-him-with-original-idea
-     https://techcrunch.com/2017/02/02/snapchat-reggie-brown/-->
 
 ## Put it into Practice
 
@@ -165,3 +160,10 @@ cards:
   - { symbol: talk, title: "[Local Enterprise Office (Ireland)](https://www.localenterprise.ie)", text: "Free advice for early-stage founders.", cite: 'Local Enterprise Office, "Local Enterprise Office (Ireland)." Accessed: Nov. 17, 2026. [Online]. Available: [https://www.localenterprise.ie](https://www.localenterprise.ie)' }
   - { symbol: briefcase, title: "[Companies Registration Office (CRO)](https://cro.ie)", text: "Registering an Irish company.", cite: 'Companies Registration Office, "Companies Registration Office (CRO)." Accessed: Nov. 13, 2026. [Online]. Available: [https://cro.ie](https://cro.ie)' }
 ```
+
+## References
+
+1. B. Gallagher, "Evan Spiegel and Bobby Murphy say alleged Snapchat co-founder never had equity," *TechCrunch*, Jul. 31, 2013. Accessed: Nov. 15, 2026. [Online]. Available: <https://techcrunch.com/2013/07/31/spiegel-murphy-say-alleged-snapchat-co-founder-never-had-equity>
+2. "Snapchat settles Reggie Brown suit, credits him with original idea," *Bloomberg*, Sep. 9, 2014. Accessed: Nov. 17, 2026. [Online]. Available: <https://www.bloomberg.com/news/articles/2014-09-09/snapchat-settles-reggie-brown-suit-credits-him-with-original-idea>
+3. I. Lunden, "Snapchat paid Reggie Brown $157.5M to settle his 'ousted founder' lawsuit," *TechCrunch*, Feb. 2, 2017. Accessed: Nov. 12, 2026. [Online]. Available: <https://techcrunch.com/2017/02/02/snapchat-reggie-brown/>
+4. M. Seibel, *How Much Equity to Give Your Cofounder*. Y Combinator. Accessed: Nov. 18, 2026. [Online Video]. Available: <https://www.youtube.com/watch?v=9NhEBVPlJs4>
