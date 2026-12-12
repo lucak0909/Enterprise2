@@ -17,7 +17,7 @@ alt: "Pixel art: a founder's desk at dusk. On the whiteboard, a pie chart of who
 
 Most software engineers treat finance as something to hand off to a CFO (Chief Financial Officer) once the product works. As a founder, that mindset will kill your company. Finance is the operating system of your business. If you do not understand how cash flows, how equity dilutes and how markets price future growth, you can build great software and still run out of money or lose control of what you built.
 
-Peter Thiel argues in *Zero to One* that startups exist to create something genuinely new rather than copy what already works. Yet creating value for users does nothing for you unless your company captures a piece of it as durable profit. Paul Graham looks at the same problem in more practical terms with one brutal question: are you **Default Alive or Default Dead**? In other words, on your current spending and real revenue growth, will you reach profitability before your bank account hits zero?
+Peter Thiel argues in *Zero to One* that startups exist to create something genuinely new rather than copy what already works [1]. Yet creating value for users does nothing for you unless your company captures a piece of it as durable profit. Paul Graham looks at the same problem in more practical terms with one brutal question: are you **Default Alive or Default Dead** [2]? In other words, on your current spending and real revenue growth, will you reach profitability before your bank account hits zero?
 
 Whether you bootstrap, use non-dilutive grants (grants that don't cost you any ownership) or raise venture capital, combining Thiel's long-term monopoly thinking with Graham's cash-survival discipline gives you a clear decision framework. You build for a ten-year moat while managing cash like the market could freeze tomorrow.
 
@@ -26,10 +26,10 @@ Whether you bootstrap, use non-dilutive grants (grants that don't cost you any o
 ## Key Concepts
 
 ### 1. Value Capture vs. Competition
-In a crowded market, competition eats your profits. If you build an undifferentiated SaaS tool or a thin wrapper around someone else's API, you end up competing on price and spending every spare dollar on customer acquisition. Thiel's core rule is that **capitalism and competition are opposites**. Your goal as a founder is to escape competition through proprietary technology, network effects, economies of scale or brand. Only a business with a real moat (something competitors can't easily copy) generates the margins needed to fund long-term R&D instead of fighting for daily survival.
+In a crowded market, competition eats your profits. If you build an undifferentiated SaaS tool or a thin wrapper around someone else's API, you end up competing on price and spending every spare dollar on customer acquisition. Thiel's core rule is that **capitalism and competition are opposites** [1]. Your goal as a founder is to escape competition through proprietary technology, network effects, economies of scale or brand. Only a business with a real moat (something competitors can't easily copy) generates the margins needed to fund long-term R&D instead of fighting for daily survival [1].
 
 ### 2. Long-Horizon Value
-A company's value today is simply the total cash it will generate over its lifetime, adjusted for the risk that it fails along the way. A local restaurant makes steady cash in years one through three. A high-growth tech startup usually loses money early on while building infrastructure and capturing a market. That means 75% to 85% of its value sits 10 to 15 years in the future. 
+A company's value today is simply the total cash it will generate over its lifetime, adjusted for the risk that it fails along the way. A local restaurant makes steady cash in years one through three. A high-growth tech startup usually loses money early on while building infrastructure and capturing a market. That means most of its value comes 10 to 15 years in the future. Thiel projected that 75% of PayPal's value would come from profits in 2011 and beyond [1].
 
 For a founder, this explains why early-stage valuations look disconnected from current revenue. It also highlights your main job: reducing existential risk. If you run out of cash in year two, all of that future value drops to zero.
 
@@ -51,12 +51,12 @@ cards:
     text: "Cash in the bank divided by monthly net burn."
 ```
 
-A classic founder trap is confusing top-line revenue with gross profit (revenue minus the direct cost of delivering it). If your compute or API costs are higher than what you charge, every new user accelerates your death. If your current growth rate lets gross profit overtake expenses before cash runs out, you are **Default Alive**. If not, you are **Default Dead**. You need to cut burn, raise prices or pivot before you hit what Graham calls the **Fatal Pinch** (low runway, slow growth and no time left to fix the product).
+A classic founder trap is confusing top-line revenue with gross profit (revenue minus the direct cost of delivering it). If your compute or API costs are higher than what you charge, every new user accelerates your death. If your current growth rate lets gross profit overtake expenses before cash runs out, you are **Default Alive**. If not, you are **Default Dead** [2]. You need to cut burn, raise prices or pivot before you hit what Graham calls the **Fatal Pinch** [3] (low runway, slow growth and no time left to fix the product).
 
 ### 4. Choosing Your Capital Path
 Venture capital is not the default path for every startup. Early customer revenue, bootstrapping and non-dilutive grants let you build leverage without giving up ownership. 
 
-If you do raise VC, understand the **Power Law**. Most startups in a VC fund fail, so investors need one or two 100x winners to return the entire fund. As Marc Andreessen points out, modern tech winners can capture massive global markets, which justifies big upfront bets. Just know the trade-off: taking VC money means you are signing up to swing for a massive outcome, not a comfortable, steady business.
+If you do raise VC, understand the **Power Law**. Most startups in a VC fund fail, so investors need one or two 100x winners to return the entire fund [1]. Modern tech winners can capture huge global markets, which is why investors make big upfront bets. Just know the trade-off: taking VC money means you are signing up to swing for a massive outcome, not a comfortable, steady business.
 
 ### 5. Cap Tables, SAFEs and Dilution
 ```figure
@@ -69,13 +69,13 @@ phases:
     steps:
       - symbol: coin
         title: "Pre-Money + Investment = Post-Money"
-        text: "If you raise $2M at an $8M pre-money valuation, your post-money valuation is $10M and the investor owns 20% ($2M / $10M)."
+        text: "If you raise $2M at an $8M pre-money valuation, your post-money valuation is $10M and the investor owns 20% ($2M / $10M) [4]."
       - symbol: shield
         title: "Post-Money SAFE"
-        text: "A Simple Agreement for Future Equity: the standard early-stage contract. Instead of setting a share price today, the investor buys the right to a fixed percentage of your company at your next priced round, protected by a maximum price called a **Valuation Cap**."
+        text: "A Simple Agreement for Future Equity: the standard early-stage contract. Instead of setting a share price today, the investor buys the right to a fixed percentage of your company at your next priced round, protected by a maximum price called a **Valuation Cap** [4]."
       - symbol: founders
         title: "Dilution"
-        text: "Every funding round and every employee option pool (usually 10% to 15% set aside for hires) shrinks your ownership percentage. Do not obsess over keeping 100% of a tiny pie. Do not chase a vanity valuation with bad terms. Only take dilution when the money helps you grow the pie much faster than your slice shrinks."
+        text: "Every funding round and every employee option pool (usually 10% to 15% set aside for hires [5]) shrinks your ownership percentage. Do not obsess over keeping 100% of a tiny pie. Do not chase a vanity valuation with bad terms. Only take dilution when the money helps you grow the pie much faster than your slice shrinks."
 ```
 
 ---
@@ -83,16 +83,16 @@ phases:
 ## Case Study
 
 **PayPal in the Dot-Com Bust**
-In early 2000, PayPal was burning cash fast, paying $10 to $20 referral bonuses while losing money on credit card fees and fraud. When the market crashed in March 2000, funding dried up overnight. Competitors died because they were Default Dead with no path to positive unit economics (making money on each customer).
+In early 2000, PayPal was burning cash fast, paying $10 to $20 referral bonuses while losing money on credit card fees and fraud [1]. When the market crashed in March 2000 [6], funding dried up overnight. Competitors died because they were Default Dead with no path to positive unit economics (making money on each customer).
 
-PayPal survived and later sold to eBay for $1.5B because the founders made two disciplined moves:
-1. **Fixed unit economics immediately:** They raised a $100M cushion right before the crash, then broke down every transaction to its core costs. By pushing users from expensive credit cards to bank transfers (ACH) and adding merchant fees, they turned negative margins positive.
-2. **Locked in a monopoly:** While rivals pulled back, PayPal dominated eBay payments, hitting roughly 70% market share on the platform. Buyers needed PayPal because sellers required it, creating a network effect no competitor could break.
+PayPal survived and later sold to eBay for $1.5B [9] because the founders made two disciplined moves:
+1. **Fixed unit economics immediately:** They raised a $100M cushion right before the crash [1], then broke down every transaction to its core costs. By pushing users from expensive credit cards to bank transfers (ACH) and adding merchant fees, they turned negative margins positive [7].
+2. **Locked in a monopoly:** While rivals pulled back, PayPal dominated eBay payments. About 70% of eBay auctions accepted PayPal [8]. Buyers needed PayPal because sellers required it, creating a network effect no competitor could break.
 
 **The 2026 Parallel: AI Wrappers vs. Frontier Labs**
 The exact same split is playing out in AI today:
 * **The Wrapper Trap:** Thousands of AI startups launched as thin UI layers over third-party APIs. Even with fast early revenue, they suffer from high token costs, low switching costs and brutal price competition. When growth slows, they hit the Fatal Pinch.
-* **The Long-Horizon Bet:** Frontier labs like Anthropic and OpenAI burn billions of dollars a year on compute and research while raising at massive valuations. Investors back these numbers using Thiel's long-horizon logic. They are betting that proprietary models, deep enterprise integration and developer lock-in will eventually produce decades of high-margin, monopolistic cash flow once training costs stabilise relative to usage.
+* **The Long-Horizon Bet:** Frontier labs like Anthropic and OpenAI burn billions of dollars a year on compute and research [10], [11] while raising at massive valuations. Investors back these numbers using Thiel's long-horizon logic. They are betting that proprietary models, deep enterprise integration and developer lock-in will eventually produce decades of high-margin, monopolistic cash flow once training costs stabilise relative to usage.
 
 ---
 
@@ -193,8 +193,23 @@ kind: cards
 columns: 3
 cards:
   - { symbol: notebook, title: "*Zero to One*", text: "Peter Thiel & Blake Masters (2014). Specifically Chapters 3 (*All Happy Companies Are Different*), 4 (*The Ideology of Competition*), 5 (*Last Mover Advantage*) and 6 (*You Are Not a Lottery Ticket*).", cite: 'P. Thiel and B. Masters, *Zero to One: Notes on Startups, or How to Build the Future*. New York, NY, USA: Crown Business, 2014.' }
-  - { symbol: thought, title: "[Default Alive or Default Dead?](https://paulgraham.com/aord.html)", text: "Paul Graham (2015). Essential reading on calculating startup survival trajectories and avoiding premature hiring before product-market fit.", cite: 'P. Graham, "Default alive or default dead?" Oct. 2015. Accessed: Nov. 15, 2026. [Online]. Available: [https://paulgraham.com/aord.html](https://paulgraham.com/aord.html)' }
-  - { symbol: books, title: "*The PMARCA Guide to Startups* & *The Case for Scaling Venture*", text: "Marc Andreessen (a16z). Deep dives into Product-Market Fit (\"The Only Thing That Matters\"), the \"Idea Maze\" and why modern category winners require scaled capital deployment.", cite: 'M. Andreessen, "The Pmarca guide to startups," *Pmarca Blog*, 2007.' }
+  - { symbol: thought, title: "[Default Alive or Default Dead?](https://paulgraham.com/aord.html)", text: "Paul Graham (2015). Essential reading on calculating startup survival trajectories and avoiding premature hiring before product-market fit." }
+  - { symbol: books, title: "*The PMARCA Guide to Startups*", text: "Marc Andreessen. Deep dives into Product-Market Fit (\"The Only Thing That Matters\") and the \"Idea Maze\".", cite: 'M. Andreessen, "The Pmarca guide to startups," *Pmarca Blog*, 2007.' }
+  - { symbol: thought, title: "[The Case for Scaling Venture](https://a16z.com/the-case-for-scaling-venture/)", text: "Erik Torenberg (a16z, 2026). Why modern category winners require scaled capital deployment.", cite: 'E. Torenberg, "The case for scaling venture," *a16z*, Feb. 10, 2026. Accessed: Nov. 16, 2026. [Online]. Available: [https://a16z.com/the-case-for-scaling-venture/](https://a16z.com/the-case-for-scaling-venture/)' }
   - { symbol: notebook, title: "*Startup Playbook*", text: "Sam Altman (Equity & Fundraising Sections). Practical heuristics on why founders should never optimise for valuation over momentum and how dilution rules of thumb work from Seed to Series B.", cite: 'S. Altman, "Startup playbook," 2015. Accessed: Nov. 14, 2026. [Online]. Available: [https://playbook.samaltman.com/](https://playbook.samaltman.com/)' }
   - { symbol: clipboard, title: "*SAFE User Guide & Cap Table Templates*", text: "Y Combinator. The official mathematical mechanics and post-money SAFE spreadsheet models used across Silicon Valley.", cite: 'Y Combinator, "Post-money SAFE user guide," Y Combinator, 2018. Accessed: Nov. 18, 2026. [Online]. Available: [https://www.ycombinator.com/documents](https://www.ycombinator.com/documents)' }
 ```
+
+## References
+
+1. P. Thiel and B. Masters, *Zero to One: Notes on Startups, or How to Build the Future*. New York, NY, USA: Crown Business, 2014.
+2. P. Graham, "Default alive or default dead?" Oct. 2015. Accessed: Nov. 17, 2026. [Online]. Available: <https://paulgraham.com/aord.html>
+3. P. Graham, "The fatal pinch," Dec. 2014. Accessed: Nov. 18, 2026. [Online]. Available: <https://paulgraham.com/pinch.html>
+4. Y Combinator, "Post-money SAFE user guide." Accessed: Nov. 15, 2026. [Online]. Available: <https://www.ycombinator.com/safe/>
+5. P. Walker, "Employee option pool size," *Carta*, Jun. 5, 2024. Accessed: Nov. 16, 2026. [Online]. Available: <https://carta.com/data/newsletter-employee-option-pool-size/>
+6. "A decade later, Nasdaq is half its all-time high," *NPR*, Mar. 10, 2010. Accessed: Nov. 12, 2026. [Online]. Available: <https://www.npr.org/2010/03/10/124537450/a-decade-later-nasdaq-is-half-its-all-time-high>
+7. PayPal, Inc., "Form S-1 registration statement," U.S. Securities and Exchange Commission, Washington, DC, USA, Sep. 28, 2001. Accessed: Nov. 18, 2026. [Online]. Available: <https://www.sec.gov/Archives/edgar/data/1103415/000091205701533855/a2059025zs-1.htm>
+8. PayPal, Inc., "Form S-1/A registration statement," U.S. Securities and Exchange Commission, Washington, DC, USA, 2002. Accessed: Nov. 14, 2026. [Online]. Available: <https://www.sec.gov/Archives/edgar/data/0001103415/000091205702004514/a2060419zs-1a.htm>
+9. eBay Inc. and PayPal, Inc., "eBay to acquire PayPal," press release, Form 8-K, Exhibit 99.1, Jul. 8, 2002. Accessed: Nov. 17, 2026. [Online]. Available: <https://www.sec.gov/Archives/edgar/data/1103415/000091205702026650/a2084015zex-99_1.htm>
+10. "Anthropic lost $42bn in 2025 as revenue grew 12-fold, Reuters reports," *The Next Web*, Sep. 2026. Accessed: Nov. 18, 2026. [Online]. Available: <https://thenextweb.com/news/anthropic-ipo-prospectus-42bn-loss-518bn-compute>
+11. D. Curry, "OpenAI's compute costs could burn through $280 billion by 2030," *TechRepublic*, Sep. 21, 2026. Accessed: Nov. 10, 2026. [Online]. Available: <https://www.techrepublic.com/article/news-openai-compute-costs-280-billion-cash-burn/>
