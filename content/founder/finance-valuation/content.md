@@ -205,7 +205,7 @@ cards:
 1. P. Thiel and B. Masters, *Zero to One: Notes on Startups, or How to Build the Future*. New York, NY, USA: Crown Business, 2014.
 2. P. Graham, "Default alive or default dead?" Oct. 2015. Accessed: Nov. 17, 2026. [Online]. Available: <https://paulgraham.com/aord.html>
 3. P. Graham, "The fatal pinch," Dec. 2014. Accessed: Nov. 18, 2026. [Online]. Available: <https://paulgraham.com/pinch.html>
-4. Y Combinator, "Post-money SAFE user guide." Accessed: Nov. 15, 2026. [Online]. Available: <https://www.ycombinator.com/safe/>
+4. Y Combinator, "What is a SAFE? Raise money with the YC post-money SAFE." Accessed: Nov. 15, 2026. [Online]. Available: <https://www.ycombinator.com/safe/>
 5. P. Walker, "Employee option pool size," *Carta*, Jun. 5, 2024. Accessed: Nov. 16, 2026. [Online]. Available: <https://carta.com/data/newsletter-employee-option-pool-size/>
 6. "A decade later, Nasdaq is half its all-time high," *NPR*, Mar. 10, 2010. Accessed: Nov. 12, 2026. [Online]. Available: <https://www.npr.org/2010/03/10/124537450/a-decade-later-nasdaq-is-half-its-all-time-high>
 7. PayPal, Inc., "Form S-1 registration statement," U.S. Securities and Exchange Commission, Washington, DC, USA, Sep. 28, 2001. Accessed: Nov. 18, 2026. [Online]. Available: <https://www.sec.gov/Archives/edgar/data/1103415/000091205701533855/a2059025zs-1.htm>

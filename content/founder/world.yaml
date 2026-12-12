@@ -19,7 +19,7 @@ imagine:
 - It's June 2027. You've just handed in your final ISE project and Stripe has offered you a graduate
   role in Dublin.
 - Instead, you and two classmates register a company to turn your residency side project, a shift-swap
-  app for hospitality staff, into a business. You have six months of savings, a New Frontiers [3] application
+  app for hospitality staff, into a business. You have six months of savings, a New Frontiers [2] application
   due Friday and nobody has paid you a cent yet.
 - Who owns what? What do you build first? When does the money run out?
 racer_profile:
@@ -50,7 +50,7 @@ checkpoint_icons:
   topic: corruption-and-governance
   colour: "#F0CDB4" # the Transamerica Pyramid
 fit_check:
-  basis: Each one maps to a trait research links with founders [4], [5].
+  basis: Each one maps to a trait research links with founders [3], [4].
   questions:
   - q: 'A free weekend. You would rather:'
     options:
@@ -114,7 +114,6 @@ fit_check:
     text: Becoming a founder may not suit you right now. The Zurich and Geneva paths might fit better.
 sources:
 - 'U.S. Bureau of Labor Statistics, "34.7 percent of business establishments born in 2013 were still operating in 2023," *The Economics Daily*, Jan. 12, 2024. Accessed: Dec. 6, 2026. [Online]. Available: https://www.bls.gov/opub/ted/2024/34-7-percent-of-business-establishments-born-in-2013-were-still-operating-in-2023.htm'
-- 'Y Combinator, "The YC deal." Accessed: Dec. 6, 2026. [Online]. Available: https://www.ycombinator.com/deal'
 - 'Enterprise Ireland, "New Frontiers networking event brings together 158 founders," 2025. Accessed: Dec. 7, 2026. [Online]. Available: https://www.enterprise-ireland.com/en/news/new-frontiers-networking-event-brings-together-158-founders'
 - 'H. Zhao and S. E. Seibert, "The Big Five personality dimensions and entrepreneurial status: A meta-analytical review," *Journal of Applied Psychology*, vol. 91, no. 2, pp. 259–271, 2006, doi: 10.1037/0021-9010.91.2.259.'
 - 'W. H. Stewart, Jr. and P. L. Roth, "Risk propensity differences between entrepreneurs and managers: A meta-analytic review," *Journal of Applied Psychology*, vol. 86, no. 1, pp. 145–153, 2001, doi: 10.1037/0021-9010.86.1.145.'
