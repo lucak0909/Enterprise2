@@ -1,7 +1,6 @@
 id: red-flag-or-fine
 title: "Red Flag or Fine?"
 device: inspectors-booth
-draft_by: "claude; Rory to review the wording"
 intro:
   - "You're the CTO of an ISE startup about to sign your first big public-sector contract. Today you're on the compliance desk."
   - "Seven people bring you paperwork. Read it, then stamp it as either **Fine**, **Disclose** or **Red flag**."

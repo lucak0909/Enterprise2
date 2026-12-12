@@ -3,14 +3,14 @@ title: "Corruption & Governance in Not-for-Profits"
 path: not-for-profit # founder | startup | mnc | not-for-profit
 topic_order: 3 # 
 author: "Rosie McInerney"
-status: draft # draft | review | final
+status: final # draft | review | final
 ai_use: "Claude used to research sources and to draft and edit the text and quiz."
 ---
 
 ```figure
 kind: art
 art: harbour-one-light
-alt: "Pixel art: a small harbour on a lake at dusk, with a fountain's tall jet in the distance. Boats lie moored along a stone breakwater, and on the quay stands a dark harbour house with one lit window."
+alt: "Pixel art: a small harbour on a lake at dusk, with a fountain's tall jet in the distance. Boats lie moored along a stone breakwater and on the quay stands a dark harbour house with one lit window."
 ```
 
 ## Introduction
@@ -32,7 +32,7 @@ When that oversight fails, the damage spreads beyond one organisation. In 2013 i
 One of the biggest threats to not-for-profits is *insider fraud*, committed by someone inside the organisation: a trustee, an employee or a volunteer. A 2018 study of insider fraud in charities by the Charity Commission for England and Wales found [6]:
 
 - **Missing controls** were the main enabler in 19 of 20 cases examined.
-- **Too much trust** in one person, or a lack of challenge and oversight, enabled nearly 70% of frauds in its survey.
+- **Too much trust** in one person or a lack of challenge and oversight enabled nearly 70% of frauds in its survey.
 - **Small teams** make it hard to separate duties. Typical failures were a single signatory on the bank account and bank statements nobody reconciled.
 - **Insiders at every level** were responsible: employees in 43% of cases, trustees in 33% and volunteers in 10%.
 
@@ -57,7 +57,7 @@ Six ideas from charity governance, anti-corruption law and fraud prevention expl
 - The [Criminal Justice (Corruption Offences) Act 2018][cjcoa] [9] is Ireland's main law on bribery and corruption. It covers the private sector as well as public officials. Its explanatory memorandum says it is meant to reach voluntary bodies such as charities [10].
 - It works both ways. *Active corruption* is offering or giving a bribe. *Passive corruption* is asking for or accepting one. Most offences carry up to 10 years in prison and an unlimited fine [11].
 - **The organisation can be guilty too.** Under section 18, a body corporate, such as a charity set up as a company, can be convicted if anyone acting on its behalf commits a corruption offence. Its only defence is to prove it took all reasonable steps and exercised all due diligence to prevent the offence [11].
-- **It happens in tech.** A Twitter manager took bribes from Saudi officials in exchange for private details of the kingdom's critics and was jailed for 42 months [12]. At AT&T, a fraudster paid call-centre staff more than $1 million in bribes to unlock phones, and later to install malware on the company's network [13]. Engineers hold exactly this kind of access. In a not-for-profit, it could be records about vulnerable service users or donors.
+- **It happens in tech.** A Twitter manager took bribes from Saudi officials in exchange for private details of the kingdom's critics and was jailed for 42 months [12]. At AT&T, a fraudster paid call-centre staff more than $1 million in bribes to unlock phones and later to install malware on the company's network [13]. Engineers hold exactly this kind of access. In a not-for-profit, it could be records about vulnerable service users or donors.
 
 ### Segregation of duties
 
@@ -259,11 +259,11 @@ cards:
 [ti]: https://www.transparency.org/en/what-is-corruption
 [crc]: https://fundraising.co.uk/?p=205309
 [ie-2025]: https://www.irishexaminer.com/news/arid-41882842.html
-[lsg-2026]: https://production.lawsociety.ie/gazette/top-stories/2026/july/governance-issues-linger-at-some-charities/
+[lsg-2026]: https://www.lawsociety.ie/gazette/top-stories/2026/july/governance-issues-linger-at-some-charities/
 [qidn]: https://qidn.ie/?p=3095
 [cc-insider]: https://www.gov.uk/government/publications/focus-on-insider-fraud-in-charities/focus-on-insider-fraud-research-report
 [code]: https://www.charitiesregulator.ie/en/information-for-charities/charities-governance-code
-[cr-coi]: https://www.charitiesregulator.ie/ga/faisnéis-don-phobal/ár-nuacht/2018/may/charities-regulator-launches-guide-to-help-charity-trustees-manage-conflicts-of-interest
+[cr-coi]: https://www.charitiesregulator.ie/en/information-for-the-public/press-releases-and-public-notices/2018/may/charities-regulator-launches-guide-to-help-charity-trustees-manage-conflicts-of-interest
 [cjcoa]: https://www.irishstatutebook.ie/eli/2018/act/9/enacted/en
 [l500]: https://www.legal500.com/intelligence/ireland/criminal-law/anti-corruption-legislation-passed
 [govie-cjcoa]: https://www.gov.ie/en/department-of-justice-home-affairs-and-migration/press-releases/minister-flanagan-announces-commencement-of-criminal-justice-corruption-offences-act-2018/
@@ -274,5 +274,4 @@ cards:
 [wrc]: https://workplacerelations.ie/en/what_you_should_know/employer-obligations/protection-of-whistleblowers/new-obligations-under-the-protected-disclosures-amendment-act-2022/
 [rte-audit]: https://www.rte.ie/news/2016/0628/798832-console-investigations
 [rte-video]: https://www.rte.ie/news/primetime/2024/0222/1433824-console-inside-story/
-[ocp]: https://open-contracting.org/redflags
  

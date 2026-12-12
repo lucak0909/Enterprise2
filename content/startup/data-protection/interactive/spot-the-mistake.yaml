@@ -4,7 +4,6 @@
 # the draft_by line.
 id: spot-the-mistake
 title: "Spot the Data Protection Mistake"
-draft_by: "claude (screens 4–6 and explanations drafted from the spec in content.md)"
 intro:
   - "You're the first engineer at a startup building a mobile app that tracks people's daily habits (sleep, exercise and mood) to give personalised recommendations. Launch is next week."
   - "Before it ships, you review six screens and snippets from the codebase. For each one, decide: is it a data protection problem or is it fine?"

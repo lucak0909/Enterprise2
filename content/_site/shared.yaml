@@ -8,7 +8,7 @@ site_name: ISE Grand Prix
 # Shown by search engines and link previews.
 description: >-
   You've finished ISE: which path do you take? Explore four careers (becoming a founder,
-  joining a startup, joining an MNC, or joining a not-for-profit or research group) and the
+  joining a startup, joining an MNC or joining a not-for-profit or research group) and the
   business issues that shape them.
 skip_link: Skip to content
 
@@ -57,7 +57,7 @@ garage:
 # The people themselves (names, jobs, karts, race order) are in lib/team.ts.
 credits:
   title: Credits
-  description: The people who made this site, and what each of them did.
+  description: The people who made this site and what each of them did.
   intro: Meet the team who made this site.
   # Read aloud before each section's list of writers.
   writers: Writers
@@ -66,7 +66,7 @@ credits:
 
 about:
   title: AI use and sources
-  description: How generative AI was used to build this site, and every source behind its pages.
+  description: How generative AI was used to build this site and every source behind its pages.
   ai_heading: Declaration of Generative AI and AI-assisted technologies in the writing process
   ai_text: >-
     Anthropic's Claude Opus 5.5 was used in the development of the website by the dev team.

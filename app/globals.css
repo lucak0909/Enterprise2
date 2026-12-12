@@ -766,6 +766,11 @@ a.placeholder { color: var(--muted); }
   .checkpoint { gap: 14px; padding: 14px; }
   .checkpoint-icon { width: 80px; height: 80px; }
   .checkpoint-title { font-size: 19px; }
+  /* At 400% zoom a word like "Commercialisation:" is wider than the card: let it break, hyphenated. */
+  .checkpoint,
+  .topic-tab { min-width: 0; }
+  .checkpoint-title,
+  .topic-tab-title { hyphens: auto; }
 }
 
 /* Topic tab menu under the banner: folder tabs on a rule, each filled with its topic's colour. */
@@ -2106,14 +2111,15 @@ a.author-tag svg { flex: none; }
 /* A triangle: a label at each corner, and the point where all three meet in the middle. */
 .fig-keyed.is-triangle {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas: "top top" "art art" "left right";
   gap: 8px 16px;
 }
 .is-triangle .fig-art { grid-area: art; width: min(100%, 432px); justify-self: center; }
 .is-triangle .fig-key { display: contents; }
 .is-triangle .fig-key li { padding: 0; border: 0; }
-.is-triangle .fig-key strong { display: block; font-size: 19px; color: var(--tone); }
+.is-triangle .fig-key strong { display: block; font-size: 19px; color: var(--tone); hyphens: auto; overflow-wrap: break-word; }
+@media (max-width: 400px) { .fig-keyed.is-triangle { padding: 16px; } }
 .is-triangle .at-top { grid-area: top; text-align: center; }
 .is-triangle .at-left { grid-area: left; }
 .is-triangle .at-right { grid-area: right; text-align: right; }

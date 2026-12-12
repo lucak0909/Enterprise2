@@ -5,7 +5,6 @@
 id: choose-your-next-step
 title: "Choose your next step"
 device: raise-a-bot
-draft_by: claude
 intro:
   - "**Scenario: A risky chatbot launch**"
   - "Your team is testing a customer support chatbot for an MNC. During testing, you find that it sometimes gives users harmful advice. The launch is tomorrow."

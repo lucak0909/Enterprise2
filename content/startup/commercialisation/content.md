@@ -3,11 +3,9 @@ title: "Commercialisation for Founding Engineers"
 path: startup
 topic_order: 1
 author: "Julia Hooper"
-status: draft # draft | review | final
+status: final # draft | review | final
 ai_use: "TODO: declare AI use" # declare any AI use here, or "none"
 ---
-
-# Commercialisation for Founding Engineers
 
 ```figure
 kind: art
@@ -67,7 +65,7 @@ alt: "A crowd stacked into a bell curve, in five coloured groups. A river, the c
 layout: pick
 prompt: "Click a group in the picture or its name to see what it needs from your code."
 key:
-  - { tone: green, title: "Innovators", value: "2.5%", x: [1, 12.5], text: "Try new technology for the fun of it. They put up with bugs and missing features, and tell you exactly what broke." }
+  - { tone: green, title: "Innovators", value: "2.5%", x: [1, 12.5], text: "Try new technology for the fun of it. They put up with bugs and missing features and tell you exactly what broke." }
   - { tone: amber, title: "Early Adopters", value: "13.5%", x: [12.5, 28], text: "Want speed and access to you. They'll accept rough edges if the product solves their problem first." }
   - { tone: blue, title: "Early Majority", value: "34%", x: [38, 53], text: "Need uptime, docs and single sign-on. They buy what already works for companies like theirs." }
   - { tone: violet, title: "Late Majority", value: "34%", x: [53, 68], text: "Need it to be the safe, standard choice. Easy setup, clear pricing and support when something breaks." }

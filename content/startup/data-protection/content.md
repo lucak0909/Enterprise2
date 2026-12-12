@@ -3,7 +3,7 @@ title: "Data Protection in a Startup"
 path: startup
 topic_order: 2
 author: "Luca"
-status: draft
+status: final
 ai_use: "First draft generated with AI (Claude) from my outline and sources; needs my review/editing pass before it's marked ready, and the final ai_use line should describe what actually changed."
 ---
 

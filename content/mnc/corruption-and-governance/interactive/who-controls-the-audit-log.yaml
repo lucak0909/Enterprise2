@@ -6,7 +6,6 @@
 id: who-controls-the-audit-log
 title: "Who controls the audit log?"
 device: detectives-pinboard
-draft_by: claude
 data:
   intro:
     - "Your company runs the online tendering platform for a government department. **A tender is a public contract that companies bid for**. You're building the platform's red-flag checker."

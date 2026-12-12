@@ -10,7 +10,7 @@ ai_use: "Paraphrasing"
 ```figure
 kind: art
 art: bedside-night
-alt: "Pixel art: a hospital ward at night. A patient sleeps under a blue blanket, and the only light in the room comes from a tablet on a stand beside the bed."
+alt: "Pixel art: a hospital ward at night. A patient sleeps under a blue blanket and the only light in the room comes from a tablet on a stand beside the bed."
 ```
 
 ## Introduction
@@ -82,7 +82,7 @@ Listening to staff was important: it revealed real problems that would not be ob
 
 Both internship projects also involved caution around cloud hosting and protecting patient information. This concern was understandable in the context of the **May 2021 HSE (Health Service Executive) ransomware attack**, which disrupted health services and was later examined in an independent review [6]. Offline applications and private on-premises hosting were important options in discussions around these projects.
 
-However, **cloud is not automatically unsafe, and offline or on-premises systems are not automatically safe**. Cloud services still require careful assessment of access, provider responsibilities and continuity. On-premises systems require maintenance, patching and recovery arrangements. Offline-first workflows can keep parts of a service usable when connectivity fails, but may introduce risks from local storage and conflicting updates.
+However, **cloud is not automatically unsafe and offline or on-premises systems are not automatically safe**. Cloud services still require careful assessment of access, provider responsibilities and continuity. On-premises systems require maintenance, patching and recovery arrangements. Offline-first workflows can keep parts of a service usable when connectivity fails, but may introduce risks from local storage and conflicting updates.
 
 For a hospital, the ethical question is not simply *“Where should we host this?”* It is *“Which arrangement can we operate responsibly, protect appropriately and recover when something goes wrong?”* The answer depends on the hospital's actual needs, risk assessment and technical capacity.
 
@@ -174,12 +174,10 @@ cards:
 kind: cards
 columns: 2
 cards:
-  - { symbol: notebook, title: "The key takeaway", text: "Building software that makes someone's job easier is valuable. Building software that people can trust, and that stays safe when real-world conditions are messy, is just as important." }
+  - { symbol: notebook, title: "The key takeaway", text: "Building software that makes someone's job easier is valuable. Building software that people can trust and that stays safe when real-world conditions are messy is just as important." }
 ```
 
 ## Additional Resources
-
-<!-- Drafted by Claude (the page had no resource links). Waleed: check the picks and wording. -->
 
 ```figure
 kind: cards

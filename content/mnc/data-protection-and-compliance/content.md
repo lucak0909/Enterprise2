@@ -3,7 +3,7 @@ title: "Data Protection & Compliance"
 path: mnc
 topic_order: 2
 author: "Sarah"
-status: draft
+status: final
 ai_use: "Claude (Anthropic) helped structure the page and drafted the game's feedback and the code example. Reviewed and edited by the author."
 ---
  

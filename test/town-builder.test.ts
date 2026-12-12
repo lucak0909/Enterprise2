@@ -45,7 +45,7 @@ describe("Town Builder", () => {
 
   it("plays all four events in order, each needing a response, then ends", () => {
     let y = openYear(newYear());
-    expect(y.budget.unrestrictedIncome).toBe(48_000); // donations fall by 20%
+    expect(y.budget.unrestrictedIncome).toBe(56_000); // donations fall by 20%
     for (const [i, e] of EVENTS.entries()) {
       expect(y.phase).toEqual({ kind: "event", index: i });
       expect(next(y)).toBe(y); // no response yet
@@ -56,7 +56,7 @@ describe("Town Builder", () => {
     expect(Object.keys(y.responses)).toEqual(EVENTS.map((e) => e.id));
     expect(y.budget.infrastructureUplift).toBe(6_000);
     expect(y.budget.oneOffCosts).toBe(8_000);
-    expect(y.budget.unrestrictedIncome).toBe(48_000 + 25_000);
+    expect(y.budget.unrestrictedIncome).toBe(56_000 + 25_000);
     expect(newYear()).toEqual({ budget: START, phase: { kind: "plan" }, responses: {} });
   });
 

@@ -4,7 +4,6 @@
 # the feedback. Review them, then delete the draft_by line.
 id: hosting-dilemma
 title: "Activity 2: The Healthcare Hosting Dilemma"
-draft_by: "claude (cloud and on-premises scenarios and all feedback drafted from the outline in content.md)"
 intro:
   - "Make a deployment decision for a fictional hospital pre-assessment system. Each option comes with a complication and you decide how to respond."
   - "There's no universally safest hosting option. The challenge is to recognise the trade-offs and pick safeguards that make your choice responsible."
@@ -21,7 +20,7 @@ scenes:
 
   - id: cloud-issue
     stage: "Complication"
-    title: "Monday clinic, and the cloud region is down"
+    title: "Monday clinic and the cloud region is down"
     body: "The provider has a regional outage during a busy pre-assessment clinic. Forms won't load and patients are waiting."
     next: end
     choices:
@@ -31,7 +30,7 @@ scenes:
 
   - id: onprem-issue
     stage: "Complication"
-    title: "A critical patch, and nobody to apply it"
+    title: "A critical patch and nobody to apply it"
     body: "A critical security patch is released for the server's operating system. The only person who knows the server is on leave for two weeks."
     next: end
     choices:
@@ -53,5 +52,5 @@ endings:
   - id: done
     title: "No hosting choice is safe by default"
     text:
-      - "Cloud isn't automatically unsafe, and offline or on-premises isn't automatically safe."
+      - "Cloud isn't automatically unsafe and offline or on-premises isn't automatically safe."
       - "The question isn't “Where should we host this?” It's “Which arrangement can we operate responsibly, protect appropriately and recover when something goes wrong?”"

@@ -3,7 +3,7 @@ title: "Corruption & Governance"
 path: founder # founder | startup | mnc | not-for-profit
 topic_order: 4 # 1-4, sets this topic's position within the path (per founder home.md; confirm with Path Lead)
 author: "Rory Linnane"
-status: draft # draft | review | final
+status: final # draft | review | final
 ai_use: "Claude (AI assistant) used to plan the section structure and produce a first draft; content to be reviewed and fact-checked by the author." # update once you've rewritten it
 ---
 

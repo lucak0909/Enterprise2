@@ -3,7 +3,7 @@ title: "Corruption & Governance"
 path: mnc
 topic_order: 3
 author: "Andy Cao"
-status: draft
+status: final
 ai_use: "Claude (Anthropic) used to help structure and draft; reviewed and edited by the author"
 ---
 

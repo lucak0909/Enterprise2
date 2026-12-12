@@ -2,7 +2,7 @@
 title: "Becoming a Founder"
 path: founder # founder | startup | mnc | not-for-profit
 author: "Ciarán Lynch (Path Lead)"
-status: draft # draft | review | final
+status: final # draft | review | final
 ai_use: "Claude (AI assistant) drafted the questions and stories from the four topic pages and helped revise them; the author edited the content and checked the facts against the sources listed in the comments."
 ---
 
@@ -41,7 +41,7 @@ OVERLAP CHECK: the topic case studies use Snapchat (contracts), Stripe and Quibi
 Facebook, Dropbox and Theranos instead.
 
 The questions refer back to the "Imagine yourself" scenario in world.yaml (three classmates,
-a shift-swap app for hospital nurses). If that scenario changes, update question 4 of the
+a shift-swap app for hospitality staff). If that scenario changes, update question 4 of the
 Finish line.
 -->
 
@@ -50,9 +50,9 @@ Finish line.
 Have a think about these before you start. You'll come back to them at the end.
 
 1. You and two classmates start a company tomorrow. One writes most of the code, one has
-   the contacts in hospitals and one puts in their savings. How would you split the
+   the contacts in hospitality and one puts in their savings. How would you split the
    ownership? What happens if one of them walks away after six months?
-2. Think of an app or subscription you pay for. What made you start paying, and what would
+2. Think of an app or subscription you pay for. What made you start paying and what would
    make you cancel?
 3. Would you rather own all of a company worth €100,000 or a fifth of one worth
    €10 million? What would you be willing to give up to get the second one?
@@ -71,12 +71,12 @@ Think these over once you've finished all four topics.
 3. All of €100,000 or a fifth of €10 million: has your answer changed now that you've seen
    how dilution and runway work? What would have to be true about the business for taking
    investment to be the right call?
-4. Back to the nurses' shift-swap app. Commercialisation says get a paying customer early;
-   finance says watch your burn. How could your first paying hospital change how long your
+4. Back to the shift-swap app for hospitality staff. Commercialisation says get a paying customer early;
+   finance says watch your burn. How could your first paying café change how long your
    savings last? What could you ask investors for?
 5. Reggie Brown, Eduardo Saverin, the Theranos board and FTX all show what happens when the
    rules aren't written down or nobody enforces them. Which three rules would you want in
-   place from day one, and who would hold you to them?
+   place from day one and who would hold you to them?
 6. Which topic changed your mind the most? Did your quiz result feel right by the end?
 
 ## Anecdotes
@@ -112,7 +112,7 @@ was ready. *Links to: Commercialisation.*
 than $700 million by promising hundreds of blood tests from a single finger-prick. Her
 board had two former US Secretaries of State and a future Secretary of Defense, but almost
 nobody with lab or medical experience. Holmes also held enough voting control that the board
-couldn't overrule her. The technology never worked as claimed. Theranos shut down in 2018,
+couldn't overrule her. The technology never worked as claimed. Theranos shut down in 2018
 and in 2022 Holmes was convicted of defrauding investors and sentenced to more than 11 years
 in prison. *Links to: Corruption and governance, Finance and valuation.*
 
