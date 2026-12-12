@@ -2,7 +2,7 @@
 #
 # One entry per person, in the order they appear. The fields are the same as a path page's
 # racer_profile in world.yaml:
-#   photo:    a file in public/people/, e.g. /people/ryan-morrisey.jpg. The page crops it to a
+#   photo:    a file in public/people/, e.g. /people/ryan-morrissey.jpg. The page crops it to a
 #             circle, so a LinkedIn profile picture works as it is.
 #   name:     their name. With a linkedin link, the name links to their profile.
 #   role:     e.g. "ISE student and founder, Hoplite". A domain at the end becomes a link.
