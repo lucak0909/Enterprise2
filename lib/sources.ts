@@ -5,7 +5,8 @@
  * notes for editors and replaced game specs are already gone. A page's sources are
  *   1. each item under a "References" or "Sources" heading,
  *   2. each card or list item under "Additional resources" (also "Further reading",
- *      "Go deeper", "Watch"), so resources count as sources too,
+ *      "Go deeper", "Watch"), so resources count as sources too. A card with a `cite:` (its
+ *      IEEE reference) is listed by that reference, wherever on the page the card is,
  *   3. any other external link on the page or in its games that 1 and 2 didn't already list.
  * Entries are deduplicated by URL, so a link cited in the text and in the references shows once.
  */
@@ -94,7 +95,7 @@ function linksInText(text: string): Array<{ href: string; text: string }> {
 }
 
 export class SourceCollector {
-  private readonly entries: Array<{ kind: Kind; html: string }> = [];
+  private readonly entries_: Array<{ kind: Kind; html: string }> = [];
   private readonly seenUrls = new Set<string>();
   private readonly seenText = new Set<string>();
 
@@ -106,7 +107,7 @@ export class SourceCollector {
     if (keys.length > 0 ? keys.every((k) => this.seenUrls.has(k)) : this.seenText.has(plain)) return;
     keys.forEach((k) => this.seenUrls.add(k));
     this.seenText.add(plain);
-    this.entries.push({ kind, html });
+    this.entries_.push({ kind, html });
   }
 
   /** Citation strings that already read as sources, e.g. world.yaml `sources:` lines rendered as HTML. */
@@ -144,6 +145,18 @@ export class SourceCollector {
         return;
       }
       const kind = kindNow();
+      // A card with a `cite:` (an IEEE reference, rendered hidden): list the reference itself,
+      // wherever the card is. A resource card or a "Watch" card under a case study.
+      const cite =
+        node.tagName === "li" && classes(node).includes("fig-card")
+          ? node.children.find((c): c is Element => c.type === "element" && classes(c).includes("fig-cite"))
+          : undefined;
+      if (cite) {
+        found[kind === "references" ? "references" : "resources"].push(() =>
+          this.add(kind === "references" ? "references" : "resources", inner(cite), linksIn(node), toString(cite)),
+        );
+        return;
+      }
       if (kind !== "text" && node.tagName === "li" && classes(node).includes("fig-card")) {
         // A resource card: its title (usually the link) then the author's one-line description.
         const title = node.children.find((c): c is Element => c.type === "element" && classes(c).includes("fig-card-title"));
@@ -179,9 +192,15 @@ export class SourceCollector {
     return this;
   }
 
+  /** Every entry with where it came from, in the order list() gives them. */
+  entries(): Array<{ kind: Kind; html: string }> {
+    const order: Kind[] = ["references", "resources", "text"];
+    return order.flatMap((k) => this.entries_.filter((e) => e.kind === k));
+  }
+
   /** Entries as safe inline HTML, references first, then resources, then other links. */
   list(): string[] {
     const order: Kind[] = ["references", "resources", "text"];
-    return order.flatMap((k) => this.entries.filter((e) => e.kind === k).map((e) => e.html));
+    return order.flatMap((k) => this.entries_.filter((e) => e.kind === k).map((e) => e.html));
   }
 }

@@ -120,12 +120,12 @@ Optional: anything else worth reading or watching, e.g. a short list of links:
 kind: cards
 columns: 3
 cards:
-  - { symbol: books, title: "[Software Engineering at Google](https://abseil.io/resources/swe-book)", text: "Free book on how Google runs code review, testing and large teams." }
-  - { symbol: servers, title: "[Google SRE books](https://sre.google/books/)", text: "Free books on keeping huge services running, including on-call and postmortems." }
-  - { symbol: notebook, title: "[The Pragmatic Engineer](https://newsletter.pragmaticengineer.com)", text: "Gergely Orosz: how big tech companies hire, promote and organise engineers." }
-  - { symbol: coins, title: "[Levels.fyi](https://www.levels.fyi)", text: "Real salaries and job levels at large tech companies, shared by their engineers." }
-  - { symbol: thought, title: "[StaffEng](https://staffeng.com)", text: "Will Larson: what growing past senior engineer looks like at a large company." }
-  - { symbol: notebook, title: "*The Manager's Path*", text: "Camille Fournier: what to expect from a manager and what being one involves." }
+  - { symbol: books, title: "[Software Engineering at Google](https://abseil.io/resources/swe-book)", text: "Free book on how Google runs code review, testing and large teams.", cite: 'T. Winters, T. Manshreck, and H. Wright, Eds., *Software Engineering at Google: Lessons Learned from Programming Over Time*. Sebastopol, CA, USA: O''Reilly Media, 2020. Accessed: Dec. 4, 2026. [Online]. Available: [https://abseil.io/resources/swe-book](https://abseil.io/resources/swe-book)' }
+  - { symbol: servers, title: "[Google SRE books](https://sre.google/books/)", text: "Free books on keeping huge services running, including on-call and postmortems.", cite: 'Google, "Site reliability engineering books." Accessed: Dec. 6, 2026. [Online]. Available: [https://sre.google/books/](https://sre.google/books/)' }
+  - { symbol: notebook, title: "[The Pragmatic Engineer](https://newsletter.pragmaticengineer.com)", text: "Gergely Orosz: how big tech companies hire, promote and organise engineers.", cite: 'G. Orosz, "The Pragmatic Engineer." Accessed: Dec. 5, 2026. [Online]. Available: [https://newsletter.pragmaticengineer.com](https://newsletter.pragmaticengineer.com)' }
+  - { symbol: coins, title: "[Levels.fyi](https://www.levels.fyi)", text: "Real salaries and job levels at large tech companies, shared by their engineers.", cite: 'Levels.fyi, "Levels.fyi." Accessed: Dec. 7, 2026. [Online]. Available: [https://www.levels.fyi](https://www.levels.fyi)' }
+  - { symbol: thought, title: "[StaffEng](https://staffeng.com)", text: "Will Larson: what growing past senior engineer looks like at a large company.", cite: 'W. Larson, "StaffEng." Accessed: Dec. 8, 2026. [Online]. Available: [https://staffeng.com](https://staffeng.com)' }
+  - { symbol: notebook, title: "*The Manager's Path*", text: "Camille Fournier: what to expect from a manager and what being one involves.", cite: 'C. Fournier, *The Manager''s Path: A Guide for Tech Leaders Navigating Growth and Change*. Sebastopol, CA, USA: O''Reilly Media, 2017.' }
 ```
 
 <!-- 8. Sources: see world.yaml (sources:). Cite them in world.yaml text as [1], [2], ... -->

@@ -197,13 +197,13 @@ export function placeholderPrompt(value: string): string {
   return value.replace(/^\s*PLACEHOLDER\s*:?\s*/, "").trim();
 }
 
-/** A source line, with a trailing domain/URL or DOI turned into a link. */
+/** A source line (an IEEE reference), with *italics* and a trailing domain/URL or DOI turned into a link. */
 export function sourceHtml(text: string): string {
-  const safe = escapeHtml(text);
+  const safe = escapeHtml(text).replace(/\*([^*]+)\*/g, "<em>$1</em>");
   const doi = safe.match(/\bdoi:\s*(10\.\S+?)([.,;]?)$/i);
   if (doi && doi.index !== undefined) {
     const id = doi[1] as string;
-    return `${safe.slice(0, doi.index)}<a href="https://doi.org/${id}">doi:${id}</a>${doi[2] ?? ""}`;
+    return `${safe.slice(0, doi.index)}doi: <a href="https://doi.org/${id}">${id}</a>${doi[2] ?? ""}`;
   }
   return linkTrailingUrl(safe);
 }

@@ -42,10 +42,10 @@ columns: 2
 cards:
   - symbol: scales
     title: "1. Corporate governance."
-    text: "This is the rules for who controls the company and who checks them. In Ireland, the **Companies Act 2014 (s.228)** sets out duties every company director must follow by law, founders included. Act honestly in the company's interest. Avoid conflicts of interest (where what is good for you pulls against what is good for the company). Take real care over every decision."
+    text: "This is the rules for who controls the company and who checks them. In Ireland, the **Companies Act 2014 (s.228)** [1, s. 228] sets out duties every company director must follow by law, founders included. Act honestly in the company's interest. Avoid conflicts of interest (where what is good for you pulls against what is good for the company). Take real care over every decision."
   - symbol: warn
     title: "2. Bribery and corruption."
-    text: "Offering, giving or accepting anything of value to improperly influence a decision. This includes cash, gifts, \"consulting fees\" or a job for someone's relative. Under Ireland's **Criminal Justice (Corruption Offences) Act 2018**, a *company* can be liable for bribes paid by its employees or agents, unless it can show it took **all reasonable steps** to prevent them. Penalties include unlimited fines and up to 10 years' imprisonment."
+    text: "Offering, giving or accepting anything of value to improperly influence a decision. This includes cash, gifts, \"consulting fees\" or a job for someone's relative. Under Ireland's **Criminal Justice (Corruption Offences) Act 2018** [2], a *company* can be liable for bribes paid by its employees or agents, unless it can show it took **all reasonable steps** to prevent them. Penalties include unlimited fines and up to 10 years' imprisonment."
   - symbol: founders
     title: "3. Conflicts of interest."
     text: "When a founder's personal interests clash with the company's. For example, hiring a partner's firm or trading with another company you own. These aren't automatically illegal, but they must be **disclosed and approved** by someone independent. Hidden conflicts are where fraud begins."
@@ -54,20 +54,20 @@ cards:
     text: "Simple checks that stop one person acting alone. *Separation of duties* means the person who approves a payment isn't the person who makes it. For example, any payment over €1,000 needs two founders to sign off or the bank account is reconciled monthly by someone who didn't spend the money."
   - symbol: talk
     title: "5. Honest reporting and speaking up."
-    text: "Inflating user numbers or revenue to investors isn't \"fake it till you make it\", it's fraud. Ireland's **Protected Disclosures Act 2014** protects workers who report wrongdoing. A startup where nobody can question the founder has no early-warning system."
+    text: "Inflating user numbers or revenue to investors isn't \"fake it till you make it\", it's fraud. Ireland's **Protected Disclosures Act 2014** [3] protects workers who report wrongdoing. A startup where nobody can question the founder has no early-warning system."
 ```
 
 ## Case Study
 
 **FTX (2019–2022).** FTX grew into one of the world's largest crypto exchanges, valued at
-$32 billion in early 2022. Its founder, Sam Bankman-Fried, also controlled a trading
+$32 billion in early 2022 [4]. Its founder, Sam Bankman-Fried, also controlled a trading
 firm, Alameda Research. There was no independent board. Expenses were reportedly
-approved over chat messages. Customer deposits were quietly moved to Alameda and used for
-trading, loans and property. When customers rushed to withdraw in November 2022, roughly
-**$8 billion** was missing and FTX collapsed into bankruptcy within days. The new CEO,
+approved over chat messages [5]. Customer deposits were quietly moved to Alameda and used for
+trading, loans and property [6]. When customers rushed to withdraw in November 2022, roughly
+**$8 billion** was missing and FTX collapsed into bankruptcy within days [5]. The new CEO,
 John J. Ray III, who had overseen the Enron clean-up, told the court he had *"never in my
-career seen such a complete failure of corporate controls."* Bankman-Fried was convicted
-of fraud in 2023 and sentenced to **25 years**.
+career seen such a complete failure of corporate controls."* [5] Bankman-Fried was convicted
+of fraud in 2023 and sentenced to **25 years** [6].
 
 ```figure
 kind: cards
@@ -75,10 +75,6 @@ columns: 2
 cards:
   - { symbol: notebook, title: "Lesson", text: "An undisclosed related-party relationship (a deal with a company the founder also controls), no separation of duties and no independent oversight let one person's decisions go unchecked until it was too late." }
 ```
-
-<!-- Sources: FTX Chapter 11 first-day declaration of John J. Ray III (Nov 2022);
-     US DOJ press releases (Nov 2023 conviction, Mar 2024 sentencing);
-     Reuters / New York Times coverage, Nov 2022. -->
 
 ## Put it into Practice
 
@@ -146,9 +142,18 @@ billion with no one checking the founder."*
 kind: cards
 columns: 3
 cards:
-  - { symbol: ear, title: "[Transparency International Ireland](https://www.transparency.ie)", text: "Anti-corruption guidance and the Speak Up helpline." }
-  - { symbol: scales, title: "[Criminal Justice (Corruption Offences) Act 2018](https://www.irishstatutebook.ie/eli/2018/act/9/enacted/en/html)", text: "The Act itself, on the Irish Statute Book." }
-  - { symbol: briefcase, title: "[Corporate Enforcement Authority (Ireland)](https://cea.gov.ie)", text: "Guidance on directors' duties." }
-  - { symbol: warn, title: "[Bribery Act 2010 guidance](https://www.gov.uk/government/publications/bribery-act-2010-guidance)", text: "UK Ministry of Justice guidance on \"adequate procedures\"." }
-  - { symbol: books, title: "[Institute of Directors Ireland](https://www.iodireland.ie)", text: "Governance resources for small companies." }
+  - { symbol: ear, title: "[Transparency International Ireland](https://www.transparency.ie)", text: "Anti-corruption guidance and the Speak Up helpline.", cite: 'Transparency International Ireland, "Transparency International Ireland." Accessed: Nov. 16, 2026. [Online]. Available: [https://www.transparency.ie](https://www.transparency.ie)' }
+  - { symbol: scales, title: "[Criminal Justice (Corruption Offences) Act 2018](https://www.irishstatutebook.ie/eli/2018/act/9/enacted/en/html)", text: "The Act itself, on the Irish Statute Book.", cite: '*Criminal Justice (Corruption Offences) Act 2018*, No. 9 of 2018 (Ireland). Accessed: Nov. 16, 2026. [Online]. Available: [https://www.irishstatutebook.ie/eli/2018/act/9/enacted/en/html](https://www.irishstatutebook.ie/eli/2018/act/9/enacted/en/html)' }
+  - { symbol: briefcase, title: "[Corporate Enforcement Authority (Ireland)](https://cea.gov.ie)", text: "Guidance on directors' duties.", cite: 'Corporate Enforcement Authority, "Corporate Enforcement Authority (Ireland)." Accessed: Nov. 13, 2026. [Online]. Available: [https://cea.gov.ie](https://cea.gov.ie)' }
+  - { symbol: warn, title: "[Bribery Act 2010 guidance](https://www.gov.uk/government/publications/bribery-act-2010-guidance)", text: "UK Ministry of Justice guidance on \"adequate procedures\".", cite: 'U.K. Ministry of Justice, "The Bribery Act 2010: Guidance," Ministry of Justice, London, U.K., Mar. 2011. Accessed: Nov. 16, 2026. [Online]. Available: [https://www.gov.uk/government/publications/bribery-act-2010-guidance](https://www.gov.uk/government/publications/bribery-act-2010-guidance)' }
+  - { symbol: books, title: "[Institute of Directors Ireland](https://www.iodireland.ie)", text: "Governance resources for small companies.", cite: 'Institute of Directors Ireland, "Institute of Directors Ireland." Accessed: Nov. 18, 2026. [Online]. Available: [https://www.iodireland.ie](https://www.iodireland.ie)' }
 ```
+
+## References
+
+1. *Companies Act 2014*, No. 38 of 2014 (Ireland). Accessed: Nov. 17, 2026. [Online]. Available: <https://www.irishstatutebook.ie/eli/2014/act/38/enacted/en/html>
+2. *Criminal Justice (Corruption Offences) Act 2018*, No. 9 of 2018 (Ireland). Accessed: Nov. 16, 2026. [Online]. Available: <https://www.irishstatutebook.ie/eli/2018/act/9/enacted/en/html>
+3. *Protected Disclosures Act 2014*, No. 14 of 2014 (Ireland). Accessed: Nov. 16, 2026. [Online]. Available: <https://www.irishstatutebook.ie/eli/2014/act/14/enacted/en/html>
+4. R. Browne, "Cryptocurrency exchange FTX hits $32 billion valuation despite bear market fears," *CNBC*, Jan. 31, 2022. Accessed: Nov. 16, 2026. [Online]. Available: <https://www.cnbc.com/2022/01/31/crypto-exchange-ftx-valued-at-32-billion-amid-bitcoin-price-plunge.html>
+5. R. Goswami, "Emoji for expenses, penthouses and slipshod accounting: The most damning details from new FTX CEO's report," *CNBC*, Nov. 17, 2022. Accessed: Nov. 18, 2026. [Online]. Available: <https://www.cnbc.com/2022/11/17/ftx-filing-reveals-slipshod-accounting-freewheeling-expenses-perks.html>
+6. U.S. Attorney's Office, Southern District of New York, "Samuel Bankman-Fried sentenced to 25 years in prison," press release 24-106, Mar. 28, 2024. Accessed: Nov. 17, 2026. [Online]. Available: <https://www.justice.gov/usao-sdny/pr/samuel-bankman-fried-sentenced-25-years-prison>

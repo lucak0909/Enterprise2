@@ -276,13 +276,13 @@ cards:
 
 ## References
 
-1. R. Singer, *[Shape Up: Stop Running in Circles and Ship Work that Matters](https://basecamp.com/shapeup)*. Basecamp, 2019.
-2. S. McBride, "[RICE: simple prioritization for product managers](https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/)," *Intercom*, 2018.
-3. J. D. C. Little, "[A proof for the queuing formula: L = λW](https://doi.org/10.1287/opre.9.3.383)," *Operations Research*, vol. 9, no. 3, pp. 383–387, 1961.
-4. DORA, "[DORA's software delivery performance metrics](https://dora.dev/guides/dora-metrics-four-keys/)."
-5. W. Cunningham, "[The WyCash portfolio management system](https://doi.org/10.1145/157709.157715)," in *OOPSLA '92 Experience Report*, 1992.
-6. M. Fowler, "[Technical debt quadrant](https://martinfowler.com/bliki/TechnicalDebtQuadrant.html)," 2009.
-7. E. Markowitz, "[Life and times of Instagram: the complete original story](https://inc.com/eric-markowitz/life-and-times-of-instagram-the-complete-original-story.html)," *Inc.*, 2012.
-8. M. Krieger, "[Five years of building Instagram](https://medium.com/backchannel/war-stories-3696d00207ff)," *Backchannel*, 2015.
-9. TechCrunch, "[From 0 to $1 billion in two years: Instagram's rose-tinted ride to glory](https://techcrunch.com/2012/04/09/instagram-story-facebook-acquisition/)," Apr. 9, 2012.
-10. Business Insider, "[Instagram only had 13 employees when it was bought by Facebook for $1 billion](https://www.businessinsider.com/instagram-first-13-employees-full-list-2020-4)," 2020.
+1. R. Singer, *Shape Up: Stop Running in Circles and Ship Work that Matters*. Chicago, IL, USA: Basecamp, 2019. Accessed: Nov. 13, 2026. [Online]. Available: <https://basecamp.com/shapeup>
+2. S. McBride, "RICE: Simple prioritization for product managers," *Intercom Blog*, 2018. Accessed: Nov. 18, 2026. [Online]. Available: <https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/>
+3. J. D. C. Little, "A proof for the queuing formula: L = λW," *Operations Research*, vol. 9, no. 3, pp. 383–387, 1961, doi: [10.1287/opre.9.3.383](https://doi.org/10.1287/opre.9.3.383).
+4. DORA, "DORA's software delivery performance metrics." Accessed: Nov. 13, 2026. [Online]. Available: <https://dora.dev/guides/dora-metrics-four-keys/>
+5. W. Cunningham, "The WyCash portfolio management system," in *Addendum to the Proc. Object-Oriented Programming Systems, Languages, and Applications (OOPSLA '92)*, Vancouver, BC, Canada, 1992, pp. 29–30, doi: [10.1145/157709.157715](https://doi.org/10.1145/157709.157715).
+6. M. Fowler, "Technical debt quadrant," Oct. 14, 2009. Accessed: Nov. 13, 2026. [Online]. Available: <https://martinfowler.com/bliki/TechnicalDebtQuadrant.html>
+7. E. Markowitz, "Life and times of Instagram: The complete original story," *Inc.*, 2012. Accessed: Nov. 16, 2026. [Online]. Available: <https://inc.com/eric-markowitz/life-and-times-of-instagram-the-complete-original-story.html>
+8. M. Krieger, "Five years of building Instagram," *Backchannel*, 2015. Accessed: Nov. 18, 2026. [Online]. Available: <https://medium.com/backchannel/war-stories-3696d00207ff>
+9. "From 0 to $1 billion in two years: Instagram's rose-tinted ride to glory," *TechCrunch*, Apr. 9, 2012. Accessed: Nov. 10, 2026. [Online]. Available: <https://techcrunch.com/2012/04/09/instagram-story-facebook-acquisition/>
+10. "Instagram only had 13 employees when it was bought by Facebook for $1 billion," *Business Insider*, 2020. Accessed: Nov. 18, 2026. [Online]. Available: <https://www.businessinsider.com/instagram-first-13-employees-full-list-2020-4>

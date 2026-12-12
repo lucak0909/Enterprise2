@@ -155,20 +155,20 @@ one-line explanation revealed after each guess.
 kind: cards
 columns: 3
 cards:
-  - { symbol: books, title: "[Guide to the UK GDPR](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/)", text: "The UK Information Commissioner's Office (ICO): plain-language guidance for organisations, including startups." }
-  - { symbol: books, title: "[GDPR.eu](https://gdpr.eu/)", text: "Plain-English GDPR explainers for startups and small businesses." }
+  - { symbol: books, title: "[Guide to the UK GDPR](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/)", text: "The UK Information Commissioner's Office (ICO): plain-language guidance for organisations, including startups.", cite: 'Information Commissioner''s Office, "Guide to the UK GDPR." Accessed: Nov. 18, 2026. [Online]. Available: [https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/)' }
+  - { symbol: books, title: "[GDPR.eu](https://gdpr.eu/)", text: "Plain-English GDPR explainers for startups and small businesses.", cite: 'Proton AG, "GDPR.eu." Accessed: Nov. 11, 2026. [Online]. Available: [https://gdpr.eu/](https://gdpr.eu/)' }
   - { symbol: scales, title: "[ICO fine notice: Clearview AI Inc.](https://ico.org.uk/media2/migrated/4020436/clearview-ai-inc-mpn-20220518.pdf)", text: "The UK regulator's full reasons for fining Clearview (the case study above)." }
-  - { symbol: clipboard, title: "[OWASP Top 10 Privacy Risks](https://owasp.org/www-project-top-10-privacy-risks/)", text: "An engineering-focused checklist." }
-  - { symbol: notebook, title: "[Article 25 GDPR](https://gdpr-info.eu/art-25-gdpr/)", text: "\"Data protection by design and by default\": the legal text behind privacy by design." }
+  - { symbol: clipboard, title: "[OWASP Top 10 Privacy Risks](https://owasp.org/www-project-top-10-privacy-risks/)", text: "An engineering-focused checklist.", cite: 'OWASP Foundation, "OWASP Top 10 privacy risks." Accessed: Nov. 17, 2026. [Online]. Available: [https://owasp.org/www-project-top-10-privacy-risks/](https://owasp.org/www-project-top-10-privacy-risks/)' }
+  - { symbol: notebook, title: "[Article 25 GDPR](https://gdpr-info.eu/art-25-gdpr/)", text: "\"Data protection by design and by default\": the legal text behind privacy by design.", cite: 'Intersoft Consulting, "Art. 25 GDPR: Data protection by design and by default," *GDPR-Info.eu*. Accessed: Nov. 18, 2026. [Online]. Available: [https://gdpr-info.eu/art-25-gdpr/](https://gdpr-info.eu/art-25-gdpr/)' }
 ```
 
 ## References
 
-1. State of California Department of Justice, Office of the Attorney General, "[California Consumer Privacy Act (CCPA)](https://oag.ca.gov/privacy/ccpa)."
-2. European Parliament and Council of the European Union, "[Regulation (EU) 2016/679 (General Data Protection Regulation)](https://eur-lex.europa.eu/eli/reg/2016/679/oj)," *Official Journal of the European Union*, vol. L119, pp. 1–88, May 2016.
-3. Court of Justice of the European Union, [*Breyer v Bundesrepublik Deutschland*](https://curia.europa.eu/juris/liste.jsf?num=C-582/14), Case C-582/14, 2016.
-4. Court of Justice of the European Union, [*Planet49*](https://curia.europa.eu/juris/liste.jsf?num=C-673/17), Case C-673/17, 2019.
-5. Information Commissioner's Office, "[Monetary penalty notice: Clearview AI Inc.](https://ico.org.uk/media2/migrated/4020436/clearview-ai-inc-mpn-20220518.pdf)," May 2022.
-6. European Data Protection Board, "[Facial recognition: Italian SA fines Clearview AI EUR 20 million](https://www.edpb.europa.eu/news/national-news/2022/facial-recognition-italian-sa-fines-clearview-ai-eur-20-million_en)," 2022.
-7. CNIL, "[Facial recognition: 20 million euros penalty against Clearview AI](https://www.cnil.fr/en/facial-recognition-20-million-euros-penalty-against-clearview-ai)," 2022.
-8. European Data Protection Board, "[Hellenic DPA fines Clearview AI 20 million euros](https://www.edpb.europa.eu/news/national-news/2022/hellenic-dpa-fines-clearview-ai-20-million-euros_en)," 2022.
+1. State of California Department of Justice, Office of the Attorney General, "California Consumer Privacy Act (CCPA)." Accessed: Nov. 17, 2026. [Online]. Available: <https://oag.ca.gov/privacy/ccpa>
+2. European Parliament and Council of the European Union, *Regulation (EU) 2016/679 (General Data Protection Regulation)*, Official Journal of the European Union, vol. L 119, pp. 1–88, May 4, 2016. Accessed: Nov. 15, 2026. [Online]. Available: <https://eur-lex.europa.eu/eli/reg/2016/679/oj>
+3. *Breyer v Bundesrepublik Deutschland*, Case C-582/14, Court of Justice of the European Union, Oct. 19, 2016. Accessed: Nov. 14, 2026. [Online]. Available: <https://curia.europa.eu/juris/liste.jsf?num=C-582/14>
+4. *Bundesverband der Verbraucherzentralen und Verbraucherverbände v Planet49 GmbH*, Case C-673/17, Court of Justice of the European Union, Oct. 1, 2019. Accessed: Nov. 18, 2026. [Online]. Available: <https://curia.europa.eu/juris/liste.jsf?num=C-673/17>
+5. Information Commissioner's Office, "Monetary penalty notice: Clearview AI Inc.," ICO, Wilmslow, U.K., May 2022. Accessed: Nov. 9, 2026. [Online]. Available: <https://ico.org.uk/media2/migrated/4020436/clearview-ai-inc-mpn-20220518.pdf>
+6. European Data Protection Board, "Facial recognition: Italian SA fines Clearview AI EUR 20 million," 2022. Accessed: Nov. 17, 2026. [Online]. Available: <https://www.edpb.europa.eu/news/national-news/2022/facial-recognition-italian-sa-fines-clearview-ai-eur-20-million_en>
+7. Commission Nationale de l'Informatique et des Libertés (CNIL), "Facial recognition: 20 million euros penalty against Clearview AI," 2022. Accessed: Nov. 16, 2026. [Online]. Available: <https://www.cnil.fr/en/facial-recognition-20-million-euros-penalty-against-clearview-ai>
+8. European Data Protection Board, "Hellenic DPA fines Clearview AI 20 million euros," 2022. Accessed: Nov. 14, 2026. [Online]. Available: <https://www.edpb.europa.eu/news/national-news/2022/hellenic-dpa-fines-clearview-ai-20-million-euros_en>

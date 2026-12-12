@@ -188,12 +188,12 @@ cards:
 
 ## References
 
-1. World Intellectual Property Organization, *[Intellectual Property for Start-ups](https://www.wipo.int/publications/en/details.jsp?id=4545)*.
-2. European Patent Office, *[European Patent Convention](https://www.epo.org/en/legal/epc/2020/index.html)*, 17th ed., 2020.
-3. European Patent Office, "[Programs for computers](https://www.epo.org/en/legal/guidelines-epc/2026/g_ii_3_6.html)," *Guidelines for Examination in the European Patent Office*, G-II, 3.6, 2026.
-4. [*Copyright and Related Rights Act 2000*](https://www.irishstatutebook.ie/eli/2000/act/28/enacted/en/html), No. 28 of 2000 (Ireland).
-5. Free Software Foundation, "[Frequently asked questions about the GNU licenses](https://www.gnu.org/licenses/gpl-faq.html)."
-6. Free Software Foundation, "[GNU Affero General Public License](https://www.gnu.org/licenses/agpl-3.0.en.html)," version 3, 2007.
-7. World Intellectual Property Organization, "[IP strategy checklist for small businesses](https://www.wipo.int/en/web/business/checklist)."
-8. Intellectual Property Office of Ireland, "[Trade mark search](https://ipoi.gov.ie/en/ip-search-tools/trademark-search)."
-9. [*Patents Act 1992*](https://www.irishstatutebook.ie/eli/1992/act/1/enacted/en/html), No. 1 of 1992 (Ireland).
+1. World Intellectual Property Organization, *Intellectual Property for Start-ups*. Geneva, Switzerland: WIPO. Accessed: Nov. 18, 2026. [Online]. Available: <https://www.wipo.int/publications/en/details.jsp?id=4545>
+2. European Patent Office, *European Patent Convention*, 17th ed. Munich, Germany: EPO, 2020. Accessed: Nov. 10, 2026. [Online]. Available: <https://www.epo.org/en/legal/epc/2020/index.html>
+3. European Patent Office, "Programs for computers," in *Guidelines for Examination in the European Patent Office*, part G-II, sec. 3.6. Munich, Germany: EPO, 2026. Accessed: Nov. 11, 2026. [Online]. Available: <https://www.epo.org/en/legal/guidelines-epc/2026/g_ii_3_6.html>
+4. *Copyright and Related Rights Act 2000*, No. 28 of 2000 (Ireland). Accessed: Nov. 12, 2026. [Online]. Available: <https://www.irishstatutebook.ie/eli/2000/act/28/enacted/en/html>
+5. Free Software Foundation, "Frequently asked questions about the GNU licenses." Accessed: Nov. 17, 2026. [Online]. Available: <https://www.gnu.org/licenses/gpl-faq.html>
+6. Free Software Foundation, "GNU Affero General Public License," version 3, Nov. 19, 2007. Accessed: Nov. 11, 2026. [Online]. Available: <https://www.gnu.org/licenses/agpl-3.0.en.html>
+7. World Intellectual Property Organization, "IP strategy checklist for small businesses." Accessed: Nov. 17, 2026. [Online]. Available: <https://www.wipo.int/en/web/business/checklist>
+8. Intellectual Property Office of Ireland, "Trade mark search." Accessed: Nov. 16, 2026. [Online]. Available: <https://ipoi.gov.ie/en/ip-search-tools/trademark-search>
+9. *Patents Act 1992*, No. 1 of 1992 (Ireland). Accessed: Nov. 18, 2026. [Online]. Available: <https://www.irishstatutebook.ie/eli/1992/act/1/enacted/en/html>

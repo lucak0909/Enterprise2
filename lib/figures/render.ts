@@ -18,7 +18,7 @@ function h(tag: string, props: Element["properties"] = {}, ...children: Child[])
   };
 }
 
-const INLINE = /\*\*(.+?)\*\*|\*(.+?)\*|`(.+?)`|\[(.+?)\]\(((?:https?:\/\/|\/|#)[^)\s]+)\)/g;
+const INLINE = /\*\*(.+?)\*\*|\*(.+?)\*|`(.+?)`|\[([^[\]]+)\]\(((?:https?:\/\/|\/|#)[^)\s]+)\)/g;
 
 /** The few bits of inline Markdown a figure's text may use. */
 export function inline(text: string): ElementContent[] {
@@ -248,6 +248,7 @@ function body(f: Figure): Child[] {
               h("strong.fig-card-title", {}, ...inline(c.title)),
               h("p", {}, ...inline(c.text)),
               c.more && h("p.fig-more", {}, c.label && h("span.fig-label", {}, c.label), " ", ...inline(c.more)),
+              c.cite && h("span.fig-cite", { hidden: true }, ...inline(c.cite)),
             ),
           ),
         ),

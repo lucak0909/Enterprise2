@@ -20,6 +20,15 @@ describe("figures", () => {
     expect(html).toContain("(opens in a new tab)");
   });
 
+  it("keeps a card's cite hidden, and reads a link after a bracket as a link", async () => {
+    const { html } = await renderMarkdown(
+      fence(
+        "kind: cards\ncards:\n  - { symbol: ear, title: T, text: t, cite: 'Org, \"Page.\" Accessed: Nov. 9, 2026. [Online]. Available: [https://a.org](https://a.org)' }",
+      ),
+    );
+    expect(html).toMatch(/<span class="fig-cite" hidden>Org, "Page\." Accessed: Nov\. 9, 2026\. \[Online\]\. Available: <a href="https:\/\/a\.org"/);
+  });
+
   it("says whether each check passed without relying on colour", () => {
     const el = renderFigure(
       "kind: checks\nverdict: Blocked\ntext: why\nchecks:\n  - { name: a, pass: true, means: m, build: b }\n  - { name: z, pass: false, means: m, build: b }",

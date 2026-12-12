@@ -127,6 +127,8 @@ describe("text helpers", () => {
       'href="https://doi.org/10.1037/0021-9010.91.2.259"',
     );
     expect(sourceHtml("A book (2012)")).toBe("A book (2012)");
+    expect(sourceHtml("A. Author, *A Book*. Cork, Ireland: Pub, 2012.")).toBe("A. Author, <em>A Book</em>. Cork, Ireland: Pub, 2012.");
+    expect(sourceHtml("A. Author, \"Title,\" 2006, doi: 10.1037/x.")).toContain('doi: <a href="https://doi.org/10.1037/x">10.1037/x</a>.');
   });
 
   it("links a trailing domain in a racer's role, and leaves other roles alone", () => {

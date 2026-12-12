@@ -167,18 +167,18 @@ A) No, since there were no passwords or card details. B) Yes, before Friday 10:0
 kind: cards
 columns: 2
 cards:
-  - { symbol: scales, title: "[Data Protection Commission (Ireland)](https://www.dataprotection.ie)", text: "Guidance for organisations and published decisions." }
-  - { symbol: shield, title: "[LINDDUN](https://linddun.org)", text: "Free privacy threat modelling cards and tutorials." }
-  - { symbol: clipboard, title: "[OWASP Top 10 Privacy Risks](https://owasp.org/www-project-top-10-privacy-risks/)", text: "An engineering checklist of the biggest privacy risks." }
-  - { symbol: scrub-log, title: "[OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)", text: "What never to log." }
+  - { symbol: scales, title: "[Data Protection Commission (Ireland)](https://www.dataprotection.ie)", text: "Guidance for organisations and published decisions.", cite: 'Data Protection Commission, "Data Protection Commission (Ireland)." Accessed: Nov. 18, 2026. [Online]. Available: [https://www.dataprotection.ie](https://www.dataprotection.ie)' }
+  - { symbol: shield, title: "[LINDDUN](https://linddun.org)", text: "Free privacy threat modelling cards and tutorials.", cite: 'DistriNet, KU Leuven, "LINDDUN privacy threat modeling." Accessed: Nov. 12, 2026. [Online]. Available: [https://linddun.org](https://linddun.org)' }
+  - { symbol: clipboard, title: "[OWASP Top 10 Privacy Risks](https://owasp.org/www-project-top-10-privacy-risks/)", text: "An engineering checklist of the biggest privacy risks.", cite: 'OWASP Foundation, "OWASP Top 10 privacy risks." Accessed: Nov. 17, 2026. [Online]. Available: [https://owasp.org/www-project-top-10-privacy-risks/](https://owasp.org/www-project-top-10-privacy-risks/)' }
+  - { symbol: scrub-log, title: "[OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)", text: "What never to log.", cite: 'OWASP Foundation, "Logging cheat sheet," *OWASP Cheat Sheet Series*. Accessed: Nov. 17, 2026. [Online]. Available: [https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)' }
 ```
 
 
-### References
+## References
 
-1. European Parliament and Council of the European Union, "[Regulation (EU) 2016/679 (General Data Protection Regulation)](https://eur-lex.europa.eu/eli/reg/2016/679/oj)," *Official Journal of the European Union*, vol. L119, pp. 1–88, May 2016.
-2. I. Hadar et al., "[Privacy by designers: software developers' privacy mindset](https://doi.org/10.1007/s10664-017-9517-1)," *Empirical Software Engineering*, vol. 23, no. 1, pp. 259–289, 2018.
-3. A. Alhazmi and N. A. G. Arachchilage, "[I'm all ears! Listening to software developers on putting GDPR principles into software development practice](https://doi.org/10.1007/s00779-021-01544-1)," *Personal and Ubiquitous Computing*, vol. 25, no. 5, pp. 879–892, 2021.
-4. M. Deng, K. Wuyts, R. Scandariato, B. Preneel and W. Joosen, "[A privacy threat analysis framework: supporting the elicitation and fulfillment of privacy requirements](https://doi.org/10.1007/s00766-010-0115-7)," *Requirements Engineering*, vol. 16, no. 1, pp. 3–32, 2011.
-5. Data Protection Commission, "[Data Protection Commission announces conclusion of inquiry into Meta Ireland](https://www.dataprotection.ie/en/news-media/press-releases/Data-Protection-Commission-announces-conclusion-of-inquiry-into-Meta-Ireland)," press release, May 22, 2023.
-6. Data Protection Commission, "[Irish Data Protection Commission fines Meta Ireland €91 million](https://www.dataprotection.ie/en/news-media/press-releases/DPC-announces-91-million-fine-of-Meta)," press release, Sep. 27, 2024.
+1. European Parliament and Council of the European Union, *Regulation (EU) 2016/679 (General Data Protection Regulation)*, Official Journal of the European Union, vol. L 119, pp. 1–88, May 4, 2016. Accessed: Nov. 12, 2026. [Online]. Available: <https://eur-lex.europa.eu/eli/reg/2016/679/oj>
+2. I. Hadar et al., "Privacy by designers: Software developers' privacy mindset," *Empirical Software Engineering*, vol. 23, no. 1, pp. 259–289, 2018, doi: [10.1007/s10664-017-9517-1](https://doi.org/10.1007/s10664-017-9517-1).
+3. A. Alhazmi and N. A. G. Arachchilage, "I'm all ears! Listening to software developers on putting GDPR principles into software development practice," *Personal and Ubiquitous Computing*, vol. 25, no. 5, pp. 879–892, 2021, doi: [10.1007/s00779-021-01544-1](https://doi.org/10.1007/s00779-021-01544-1).
+4. M. Deng, K. Wuyts, R. Scandariato, B. Preneel, and W. Joosen, "A privacy threat analysis framework: Supporting the elicitation and fulfillment of privacy requirements," *Requirements Engineering*, vol. 16, no. 1, pp. 3–32, 2011, doi: [10.1007/s00766-010-0115-7](https://doi.org/10.1007/s00766-010-0115-7).
+5. Data Protection Commission, "Data Protection Commission announces conclusion of inquiry into Meta Ireland," press release, May 22, 2023. Accessed: Nov. 16, 2026. [Online]. Available: <https://www.dataprotection.ie/en/news-media/press-releases/Data-Protection-Commission-announces-conclusion-of-inquiry-into-Meta-Ireland>
+6. Data Protection Commission, "Irish Data Protection Commission fines Meta Ireland €91 million," press release, Sep. 27, 2024. Accessed: Nov. 15, 2026. [Online]. Available: <https://www.dataprotection.ie/en/news-media/press-releases/DPC-announces-91-million-fine-of-Meta>
