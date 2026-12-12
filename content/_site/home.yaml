@@ -10,7 +10,7 @@
 # The big heading over the map. Each line starts on a new line.
 title:
   - You've finished ISE.
-  - Which path do you take?
+  - Choose your path.
 
 # Read aloud by screen readers in place of the map picture.
 map_alt: >-
