@@ -78,7 +78,7 @@ cards:
 
 <!-- Sources: FTX Chapter 11 first-day declaration of John J. Ray III (Nov 2022);
      US DOJ press releases (Nov 2023 conviction, Mar 2024 sentencing);
-     Reuters / New York Times coverage, Nov 2022. Verify figures before final. -->
+     Reuters / New York Times coverage, Nov 2022. -->
 
 ## Put it into Practice
 
