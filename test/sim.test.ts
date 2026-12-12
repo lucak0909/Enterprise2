@@ -96,15 +96,15 @@ describe("formatting", () => {
 describe("mission budget", () => {
   it("starts balanced with modest reserves", () => {
     const r = evaluate(START);
-    expect(r.unrestrictedSpend).toBe(55_000);
+    expect(r.unrestrictedSpend).toBe(65_000);
     expect(r.closingReserve).toBe(25_000);
     expect(r.accessibilityTotal).toBe(45_000);
     expect(r.serviceRisk).toBe("Low");
-    expect(r.monthsOfReserves).toBeCloseTo(25_000 / (55_000 / 12));
+    expect(r.monthsOfReserves).toBeCloseTo(25_000 / (65_000 / 12));
   });
 
   it("warns about deficits, thin infrastructure and no fundraising", () => {
-    const r = evaluate({ ...START, allocation: { development: 70_000, infrastructure: 5_000, accessibility: 10_000, fundraising: 0 } });
+    const r = evaluate({ ...START, allocation: { development: 80_000, infrastructure: 5_000, accessibility: 10_000, fundraising: 0 } });
     expect(r.closingReserve).toBeLessThan(0);
     expect(r.serviceRisk).toBe("High");
     expect(r.warnings.join(" ")).toMatch(/more than you have/);
@@ -114,11 +114,11 @@ describe("mission budget", () => {
 
   it("applies each scenario event", () => {
     const byId = Object.fromEntries(EVENTS.map((e) => [e.id, e]));
-    expect(byId.donations?.apply(START).unrestrictedIncome).toBe(48_000);
+    expect(byId.donations?.apply(START).unrestrictedIncome).toBe(56_000);
     expect(evaluate(byId.hosting?.apply(START) ?? START).serviceRisk).toBe("High");
     expect(byId.incident?.apply(START).oneOffCosts).toBe(8_000);
     expect(byId.incident?.apply({ ...START, allocation: { ...START.allocation, infrastructure: 5_000 } }).oneOffCosts).toBe(12_000);
-    expect(byId.contract?.apply(START).unrestrictedIncome).toBe(85_000);
+    expect(byId.contract?.apply(START).unrestrictedIncome).toBe(95_000);
   });
 
   it("gives every event its own three responses with feedback", () => {

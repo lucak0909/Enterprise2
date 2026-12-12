@@ -34,7 +34,7 @@ Change `interactive/mission-runway.yaml` to `device: town-builder` with `data: {
 1. **Set the budget.** Use a labelled slider or plus and minus buttons for each line. Buildings grow,
    shrink and go dark as you change them. Show mission delivery, service risk and months of reserves in
    words and numbers.
-2. **The locked pipe.** The €40,000 grant arrives by its own pipe, painted a different colour, with a
+2. **The locked pipe.** The €30,000 grant arrives by its own pipe, painted a different colour, with a
    padlock. It only runs to the community centre. Trying to send it anywhere else is refused, using the
    old simulator's explanation.
 3. **The year's events.** Each of the four arrives as a scene in the town: fewer donations, higher hosting

@@ -3,7 +3,7 @@ title: "GDPR for Not-for-Profits and Research Centres"
 path: not-for-profit
 topic_order: 2
 author: "Hugh Feehan"
-status: draft # draft | review | final
+status: final # draft | review | final
 ai_use: "Planning and source research. All outputs reviewed by Author" # declare any AI use here, or "none"
 ---
 
@@ -41,7 +41,7 @@ The Ethics section covers *why* privacy matters, including data minimisation and
 
 ### 3. People's rights
 
-- People can ask to see, correct or delete their data, or to stop marketing. Most of the time, you have **one month** to respond.
+- People can ask to see, correct or delete their data or to stop marketing. Most of the time, you have **one month** to respond.
 
 ### 4. Third-party tools and volunteers
 

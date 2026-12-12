@@ -2,7 +2,7 @@
 title: "Joining a Startup"
 path: startup # founder | startup | mnc | not-for-profit
 author: "Patrick O'Shea (Path Lead)"
-status: draft # draft | review | final
+status: final # draft | review | final
 ai_use: "Claude (AI assistant) drafted the questions and stories from the topic pages and helped revise them; the author edited the content and checked the facts against the sources listed in the comments."
 ---
 
@@ -34,7 +34,7 @@ PATH OVERVIEW (for the web team / Editor-in-Chief)
     1. Commercialisation for founding engineers   (Julia Hooper)
     2. Data protection                            (Luca)
     3. Project management                         (Patrick O'Shea)
-    4. To be confirmed
+    4. Intellectual property                      (Óran)
 
 OVERLAP CHECK: the topic pages use Clearview AI (data protection), Instagram, Basecamp and
 Intercom (project management), and the founder path's stories use Facebook, Dropbox and

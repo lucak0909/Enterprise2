@@ -3,7 +3,7 @@ title: Finance and Valuation for Startups
 path: founder
 topic_order: 3
 author: Nathan Dobbyn
-status: draft
+status: final
 ai_use: claude-sonnet-5.5 (Anthropic) used for content structure and information retrieval. Reviewed and refined by author
 ---
 
@@ -12,7 +12,7 @@ ai_use: claude-sonnet-5.5 (Anthropic) used for content structure and information
 ```figure
 kind: art
 art: finance-hero
-alt: "Pixel art: a founder's desk at dusk. On the whiteboard, a pie chart of who owns the company and a chart where falling cash meets rising profit. Coin stacks grow along the desk beside a laptop and a calculator, and the sun sets over the city through the window."
+alt: "Pixel art: a founder's desk at dusk. On the whiteboard, a pie chart of who owns the company and a chart where falling cash meets rising profit. Coin stacks grow along the desk beside a laptop and a calculator and the sun sets over the city through the window."
 ```
 
 Most software engineers treat finance as something to hand off to a CFO (Chief Financial Officer) once the product works. As a founder, that mindset will kill your company. Finance is the operating system of your business. If you do not understand how cash flows, how equity dilutes and how markets price future growth, you can build great software and still run out of money or lose control of what you built.
@@ -92,13 +92,13 @@ PayPal survived and later sold to eBay for $1.5B because the founders made two d
 **The 2026 Parallel: AI Wrappers vs. Frontier Labs**
 The exact same split is playing out in AI today:
 * **The Wrapper Trap:** Thousands of AI startups launched as thin UI layers over third-party APIs. Even with fast early revenue, they suffer from high token costs, low switching costs and brutal price competition. When growth slows, they hit the Fatal Pinch.
-* **The Long-Horizon Bet:** Frontier labs like Anthropic and OpenAI burn billions of dollars a year on compute and research while raising at massive valuations. Investors back these numbers using Thiel's long-horizon logic. They are betting that proprietary models, deep enterprise integration and developer lock-in will eventually produce decades of high-margin, monopolistic cash flow once training costs stabilize relative to usage.
+* **The Long-Horizon Bet:** Frontier labs like Anthropic and OpenAI burn billions of dollars a year on compute and research while raising at massive valuations. Investors back these numbers using Thiel's long-horizon logic. They are betting that proprietary models, deep enterprise integration and developer lock-in will eventually produce decades of high-margin, monopolistic cash flow once training costs stabilise relative to usage.
 
 ---
 
 ## Put it into Practice
 
-### Cap Table Dilution & Runway Modeling
+### Cap Table Dilution & Runway Modelling
 
 You and your co-founder incorporate **NexusAI**, splitting **8,000,000** common shares 50/50 (4,000,000 shares each).
 
@@ -145,8 +145,8 @@ phases:
    * The SAFE holders own 10% of that 70%, which is 7%. The founders keep the other 63%.
    * Split equally between two co-founders, that is **31.5% each** (worth $7.875M on paper).
 5. **Default Alive or Default Dead: Default Alive.**
-   * Gross profit grows by 12% a month: $100,000, then $112,000, then $125,440 and so on. It passes your $350,000 of monthly expenses after about 11 months (that is the *n* in the hint).
-   * Your net burn (expenses minus gross profit) starts at $250,000 a month and shrinks every month. Over those 11 months it adds up to about $1.8M.
+   * Gross profit grows by 12% a month: $100,000, then $112,000, then $125,440 and so on. After 11 months it is $347,855, still just short of your $350,000 of monthly expenses. It passes them after 12 months, at $389,598 (so *n* = 12).
+   * Your net burn (expenses minus gross profit) starts at $250,000 a month and shrinks every month. Over those 12 months it adds up to about $1.8M.
    * You become profitable with about $3.4M still in the bank. **You are Default Alive.**
 </details>
 
@@ -195,6 +195,6 @@ cards:
   - { symbol: notebook, title: "*Zero to One*", text: "Peter Thiel & Blake Masters (2014). Specifically Chapters 3 (*All Happy Companies Are Different*), 4 (*The Ideology of Competition*), 5 (*Last Mover Advantage*) and 6 (*You Are Not a Lottery Ticket*).", cite: 'P. Thiel and B. Masters, *Zero to One: Notes on Startups, or How to Build the Future*. New York, NY, USA: Crown Business, 2014.' }
   - { symbol: thought, title: "[Default Alive or Default Dead?](https://paulgraham.com/aord.html)", text: "Paul Graham (2015). Essential reading on calculating startup survival trajectories and avoiding premature hiring before product-market fit.", cite: 'P. Graham, "Default alive or default dead?" Oct. 2015. Accessed: Nov. 15, 2026. [Online]. Available: [https://paulgraham.com/aord.html](https://paulgraham.com/aord.html)' }
   - { symbol: books, title: "*The PMARCA Guide to Startups* & *The Case for Scaling Venture*", text: "Marc Andreessen (a16z). Deep dives into Product-Market Fit (\"The Only Thing That Matters\"), the \"Idea Maze\" and why modern category winners require scaled capital deployment.", cite: 'M. Andreessen, "The Pmarca guide to startups," *Pmarca Blog*, 2007.' }
-  - { symbol: notebook, title: "*Startup Playbook*", text: "Sam Altman (Equity & Fundraising Sections). Practical heuristics on why founders should never optimize for valuation over momentum and how dilution rules of thumb work from Seed to Series B.", cite: 'S. Altman, "Startup playbook," 2015. Accessed: Nov. 14, 2026. [Online]. Available: [https://playbook.samaltman.com/](https://playbook.samaltman.com/)' }
+  - { symbol: notebook, title: "*Startup Playbook*", text: "Sam Altman (Equity & Fundraising Sections). Practical heuristics on why founders should never optimise for valuation over momentum and how dilution rules of thumb work from Seed to Series B.", cite: 'S. Altman, "Startup playbook," 2015. Accessed: Nov. 14, 2026. [Online]. Available: [https://playbook.samaltman.com/](https://playbook.samaltman.com/)' }
   - { symbol: clipboard, title: "*SAFE User Guide & Cap Table Templates*", text: "Y Combinator. The official mathematical mechanics and post-money SAFE spreadsheet models used across Silicon Valley.", cite: 'Y Combinator, "Post-money SAFE user guide," Y Combinator, 2018. Accessed: Nov. 18, 2026. [Online]. Available: [https://www.ycombinator.com/documents](https://www.ycombinator.com/documents)' }
 ```

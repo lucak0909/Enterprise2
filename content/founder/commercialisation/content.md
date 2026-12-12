@@ -3,7 +3,7 @@ title: "Commercialisation: From Prototype to Paying Customers"
 path: founder # founder | startup | mnc | not-for-profit
 topic_order: 2 # 1-4, sets this topic's position within the path (confirm with Path Lead)
 author: "Cian McNamara"
-status: draft # draft | review | final
+status: final # draft | review | final
 ai_use: "Claude (AI assistant) used to plan the section structure and produce a first draft; content reviewed and fact-checked by the author." # update once you've rewritten it
 ---
 

@@ -6,7 +6,6 @@
 id: on-the-record
 title: "On the Record"
 device: on-the-record
-draft_by: "claude (verdicts, notebook lines, headlines and closing drafted from the Exercise in content.md)"
 intro:
   - "The founders send you to represent the start-up in an interview."
   - "You’re cleared to use the company’s public product description and an approved demo screenshot made with synthetic data. The team is still considering patent protection for its calibration method and hasn’t filed."
@@ -27,7 +26,7 @@ scenes:
         label: "Explain the sequence of measurements and how the software uses them to flag a weak battery."
         picture: cafe-leak
         set: [method-out]
-        say: "Calibration: the measurement sequence, step by step, and how the software uses it to flag a weak battery."
+        say: "Calibration: the measurement sequence, step by step and how the software uses it to flag a weak battery."
         feedback: "That’s the method, on the record, before the team has filed. Describe the outcome a reader cares about. The measurement sequence could reveal how the invention works, even if the reporter puts it in their own words."
       - id: q1-b
         label: "Explain the problem it solves and show what the approved demo reports to a technician."
@@ -132,7 +131,7 @@ endings:
     title: "“Dublin start-up takes aim at battery manufacturers”"
     when: { flag: wrong-market }
     text:
-      - "Nothing confidential got out. The article describes a market the company never announced, and the founders are fielding calls about it."
+      - "Nothing confidential got out. The article describes a market the company never announced and the founders are fielding calls about it."
   - id: clammed
     title: "“Battery start-up won’t say who its product is for”"
     when: { flag: clammed }
@@ -143,4 +142,4 @@ endings:
     text:
       - "The article says what the product does and who it helps. Nothing in it shows how the method works."
 
-closing: "If something does slip out, tell the team straight away. Who to contact is on your Week 1 list below."
+closing: "If something does slip out, tell the team straight away."

@@ -4,7 +4,6 @@
 # them, then delete the draft_by line.
 id: six-week-bet
 title: "The Six-Week Bet"
-draft_by: "claude (built from the spec and the FarmLink exercise in content.md)"
 intro:
   - "You're one of three engineers at FarmLink, an Irish agritech startup with an app that lets dairy farmers log milk yields. The next six-week cycle is a six-lap race and your team's 18 person-weeks are the fuel."
   - "Shape one idea in the cool-down, load your plan at the betting table, then deal with whatever each lap throws at you. Bad calls don't end the race. They cost runway, value or tech debt. The podium shows which laps to drive differently."
@@ -119,7 +118,7 @@ scenes:
   - id: lights
     stage: "Lap 1 of 6 · Week 1"
     title: "Lights out: how does the team start?"
-    body: "Three engineers, your plan on the board, and six weeks of runway about to be spent whatever you ship."
+    body: "Three engineers, your plan on the board and six weeks of runway about to be spent whatever you ship."
     next: lap2
     choices:
       - id: wip-all
@@ -309,7 +308,7 @@ scenes:
   # ---------------- Lap 6 ----------------
   - id: lap6-breaker
     stage: "Lap 6 of 6 · The circuit breaker"
-    title: "Week 6, and it isn't finished"
+    title: "Week 6 and it isn't finished"
     body: "The cycle ends this week and your biggest project isn't done. Shape Up's circuit breaker says it doesn't get extra time by default."
     next: end
     choices:

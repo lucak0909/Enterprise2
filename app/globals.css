@@ -766,6 +766,11 @@ a.placeholder { color: var(--muted); }
   .checkpoint { gap: 14px; padding: 14px; }
   .checkpoint-icon { width: 80px; height: 80px; }
   .checkpoint-title { font-size: 19px; }
+  /* At 400% zoom a word like "Commercialisation:" is wider than the card: let it break, hyphenated. */
+  .checkpoint,
+  .topic-tab { min-width: 0; }
+  .checkpoint-title,
+  .topic-tab-title { hyphens: auto; }
 }
 
 /* Topic tab menu under the banner: folder tabs on a rule, each filled with its topic's colour. */
@@ -894,18 +899,109 @@ sup.cite a:hover { color: var(--pink); text-decoration: underline; }
 .racer-quote { margin: 0 0 8px; font-size: 19px; }
 .racer-quote p { margin: 0; }
 
+/* The name sets the baseline (align-items: baseline), so it lines up with the role after it; the
+   icon is centred on its own. With align-items: center the icon's bottom edge was the baseline,
+   which lifted the name above the rest of the line. */
 .racer-linkedin {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 6px;
   min-height: 28px;
   color: inherit;
 }
 .racer-linkedin:hover { color: var(--gold); }
-.racer-linkedin img { flex: none; }
+.racer-linkedin img { flex: none; align-self: center; }
 
-/* The testimonies page: one quote box under another. */
-.testimonies { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; }
+/*
+ * The testimonies page: two quote boxes a row on wide screens, one under another below that. Each
+ * box takes a world's accent in turn (data-world on the <li>), so the mix of roads shows. The
+ * quote sits in an arcade dialogue box whose stepped pixel tail points at the speaker's photo
+ * (up at the photo on phones, where the photo sits above).
+ */
+.testimonies {
+  display: grid;
+  gap: 28px;
+  margin: 0 0 56px;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 1000px) {
+  .testimonies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.testimonies > li { display: flex; }
+
+.testimonies .racer {
+  flex: 1;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.testimonies .racer-photo { width: 112px; height: 112px; }
+
+.testimonies .racer-quote {
+  --bubble-ring: color-mix(in srgb, var(--accent) 55%, var(--line));
+  position: relative;
+  margin: 0 0 14px;
+  padding: 16px 18px;
+  font-size: 18px;
+  background: var(--panel-deep);
+  box-shadow:
+    0 -4px 0 0 var(--bubble-ring),
+    0 4px 0 0 var(--bubble-ring),
+    -4px 0 0 0 var(--bubble-ring),
+    4px 0 0 0 var(--bubble-ring);
+}
+
+/* The tail: a ring-coloured step triangle (::before) with a fill-coloured one inside (::after). */
+.testimonies .racer-quote::before,
+.testimonies .racer-quote::after {
+  content: "";
+  position: absolute;
+  top: 40px;
+  width: 16px;
+  height: 24px;
+}
+
+.testimonies .racer-quote::before {
+  left: -20px;
+  background: var(--bubble-ring);
+  clip-path: polygon(100% 0, 100% 100%, 75% 100%, 75% 83%, 50% 83%, 50% 67%, 25% 67%, 25% 50%, 0 50%, 0 33%, 25% 33%, 25% 17%, 50% 17%, 50% 0);
+}
+
+.testimonies .racer-quote::after {
+  left: -12px;
+  width: 12px;
+  height: 16px;
+  margin-top: 4px;
+  background: var(--panel-deep);
+  clip-path: polygon(100% 0, 100% 100%, 67% 100%, 67% 75%, 33% 75%, 33% 50%, 0 50%, 0 25%, 33% 25%, 33% 0);
+}
+
+@media (max-width: 640px) {
+  .testimonies .racer { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .testimonies .racer-photo { width: 112px; height: 112px; }
+  /* The same tail turned to point up (each point's x and y swapped). */
+  .testimonies .racer-quote::before {
+    top: auto;
+    bottom: calc(100% + 4px);
+    left: 40px;
+    width: 24px;
+    height: 16px;
+    clip-path: polygon(0 100%, 100% 100%, 100% 75%, 83% 75%, 83% 50%, 67% 50%, 67% 25%, 50% 25%, 50% 0, 33% 0, 33% 25%, 17% 25%, 17% 50%, 0 50%);
+  }
+  .testimonies .racer-quote::after {
+    top: auto;
+    left: 44px;
+    width: 16px;
+    height: 12px;
+    margin-top: 0;
+    bottom: 100%;
+    clip-path: polygon(0 100%, 100% 100%, 100% 67%, 75% 67%, 75% 33%, 50% 33%, 50% 0, 25% 0, 25% 33%, 0 33%);
+  }
+}
 
 .racer-name {
   font-weight: 600;
@@ -2015,14 +2111,15 @@ a.author-tag svg { flex: none; }
 /* A triangle: a label at each corner, and the point where all three meet in the middle. */
 .fig-keyed.is-triangle {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas: "top top" "art art" "left right";
   gap: 8px 16px;
 }
 .is-triangle .fig-art { grid-area: art; width: min(100%, 432px); justify-self: center; }
 .is-triangle .fig-key { display: contents; }
 .is-triangle .fig-key li { padding: 0; border: 0; }
-.is-triangle .fig-key strong { display: block; font-size: 19px; color: var(--tone); }
+.is-triangle .fig-key strong { display: block; font-size: 19px; color: var(--tone); hyphens: auto; overflow-wrap: break-word; }
+@media (max-width: 400px) { .fig-keyed.is-triangle { padding: 16px; } }
 .is-triangle .at-top { grid-area: top; text-align: center; }
 .is-triangle .at-left { grid-area: left; }
 .is-triangle .at-right { grid-area: right; text-align: right; }
@@ -3049,7 +3146,7 @@ a.author-tag svg { flex: none; }
 .landing-h1 {
   position: absolute;
   z-index: 3;
-  top: 5vw;
+  top: 6.5vw;
   left: 0;
   right: 0;
   width: min(66vw, 1300px);
@@ -3235,7 +3332,7 @@ a.author-tag svg { flex: none; }
     position: static;
     width: auto;
     /* Room above for the corner kart button. */
-    padding: 64px var(--pad) 12px;
+    padding: 80px var(--pad) 12px;
   }
   .landing-stage { padding-top: 0; }
   .kart-corner { top: 8px; right: 8px; }

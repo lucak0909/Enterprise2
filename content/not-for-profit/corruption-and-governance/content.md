@@ -3,14 +3,14 @@ title: "Corruption & Governance in Not-for-Profits"
 path: not-for-profit # founder | startup | mnc | not-for-profit
 topic_order: 3 # 
 author: "Rosie McInerney"
-status: draft # draft | review | final
+status: final # draft | review | final
 ai_use: "Claude used to research sources and to draft and edit the text and quiz."
 ---
 
 ```figure
 kind: art
 art: harbour-one-light
-alt: "Pixel art: a small harbour on a lake at dusk, with a fountain's tall jet in the distance. Boats lie moored along a stone breakwater, and on the quay stands a dark harbour house with one lit window."
+alt: "Pixel art: a small harbour on a lake at dusk, with a fountain's tall jet in the distance. Boats lie moored along a stone breakwater and on the quay stands a dark harbour house with one lit window."
 ```
 
 ## Introduction
@@ -32,7 +32,7 @@ When that oversight fails, the damage spreads beyond one organisation. In 2013 i
 One of the biggest threats to not-for-profits is *insider fraud*, committed by someone inside the organisation: a trustee, an employee or a volunteer. A 2018 study of insider fraud in charities by the Charity Commission for England and Wales found [6]:
 
 - **Missing controls** were the main enabler in 19 of 20 cases examined.
-- **Too much trust** in one person, or a lack of challenge and oversight, enabled nearly 70% of frauds in its survey.
+- **Too much trust** in one person or a lack of challenge and oversight enabled nearly 70% of frauds in its survey.
 - **Small teams** make it hard to separate duties. Typical failures were a single signatory on the bank account and bank statements nobody reconciled.
 - **Insiders at every level** were responsible: employees in 43% of cases, trustees in 33% and volunteers in 10%.
 
@@ -57,7 +57,7 @@ Six ideas from charity governance, anti-corruption law and fraud prevention expl
 - The [Criminal Justice (Corruption Offences) Act 2018][cjcoa] [9] is Ireland's main law on bribery and corruption. It covers the private sector as well as public officials. Its explanatory memorandum says it is meant to reach voluntary bodies such as charities [10].
 - It works both ways. *Active corruption* is offering or giving a bribe. *Passive corruption* is asking for or accepting one. Most offences carry up to 10 years in prison and an unlimited fine [11].
 - **The organisation can be guilty too.** Under section 18, a body corporate, such as a charity set up as a company, can be convicted if anyone acting on its behalf commits a corruption offence. Its only defence is to prove it took all reasonable steps and exercised all due diligence to prevent the offence [11].
-- **It happens in tech.** A Twitter manager took bribes from Saudi officials in exchange for private details of the kingdom's critics and was jailed for 42 months [12]. At AT&T, a fraudster paid call-centre staff more than $1 million in bribes to unlock phones, and later to install malware on the company's network [13]. Engineers hold exactly this kind of access. In a not-for-profit, it could be records about vulnerable service users or donors.
+- **It happens in tech.** A Twitter manager took bribes from Saudi officials in exchange for private details of the kingdom's critics and was jailed for 42 months [12]. At AT&T, a fraudster paid call-centre staff more than $1 million in bribes to unlock phones and later to install malware on the company's network [13]. Engineers hold exactly this kind of access. In a not-for-profit, it could be records about vulnerable service users or donors.
 
 ### Segregation of duties
 
@@ -238,11 +238,11 @@ cards:
 1. Transparency International, "What is corruption?" Accessed: Nov. 15, 2026. [Online]. Available: <https://www.transparency.org/en/what-is-corruption>
 2. "Irish charity controversy reduces income by 50 percent," *UK Fundraising*, Jun. 26, 2014. Accessed: Nov. 18, 2026. [Online]. Available: <https://fundraising.co.uk/?p=205309>
 3. "Charities Regulator received 681 complaints about charities operating in Ireland last year," *Irish Examiner*, Jul. 20, 2026. Accessed: Nov. 12, 2026. [Online]. Available: <https://www.irishexaminer.com/news/arid-41882842.html>
-4. "Governance issues linger at some charities," *Law Society Gazette*, Jul. 2026. Accessed: Nov. 18, 2026. [Online]. Available: <https://production.lawsociety.ie/gazette/top-stories/2026/july/governance-issues-linger-at-some-charities/>
+4. "Governance issues linger at some charities," *Law Society Gazette*, Jul. 2026. Accessed: Nov. 18, 2026. [Online]. Available: <https://www.lawsociety.ie/gazette/top-stories/2026/july/governance-issues-linger-at-some-charities/>
 5. "Charities Regulator's annual report highlights pattern of trustees not in control of their charity," *QIDN*. Accessed: Nov. 18, 2026. [Online]. Available: <https://qidn.ie/?p=3095>
 6. Charity Commission for England and Wales, "Focus on insider fraud: Research report," Charity Commission, London, U.K., Apr. 26, 2018. Accessed: Nov. 18, 2026. [Online]. Available: <https://www.gov.uk/government/publications/focus-on-insider-fraud-in-charities/focus-on-insider-fraud-research-report>
 7. Charities Regulator, *Charities Governance Code*. Dublin, Ireland: Charities Regulator, 2018. Accessed: Nov. 11, 2026. [Online]. Available: <https://www.charitiesregulator.ie/en/information-for-charities/charities-governance-code>
-8. Charities Regulator, "Charities Regulator launches guide to help charity trustees manage conflicts of interest," press release, May 2018. Accessed: Nov. 17, 2026. [Online]. Available: <https://www.charitiesregulator.ie/ga/faisn%C3%A9is-don-phobal/%C3%A1r-nuacht/2018/may/charities-regulator-launches-guide-to-help-charity-trustees-manage-conflicts-of-interest>
+8. Charities Regulator, "Charities Regulator launches guide to help charity trustees manage conflicts of interest," press release, May 2018. Accessed: Nov. 17, 2026. [Online]. Available: <https://www.charitiesregulator.ie/en/information-for-the-public/press-releases-and-public-notices/2018/may/charities-regulator-launches-guide-to-help-charity-trustees-manage-conflicts-of-interest>
 9. *Criminal Justice (Corruption Offences) Act 2018*, No. 9 of 2018 (Ireland). Accessed: Nov. 16, 2026. [Online]. Available: <https://www.irishstatutebook.ie/eli/2018/act/9/enacted/en>
 10. "Anti-corruption legislation passed," *Legal 500*, Jun. 19, 2018. Accessed: Nov. 18, 2026. [Online]. Available: <https://www.legal500.com/intelligence/ireland/criminal-law/anti-corruption-legislation-passed>
 11. Department of Justice (Ireland), "Minister Flanagan announces commencement of Criminal Justice (Corruption Offences) Act 2018," press release, Jul. 30, 2018. Accessed: Nov. 14, 2026. [Online]. Available: <https://www.gov.ie/en/department-of-justice-home-affairs-and-migration/press-releases/minister-flanagan-announces-commencement-of-criminal-justice-corruption-offences-act-2018/>

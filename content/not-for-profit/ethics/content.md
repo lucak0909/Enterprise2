@@ -10,7 +10,7 @@ ai_use: "Paraphrasing"
 ```figure
 kind: art
 art: bedside-night
-alt: "Pixel art: a hospital ward at night. A patient sleeps under a blue blanket, and the only light in the room comes from a tablet on a stand beside the bed."
+alt: "Pixel art: a hospital ward at night. A patient sleeps under a blue blanket and the only light in the room comes from a tablet on a stand beside the bed."
 ```
 
 ## Introduction
@@ -82,7 +82,7 @@ Listening to staff was important: it revealed real problems that would not be ob
 
 Both internship projects also involved caution around cloud hosting and protecting patient information. This concern was understandable in the context of the **May 2021 HSE (Health Service Executive) ransomware attack**, which disrupted health services and was later examined in an independent review [6]. Offline applications and private on-premises hosting were important options in discussions around these projects.
 
-However, **cloud is not automatically unsafe, and offline or on-premises systems are not automatically safe**. Cloud services still require careful assessment of access, provider responsibilities and continuity. On-premises systems require maintenance, patching and recovery arrangements. Offline-first workflows can keep parts of a service usable when connectivity fails, but may introduce risks from local storage and conflicting updates.
+However, **cloud is not automatically unsafe and offline or on-premises systems are not automatically safe**. Cloud services still require careful assessment of access, provider responsibilities and continuity. On-premises systems require maintenance, patching and recovery arrangements. Offline-first workflows can keep parts of a service usable when connectivity fails, but may introduce risks from local storage and conflicting updates.
 
 For a hospital, the ethical question is not simply *“Where should we host this?”* It is *“Which arrangement can we operate responsibly, protect appropriately and recover when something goes wrong?”* The answer depends on the hospital's actual needs, risk assessment and technical capacity.
 
@@ -174,7 +174,19 @@ cards:
 kind: cards
 columns: 2
 cards:
-  - { symbol: notebook, title: "The key takeaway", text: "Building software that makes someone's job easier is valuable. Building software that people can trust, and that stays safe when real-world conditions are messy, is just as important." }
+  - { symbol: notebook, title: "The key takeaway", text: "Building software that makes someone's job easier is valuable. Building software that people can trust and that stays safe when real-world conditions are messy is just as important." }
+```
+
+## Additional Resources
+
+```figure
+kind: cards
+columns: 2
+cards:
+  - { symbol: clipboard, title: "[Data Ethics Framework (UK Government)](https://www.gov.uk/government/publications/data-ethics-framework)", text: "Questions a team works through when planning a data project, from purpose to accountability.", cite: 'Central Digital and Data Office, "Data ethics framework," GOV.UK, Sep. 2020. Accessed: Nov. 17, 2026. [Online]. Available: [https://www.gov.uk/government/publications/data-ethics-framework](https://www.gov.uk/government/publications/data-ethics-framework)' }
+  - { symbol: user, title: "[Introduction to Web Accessibility (W3C)](https://www.w3.org/WAI/fundamentals/accessibility-intro/)", text: "What accessibility means, who it helps and where to start.", cite: 'W3C Web Accessibility Initiative, "Introduction to web accessibility." Accessed: Nov. 18, 2026. [Online]. Available: [https://www.w3.org/WAI/fundamentals/accessibility-intro/](https://www.w3.org/WAI/fundamentals/accessibility-intro/)' }
+  - { symbol: servers, title: "[Cloud security guidance (NCSC)](https://www.ncsc.gov.uk/collection/cloud)", text: "How to judge whether a cloud service can protect your data.", cite: 'National Cyber Security Centre, "Cloud security guidance." Accessed: Nov. 14, 2026. [Online]. Available: [https://www.ncsc.gov.uk/collection/cloud](https://www.ncsc.gov.uk/collection/cloud)' }
+  - { symbol: heart, title: "[Ethics and governance of AI for health (WHO)](https://www.who.int/publications/i/item/9789240029200)", text: "Six principles for using AI safely in healthcare.", cite: 'World Health Organization, "Ethics and governance of artificial intelligence for health: WHO guidance," WHO, Geneva, Switzerland, 2021. Accessed: Nov. 18, 2026. [Online]. Available: [https://www.who.int/publications/i/item/9789240029200](https://www.who.int/publications/i/item/9789240029200)' }
 ```
 
 ## References

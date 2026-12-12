@@ -3,7 +3,7 @@ title: "Ethics"
 path: mnc
 topic_order: 4
 author: "Sreejita Saha"
-status: draft
+status: final
 ai_use: "ChatGPT was used to support drafting, structuring and refining the wording of this section through an iterative process."
 ---
 
@@ -20,7 +20,7 @@ Imagine you are a software engineer working for a large company. Your team is ab
 
 This is an ethical decision. **Ethics** is about thinking carefully about what is right and fair and how our decisions affect other people. In software, it means asking more than “Does the code work?” We also need to ask, “Who might this hurt?” and “What can we do about it?”
 
-A multinational company, or **MNC**, operates in more than one country. Its products may be used by millions of people with different languages, backgrounds and needs. A mistake can affect many people. A feature that works well in one place may cause problems in another.
+A Multinational Company (**MNC**) operates in more than one country. Its products may be used by millions of people with different languages, backgrounds and needs. A mistake can affect many people. A feature that works well in one place may cause problems in another.
 
 As an engineer, you might not make the final decision. But you can test for problems, explain the risks, suggest changes and speak up when something does not feel right. The [IEEE/ACM Software Engineering Code of Ethics](https://www.computer.org/education/code-of-ethics) [1] encourages engineers to consider the public interest and the quality of their work.
 

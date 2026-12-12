@@ -14,7 +14,7 @@ what:
   own the idea, but you will own big pieces of the product. There''s no platform team, no legal team down
   the hall and your code reaches customers this week.'
 - Researchers call these people joiners. They share founders' appetite for risk and freedom, but don't
-  want to be the one in charge [1]. Pay is often part salary, part share options, and Ireland has a tax
+  want to be the one in charge [1]. Pay is often part salary, part share options. Ireland has a tax
   scheme built for exactly that [2].
 imagine:
 - 'It''s June 2027. You''ve just finished ISE and a 12-person fintech in Dogpatch Labs [3] has offered you
@@ -23,11 +23,12 @@ imagine:
   doc. The CTO sits two desks away and also does support.
 - What do you ship first? Who do you ask? What are those options actually worth?
 racer_profile:
-  photo: PLACEHOLDER
-  name: PLACEHOLDER
-  role: engineer, [Startup]
-  quote: 'PLACEHOLDER: what do you wish you had known before joining an early-stage startup?'
+  photo: /people/ciaran-lynch.png
+  name: Ciaran Lynch
+  role: Founding engineer, Dezzi Inc
+  quote: "It's a very different kind of environment. You cover a much broader scope, with bigger responsibilities and much more independence. This comes with less oversight and fewer people to fall back on, so it helps to have confidence in yourself. At the end of the day, you have the freedom to solve a problem your way while working with people who respect you and see you as an equal."
   consent: Written consent needed before publishing (brief rule).
+  linkedin: https://www.linkedin.com/in/ciaran-lynch-2b952232a/
 checkpoint_icons:
 - icon: shop
   title: Commercialisation for founding engineers
@@ -116,11 +117,10 @@ sources:
 - 'M. Roach and H. Sauermann, "Founder or joiner? The role of preferences and context in shaping different entrepreneurial interests," *Management Science*, vol. 61, no. 9, pp. 2160–2184, 2015, doi: 10.1287/mnsc.2014.2100.'
 - 'Revenue, "Key Employee Engagement Programme (KEEP)." Accessed: Dec. 6, 2026. [Online]. Available: https://www.revenue.ie/en/jobs-and-pensions/keep/index.aspx'
 - 'Dogpatch Labs, "About." Accessed: Dec. 7, 2026. [Online]. Available: https://dogpatchlabs.com/about/'
-draft_by: claude
 suggested_pre_reading:
   note: Suggestions only, NOT rendered. Path lead copies what they want into home.md under "## Pre-reading
     Questions".
   questions:
-  - Would you rather own a whole feature at a small company, or a small part of a famous product?
+  - Would you rather own a whole feature at a small company or a small part of a famous product?
   - What would make share options worth a lower salary to you?
   - Your startup collects customer data from day one. Who is responsible for protecting it?

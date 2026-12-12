@@ -3,7 +3,7 @@ title: "Project Management"
 path: mnc # founder | startup | mnc | not-for-profit
 topic_order: 1 # 1-4, sets this topic's position within the path
 author: "Peter"
-status: draft # draft | review | final
+status: final # draft | review | final
 ai_use: "Used Claude for topic research (verified sources myself) and draft structure" # declare any AI use here, or "none"
 ---
 
@@ -18,7 +18,7 @@ You probably won't be the project manager in your first role. But you will estim
 
 ### 1. The iron triangle: you can't fix everything
 
-Every project is shaped by three things: scope (what you're building), time (when it's due) and cost (money and people). These three are linked, so changing one affects the others. If you try to lock all three in place, something else has to give, and that's usually quality.
+Every project is shaped by three things: scope (what you're building), time (when it's due) and cost (money and people). These three are linked, so changing one affects the others. If you try to lock all three in place, something else has to give and that's usually quality.
 
 ```figure
 kind: art
@@ -66,7 +66,7 @@ SAFe (the Scaled Agile Framework) groups teams into "release trains" that plan t
 kind: art
 title: "That number grows much faster than the team."
 art: team-pairs-kitchen
-alt: "Three rings of cooks' heads with a line between every pair. Four cooks are joined by 6 lines, eight cooks by a web of 28, and sixteen cooks by 120 lines so dense the ring is nearly solid."
+alt: "Three rings of cooks' heads with a line between every pair. Four cooks are joined by 6 lines, eight cooks by a web of 28 and sixteen cooks by 120 lines so dense the ring is nearly solid."
 layout: below
 key:
   - { tone: green, title: "4 people", value: "6 pairs" }

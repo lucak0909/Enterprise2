@@ -3,7 +3,7 @@ title: "Project Management in a Startup"
 path: startup # founder | startup | mnc | not-for-profit
 topic_order: 3 # 1-4, sets this topic's position within the path
 author: "Patrick O'Shea"
-status: draft # draft | review | final
+status: final # draft | review | final
 ai_use: "Claude (Anthropic) used for research, structure and drafting, including a rewrite into plainer language. To be reviewed and edited by the author before review." # update once you've edited it
 ---
 
@@ -285,4 +285,4 @@ cards:
 7. E. Markowitz, "Life and times of Instagram: The complete original story," *Inc.*, 2012. Accessed: Nov. 16, 2026. [Online]. Available: <https://inc.com/eric-markowitz/life-and-times-of-instagram-the-complete-original-story.html>
 8. M. Krieger, "Five years of building Instagram," *Backchannel*, 2015. Accessed: Nov. 18, 2026. [Online]. Available: <https://medium.com/backchannel/war-stories-3696d00207ff>
 9. "From 0 to $1 billion in two years: Instagram's rose-tinted ride to glory," *TechCrunch*, Apr. 9, 2012. Accessed: Nov. 10, 2026. [Online]. Available: <https://techcrunch.com/2012/04/09/instagram-story-facebook-acquisition/>
-10. "Instagram only had 13 employees when it was bought by Facebook for $1 billion," *Business Insider*, 2020. Accessed: Nov. 18, 2026. [Online]. Available: <https://www.businessinsider.nl/instagram-first-13-employees-full-list-2020-4>
+10. "Instagram only had 13 employees when it was bought by Facebook for $1 billion," *Business Insider*, 2020. Accessed: Nov. 18, 2026. [Online]. Available: <https://www.businessinsider.com/instagram-first-13-employees-full-list-2020-4>
