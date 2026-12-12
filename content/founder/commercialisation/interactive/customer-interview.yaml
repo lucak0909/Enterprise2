@@ -5,7 +5,6 @@
 id: customer-interview
 title: "Customer Interview Simulator"
 device: cafe-rush
-draft_by: "claude (rounds 2–5 drafted from the spec in content.md)"
 intro:
   - "Your group has built ShiftSwap, an app that lets part-time hospitality staff swap shifts without a 50-message WhatsApp group. Before you build any more, find out if anyone will pay for it."
   - "You're interviewing Gráinne, who manages a café in Limerick. Talk about her life, not your idea: ask what she actually did, not what she would do."

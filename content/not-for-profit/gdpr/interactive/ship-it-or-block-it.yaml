@@ -5,7 +5,6 @@
 id: ship-it-or-block-it
 title: "Ship It or Block It"
 device: parcel-depot
-draft_by: "claude (requests, explanations and headlines drafted from the spec in content.md)"
 intro:
   - "You're the only engineer at a small Irish charity that supports young people. Five requests arrive, one at a time. Each touches one of the Key Concepts above."
   - "For each one: Ship it, Block it or Fix it. Then a journalist looks at what you shipped."
@@ -65,7 +64,7 @@ scenes:
     body: "“Volunteers can't open the case-notes Drive folder on their phones. Can we share it as ‘anyone with the link’?”"
     next: end
     choices:
-      - { id: r5-ship, label: "Ship it", effects: { trust: -2 }, set: [public-folder], feedback: "This is the Mermaids mistake: one public-by-default setting, and sensitive notes are a link-share away from Google." }
+      - { id: r5-ship, label: "Ship it", effects: { trust: -2 }, set: [public-folder], feedback: "This is the Mermaids mistake: one public-by-default setting and sensitive notes are a link-share away from Google." }
       - { id: r5-fix, label: "Fix it: share with named accounts only, require two-factor sign-in and turn on access logs", effects: { trust: 1 }, feedback: "Security that matches the risk and volunteers can still get in." }
       - { id: r5-block, label: "Block it", feedback: "Safe, but volunteers will start emailing case notes to themselves instead. Unworkable security gets bypassed." }
 

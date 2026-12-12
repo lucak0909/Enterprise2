@@ -3,14 +3,14 @@ title: "Not-for-Profit Economics and Sustainable Software"
 path: not-for-profit
 topic_order: 4
 author: "Eoin"
-status: draft
+status: final
 ai_use: "OpenAI Codex was used to help structure and draft content; reviewed and edited by the author."
 ---
 
 ```figure
 kind: art
 art: lakeside-town
-alt: "A small town on a lake at dusk, with mountains behind. Half its windows and street lights are on; the rest are dark. A water tower stands at the edge of town, and a coloured pipe with a padlock runs to one building."
+alt: "A small town on a lake at dusk, with mountains behind. Half its windows and street lights are on. The rest are dark. A water tower stands at the edge of town and a coloured pipe with a padlock runs to one building."
 ```
 
 ## Introduction
@@ -100,7 +100,7 @@ Holding no reserve makes a service vulnerable. Holding an unnecessarily large re
 
 Mae could visit the directory three times in one afternoon because she keeps getting lost. A better question for CivicCode is how many people who use its directions reach the right desk while it is open. The advice workers could ask visitors how they found the building. The library could help the team hear from people who gave up along the way.
 
-The answers matter for the next release. If people reach the hall but cannot find the side entrance, adding the entrance to the listing might do more good than rebuilding the search page. The team could also test whether someone using a screen reader can find the opening hours, or whether the Irish directions give the same landmarks as the English ones.
+The answers matter for the next release. If people reach the hall but cannot find the side entrance, adding the entrance to the listing might do more good than rebuilding the search page. The team could also test whether someone using a screen reader can find the opening hours or whether the Irish directions give the same landmarks as the English ones.
 
 ### 6. Mission drift is an economic risk
 

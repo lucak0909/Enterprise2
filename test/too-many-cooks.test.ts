@@ -26,7 +26,6 @@ describe("Too Many Cooks", () => {
     const file = path.join(process.cwd(), "content", "mnc", "project-management", "interactive", "too-many-cooks.yaml");
     const game = YAML.parse(fs.readFileSync(file, "utf8"));
     expect(game.device).toBe("too-many-cooks");
-    expect(game.draft_by).toBe("claude");
     const data = schema.parse(game.data);
     expect(data.moves.map((m) => m.id)).toEqual(MOVES);
   });

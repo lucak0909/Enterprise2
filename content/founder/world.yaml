@@ -14,20 +14,20 @@ what:
   the first customers and decide whether to raise money to keep going. You own a big slice of something
   that is worth nothing yet.
 - It is the highest-risk path. Around one in five new businesses close within their first year [1]. It
-  is also the path with the most say over what gets built, and who you build it with.
+  is also the path with the most say over what gets built and who you build it with.
 imagine:
 - It's June 2027. You've just handed in your final ISE project and Stripe has offered you a graduate
   role in Dublin.
 - Instead, you and two classmates register a company to turn your residency side project, a shift-swap
-  app for hospital nurses, into a business. You have six months of savings, a New Frontiers application
+  app for hospitality staff, into a business. You have six months of savings, a New Frontiers application
   due Friday and nobody has paid you a cent yet.
 - Who owns what? What do you build first? When does the money run out?
 racer_profile:
-  photo: /people/ryan-morrisey.jpg
-  name: Ryan Morrisey
+  photo: /people/ryan-morrissey.jpg
+  name: Ryan Morrissey
   role: ISE student and founder, Hoplite
   quote: "The most surprising thing is the uncertainty. It's the most enjoyable part but also the worst. The buck stops with you. You set the direction of the business and you have no one to blame or answer to. Everything is on you to make the business work, and no one owes you anything."
-  consent: Ryan Morrisey gave consent over message to use his name, photo and quote.
+  consent: Ryan Morrissey gave consent over message to use his name, photo and quote.
   linkedin: https://www.linkedin.com/in/ryan-morrissey-834256271/
 checkpoint_icons:
 - icon: contract
@@ -76,7 +76,7 @@ fit_check:
       points: 1
     - label: Want the floor to swallow you
       points: 0
-  - q: 'Two offers: a salary at a big company, or 10% of a three-person startup:'
+  - q: 'Two offers: a salary at a big company or 10% of a three-person startup:'
     options:
     - label: The 10%
       points: 2
@@ -121,4 +121,3 @@ sources:
   Psychology 91(2). doi:10.1037/0021-9010.91.2.259
 - Stewart & Roth (2001), Risk propensity differences between entrepreneurs and managers, Journal of Applied
   Psychology 86(1). Contested by Miner & Raju (2004).
-draft_by: 'claude (founder: built from Ciarán''s home.md)'

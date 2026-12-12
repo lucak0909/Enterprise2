@@ -23,11 +23,12 @@ const DRIVE_MS = 700;
 /** The rear-view kart sprite's width, drawn 1:1 with the scene's pixels. */
 const KART_PX = KART_GRID.rear.w;
 
-/** The path's name, then its city. */
+/** The path's name, then its city. The hidden comma makes the link's name read "Joining a startup, Dublin". */
 function ChipText({ w }: { w: ChipWorld }) {
   return (
     <>
       <span className="chip-label">{w.label}</span>
+      <span className="sr-only">, </span>
       <span className="chip-city">{w.city}</span>
     </>
   );
@@ -81,7 +82,6 @@ export function WorldChips({ worlds, kart: start, size: [W, H] }: { worlds: Chip
               href={`/${w.slug}`}
               className="chip"
               onClick={(e) => drive(e, w)}
-              aria-label={`${w.label}, ${w.city}`}
               style={{ "--chip-accent": w.accent } as CSSProperties}
             >
               <ChipText w={w} />

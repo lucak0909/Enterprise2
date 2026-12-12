@@ -2,7 +2,7 @@
 #
 # One entry per person, in the order they appear. The fields are the same as a path page's
 # racer_profile in world.yaml:
-#   photo:    a file in public/people/, e.g. /people/ryan-morrisey.jpg. The page crops it to a
+#   photo:    a file in public/people/, e.g. /people/ryan-morrissey.jpg. The page crops it to a
 #             circle, so a LinkedIn profile picture works as it is.
 #   name:     their name. With a linkedin link, the name links to their profile.
 #   role:     e.g. "ISE student and founder, Hoplite". A domain at the end becomes a link.
@@ -17,16 +17,41 @@ description: What ISE students and graduates say about the roads they took.
 intro: What ISE students and graduates say about the roads they took.
 
 people:
+  - photo: /people/fred-sheppard.png
+    name: Fred Sheppard
+    role: Master's student in Immersive Software Engineering, former software engineer intern at AWS
+    quote: >-
+      I loved the website. The games made it really easy to engage with the content. I think
+      this is a great resource for graduating engineers, as it's actually fun.
+    linkedin: https://www.linkedin.com/in/fred-sheppard/
+    consent: Written consent needed before publishing (brief rule).
+  - photo: /people/helena-daly.png
+    name: Helena Daly
+    role: First year ISE student
+    quote: >-
+      This website is so fun to look through. I find it so creative and informative. I love
+      the little animations.
+    linkedin: https://www.linkedin.com/in/helena-daly-876a67448/
+    consent: Written consent needed before publishing (brief rule).
   - photo: /people/mikey-fennely.png
     name: Mikey Fennelly
     role: Final year ISE student, first engineer at Hoplite (YC S26)
     quote: >-
-      I really enjoyed the Joining a Startup path of the website, as it lines up with what I
-      would like to do when I graduate this May. I found the Data Protection section
-      particularly interesting and engaging. It was a good follow-on from the talk we had in
-      class. I hope I can bring what I learned from reading it to my work in my next residency.
+      I enjoyed the Joining a Startup path of the website because it's what I want to do after
+      graduating. I liked the Data Protection section because it's something I had not thought
+      about before and I learned a lot from it.
     linkedin: https://www.linkedin.com/in/mikeyfennelly/
     consent: Written consent needed before publishing (brief rule).
+  - photo: /people/fergus-oflynn.png
+    name: Fergus O'Flynn
+    role: Second year ISE student, intern at Eli Lilly
+    quote: >-
+      I loved it. It's very informative and interactive, with loads of different routes for me
+      to go on. I chose Data Protection in the Startup path and I really enjoyed it. The game
+      was a really cool way to get you thinking about it in ways that I wouldn't have. It got
+      that active recall going in the brain.
+    linkedin: https://www.linkedin.com/in/1fergus-o-flynn/
+    consent: Feedback sent by Snapchat message. Confirm in writing that he's happy to be quoted.
   - photo: /people/emmett-macken.png
     name: Emmett Macken
     role: Founder, Custova
@@ -44,22 +69,4 @@ people:
       are also really easy to follow, and the site really helps you learn through the
       interactive parts.
     linkedin: https://www.linkedin.com/in/albymcnamara/
-    consent: Written consent needed before publishing (brief rule).
-  - photo: /people/fred-sheppard.png
-    name: Fred Sheppard
-    role: Master's student in Immersive Software Engineering, former software engineer intern at AWS
-    quote: >-
-      I loved the website. The games made it really easy to engage with the content. I think
-      this is a great resource for graduating engineers, as it's actually fun.
-    linkedin: https://www.linkedin.com/in/fred-sheppard/
-    consent: Written consent needed before publishing (brief rule).
-  - photo: PLACEHOLDER
-    name: PLACEHOLDER
-    role: ISE student, [Company]
-    quote: "PLACEHOLDER: what surprised you most about the road you took?"
-    consent: Written consent needed before publishing (brief rule).
-  - photo: PLACEHOLDER
-    name: PLACEHOLDER
-    role: ISE student, [Company]
-    quote: "PLACEHOLDER: what surprised you most about the road you took?"
     consent: Written consent needed before publishing (brief rule).

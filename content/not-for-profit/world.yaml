@@ -64,7 +64,7 @@ fit_check:
       points: 0
   - q: 'Volunteering your coding skills for a local club or charity:'
     options:
-    - label: I already do, or would love to
+    - label: I already do or would love to
       points: 2
     - label: Maybe, if someone asked
       points: 1
@@ -109,7 +109,7 @@ fit_check:
       the Ethics topic.'
   - min: 40
     title: Partial match
-    text: You care about impact but also about pay and pace. A mission-driven company could fit, or research
+    text: You care about impact but also about pay and pace. A mission-driven company could fit or research
       after a few years in industry.
   - min: 0
     title: Not your best match right now
@@ -122,5 +122,5 @@ suggested_pre_reading:
     Questions".
   questions:
   - Would you take a lower salary to work on something you believe in? How much lower?
-  - 'Who should decide what a charity''s software does: donors, staff, or the people it serves?'
+  - 'Who should decide what a charity''s software does: donors, staff or the people it serves?'
   - What is the worst thing that could happen if a charity's app leaked its data?

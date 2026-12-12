@@ -7,7 +7,6 @@
 id: 72-hour-clock
 title: "The 72-Hour Clock"
 device: defuse-the-device
-draft_by: claude
 intro:
   - "**Tuesday, 10:00.** While debugging, you find a storage bucket that has been publicly readable for two weeks."
   - "It contains CSV exports of names, emails and order histories for about 40,000 EU customers."

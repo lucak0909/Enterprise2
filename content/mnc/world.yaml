@@ -27,6 +27,7 @@ racer_profile:
   photo: /people/mark-langtry.jpg
   name: Mark Langtry
   role: Software engineer, Analog Devices
+  linkedin: https://www.linkedin.com/in/mark-langtry-674a31251/
   quote: "Working in an MNC is great as you get to meet and work with many different people in different fields with different expertise. You learn a lot about how the company operates as a whole and how your own work feeds into the company's overall goals and visions. There are also lots of resources available to help you develop your career and work more effectively."
   consent: Mark Langtry gave consent to use his name, photo and quote.
 checkpoint_icons:
@@ -49,7 +50,7 @@ checkpoint_icons:
   colour: "#D2BE98" # Grossmünster sandstone
 fit_check:
   basis: 'They flip the founder traits: research finds managers score differently from entrepreneurs on
-    four of the Big Five [2], and people who prefer established firms value different job features [3].'
+    four of the Big Five [2] and people who prefer established firms value different job features [3].'
   questions:
   - q: 'A clear grad programme with mentors sounds:'
     options:
@@ -114,11 +115,10 @@ sources:
 - 'IDA Ireland, "Annual Report 2025," idaireland.com'
 - 'H. Zhao and S. E. Seibert, "The Big Five personality dimensions and entrepreneurial status: a meta-analytical review," Journal of Applied Psychology, vol. 91, no. 2, pp. 259–271, 2006, doi: 10.1037/0021-9010.91.2.259.'
 - 'M. Roach and H. Sauermann, "Founder or joiner? The role of preferences and context in shaping different entrepreneurial interests," Management Science, vol. 61, no. 9, pp. 2160–2184, 2015, doi: 10.1287/mnsc.2014.2100.'
-draft_by: claude
 suggested_pre_reading:
   note: Suggestions only, NOT rendered. Path lead copies what they want into home.md under "## Pre-reading
     Questions".
   questions:
-  - Would you rather build something used by a billion people, or own something used by a thousand?
+  - Would you rather build something used by a billion people or own something used by a thousand?
   - Who decides what you work on at a big company?
   - Your manager asks you to ship a feature you think is unfair to some users. What do you do?

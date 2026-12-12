@@ -4,7 +4,6 @@
 # in by Claude: review them, then delete the draft_by line.
 id: slotbook
 title: "SlotBook Simulator"
-draft_by: "claude (transcribed from slotbook-simulator-design.md; gaps filled)"
 intro:
   - "You're founding engineer #3 at SlotBook, a class-booking app for Irish gyms. 120 gyms pay €49 a month. The founders' planning meeting is in 20 working days."
   - "A support ticket arrives. Decide how to investigate it, what to build, how to test it and how to pitch it. Every choice moves your meters."
@@ -284,7 +283,7 @@ scenes:
         picture: priced
         label: "Free for all (a retention play)"
         effects: { mrr: 49 }
-        feedback: "Sim: all 120 gyms use it, and about one cancellation is prevented a month. 12 gyms × €588 = €7,056 a year kept."
+        feedback: "Sim: all 120 gyms use it and about one cancellation is prevented a month. 12 gyms × €588 = €7,056 a year kept."
         also:
           - when: { meter: estimate, gte: 5292, lte: 8820 }
             effects: { evidence: 5 }

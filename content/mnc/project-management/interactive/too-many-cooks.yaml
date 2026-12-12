@@ -5,7 +5,6 @@
 id: too-many-cooks
 title: "Too Many Cooks"
 device: too-many-cooks
-draft_by: claude
 data:
   # From the exercise, word for word.
   exercise: "Your team has promised a new login page in 2 weeks. With one week left, you realise the remaining work will take about 3 more weeks. Your manager says the date can't move."

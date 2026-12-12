@@ -2,7 +2,7 @@
 title: "Joining an MNC"
 path: mnc # founder | startup | mnc | not-for-profit
 author: "Peter Kennedy (Path Lead)"
-status: draft # draft | review | final
+status: final # draft | review | final
 ai_use: "Claude (AI assistant) drafted the Before you read and Finish line questions and the Additional resources list; the author reviewed them." # declare any AI use here, or "none"
 ---
 
@@ -41,12 +41,12 @@ Have a think about these before you start. You'll come back to them at the end.
 2. Think of a product you pay for. Why do you pay for it, and what would make you stop?
 -->
 
-<!-- draft_by: claude. Questions 2 and 6 echo the "Imagine yourself" scenario in world.yaml.
+<!-- Questions 2 and 6 echo the "Imagine yourself" scenario in world.yaml.
      If that scenario changes, update them and Finish line question 1. -->
 
 Have a think about these before you start. You'll come back to them at the end.
 
-1. Would you rather own a small part of a product used by a billion people, or all of a
+1. Would you rather own a small part of a product used by a billion people or all of a
    product used by a thousand?
 2. Your first change touches a service that handles 80,000 requests a second. It needs two
    reviews and a staged rollout. Is that sensible caution or wasted time?
@@ -74,7 +74,7 @@ Think these over once you've finished all four topics.
 2. Which topic changed your mind the most, and what did you believe before?
 -->
 
-<!-- draft_by: claude. Questions 2, 4 and 5 refer to the topic case studies (HealthCare.gov,
+<!-- Questions 2, 4 and 5 refer to the topic case studies (HealthCare.gov,
      Siemens, Microsoft's Tay). If a case study changes, update its question. -->
 
 Think these over once you've finished all four topics.
@@ -82,7 +82,7 @@ Think these over once you've finished all four topics.
 1. Back to the billion users or the thousand. Has your answer changed now that you've seen
    how much process comes with scale?
 2. HealthCare.gov had a fixed date, 33 contractors and no one in charge. If you'd been one of
-   its engineers, what would you have raised, and with whom?
+   its engineers, what would you have raised and with whom?
 3. Go back to the app you use every day. Which piece of data it collects would you cut if you
    were designing it?
 4. Siemens treated bribery as a business process. What would have made it easier for one
@@ -113,7 +113,7 @@ Optional: anything else worth reading or watching, e.g. a short list of links:
 - [The Lean Startup, Eric Ries](https://theleanstartup.com/): why to test demand early.
 -->
 
-<!-- draft_by: claude. None of these repeat a topic page's resources. Check every link opens
+<!-- None of these repeat a topic page's resources. Check every link opens
      before publishing. -->
 
 ```figure
@@ -125,7 +125,7 @@ cards:
   - { symbol: notebook, title: "[The Pragmatic Engineer](https://newsletter.pragmaticengineer.com)", text: "Gergely Orosz: how big tech companies hire, promote and organise engineers." }
   - { symbol: coins, title: "[Levels.fyi](https://www.levels.fyi)", text: "Real salaries and job levels at large tech companies, shared by their engineers." }
   - { symbol: thought, title: "[StaffEng](https://staffeng.com)", text: "Will Larson: what growing past senior engineer looks like at a large company." }
-  - { symbol: notebook, title: "*The Manager's Path*", text: "Camille Fournier: what to expect from a manager, and what being one involves." }
+  - { symbol: notebook, title: "*The Manager's Path*", text: "Camille Fournier: what to expect from a manager and what being one involves." }
 ```
 
 <!-- 8. Sources: see world.yaml (sources:). Cite them in world.yaml text as [1], [2], ... -->

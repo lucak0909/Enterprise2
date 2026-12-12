@@ -3,7 +3,7 @@ title: "Intellectual Property in a Software Start-up"
 path: startup
 topic_order: 4
 author: "Óran"
-status: draft
+status: final
 ai_use: "AI adapted the original IP draft, revised the layout and diagrams, and drafted the interview exercise from an author-provided scenario."
 ---
 

@@ -1,6 +1,6 @@
 /**
  * Maths for the Mission and Runway Simulator (Not-for-Profit Economics topic).
- * CivicCode (fictional) has €100,000 income this year, of which a €40,000
+ * CivicCode (fictional) has €100,000 income this year, of which a €30,000
  * grant is restricted to accessibility and localisation, plus a €20,000
  * opening reserve. Pure functions, unit-tested.
  */
@@ -30,10 +30,10 @@ export interface Budget {
 }
 
 export const START: Budget = {
-  unrestrictedIncome: 60_000,
-  restrictedGrant: 40_000,
+  unrestrictedIncome: 70_000,
+  restrictedGrant: 30_000,
   openingReserve: 20_000,
-  allocation: { development: 25_000, infrastructure: 15_000, accessibility: 5_000, fundraising: 10_000 },
+  allocation: { development: 25_000, infrastructure: 15_000, accessibility: 15_000, fundraising: 10_000 },
   oneOffCosts: 0,
   infrastructureUplift: 0,
 };

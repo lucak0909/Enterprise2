@@ -70,6 +70,31 @@ tested. Add any problems and unfinished checks to the pull request.
 
 Use the full guidance below for checks that are not covered here.
 
+## Results: whole-site check, 12 December 2026
+
+**Pages:** all 26: the landing page, `/about`, `/credits`, `/testimonies`, `/garage`, the four
+path pages, all 16 topic pages and Last Bus to the Advice Desk.
+**Browser:** Chromium (Playwright), on the dev server, on the `final-edits` branch.
+**Tools:** axe-core 4.14.1 with the WCAG 2.0, 2.1 and 2.2 A and AA rules; scripted keyboard and
+reflow checks.
+
+| Check | Result | Notes |
+|---|---|---|
+| axe: WCAG 2.2 A and AA | **Pass** after one fix | One serious issue, on the landing page. Each world link's name ("Joining a startup, Dublin") didn't match its visible text (WCAG 2.5.3). Fixed: the link now takes its name from its visible text, with a comma only screen readers hear. The other 25 pages had no violations. |
+| Page title and language | **Pass** | Every page has its own title ("Topic · City · ISE Grand Prix") and `lang="en-IE"`. |
+| Keyboard: Tab through each page | **Pass** | Up to 60 Tab stops per page. Every stop had a visible focus ring, apart from the answer boxes, whose ring is drawn on the surrounding box (`.answer-field:focus-within`), and the Next.js dev overlay, which isn't in the built site. No traps. |
+| Reflow at 200% zoom (640px) | **Pass** | No horizontal scrolling on any page. |
+| Reflow at 400% zoom (320px) | **Pass** after fixes | The path pages' topic cards and tabs and the fraud triangle on not-for-profit governance were wider than the screen. Fixed: long titles now wrap. The Café Rush and Tower Stacker game screens stay 320px wide. They are pixel-art games, which WCAG 1.4.10 exempts as two-dimensional content. |
+| Contrast | **Pass** | Covered by axe's colour-contrast rule on every page. Topic card colours are also checked against their text in `test/world.test.ts`. |
+| Reduced motion | **Pass** (code review) | Animations sit inside `prefers-reduced-motion: no-preference`. The kart drive and the games' animations check the setting too. |
+| Images | **Pass** | Every image has alt text. Decorative ones use `alt=""`. |
+| Captions | Does not apply | The site embeds no video or audio. "Watch" cards link out to YouTube. |
+| Dragging and time limits | Does not apply | Nothing needs dragging. The games' timers are animation delays, not time limits. |
+| Screen reader | **Not tested** | Needs a person: NVDA with Chrome or Firefox on Windows, through a path page, one topic and its game. |
+| Pixel font at 200% zoom | **Not tested** | Read the 11px Press Start 2P labels at 200% zoom by eye. |
+
+Still to do: the screen-reader run and the 200% read-through above.
+
 ## References
 
 - [WCAG 2.2 quick reference](https://www.w3.org/WAI/WCAG22/quickref/)
