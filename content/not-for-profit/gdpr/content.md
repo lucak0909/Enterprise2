@@ -205,7 +205,7 @@ cards:
 ## References
 
 1. European Parliament and Council of the European Union, *Regulation (EU) 2016/679 (General Data Protection Regulation)*, Official Journal of the European Union, vol. L 119, pp. 1–88, May 4, 2016. Accessed: Nov. 15, 2026. [Online]. Available: <https://eur-lex.europa.eu/eli/reg/2016/679/oj>
-2. *Data Protection Act 2018*, No. 7 of 2018 (Ireland). Accessed: Nov. 17, 2026. [Online]. Available: <https://www.irishstatutebook.ie/eli/2018/act/7/section/31/enacted/en/html>
+2. *Data Protection Act 2018*, No. 7 of 2018 (Ireland). Accessed: Nov. 17, 2026. [Online]. Available: <https://www.irishstatutebook.ie/eli/2018/act/7/enacted/en/html>
 3. *European Communities (Electronic Communications Networks and Services) (Privacy and Electronic Communications) Regulations 2011*, S.I. No. 336 of 2011 (Ireland). Accessed: Nov. 15, 2026. [Online]. Available: <https://www.irishstatutebook.ie/eli/2011/si/336/made/en/print>
 4. "ICO fines RSPCA and British Heart Foundation after Daily Mail exposé," *Civil Society*, 2016. Accessed: Nov. 12, 2026. [Online]. Available: <https://civilsociety.co.uk/news/ico-fines-rspca-and-british-heart-foundation-after-daily-mail-expose.html>
 5. Data Protection Commission, "Breach notification." Accessed: Nov. 17, 2026. [Online]. Available: <https://www.dataprotection.ie/organisations/know-your-obligations/breach-notification>
